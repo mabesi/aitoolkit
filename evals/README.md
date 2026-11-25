@@ -29,6 +29,14 @@ node evals/run.mjs report
 node evals/run.mjs report --format csv > project/measurements/eval-runs.csv
 ```
 
+To compare two batches:
+
+```bash
+node scripts/compare-evals.mjs \
+  project/measurements/eval-runs.jsonl \
+  project/measurements/eval-runs-matrix-2.jsonl
+```
+
 `--runs N` prepares a fresh workspace for each run. `--records <file>` writes to a
 separate record file, so batches stay comparable. `--keep` preserves the
 workspaces; `--dir` uses a specific directory and cannot be combined with

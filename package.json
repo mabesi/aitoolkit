@@ -25,7 +25,8 @@
     "tokens:append": "node scripts/measure-tokens.mjs --append --if-changed",
     "tokens:chart": "node scripts/plot-tokens.mjs",
     "eval": "node evals/run.mjs",
-    "eval:report": "node evals/run.mjs report"
+    "eval:report": "node evals/run.mjs report",
+    "eval:compare": "node scripts/compare-evals.mjs"
   },
   "keywords": [
     "ai-agents",

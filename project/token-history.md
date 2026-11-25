@@ -31,6 +31,7 @@ The package series answers "did the surface grow?". The agent series answers
 npm run tokens                 # print the current JSON record
 npm run tokens:append          # append to the history if something changed
 node scripts/measure-tokens.mjs --format csv --out project/measurements/package-tokens.csv
+npm run tokens:chart        # SVG line chart at project/measurements/package-tokens.svg
 ```
 
 `--if-changed` compares the dirty state and summary; it prevents duplicate

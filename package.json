@@ -23,6 +23,7 @@
     "test": "node --test tests/",
     "tokens": "node scripts/measure-tokens.mjs",
     "tokens:append": "node scripts/measure-tokens.mjs --append --if-changed",
+    "tokens:chart": "node scripts/plot-tokens.mjs",
     "eval": "node evals/run.mjs",
     "eval:report": "node evals/run.mjs report"
   },

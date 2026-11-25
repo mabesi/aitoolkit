@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <code>Status: design phase — no CLI is published yet.</code>
+  <code>Status: early development — the CLI works from source; no npm release yet.</code>
 </p>
 
 ---
@@ -56,6 +56,12 @@ tests, code review, or human judgment.
 
 ```bash
 npx agent-kit init
+```
+
+From a checkout, use the CLI directly:
+
+```bash
+node bin/cli.mjs init
 ```
 
 Planned maintenance commands:

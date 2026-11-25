@@ -1,0 +1,43 @@
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
+
+test('package metadata stays private with an explicit allowlist', () => {
+  assert.equal(pkg.private, true, 'keep private until the release milestone');
+  assert.ok(Array.isArray(pkg.files) && pkg.files.length > 0);
+  assert.ok(pkg.files.includes('bin/'));
+  assert.ok(pkg.files.includes('lib/'));
+  assert.ok(pkg.files.includes('templates/'));
+  assert.equal(pkg.dependencies, undefined);
+  assert.equal(pkg.devDependencies, undefined);
+});
+
+test('the packed tarball contains only package files', () => {
+  const raw = execFileSync('npm', ['pack', '--dry-run', '--json'], {
+    cwd: root,
+    encoding: 'utf8',
+  });
+  const data = JSON.parse(raw);
+  const entry = data[pkg.name] ?? Object.values(data)[0];
+  const paths = entry.files.map((file) => file.path);
+
+  for (const forbidden of ['docs/', 'project/', 'tests/', 'evals/', 'specs/', 'examples/', 'graphify-out/']) {
+    assert.ok(
+      paths.every((file) => !file.startsWith(forbidden)),
+      `tarball must not include ${forbidden}`,
+    );
+  }
+
+  assert.ok(paths.includes('bin/cli.mjs'));
+  assert.ok(paths.includes('templates/core/router.md'));
+  assert.ok(paths.includes('templates/skills/ak-design/SKILL.md'));
+  assert.ok(paths.includes('templates/skills/ak-design/references/design-contract.md'));
+  assert.ok(paths.includes('LICENSE'));
+  assert.ok(paths.includes('THIRD-PARTY-NOTICES.md'));
+});

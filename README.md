@@ -23,7 +23,7 @@
 ---
 
 <p align="center">
-  <img src="banner.jpeg" alt="agent-kit — Engineering skills that make AI coding agents think before they type" width="100%" />
+  <img src="banner.jpeg" alt="agent-kit — AI coding agents that think before type. Small and opinionated set of Skills." width="100%" />
 </p>
 
 ## Why agent-kit?

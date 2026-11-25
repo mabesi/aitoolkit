@@ -227,7 +227,7 @@ product documentation:
 - [Proposal synthesis](./project/proposals-synthesis-2026-11-25.md)
 - [Host cleanup probe](./project/probe-host-cleanup-2026-11-25.md)
 - [Token reduction report](./project/token-reduction-report-2026-11-25.md)
-- [Skill portfolio audit](./project/skill-portfolio-audit-2026-11-25.md)
+- [Host skill portfolio audit](./project/host-skill-portfolio-audit-2026-11-25.md)
 - [Evaluation methodology](./project/eval-methodology.md)
 - [Release checklist](./project/release-checklist.md)
 - [Review summary](./project/review-2026-11-25.md)

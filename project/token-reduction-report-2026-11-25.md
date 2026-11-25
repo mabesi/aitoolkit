@@ -124,6 +124,12 @@ The 329 skills average **~90 metadata tokens each**. Reducing the portfolio is t
 next dominant lever. Adding more skills makes the problem worse; the external
 evidence (SkillsBench, SWE-Skills-Bench, TokenEconomizer) points the same way.
 
+These 329 skills come from the host `skills.paths` (the user's external
+installation, including ECC and other third-party skills). **None are part of
+agent-kit**; the package ships seven `ak-*` skills under `templates/skills/`, with
+a ~1,235-token always-on footprint. The host portfolio is an optional host
+optimization, not package content.
+
 This report does not recommend deleting skills blindly. It recommends measuring
 usage and cost before pruning. The first step is to instrument whether agents
 invoke a skill through the tool or read `SKILL.md` directly.

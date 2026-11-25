@@ -1,10 +1,16 @@
-# Skill portfolio audit — 2026-11-25
+# Host skill portfolio audit — 2026-11-25
 
 **Status:** proposal. **Nothing was moved, deleted, or applied.**
-**Scope:** the 329 skills discovered through `skills.paths` in the active OpenCode
-host config, and their usage in 80 exported sessions.
-**Source data:** `project/measurements/skill-portfolio-audit.json` and
-`project/measurements/skill-portfolio-audit.csv`.
+**Scope:** the host OpenCode skill directory, **not the agent-kit package**.
+**Source data:** `project/measurements/host-skill-portfolio-audit.json` and
+`project/measurements/host-skill-portfolio-audit.csv`.
+
+> **These 329 skills are not part of agent-kit.** They live in the user's global
+> `~/.config/opencode/skills` directory, an external installation that includes
+> ECC skills and other third-party skills (for example `impeccable`, Apache 2.0).
+> The agent-kit package ships seven `ak-*` skills under `templates/skills/`; its
+> always-on footprint is **~1,235 tokens** (router 882 + metadata 353). None of
+> the 329 host skills is in the repository or the npm tarball.
 
 ## 1. Why this audit exists
 
@@ -141,6 +147,11 @@ The 11 previously inlined skills (metadata total 860) plus 11 generalists:
 **Total: 1,981 tokens**, versus 29,462 for the full set. That is a **27,481-token
 reduction (93%)** in skill metadata.
 
+**Note:** `impeccable` is a third-party host skill (Apache 2.0). Including it in
+the working set is a host configuration choice, not a package dependency. The
+same applies to every skill listed here: this is a host working set, not an
+agent-kit bundle.
+
 This is a starting point, not a verdict. The user can remove any generalist that
 does not match the work.
 
@@ -212,5 +223,5 @@ npm run audit:context -- --json > /tmp/host-audit.json
 node /tmp/audit-skill-portfolio.mjs   # local script used for this audit
 ```
 
-The full per-skill data is in `project/measurements/skill-portfolio-audit.json`
+The full per-skill data is in `project/measurements/host-skill-portfolio-audit.json`
 and `.csv`. The raw session exports are local and unversioned.

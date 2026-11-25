@@ -20,6 +20,7 @@ node evals/run.mjs report --format csv > project/measurements/eval-runs.csv
 
 - `run` without `--execute` prepares the workspace and prints the command.
 - `--runs N` repeats with a fresh workspace per run.
+- `--records <file>` writes a separate record file for a batch.
 - `--keep` preserves the workspace; `--dir` selects a directory and cannot be
   combined with `--runs > 1`.
 - `--timeout <ms>` defaults to 15 minutes.

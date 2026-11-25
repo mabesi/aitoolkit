@@ -264,6 +264,7 @@ function parseArgs(argv) {
     timeout: 900000,
     runs: 1,
     format: 'table',
+    records: recordsFile,
   };
   const positional = [];
   for (let i = 0; i < argv.length; i += 1) {
@@ -276,6 +277,7 @@ function parseArgs(argv) {
     else if (arg === '--timeout') options.timeout = Number.parseInt(argv[++i], 10);
     else if (arg === '--runs') options.runs = Math.max(1, Number.parseInt(argv[++i], 10) || 1);
     else if (arg === '--format') options.format = argv[++i];
+    else if (arg === '--records') options.records = path.resolve(argv[++i]);
     else if (arg.startsWith('-')) throw new Error(`unknown option: ${arg}`);
     else positional.push(arg);
   }
@@ -349,7 +351,7 @@ async function main() {
         checks,
         passed: run.status === 0 && !run.timedOut && checks.every((check) => check.pass),
       };
-      await appendRecord(record);
+      await appendRecord(record, options.records);
       results.push(record);
 
       process.stdout.write(
@@ -372,7 +374,7 @@ async function main() {
   }
 
   if (command === 'report') {
-    const rows = await report();
+    const rows = await report(options.records);
     if (rows.length === 0) {
       process.stdout.write('No eval runs recorded yet.\n');
       return 0;

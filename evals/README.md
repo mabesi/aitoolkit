@@ -29,7 +29,8 @@ node evals/run.mjs report
 node evals/run.mjs report --format csv > project/measurements/eval-runs.csv
 ```
 
-`--runs N` prepares a fresh workspace for each run. `--keep` preserves the
+`--runs N` prepares a fresh workspace for each run. `--records <file>` writes to a
+separate record file, so batches stay comparable. `--keep` preserves the
 workspaces; `--dir` uses a specific directory and cannot be combined with
 `--runs > 1`.
 

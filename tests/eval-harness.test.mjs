@@ -31,6 +31,14 @@ test('prepare writes files and initializes a git repository', async () => {
   }
 });
 
+test('prepare refuses a workspace inside the repository', async () => {
+  const fixture = (await loadFixtures()).find((item) => item.id === 'feature-discount');
+  await assert.rejects(
+    () => prepare(fixture, { dir: path.resolve('evals/.work/inside-repo') }),
+    /outside the agent-kit repository/,
+  );
+});
+
 test('prepare with agent=kit installs the router and skills', async () => {
   const fixture = (await loadFixtures()).find((item) => item.id === 'feature-discount');
   const dir = mkdtempSync(path.join(tmpdir(), 'ak-eval-kit-'));

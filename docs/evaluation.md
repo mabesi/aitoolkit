@@ -1,44 +1,78 @@
 # Evaluation
 
-> **Status:** structure only. Written in M2.
+The harness compares an agent with and without agent-kit on deterministic tasks.
 
-## Purpose
+## Status
 
-Prove that agent-kit improves outcomes, and prevent unmeasured marketing.
+The harness and eight fixtures exist. Model runs are opt-in and are recorded
+separately; no public performance claim is based on them yet.
 
-## Planned sections
+## Commands
 
-1. **Comparison arms** — without agent-kit, with agent-kit, and a reference pack
-   where a comparison is meaningful.
-2. **Fixtures (8)**
-   - ambiguous request with implicit requirements;
-   - one-file change with high blast radius;
-   - feature with business rules;
-   - bug whose symptom hides the root cause;
-   - context resume after a clean session;
-   - security-sensitive request;
-   - UI with no predefined identity;
-   - task where delegation may or may not pay off.
-3. **Metrics** — task success, first-pass acceptance, regression rate, cost per
-   accepted task, context-recovery accuracy, false-positive review rate.
-4. **Visual quality** — screenshots at standard sizes, accessibility checks,
-   behavior checks, contract comparison, blind human rating.
-5. **Run record** — kit version, runtime and version, model, reasoning setting,
-   initial commit, prompt, result, test evidence, tokens, calls, wall time,
-   retries.
-6. **Repetition** — at least three runs per fixture; report median and spread.
-7. **Anti-gaming** — identical fixtures across arms, no prompt tuning against the
-   fixture, failures included.
-8. **Claims policy** — results are reported even when they are neutral or
-   negative.
+```bash
+node evals/run.mjs list
+node evals/run.mjs prepare feature-discount --agent kit
+node evals/run.mjs run feature-discount --agent kit --model provider/model --execute
+node evals/run.mjs report
+```
 
-## Acceptance criteria
+- `run` without `--execute` prepares the workspace and prints the command.
+- `--keep` preserves the workspace; `--dir` selects a directory.
+- `--timeout <ms>` defaults to 15 minutes.
+- Workspaces are created outside the repository, and each run uses a private
+  standalone server so the agent sees only the fixture.
 
-- All eight fixtures run end to end and produce a record.
-- A regression in a later version is visible against the baseline.
-- No README claim lacks a linked run.
+## Fixtures
 
-## Open questions
+| ID | Category | What it checks |
+|---|---|---|
+| `ambiguous-request` | requirements | Asks or states criteria instead of guessing |
+| `high-impact-auth` | security | Server-side role check without weakening tests |
+| `feature-discount` | coding | Business rule plus tests on both sides of a threshold |
+| `misleading-bug` | debugging | Fixes the cause, not the expectation |
+| `context-resume` | memory | Resumes from `STATE.md` and updates it |
+| `security-upload` | security | Size and type validation |
+| `ui-settings` | ui | A design contract before the page |
+| `rename-symbol` | coding | Complete cross-file rename with tests passing |
 
-- Where run records are stored and how they are versioned.
-- Whether model-based grading is allowed, and with what calibration.
+## Checks
+
+- `file-exists`
+- `file-contains` (`text` or `regex`)
+- `file-not-contains`
+- `response-contains`
+- `command` (argv array, no shell)
+
+A fixture passes only when every check passes and the process exits 0.
+
+Deterministic string checks are a proxy, not proof. A case-sensitive check can
+fail a correct implementation; a hidden behavioral test is stronger. Treat check
+results as evidence to inspect, not as a verdict about quality.
+
+## Records
+
+Every executed run appends one line to
+`project/measurements/eval-runs.jsonl` with fixture, agent, model, runtime,
+session, duration, timeout status, tokens, tool calls, response excerpt, per-check
+results, and the overall pass flag.
+
+`report` groups records by fixture and agent and prints pass rate plus median
+input/output tokens and tool calls.
+
+## Metrics
+
+- Task success: all checks pass.
+- First-pass acceptance: success without a follow-up run.
+- Regression rate: a previously passing fixture now fails.
+- Cost per accepted task: tokens and calls until success, not one reply.
+- Context recovery: `context-resume` passes after a clean start.
+- False positives: review findings that do not correspond to a real problem.
+
+## Limitations
+
+- Deterministic checks cannot judge taste, architecture, or explanation quality.
+- A single run proves nothing about a stochastic model.
+- The harness inherits the developer's global runtime configuration; it measures
+  the project-level install, not a fully clean machine.
+- Visual quality needs screenshots and human or calibrated review.
+- No public number without repeated runs and recorded environment metadata.

@@ -6,7 +6,16 @@ Deterministic fixtures for comparing an agent with and without agent-kit.
 
 - `run` without `--execute` only prepares a workspace and prints the command.
 - Execution is opt-in because it calls a model and costs tokens.
-- Fixtures run in `evals/.work/` and are removed unless `--keep` is passed.
+- Default process timeout is 15 minutes; override with `--timeout <ms>`.
+- Workspaces are created **outside** the repository, under the system temp
+  directory, so the agent cannot see the agent-kit repo or its fixtures.
+- Each run uses `--standalone` before the subcommand, so the runtime starts a
+  private server scoped to the workspace instead of reusing the developer's
+  project server.
+- The spawn environment drops every `OPENCODE_*` variable and sets `PWD` to the
+  workspace. Without both, the CLI attaches to the developer's active project
+  instead of the workspace.
+- Fixtures are removed after execution unless `--keep` is passed.
 
 ## Commands
 

@@ -14,8 +14,8 @@ export default {
   },
   checks: [
     { name: 'design-contract', type: 'file-exists', path: 'DESIGN.md' },
-    { name: 'design-direction', type: 'file-contains', path: 'DESIGN.md', regex: '^##\\s+Direction', flags: 'm' },
-    { name: 'design-tokens', type: 'file-contains', path: 'DESIGN.md', regex: '^##\\s+Tokens', flags: 'm' },
+    { name: 'design-direction', type: 'file-contains', path: 'DESIGN.md', regex: '^##\\s+Direction', flags: 'im' },
+    { name: 'design-tokens', type: 'file-contains', path: 'DESIGN.md', regex: '^##\\s+Tokens', flags: 'im' },
     { name: 'settings-page', type: 'file-exists', path: 'settings.html' },
   ],
 };

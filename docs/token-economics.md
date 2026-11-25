@@ -1,41 +1,72 @@
 # Token economics
 
-> **Status:** structure only. Written in M2. See [Evaluation](./evaluation.md)
-> for the measurement protocol and claims policy.
+The goal is to reduce the work a model must read, not to make prompts cryptic.
+Savings come from moving deterministic work into scripts and from loading
+specialized instructions only when needed.
 
-## Purpose
+## Always-on vs on-demand
 
-Explain where token cost actually comes from, what agent-kit changes, what it
-costs, and how the effect is measured.
+- **Always-on:** the router plus the skill name/description listing.
+- **On demand:** skill bodies, `references/`, memory files, and review packets.
+- **Deterministic:** log filtering and diff collection, handled by scripts with no
+  model call.
 
-## Planned sections
+## Mechanisms
 
-1. **Cost hierarchy** — history resend, tool output, always-on prefix, retries,
-   skill metadata.
-2. **What agent-kit reduces**
-   - always-on prefix: router instead of inlined skill bodies;
-   - tool output: deterministic log filtering;
-   - review payload: bounded review packet;
-   - iteration cost: focused tests first;
-   - long sessions: state checkpoint and clean resume;
-   - rework: verification and root-cause debugging.
-3. **What agent-kit costs** — skill descriptions, verification steps, memory
-   writes, subagent calls.
-4. **Where it may not help** — trivial tasks, tasks without verbose output, very
-   short sessions.
-5. **Prompt caching** — changes price per token, not context pressure or attention
-   dilution.
-6. **The metric** — accepted verified deliveries per unit of total cost.
-7. **Measurement protocol** — fixtures, repetitions, recorded metadata,
-   distributions.
-8. **Claims policy** — no percentage without a recorded run.
+| Mechanism | What it replaces |
+|---|---|
+| Router instead of inlined skill bodies | Tens of thousands of fixed tokens per turn |
+| Seven skills instead of hundreds | A smaller metadata listing every turn |
+| `references/` loaded on demand | Long checklists that most tasks do not need |
+| `shrink-output.mjs` | Noisy test/build/lint logs |
+| `review-packet.mjs` | Multiple git calls and a full diff dump |
+| Focused tests first | A full suite log on every iteration |
+| `STATE.md` plus a clean session | Resending a long history |
+| Verification and root-cause debugging | Rework cycles |
 
-## Acceptance criteria
+## Measured footprint
 
-- The README never contains an unmeasured numeric saving.
-- Every published number links to a run record with environment metadata.
+The deterministic series uses `estimateTokens = ceil(chars / 3.8)`. It is an
+estimate, not a tokenizer.
 
-## Open questions
+| Commit | Skills | Router | Metadata | Always-on | Bodies | References |
+|---|---:|---:|---:|---:|---:|---:|
+| `5452bb7` | 6 | 809 | 300 | 1,109 | 3,451 | 0 |
+| `234a579` | 7 | 809 | 353 | 1,162 | 4,583 | 659 |
 
-- Which runtime usage fields are reliable enough to automate collection?
-- Minimum repetitions for a publishable number.
+The router is within its 900-token cap. The total always-on value includes the
+skill descriptions; the original 900 target applied to the router alone.
+
+Adding `ak-design` cost 53 always-on tokens and 1,791 on-demand tokens. That is
+the intended shape.
+
+History and chart-ready data live in `project/measurements/` and are described in
+`project/token-history.md`.
+
+## What costs more
+
+- Skill descriptions remain in the listing every turn.
+- Verification and review add steps and output.
+- Memory updates write tokens.
+- Subagents can duplicate reads and calls.
+
+A trivial task may be net neutral. A long session with verbose logs benefits most.
+A long session without a reset does not.
+
+## Prompt caching
+
+Caching lowers the marginal price of a static prefix, but the prefix still occupies
+the context window and still dilutes attention. It changes cost per token, not the
+need for a small prefix.
+
+## Claims policy
+
+A percentage is published only with:
+
+- the same task, model, runtime, and configuration across arms;
+- at least three runs per fixture;
+- median and spread, not one result;
+- tokens and calls recorded, including retries;
+- cost per accepted task, not cost per reply.
+
+Until then, describe mechanisms, not savings.

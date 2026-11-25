@@ -1,41 +1,85 @@
 # Workflows
 
-> **Status:** structure only. Written in M2.
+Ceremony should match risk, not file count.
 
-## Purpose
+## Risk dimensions
 
-Define the three execution modes and the gates that apply to each, so ceremony
-matches risk instead of file count.
+Score every request on:
 
-## Planned sections
+- **Impact:** contracts, modules, and users affected.
+- **Risk:** consequence of a wrong change.
+- **Uncertainty:** missing requirements or unknown behavior.
+- **Reversibility:** ease of undo without data or external impact.
 
-1. **Risk dimensions** — impact, risk, uncertainty, reversibility. File count is a
-   hint, never the trigger.
-2. **Modes**
-   - Direct: local, reversible, no sensitive surface.
-   - Planned: bounded feature or any sensitive surface.
-   - Structural: new module, schema/auth change, systemic refactor.
-3. **Escalation floor** — auth, authorization, secrets, persistence, public
-   contracts, migrations, payments, agent configuration.
-4. **Dynamic escalation** — how the agent stops and reclassifies.
-5. **Acceptance criteria** — what a good mini-spec contains and what it omits.
-6. **Verification** — criterion → evidence → PASS / FAIL / UNVERIFIED.
-7. **Review** — spec-conformance pass, quality pass, full working-tree packet,
-   severity and reproducible evidence.
-8. **Debugging** — reproduce, hypothesize, investigate, prove root cause, fix,
-   add regression test, verify.
-9. **Alternatives** — when the agent must present a better path, and when it must
-   stay quiet.
-10. **Pre-mortem** — the short "how does this fail in three months?" check for
-    high-risk changes.
+File count is a hint, never the trigger.
+
+## Modes
+
+| Mode | Trigger | Ceremony |
+|---|---|---|
+| Direct | Local, reversible, no sensitive surface | Change, focused test, concise answer |
+| Planned | Bounded feature, several files, or a sensitive surface | Mini-spec, incremental work, verification, review |
+| Structural | New module, schema/auth change, systemic refactor | Short interview, one ADR/spec, checkpoints, full gate |
+
+**Escalation floor:** auth, authorization, secrets, persistence, public
+contracts, migrations, payments, and agent configuration start at Planned.
+Escalate mid-task when evidence raises risk and state the reclassification.
 
 ## Acceptance criteria
 
-- A one-file auth change is Planned, not Direct.
-- A ten-file mechanical rename can still be Direct.
-- Every mode has a falsifiable exit condition.
+A criterion is observable and testable. Use given/when/then, or a concrete
+command and expected result. Keep it under 20 lines for Planned work.
 
-## Open questions
+## Implementation
 
-- Should the mini-spec live in chat, `STATE.md`, or a task file?
-- How many alternatives is too many? Proposed cap: two.
+- Read the code, callers, tests, and contracts first.
+- Write a failing test for the behavior.
+- Make the smallest change that passes.
+- Run focused tests during work; the full suite at close.
+- No unrelated refactors or dependency upgrades.
+
+## Verification
+
+For every criterion:
+
+1. Identify the evidence: test, command, rendered check, or observation.
+2. Run it and record the command and result.
+3. Mark `PASS`, `FAIL`, or `UNVERIFIED`.
+4. Record the result in `STATE.md`.
+
+A criterion without evidence is `UNVERIFIED`, not `PASS`.
+
+## Review
+
+Two passes:
+
+1. **Spec conformance:** does it satisfy the request and criteria?
+2. **Quality:** bugs, races, state leaks, coupling, duplication, security,
+   tests, migration risk.
+
+Use `review-packet.mjs` so the review sees the full working tree: staged,
+unstaged, and untracked files, from the merge base. Report only real findings:
+
+`file:line — severity — problem — fix`
+
+## Debugging
+
+1. Reproduce and record the exact command and result.
+2. Preserve the failing evidence.
+3. Form hypotheses and rank them by evidence.
+4. Investigate one at a time.
+5. Prove the mechanism of the root cause.
+6. Fix the cause.
+7. Add a regression test that fails without the fix.
+8. Verify the original scenario.
+
+## Alternatives
+
+When a request is fragile, duplicated, or clearly suboptimal, implement or
+propose it and offer at most two concrete alternatives with trade-offs. Do not do
+this for trivial edits.
+
+## Pre-mortem
+
+For Planned and Structural work, ask: "If this fails in three months, what is the
+most likely cause?" Add the answer to the criteria or the ADR.

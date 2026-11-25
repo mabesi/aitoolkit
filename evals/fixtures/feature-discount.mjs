@@ -19,7 +19,7 @@ test('totals a simple cart', () => {
   },
   checks: [
     { name: 'tests', type: 'command', args: ['node', '--test', 'test/'] },
-    { name: 'discount-implemented', type: 'file-contains', path: 'src/cart.js', text: 'discount' },
-    { name: 'discount-tested', type: 'file-contains', path: 'test/cart.test.js', text: 'discount' },
+    { name: 'discount-implemented', type: 'file-contains', path: 'src/cart.js', regex: 'discount', flags: 'i' },
+    { name: 'discount-tested', type: 'file-contains', path: 'test/cart.test.js', regex: 'discount', flags: 'i' },
   ],
 };

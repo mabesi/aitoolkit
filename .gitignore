@@ -9,7 +9,6 @@ graphify-out/
 .agent-kit/
 .agents/
 .claude/skills/
-evals/.work/
 *.log
 *.tgz
 .DS_Store

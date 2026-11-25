@@ -1,44 +1,128 @@
 # Installation
 
-> **Status:** structure only. Written in M1. The CLI is not implemented yet.
+## Requirements
 
-## Purpose
+- Node.js 18 or newer.
+- Git is recommended for the review packet and merge-base diffs.
+- No external runtime dependencies.
 
-Define exactly what `agent-kit init` creates, what it modifies, and how it can be
-removed without data loss.
+## Install
 
-## Planned sections
+The npm package has not been published yet. After the first release:
 
-1. **Requirements** — Node.js version, supported operating systems, no external
-   dependencies.
-2. **Quick install** — `npx agent-kit init`, default target OpenCode.
-3. **Target selection** — `--target opencode|claude|cursor|codex|gemini|all`.
-4. **What is created**
-   - `.agents/skills/ak-*/SKILL.md` (canonical tree);
-   - `.claude/skills/ak-*` symlink shim when Claude Code is a target;
-   - `.agent-kit/state/`, `.agent-kit/memory/`, `.agent-kit/manifest.json`;
-   - a delimited block in `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`.
-5. **What is never touched** — existing skills with different IDs, user files,
-   global (`~`) configuration by default.
-6. **`--dry-run`** — full plan before any write.
-7. **Backups** — files modified by the installer are backed up and restorable.
-8. **`update`** — updates only files whose hash still matches the manifest.
-9. **`doctor`** — validates layout, frontmatter, token budget, duplicate IDs, and
-   runtime discovery.
-10. **`uninstall`** — hash-aware removal, symlinks removed without following,
-    state preserved by default, `--purge-state` and `--force` documented.
-11. **Windows notes** — symlink privilege and copy fallback.
-12. **Troubleshooting** — skill not discovered, shadowed ID, malformed
-    frontmatter.
+```bash
+npx agent-kit init
+```
 
-## Acceptance criteria
+From a checkout, use the CLI directly:
 
-- A fresh install and uninstall leave the project byte-identical to before,
-  except for explicitly preserved state.
-- A modified installed file is never deleted without `--force`.
-- A second `init` does not duplicate blocks or files.
+```bash
+node bin/cli.mjs init
+```
 
-## Open questions
+## Targets
 
-- Should state live in `.agent-kit/` or in a single visible directory?
-- Default `--keep-state` on uninstall: yes or no?
+```bash
+agent-kit init --target opencode
+agent-kit init --target claude
+agent-kit init --target all
+```
+
+`opencode` is the default. `all` installs the canonical tree plus the Claude Code
+shim. Other runtimes read `.agents/skills/` according to their own discovery
+rules; dedicated adapters are planned.
+
+## What is created
+
+```text
+project/
+├── .agent-kit/
+│   ├── router.md
+│   ├── scripts/
+│   │   ├── shrink-output.mjs
+│   │   └── review-packet.mjs
+│   ├── state/STATE.md
+│   ├── memory/PROJECT.md
+│   ├── memory/decisions/ADR.template.md
+│   └── manifest.json
+├── .agents/skills/
+│   ├── ak-task/SKILL.md
+│   ├── ak-implement/SKILL.md
+│   ├── ak-debug/SKILL.md
+│   ├── ak-verify/SKILL.md
+│   ├── ak-review/SKILL.md
+│   ├── ak-secure/SKILL.md
+│   └── ak-design/SKILL.md
+│       └── references/design-contract.md
+└── .claude/skills/ak-*        # only with the claude target (symlinks)
+```
+
+A delimited block is inserted into `AGENTS.md` for OpenCode and into `CLAUDE.md`
+for Claude Code. Existing content is preserved; the block is idempotent.
+
+## Preserve existing files
+
+`init` never overwrites an existing file. If a file already exists, it is skipped
+and reported. Use `update` for managed updates.
+
+## Dry run
+
+```bash
+agent-kit init --dry-run
+```
+
+Prints every planned file and symlink without writing.
+
+## Permissions
+
+OpenCode only, opt-in:
+
+```bash
+agent-kit init --target opencode --apply-permissions
+```
+
+Writes `opencode.json` with a least-privilege profile. If a config already
+exists, the command refuses to overwrite it and reports the conflict.
+
+## Update
+
+```bash
+agent-kit update
+```
+
+Only files whose hash still matches the manifest are updated. Modified files and
+state are preserved.
+
+## Diagnose
+
+```bash
+agent-kit doctor
+agent-kit doctor --json
+```
+
+## Uninstall
+
+```bash
+agent-kit uninstall
+agent-kit uninstall --dry-run
+agent-kit uninstall --purge-state --force
+```
+
+Default behavior preserves modified files and state.
+
+## Windows
+
+The Claude Code shim uses a directory symlink. If symlink creation is not
+permitted, the installer copies the directory instead and records it as a copied
+fallback, which is preserved on uninstall unless `--force` is used.
+
+## Troubleshooting
+
+- **Skill not listed:** check that the file is `.agents/skills/<id>/SKILL.md` and
+  that the directory name matches the frontmatter `name`.
+- **Wrong skill version:** a higher-precedence source may define the same ID.
+  Run `agent-kit doctor` and check for duplicate IDs.
+- **Instruction block missing:** run `agent-kit doctor`; re-run `init` only after
+  confirming no manifest exists.
+- **Permission prompt on every shell command:** the opt-in profile asks for shell
+  commands by default. Add narrow allow rules for the commands you trust.

@@ -2,12 +2,13 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const fixturesDir = path.join(root, 'evals/fixtures');
-const workRoot = path.join(root, 'evals/.work');
+const workRoot = path.join(tmpdir(), 'opencode', 'agent-kit-evals');
 const recordsFile = path.join(root, 'project/measurements/eval-runs.jsonl');
 const DEFAULT_MODEL = 'opencode-go/deepseek-v4.1-flash';
 
@@ -50,6 +51,9 @@ async function writeFiles(dir, files) {
 
 export async function prepare(fixture, { agent = 'baseline', dir } = {}) {
   const target = dir ?? path.join(workRoot, `${fixture.id}-${agent}-${Date.now()}`);
+  if (path.resolve(target).startsWith(`${path.resolve(root)}${path.sep}`)) {
+    throw new Error('eval workspace must be outside the agent-kit repository');
+  }
   await mkdir(target, { recursive: true });
   await writeFiles(target, fixture.files);
   git(target, ['init', '-q']);
@@ -117,8 +121,10 @@ function parseOpencode(stdout) {
   const tokens = { input: 0, output: 0, reasoning: 0, cacheRead: 0, cacheWrite: 0 };
   let response = '';
   let toolCalls = 0;
+  let sessionID = null;
   for (const event of events) {
     const part = event.part ?? {};
+    if (event.sessionID) sessionID = event.sessionID;
     if (event.type === 'step_finish' && part.tokens) {
       tokens.input += part.tokens.input ?? 0;
       tokens.output += part.tokens.output ?? 0;
@@ -129,11 +135,12 @@ function parseOpencode(stdout) {
     if (event.type === 'tool_use') toolCalls += 1;
     if (part.type === 'text' && part.text) response += `${part.text}\n`;
   }
-  return { tokens, response: response.trim(), toolCalls, events: events.length };
+  return { tokens, response: response.trim(), toolCalls, events: events.length, sessionID };
 }
 
-export async function execute(fixture, dir, { model = DEFAULT_MODEL } = {}) {
+export async function execute(fixture, dir, { model = DEFAULT_MODEL, timeoutMs = 900000 } = {}) {
   const args = [
+    '--standalone',
     'run',
     '--model',
     model,
@@ -143,10 +150,16 @@ export async function execute(fixture, dir, { model = DEFAULT_MODEL } = {}) {
     'json',
     fixture.prompt,
   ];
-  const run = spawnSync('opencode', args, { cwd: dir, encoding: 'utf8', timeout: 300000 });
+  const env = Object.fromEntries(
+    Object.entries(process.env).filter(([key]) => !key.startsWith('OPENCODE')),
+  );
+  env.PWD = dir;
+  const run = spawnSync('opencode', args, { cwd: dir, encoding: 'utf8', timeout: timeoutMs, env });
   const parsed = parseOpencode(run.stdout ?? '');
   return {
     status: run.status,
+    signal: run.signal ?? null,
+    timedOut: run.signal === 'SIGTERM' || run.status === 143,
     stderr: run.stderr ?? '',
     ...parsed,
   };
@@ -193,7 +206,7 @@ export async function report(file = recordsFile) {
 }
 
 function parseArgs(argv) {
-  const options = { agent: 'baseline', model: DEFAULT_MODEL, execute: false, keep: false, dir: null };
+  const options = { agent: 'baseline', model: DEFAULT_MODEL, execute: false, keep: false, dir: null, timeout: 900000 };
   const positional = [];
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -202,6 +215,7 @@ function parseArgs(argv) {
     else if (arg === '--execute') options.execute = true;
     else if (arg === '--keep') options.keep = true;
     else if (arg === '--dir') options.dir = path.resolve(argv[++i]);
+    else if (arg === '--timeout') options.timeout = Number.parseInt(argv[++i], 10);
     else if (arg.startsWith('-')) throw new Error(`unknown option: ${arg}`);
     else positional.push(arg);
   }
@@ -242,7 +256,7 @@ async function main() {
     }
 
     const started = Date.now();
-    const run = await execute(fixture, dir, { model: options.model });
+    const run = await execute(fixture, dir, { model: options.model, timeoutMs: options.timeout });
     const checks = await runChecks(fixture, dir, run.response);
     const record = {
       schema: 1,
@@ -253,13 +267,18 @@ async function main() {
       agent: options.agent,
       model: options.model,
       runtime: 'opencode',
+      sessionID: run.sessionID,
       durationMs: Date.now() - started,
+      timeoutMs: options.timeout,
+      timedOut: run.timedOut,
       status: run.status,
+      signal: run.signal,
       tokens: run.tokens,
       toolCalls: run.toolCalls,
       responseChars: run.response.length,
+      responseExcerpt: run.response.slice(0, 2000),
       checks,
-      passed: run.status === 0 && checks.every((check) => check.pass),
+      passed: run.status === 0 && !run.timedOut && checks.every((check) => check.pass),
     };
     await appendRecord(record);
 

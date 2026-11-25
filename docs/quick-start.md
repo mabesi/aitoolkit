@@ -1,31 +1,77 @@
 # Quick Start
 
-> **Status:** structure only. Written in M1.
+## Install
 
-## Purpose
+From a checkout, with Node.js 18 or newer:
 
-Take a developer from zero to a first useful session, and show what changes in
-daily use.
+```bash
+node bin/cli.mjs init
+```
 
-## Planned sections
+After the first npm release:
 
-1. **Install** — link to Installation.
-2. **First session** — what the router does, what the skill list looks like, how
-   to invoke a skill explicitly.
-3. **A trivial change** — Direct mode, focused test, concise answer.
-4. **A medium feature** — Planned mode, mini-spec, verification, review.
-5. **A structural change** — Structural mode, short interview, ADR, checkpoints.
-6. **A long session** — update `STATE.md`, start clean, resume.
-7. **UI work** — `DESIGN.md`, direction, rendered validation.
-8. **Inspecting the install** — `agent-kit doctor`, where files live.
-9. **Turning things off** — disabling a skill, removing a plugin.
+```bash
+npx agent-kit init
+```
 
-## Acceptance criteria
+`init` installs the router, memory templates, scripts, and seven skills into
+`.agents/skills/`, and adds a short block to `AGENTS.md`.
 
-- A developer can complete the first session without reading the source.
-- Every example states which mode it triggers and why.
+For Claude Code as well:
 
-## Open questions
+```bash
+node bin/cli.mjs init --target all
+```
 
-- How explicit should skill invocation be in the examples?
-- Do we show a failing case (agent proposes a better alternative) in Quick Start?
+## First session
+
+The router is read every turn. Skills are advertised by name and description and
+loaded only when relevant. You can mention one explicitly, for example `ak-review`.
+
+## A trivial change
+
+You ask for a null check in one file. The agent goes straight to the change, runs
+the focused test, and answers briefly.
+
+## A medium feature
+
+You ask for a password-reset endpoint with rate limiting. The agent writes a short
+mini-spec with acceptance criteria, implements incrementally, verifies each
+criterion, reviews the full working tree, and runs the security checklist because
+the change touches auth.
+
+## A structural change
+
+You ask to migrate billing to subscriptions. The agent asks a few high-impact
+questions, records the decision, and works in checkpoints instead of starting to
+code.
+
+## A long session
+
+Ask the agent to update `.agent-kit/state/STATE.md`, start a clean session, and
+continue from it. The history is gone; the state, decisions, and next step remain.
+
+## Check the install
+
+```bash
+node bin/cli.mjs doctor
+```
+
+It checks files, hashes, instruction blocks, the router budget, skill frontmatter,
+duplicate IDs, and the permission profile.
+
+## Permissions (opt-in, OpenCode)
+
+```bash
+node bin/cli.mjs init --target opencode --apply-permissions
+```
+
+Refuses to overwrite an existing `opencode.json`.
+
+## Remove
+
+```bash
+node bin/cli.mjs uninstall
+```
+
+Modified files and state are preserved by default.

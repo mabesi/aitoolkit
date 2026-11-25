@@ -1,39 +1,67 @@
 # FAQ
 
-> **Status:** structure only. Written in M3.
+## Is agent-kit another agent framework?
 
-## Purpose
+No. It is a set of skills, templates, and scripts installed into a project.
 
-Answer the questions that decide adoption, honestly.
+## Does it replace my current setup?
 
-## Planned questions
+No. Skills are namespaced with `ak-` and installed into `.agents/skills/`. They
+can coexist with other skill sources.
 
-1. **Is this another agent framework?** No. It is skills, templates, and scripts.
-2. **Does it replace my current setup?** No. It installs into the project and can
-   coexist; IDs are namespaced with `ak-`.
-3. **Which runtimes are supported?** Documented discovery is not proof; see
-   Runtimes for what has been probed.
-4. **Does it work with Claude Code if it uses `.agents/skills/`?** Not directly;
-   a per-skill symlink shim is installed.
-5. **How much does it save in tokens?** Depends on workload; measured, not
-   promised. See Token economics.
-6. **Does it send my code anywhere?** No telemetry and no runtime network calls.
-7. **Does it need Node?** Yes, for the installer and deterministic scripts.
-8. **Can I use it on a monorepo?** Nested discovery is runtime-dependent; see
-   Runtimes.
-9. **Can I customize a skill?** Yes; `update` preserves locally modified files.
-10. **What happens on uninstall?** Unmodified files are removed; modified files
-    are preserved and reported.
-11. **Does it enforce security?** It provides checklists and optional permission
-    profiles. The runtime is the enforcement boundary.
-12. **Why not just use a bigger pack?** Because an always-on prefix competes with
-    the task. See Introduction.
-13. **Is the design pipeline mandatory?** Only for UI work, and it scales with the
-    surface.
-14. **What is explicitly out of scope?** Being a harness, a graph engine, or a
-    deployment tool.
+## Which runtimes are supported?
 
-## Acceptance criteria
+OpenCode is verified. Claude Code gets a symlink shim but its discovery has not
+been probed. Codex, Cursor, Antigravity, and Gemini CLI are documented to read
+`.agents/skills/` but are not claimed as supported until probed.
 
-- Every answer distinguishes implemented, planned, and unverified behavior.
-- No answer contains an unmeasured numeric claim.
+## Does Claude Code read `.agents/skills/`?
+
+No. The installer creates one relative symlink per skill under `.claude/skills/`.
+
+## How much does it save in tokens?
+
+Depends on the workload. The package records its own footprint and the mechanisms
+it uses; savings are measured, not promised. See Token economics and Evaluation.
+
+## Does it send my code anywhere?
+
+No telemetry and no runtime network calls.
+
+## Does it need Node?
+
+Yes, for the installer and deterministic scripts. Node 18 or newer.
+
+## Can I use it in a monorepo?
+
+Runtime discovery varies. OpenCode and Codex walk ancestors; Claude Code loads
+project skills from the start directory upward. Probe your layout before relying
+on it.
+
+## Can I customize a skill?
+
+Yes. `update` preserves files whose hash no longer matches the manifest.
+
+## What happens on uninstall?
+
+Unmodified files are removed. Modified files and state are preserved and
+reported. Use `--force` or `--purge-state` deliberately.
+
+## Does it enforce security?
+
+It provides checklists, secret redaction, and an opt-in OpenCode permission
+profile. The runtime is the enforcement boundary.
+
+## Why not use a bigger skill pack?
+
+An always-on prefix competes with the task. agent-kit keeps the router small and
+loads procedures on demand.
+
+## Is the design pipeline mandatory?
+
+Only for UI work, and it scales with the surface. A refinement is lighter than a
+redesign.
+
+## What is explicitly out of scope?
+
+Being a harness, a graph engine, a deployment tool, or a replacement for review.

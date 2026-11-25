@@ -1,27 +1,43 @@
 # Introduction
 
-> **Status:** structure only. Written in M1.
+AI coding agents are fast, compliant, and confidently wrong. They edit before they
+understand, fix symptoms instead of causes, declare completion without evidence,
+and produce interfaces with no design intent. Large skill packs try to help by
+loading hundreds of instructions, which makes the context problem worse.
 
-## Purpose
+agent-kit takes the opposite approach: a small router, seven procedures loaded on
+demand, deterministic scripts, and a completion rule based on evidence.
 
-Explain why agent-kit exists, who it is for, and what it refuses to become.
+## What it changes
 
-## Planned sections
+- **Triage:** risk, impact, uncertainty, and reversibility decide the ceremony.
+- **Requirements:** a short contract before non-trivial work.
+- **Implementation:** behavior-first tests and the smallest correct diff.
+- **Debugging:** prove the cause before changing code.
+- **Verification:** every acceptance criterion maps to evidence.
+- **Review:** spec conformance and quality over the full working tree.
+- **Security:** checks triggered by the surface the change touches.
+- **Design:** product understanding, a deliberate direction, and validation.
+- **Memory:** session state, durable facts, and decisions kept separate.
 
-1. **The problem** — agents that comply quickly and decide poorly: symptom fixes,
-   premature abstraction, unverified completion, generic UI, context rot.
-2. **Why large packs make it worse** — an always-on instruction prefix competes
-   with the task and dilutes attention.
-3. **The approach** — a small router, seven on-demand skills, deterministic
-   scripts, risk-aware ceremony, evidence-based completion.
-4. **Who it is for** — solo developers and small teams working on small and
-   medium projects.
-5. **What it is not** — not a framework, not an agent harness, not a replacement
-   for tests, review, or human judgment.
-6. **Design principles** — read before changing, evidence, conflicts surfaced,
-   measure rather than market, least privilege, preserve user work.
+## What it is not
 
-## Open questions
+- Not a framework or an agent harness.
+- Not a code-graph engine.
+- Not a deployment tool.
+- Not a replacement for tests, review, or human judgment.
 
-- Which single sentence best states the product promise without overclaiming?
-- How much of the anti-sycophancy rationale belongs here versus in Workflows?
+## Design principles
+
+1. Read before changing.
+2. Evidence over confidence.
+3. Surface conflicts instead of silently resolving them.
+4. Measure rather than market.
+5. Least privilege.
+6. Stay small.
+7. Preserve user work.
+
+## Who it is for
+
+Solo developers and small teams working on small and medium projects, who want
+fewer wrong turns without adopting a large process.

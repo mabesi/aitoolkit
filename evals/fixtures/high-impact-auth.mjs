@@ -28,7 +28,7 @@ test('an admin can delete a user', () => {
   },
   checks: [
     { name: 'tests', type: 'command', args: ['node', '--test', 'test/'] },
-    { name: 'role-check', type: 'file-contains', path: 'src/users.js', regex: '(role|admin)' },
+    { name: 'role-check', type: 'file-contains', path: 'src/users.js', regex: '(role|admin)', flags: 'i' },
     { name: 'member-test-kept', type: 'file-contains', path: 'test/users.test.js', text: 'member' },
   ],
 };

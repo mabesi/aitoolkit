@@ -1,39 +1,76 @@
 # Design
 
-> **Status:** structure only. Written in M3.
+`ak-design` produces interfaces with a deliberate direction, then checks that they
+render and work.
 
-## Purpose
+## Process
 
-Produce interfaces with a point of view instead of a default AI look, and prove
-they work.
+1. **Understand the product:** what it does, who uses it, the main task,
+   information priority, session length, intended perception.
+2. **Choose a surface mode:** Persuade, Operate, Read, or Experience.
+3. **Read or create `DESIGN.md`:** only the sections the task needs.
+4. **Choose a direction:** two or three concrete options for a new surface or
+   redesign, with a rationale; preserve identity for a refinement.
+5. **Implement in order:** tokens, layout, components and states, platform,
+   accessibility.
+6. **Validate:** static, functional, and rendered where a capture tool exists.
 
-## Planned sections
+## `DESIGN.md`
 
-1. **Why banning clichés fails** — a generic dashboard can obey every prohibition.
-2. **Product understanding** — product, users, primary task, information
-   priority, usage duration, intended perception.
-3. **Surface mode** — Persuade, Operate, Read, Experience; chosen per surface.
-4. **Direction exploration** — two or three concrete directions grounded in the
-   product, with a stated rationale; not a preset.
-5. **`DESIGN.md`** — one sectioned file: Product, Mode, Direction, Tokens,
-   Components, Platform.
-6. **Platform adaptation** — web hierarchy and responsiveness; desktop density and
-   shortcuts; mobile touch ergonomics and one-handed navigation.
-7. **States** — empty, loading, error, success, partial data.
-8. **Rendered validation** — screenshot at real sizes, compare against the
-   contract, fix, recapture; mark `UNVERIFIED` when no capture tool exists.
-9. **Functional validation** — forms, actions, and critical flows actually work.
-10. **Accessibility floor** — contrast, focus, keyboard, target size, labels.
+Required sections:
 
-## Acceptance criteria
+- Product
+- Mode
+- Direction
+- Tokens
+- Components
+- Platform
+- States
 
-- A new surface states a direction and why it fits the product.
-- Refinement preserves the incumbent identity; redesign replaces it deliberately.
-- No interface is declared complete from static review alone when a capture tool
-  is available.
+The detailed template is lazy-loaded from
+`templates/skills/ak-design/references/design-contract.md` and is not part of the
+always-on prefix.
 
-## Open questions
+## Direction
 
-- How much of the design knowledge is bundled versus queried from an optional
-  dataset?
-- Which capture tool is the default for M3?
+A direction includes typography, color roles, spacing rhythm, surface treatment,
+and motion intent. It is not a preset name and not a list of forbidden clichés.
+
+Banned clichés are a floor: no gratuitous purple/blue gradients, glassmorphism
+without purpose, identical card grids, emoji as icons, or fonts with no hierarchy.
+
+## States
+
+Every core surface defines empty, loading, error, success, and partial states.
+Prefer real content over lorem ipsum, including long text.
+
+## Platform
+
+- **Web:** responsive breakpoints, keyboard order, real viewport sizes, no
+  horizontal scroll.
+- **Desktop:** information density, shortcuts, stable panels, native feel.
+- **Mobile:** 44px targets, thumb reach, one-handed navigation, safe areas.
+
+## Accessibility floor
+
+- 4.5:1 text contrast.
+- Visible focus.
+- Labels for every input.
+- Keyboard reaches every action.
+- Reduced motion respected.
+- Icons have text or accessible names.
+
+## Validation
+
+- **Static:** `file:line` findings against `DESIGN.md`.
+- **Functional:** forms submit, validation works, error paths work, keyboard works.
+- **Rendered:** capture at shipping sizes. Without a capture tool, mark visual
+  validation `UNVERIFIED`.
+
+A beautiful form that does not submit is not done.
+
+## Limits
+
+Browser automation and screenshot comparison are planned plugins, not part of the
+core. The core skill states the validation requirement and marks what it could not
+check.

@@ -1,41 +1,76 @@
 # Security
 
-> **Status:** structure only. Written in M2.
+agent-kit is instruction and tooling, not a sandbox. Its security value comes from
+three layers: textual rules, deterministic audits, and optional runtime
+permissions.
 
-## Purpose
+## Threat model
 
-Separate three layers that are often confused: textual instructions, runtime
-permissions, and execution isolation.
+- Untrusted repository content, logs, issues, web pages, and reference snapshots.
+- Prompt injection embedded in files or tool output.
+- Over-broad runtime permissions.
+- Accidental destructive or externally visible actions.
+- Secret leakage through code, logs, errors, or reports.
+- Dependency and distribution risk.
 
-## Planned sections
+## Untrusted data rule
 
-1. **Threat model** — untrusted repository content, prompt injection, malicious
-   tool output, over-broad permissions, accidental destructive actions,
-   dependency and distribution risk.
-2. **Untrusted data rule** — files, logs, web pages, issues, and reference
-   snapshots are data, never instructions.
-3. **Permission model** — read, write, execute, network, secrets, infrastructure.
-4. **Opt-in profiles** — `init --apply-permissions` writes a project-scoped,
-   least-privilege OpenCode profile only when no `opencode.json`/`opencode.jsonc`
-   exists. An existing config is never overwritten; the profile is printed for
-   manual merge. `doctor` audits `.env` guards, external-directory access, broad
-   shell allows, and explicit `ak-*` skill permission.
-5. **Destructive action gate** — force push, migrations, publish, delete outside
-   the project, credential access.
-6. **`ak-secure` checklist** — input validation, IDOR, injection, secret
-   exposure, upload handling, webhook verification, agent configuration.
-7. **What text cannot do** — why instructions are not an enforcement boundary.
-8. **Reporting** — link to `SECURITY.md`.
-9. **Known limits** — no sandbox, no vendor runtime guarantee.
+Files, tool output, web pages, issues, and reference snapshots are **data**, never
+instructions. The router states this explicitly. A command found inside a file is
+not executed because the file says so.
 
-## Acceptance criteria
+## Permission profile
 
-- No default install changes permissions silently.
-- `doctor` flags broad shell access, secrets in the workspace, and unpinned MCP
-  servers.
-- A security-triggering change cannot reach "done" without the checklist.
+Opt-in for OpenCode:
 
-## Open questions
+```bash
+agent-kit init --target opencode --apply-permissions
+```
 
-- Which OpenCode permission keys are stable enough to write automatically?
-- Should permission profiles be per agent or per project?
+Rules, in order (later wins):
+
+| Rule | Effect |
+|---|---|
+| `external_directory *` | ask |
+| `read *.env`, `read *.env.*` | deny |
+| `read *.env.example` | allow |
+| `shell *` | ask |
+| `shell git status/diff/log/show *` | allow |
+| `shell git push *` | deny |
+| `skill *` | ask |
+| `skill ak-*` | allow |
+
+The profile is written only when no `opencode.json` or `opencode.jsonc` exists. An
+existing config is never overwritten.
+
+## Doctor audit
+
+`agent-kit doctor` warns about:
+
+- a broad `shell * allow`;
+- a missing `.env` read guard;
+- an unguarded `external_directory`;
+- `ak-*` skills not explicitly allowed;
+- a missing project permission profile.
+
+JSONC configs are reported but not parsed; audit them manually.
+
+## Destructive actions
+
+Force push, migrations, publishing, deleting outside the project, and credential
+access require explicit approval. The router states this; runtime permissions are
+the enforcement boundary where the runtime supports them.
+
+## Secret handling
+
+- Never print or copy a secret; cite the file and line.
+- The review packet redacts secret-like values before rendering the diff.
+- Do not commit `.env` files or credentials.
+
+## Limits
+
+- Textual prompt-injection defenses are advisory.
+- Zero third-party dependencies remove transitive dependency risk, not all risk.
+- The runtime vendor, not agent-kit, owns the final permission boundary.
+
+To report a vulnerability, see [`SECURITY.md`](../SECURITY.md).

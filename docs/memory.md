@@ -1,40 +1,57 @@
 # Memory
 
-> **Status:** structure only. Written in M1.
+Memory exists so a long project survives a session reset without becoming a second
+documentation project.
 
-## Purpose
+## Three files
 
-Keep enough project knowledge to survive a session reset without turning memory
-into a second documentation project.
+| File | Scope | Content |
+|---|---|---|
+| `.agent-kit/state/STATE.md` | Session | Objective, mode, acceptance criteria, ledger, next step |
+| `.agent-kit/memory/PROJECT.md` | Durable | Product, architecture map, modules, conventions, commands, constraints |
+| `.agent-kit/memory/decisions/ADR-NNN.md` | Durable | One record per hard-to-reverse decision |
 
-## Planned sections
+`PROJECT.md` uses fixed sections so the agent can load only the relevant one.
+The ADR template lives at `.agent-kit/memory/decisions/ADR.template.md`.
 
-1. **Three tiers**
-   - `state/STATE.md` — current objective, mode, acceptance criteria, ledger, next
-     step. Session-scoped.
-   - `memory/PROJECT.md` — durable product facts, architecture map, modules,
-     conventions, in fixed sections.
-   - `memory/decisions/ADR-NNN.md` — one short record per hard-to-reverse choice.
-2. **Section-addressable loading** — read only the section the task needs.
-3. **Fact / hypothesis / decision tags** — an agent's own statement never becomes
-   project truth automatically.
-4. **Event-driven updates** — new ADR, structural change, confirmed convention,
-   task closed. Never rewrite everything at the end of a chat.
-5. **Selective retrieval** — current state → relevant decisions → involved
-   modules → contracts → additional files.
-6. **Reset workflow** — update state, start a clean session, resume.
-7. **Conflict with code** — memory is checked against code, tests, and git before
-   it is trusted.
-8. **Retention** — what is archived, what is deleted, what is preserved on
-   uninstall.
+## Tags
 
-## Acceptance criteria
+Every entry is tagged:
 
-- A fresh agent can resume a Planned task from state alone.
-- `PROJECT.md` stays useful at 30 modules without becoming a dump.
-- No memory entry is treated as verified without evidence.
+- `FACT`: verified against code, tests, or git.
+- `HYPOTHESIS`: plausible, not confirmed.
+- `DECISION`: chosen, with rationale.
 
-## Open questions
+An agent's own statement never becomes project truth automatically.
 
-- Line budgets for each file.
-- Whether the ledger belongs in `STATE.md` or a separate task file.
+## Updates
+
+Updates are event-driven:
+
+| Event | Update |
+|---|---|
+| New hard-to-reverse decision | ADR |
+| Structural change | `PROJECT.md` architecture or modules |
+| New confirmed convention | `PROJECT.md` conventions |
+| Step completed | `STATE.md` ledger |
+| Task closed | Consolidate, archive if useful |
+
+Do not rewrite everything at the end of a chat.
+
+## Reset workflow
+
+1. Update `STATE.md` with objective, decisions, files, and next step.
+2. Start a clean session.
+3. Ask the agent to continue from `STATE.md`.
+
+The new session reads a small state file instead of resending the whole history.
+
+## Trust
+
+Memory never overrides code, tests, or git. If the memory says one thing and the
+code says another, the code wins until the discrepancy is explained.
+
+## Uninstall
+
+`agent-kit uninstall` preserves `state/` and `memory/` by default. Use
+`--purge-state` to remove them.

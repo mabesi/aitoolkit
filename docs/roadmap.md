@@ -1,69 +1,45 @@
 # Roadmap
 
-> **Status:** structure only. Written in M1.
-
-## Purpose
-
-Sequence delivery so each milestone produces something usable and falsifiable.
-
 ## M1 — Foundation
 
-Scope:
+Shipped:
 
-- router with risk-based triage and escalation floor;
-- three memory templates (`STATE.md`, `PROJECT.md`, ADR);
-- `init`, `update`, `doctor`, `uninstall` with hash manifest and `--dry-run`;
-- OpenCode adapter; `.agents/skills/` canonical tree; Claude Code shim;
+- hash-aware installer with `init`, `update`, `doctor`, and `uninstall`;
+- canonical `.agents/skills/` tree and Claude Code symlink shim;
+- router and three memory templates;
 - `shrink-output.mjs` and `review-packet.mjs`;
-- unit, adapter, and install/uninstall tests.
-
-Gate:
-
-- dogfood on this repository;
-- skill discovery verified in a real OpenCode session;
-- install → uninstall leaves the tree unchanged;
-- router within its hard token cap.
+- OpenCode discovery verified on 2.4.0.
 
 ## M2 — Reliability
 
-Scope:
+Shipped:
 
-- `ak-implement`, `ak-debug`, `ak-verify`, `ak-review`, `ak-secure`;
-- opt-in permission profile;
-- evaluation harness with eight fixtures;
-- verification records in `STATE.md`.
+- seven skills: `ak-task`, `ak-implement`, `ak-debug`, `ak-verify`, `ak-review`,
+  `ak-secure`, `ak-design`;
+- opt-in OpenCode permission profile and `doctor` audit;
+- evaluation harness with eight fixtures and JSONL records.
 
-Gate:
+Pending:
 
-- all fixtures run and are recorded;
-- a security-triggering change cannot pass without the checklist;
-- a deliberate regression is caught.
+- executed evaluation runs with recorded results;
+- browser-rendered validation.
 
-## M3 — Differentiation and reach
+## M3 — Differentiation
 
-Scope:
+Shipped:
 
-- `ak-design` and the design contract;
-- `browser-qa` plugin and rendered validation;
-- additional runtime probes and adapters;
-- `graph-client` plugin;
-- deepened security plugin.
+- `ak-design` and the lazy design contract.
 
-Gate:
+Planned:
 
-- per-runtime discovery probe passes;
-- no public numeric claim without a run record;
-- core still installs without any plugin.
+- `browser-qa` plugin for rendered and functional UI checks;
+- `graph-client` plugin with content-hash freshness;
+- runtime probes and adapters for Codex, Cursor, Antigravity, and Gemini CLI;
+- deeper security integration with external scanners.
 
-## Dependencies
+## Not planned for 1.0
 
-- M2 depends on M1's router contract and manifest.
-- M3 design validation depends on the capture tool chosen in M3.
-- Runtime breadth depends on probes, not on copied directory structures.
-
-## Out of scope for 1.0
-
-- Custom agent harness.
-- Built-in graph engine.
+- A custom agent harness.
+- A built-in graph engine.
 - Bundled SaaS integrations.
-- Automatic publishing or deployment.
+- Automatic deployment or publishing.

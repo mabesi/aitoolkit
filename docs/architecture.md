@@ -1,40 +1,67 @@
 # Architecture
 
-> **Status:** structure only. Written in M1.
+agent-kit is a small set of instructions and deterministic scripts. It does not
+own the model, the runtime, or the network.
 
-## Purpose
+## Components
 
-Describe the components, their boundaries, and the rule that decides whether a
-capability is a skill, an agent, a script, or a plugin.
+| Component | Role | Loaded |
+|---|---|---|
+| Router | Triage, escalation floor, dispatch, guard, style | Always |
+| `ak-task` | Requirements, acceptance criteria, risk, alternatives | On demand |
+| `ak-implement` | Behavior-first tests, smallest correct diff | On demand |
+| `ak-debug` | Reproduce, prove root cause, fix, regression test | On demand |
+| `ak-verify` | Acceptance criteria to evidence | On demand |
+| `ak-review` | Spec conformance plus quality over the full working tree | On demand |
+| `ak-secure` | Surface-triggered security checklist | On demand |
+| `ak-design` | Product understanding, direction, contract, validation | On demand |
+| `shrink-output.mjs` | Filters noisy tool output before it enters context | Script |
+| `review-packet.mjs` | Bounded review packet with risk surfaces | Script |
 
-## Planned sections
+## Layers
 
-1. **Layer model**
-   - Core router: always-on behavior and routing.
-   - Skills: reusable procedures loaded on demand.
-   - Agents: roles with scoped context and permissions.
-   - Hooks: event-triggered checks (where the runtime supports them).
-   - Scripts: deterministic operations with no model call.
-   - Plugins: optional integrations.
-2. **The router** — classification inputs, escalation floor, dispatch table,
-   output style, prompt-injection stance.
-3. **The seven skills** — responsibility and trigger for each.
-4. **The `explorer` agent** — read-only investigation, progressive protocol, soft
-   budget, structured map output.
-5. **Deterministic scripts** — `shrink-output.mjs`, `review-packet.mjs`; why they
-   are not model calls.
-6. **Context budget** — what is always-on, what is listed, what is loaded.
-7. **Boundaries** — why agent-kit does not own the runtime, the model, or the
-   network.
-8. **Extensibility** — the plugin contract and why plugins are off by default.
+1. **Core router:** always-on behavior.
+2. **Skills:** reusable procedures, loaded by metadata.
+3. **Scripts:** deterministic operations, no model call.
+4. **Plugins:** optional integrations, off by default (planned).
 
-## Acceptance criteria
+Agents and hooks are planned, not shipped.
 
-- Every capability has exactly one home.
-- No behavior depends on a model reading a file that it was not told to read.
-- A runtime without subagents still works, with a documented fallback.
+## Router
 
-## Open questions
+The router classifies a request by impact, risk, uncertainty, and reversibility.
+It collapses the score into three modes:
 
-- Is `ak-task` allowed to invoke `ak-implement` directly, or only recommend it?
-- Which router rules are hard requirements versus guidance?
+- **Direct:** local, reversible, no sensitive surface.
+- **Planned:** bounded feature, several files, or a sensitive surface.
+- **Structural:** new module, schema/auth change, systemic refactor.
+
+The escalation floor promotes auth, secrets, persistence, public contracts,
+migrations, payments, and agent configuration to at least Planned.
+
+## Skill boundaries
+
+- A capability is a skill when it is a reusable procedure.
+- It is a script when it is deterministic and needs no model.
+- It is an agent when it needs its own role and context (planned).
+- It is a plugin when it depends on an external tool (planned).
+
+## Deterministic scripts
+
+- `shrink-output.mjs` keeps failures, stack traces, and summaries, and preserves
+  the full log locally.
+- `review-packet.mjs` collects status, diff from the merge base, staged, unstaged,
+  and untracked files, flags sensitive surfaces, and redacts secret-like values.
+
+## Memory
+
+- `state/STATE.md` for the current task.
+- `memory/PROJECT.md` for durable facts, in sections.
+- `memory/decisions/ADR-*.md` for hard-to-reverse choices.
+
+## What it is not
+
+- An agent harness or scheduler.
+- A code-graph engine.
+- A deployment or publishing tool.
+- A replacement for tests, review, or human judgment.

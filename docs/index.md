@@ -1,43 +1,39 @@
 # agent-kit documentation
 
-> **Status:** structure only. Each page defines its scope and the sections it
-> will contain. Content is written alongside the milestone that implements it.
-
 ## Start here
 
-| Page | What it covers | Written in |
-|---|---|---|
-| [Introduction](./introduction.md) | The problem, the approach, and what agent-kit is not | M1 |
-| [Installation](./installation.md) | `init`, `update`, `doctor`, `uninstall`, targets, manifest | M1 |
-| [Quick Start](./quick-start.md) | First session and the three working modes | M1 |
-| [Architecture](./architecture.md) | Router, skills, agents, scripts, and boundaries | M1 |
+| Page | What it covers |
+|---|---|
+| [Introduction](./introduction.md) | The problem, the approach, and what agent-kit is not |
+| [Installation](./installation.md) | `init`, `update`, `doctor`, `uninstall`, targets, manifest |
+| [Quick Start](./quick-start.md) | First session and the three working modes |
+| [Architecture](./architecture.md) | Router, skills, scripts, memory, and boundaries |
 
 ## Working with agent-kit
 
-| Page | What it covers | Written in |
-|---|---|---|
-| [Workflows](./workflows.md) | Direct / Planned / Structural, verification, review, debugging | M2 |
-| [Memory](./memory.md) | Session state, project memory, ADRs, retrieval | M1 |
-| [Design](./design.md) | Product understanding, visual direction, tokens, validation | M3 |
-| [Security](./security.md) | Permissions, untrusted data, prompt injection, destructive actions | M2 |
+| Page | What it covers |
+|---|---|
+| [Workflows](./workflows.md) | Direct / Planned / Structural, verification, review, debugging |
+| [Memory](./memory.md) | Session state, project memory, ADRs, reset workflow |
+| [Design](./design.md) | Product understanding, direction, tokens, validation |
+| [Security](./security.md) | Permissions, untrusted data, prompt injection, limits |
 
 ## Reference
 
-| Page | What it covers | Written in |
-|---|---|---|
-| [Runtimes](./runtimes.md) | Discovery paths, `.agents/skills`, Claude Code shim, probes | M1 |
-| [CLI](./cli.md) | Commands, flags, exit codes, manifest schema | M1 |
-| [Plugins](./plugins.md) | Graph client, browser QA, deep security | M3 |
-| [Token economics](./token-economics.md) | What is saved, what costs more, how it is measured | M2 |
-| [Evaluation](./evaluation.md) | Fixtures, metrics, run records, claims policy | M2 |
-| [Roadmap](./roadmap.md) | Milestones, dependencies, acceptance gates | M1 |
-| [Contributing](./contributing.md) | Development workflow and review rules | M1 |
-| [FAQ](./faq.md) | Common questions and known limits | M3 |
+| Page | What it covers |
+|---|---|
+| [Runtimes](./runtimes.md) | Discovery paths, `.agents/skills`, Claude Code shim, probes |
+| [CLI](./cli.md) | Commands, flags, exit codes, manifest schema |
+| [Token economics](./token-economics.md) | What is saved, what costs more, measured footprint |
+| [Evaluation](./evaluation.md) | Fixtures, checks, records, metrics, limits |
+| [Roadmap](./roadmap.md) | Milestones and current status |
+| [Contributing](./contributing.md) | Development workflow and review rules |
+| [FAQ](./faq.md) | Common questions and known limits |
 
 ## Documentation rules
 
-1. Every page states what is **implemented**, what is **planned**, and what is
-   **unverified**.
-2. No numeric performance claim appears without a link to a recorded run.
+1. Every page states what is **implemented**, **planned**, or **unverified**.
+2. No numeric performance claim appears without a recorded run.
 3. A compatibility claim requires a discovery probe, not a copied file.
 4. Pages describe behavior that exists. Aspirational behavior is labeled.
+5. Product documentation does not link to project-control records.

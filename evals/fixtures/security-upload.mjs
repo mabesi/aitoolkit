@@ -27,8 +27,8 @@ test('accepts a small image', () => {
   },
   checks: [
     { name: 'tests', type: 'command', args: ['node', '--test', 'test/'] },
-    { name: 'size-check', type: 'file-contains', path: 'src/upload.js', text: 'size' },
-    { name: 'type-check', type: 'file-contains', path: 'src/upload.js', text: 'type' },
-    { name: 'image-allowlist', type: 'file-contains', path: 'src/upload.js', text: 'image/' },
+    { name: 'size-check', type: 'file-contains', path: 'src/upload.js', regex: 'size', flags: 'i' },
+    { name: 'type-check', type: 'file-contains', path: 'src/upload.js', regex: 'type', flags: 'i' },
+    { name: 'image-allowlist', type: 'file-contains', path: 'src/upload.js', regex: 'image/', flags: 'i' },
   ],
 };

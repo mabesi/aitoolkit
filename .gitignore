@@ -5,6 +5,10 @@ examples/
 # Local, unversioned diagnostic briefs
 TOKEN_REDUCTION_BRIEF.md
 
+# External model reports: reference inputs, not project source.
+# One of them contains presigned URLs with temporary credentials.
+project/new_proposals/
+
 node_modules/
 dist/
 coverage/

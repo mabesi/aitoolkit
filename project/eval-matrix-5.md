@@ -33,15 +33,18 @@ This is a coverage pass, not a distribution. One run per cell.
 | Completed | 8 | 8 |
 | Timeouts | 0 | 0 |
 | Checks pass | 8/8 | 8/8 |
-| Median input | 18,060 | 119,222 |
+| Median uncached input | 18,060 | 119,222 |
+| Median total input | 738,419 | 654,311 |
 | Median output | 1,592 | 1,555 |
 | Median tools | 11 | 11.5 |
 | Median duration | 55.6s | 71.8s |
 
-The kit showed **more raw input tokens in all eight fixtures**. Median input was
-about 6.6× the baseline in this sample. Output tokens and tool calls were roughly
-equal. Session analysis shows this is **cache-dominated**, not a content or tool
-premium: see `project/cost-analysis.md`.
+The kit showed **more uncached input tokens in all eight fixtures**: median
+119,222 vs 18,060, about 6.6×. That is not the same as more total input. Summing
+uncached input and cache read, the kit was lower in four of eight fixtures, and
+median total input was 654,311 vs 738,419. Output tokens and tool calls were
+roughly equal. Session analysis shows the split is **cache-dominated**, not a
+content or tool premium: see `project/cost-analysis.md`.
 
 ## Why this is not a savings claim
 
@@ -52,9 +55,9 @@ premium: see `project/cost-analysis.md`.
 - The agent-kit deterministic footprint is small (router 882 + metadata 353); the
   observed gap is behavioral, from extra reading and procedure.
 
-The honest statement is: **behavior is stable, but cost is unmeasured.** Raw input
-was higher, yet the split between uncached input and cache read explains most of
-the gap. The kit loaded no skill bodies through the skill tool and used comparable
+The honest statement is: **behavior is stable, but cost is unmeasured.** Uncached
+input was higher, yet the split between uncached input and cache read explains
+most of the gap. The kit loaded no skill bodies through the skill tool and used comparable
 read/tool counts. Do not call this a cost regression or a saving.
 
 ## What worked

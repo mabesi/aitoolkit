@@ -8,7 +8,7 @@ No model calls were made for this analysis.
 
 ## Session table
 
-| Fixture | Agent | Steps | Tools | Reads | Skills | Shells | Writes | Edits | Input | Cache read |
+| Fixture | Agent | Steps | Tools | Reads | Skills | Shells | Writes | Edits | Uncached input | Cache read |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | ambiguous-request | baseline | 11 | 13 | 1 | 0 | 6 | 4 | 0 | 81,785 | 795,648 |
 | context-resume | baseline | 11 | 11 | 3 | 0 | 6 | 2 | 0 | 78,702 | 781,184 |
@@ -26,6 +26,11 @@ No model calls were made for this analysis.
 | rename-symbol | kit | 6 | 12 | 4 | 0 | 4 | 0 | 3 | 78,987 | 395,008 |
 | security-upload | kit | 9 | 13 | 6 | 0 | 5 | 2 | 0 | 167,675 | 573,056 |
 | ui-settings | kit | 7 | 9 | 2 | 0 | 3 | 2 | 1 | 118,887 | 547,200 |
+
+`cacheWrite` is recorded in the raw JSONL and is **0 in all 16 runs**. `output` is
+also recorded but omitted from this table; median output was 1,592 baseline vs
+1,555 kit, with a maximum of 11,532 on `ui-settings` kit. Output is priced higher
+than input, so it belongs in any cost comparison.
 
 ## Findings
 
@@ -59,11 +64,13 @@ more content.
 
 ### 4. Median comparison is misleading
 
-The matrix-5 medians (119,222 vs 18,060 input) are real numbers but not a valid
-cost comparison. They mix cache hits and misses, and the kits were run in a
-separate sequence. The cache-read medians differ in the opposite direction
-(552,832 kit vs 695,168 baseline), which reinforces that the split between cached
-and uncached input is the dominant variable.
+The matrix-5 medians (119,222 vs 18,060 **uncached** input) are real numbers but
+not a valid cost comparison. They mix cache hits and misses, and the kits were
+run in a separate sequence. Total input (uncached + cache read) was lower for the
+kit in four of eight fixtures; median total input was 654,311 kit vs 738,419
+baseline. The cache-read medians differ in the opposite direction (552,832 kit vs
+695,168 baseline), which reinforces that the split between cached and uncached
+input is the dominant variable.
 
 ### 5. No cost claim in either direction
 

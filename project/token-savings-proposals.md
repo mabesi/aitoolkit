@@ -290,7 +290,7 @@ cache when they change.
 | H2 | `keep.tokens=10000` + manual compact at pauses reduces long-session cost without quality loss | Long-session fixture, fixed turns, compare 15k/10k/manual | Ship only if recovery accuracy holds |
 | H3 | Enforced log filtering reduces tool-output tokens without hiding failures | Same failing command raw vs filtered | Ship if failures remain diagnosable |
 | H4 | Router-only lite mode matches full kit on Direct/Planned | A/B on 5 fixtures, 3 runs | Ship lite if checks match and cost is lower |
-| H5 | Cache-aware protocol removes most of the raw input gap | Alternate arms, record cache | If gap persists, investigate content |
+| H5 | Cache-aware protocol removes most of the uncached-input gap | Alternate arms, record cache | If gap persists, investigate content |
 | H6 | Cheaper compaction/summary model reduces cost without quality loss | A/B summary model | Ship if task success holds |
 | H7 | Subagents reduce main-context tokens but may raise total cost | Verbose log task, main vs total | Use only when total cost or latency wins |
 | H8 | Repo indexing helps only above a size threshold | Small vs large repo | Keep optional |

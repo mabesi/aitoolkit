@@ -156,6 +156,7 @@ A task is complete only when:
 | Architecture comparison | `project/v1-v2-comparison.md` |
 | Runtime evidence | `project/runtime-compatibility.md` |
 | Token analysis | `project/token-economics-analysis.md` |
+| Token history | `project/token-history.md` |
 | Reference inputs | `specs/`, `examples/` (local, unversioned) |
 | Graph index | `graphify-out/` (local, generated, auxiliary) |
 

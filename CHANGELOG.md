@@ -25,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `ak-secure`.
 - Verification: OpenCode 2.4.0 discovered all six skills and loaded `ak-verify`
   from the canonical `.agents/skills/` tree (2026-11-25).
+- Token history: `scripts/measure-tokens.mjs`, JSONL series, CSV export, and
+  methodology in `project/token-history.md`.
 
 ### Decisions
 

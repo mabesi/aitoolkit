@@ -20,7 +20,9 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node --test tests/"
+    "test": "node --test tests/",
+    "tokens": "node scripts/measure-tokens.mjs",
+    "tokens:append": "node scripts/measure-tokens.mjs --append --if-changed"
   },
   "keywords": [
     "ai-agents",

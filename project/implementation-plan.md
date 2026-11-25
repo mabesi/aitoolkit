@@ -149,6 +149,10 @@ deterministic judgment. It does not help when it only reformats the same volume 
 encodes a guess. Default runtime: Node with built-in modules only, zero third-party
 dependencies.
 
+Token footprint is tracked in `project/token-history.md` and
+`project/measurements/`. Run `npm run tokens` for the current record and
+`npm run tokens:append` after a change that affects the shipped templates.
+
 | Task | Helps | Replaces | Risk | Verdict |
 |---|---|---|---|---|
 | Log/output compression | High | Repeated reading of noisy test/build/lint output | Low | Core — built |

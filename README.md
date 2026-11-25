@@ -201,6 +201,7 @@ product documentation:
 - [v1 vs v2 analysis](./project/v1-v2-comparison.md)
 - [Runtime compatibility](./project/runtime-compatibility.md)
 - [Token economics](./project/token-economics-analysis.md)
+- [Token history](./project/token-history.md)
 - [Graphify report](./project/graphify.md)
 
 ---

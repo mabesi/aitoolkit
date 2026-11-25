@@ -17,6 +17,21 @@ works.
 
 Skip for backend-only work or a copy change with no visual effect.
 
+## Fast path (bounded UI)
+
+When the task names the files, sections, or a stop condition, follow it exactly:
+
+- use exactly the named sections and files; do not add the full contract;
+- skip product discovery and direction exploration unless the task asks for them;
+- pick one direction and state why in one line;
+- write each file once; do not iterate on polish;
+- run only the checks the task names; do not open a browser or capture screenshots
+  unless asked;
+- aim for 8 tool calls; if you pass 12, stop and report what is missing.
+
+A bounded task is done when the named files and sections exist and the named checks
+pass. Keep the final answer to 3–5 lines.
+
 ## 1. Understand the product
 
 Answer briefly before choosing colors:
@@ -47,13 +62,14 @@ needs. If it does not exist, create it from `references/design-contract.md`
 before editing UI.
 
 Required sections: Product, Mode, Direction, Tokens, Components, Platform,
-States.
+States. If the task names a different set, use exactly that set and do not add
+sections.
 
 ## 4. Choose a direction
 
-- **New surface or redesign:** propose two or three concrete directions grounded
-  in the product, with a one-line rationale each. Pick one and state why. Do not
-  select a preset by name.
+- **New surface or redesign:** propose two or three concrete directions only when
+  the task asks for options or the surface is unbounded. Otherwise choose one and
+  state why in one line. Do not select a preset by name.
 - **Refinement:** preserve the incumbent identity, behavior, and copy. Change
   only what is in scope.
 
@@ -82,11 +98,13 @@ and motion intent. It is not a list of forbidden clichés.
   with `file:line` findings.
 - **Functional:** forms submit, buttons act, validation and error paths work,
   keyboard navigation works.
-- **Rendered:** capture at the sizes it ships at and compare against the contract.
-  If no capture tool is available, mark visual validation `UNVERIFIED` and state
-  what to check.
+- **Rendered:** only when the task asks for it and a capture tool is available.
+  If the task forbids a browser or no tool exists, mark it out of scope or
+  `UNVERIFIED` and stop.
 
-Never declare a UI done from static review alone when a capture tool exists.
+Never add rendered validation the task did not ask for. When the task asks for
+visual proof and a capture tool exists, do not declare done from static review
+alone.
 
 ## Rules
 
@@ -105,10 +123,12 @@ Never declare a UI done from static review alone when a capture tool exists.
 - `DESIGN.md` changes.
 - Files changed.
 - Validation evidence, including anything `UNVERIFIED`.
+- For a bounded task, 3–5 lines: files, checks, and gaps. No design essay.
 
 ## Exit criteria
 
 - The direction is stated and fits the product.
+- Bounded task: the named files and sections exist and the named checks pass.
 - Tokens and components are consistent with `DESIGN.md`.
 - Critical flows work, not just render.
 - The accessibility floor is met.

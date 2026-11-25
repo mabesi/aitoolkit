@@ -7,6 +7,8 @@ Apply this router every turn.
 Score the request on impact, risk, uncertainty, and reversibility. File count is a
 hint, never the trigger.
 
+If the task names files, sections, or a stop condition, follow it exactly.
+
 - **Direct** — local, reversible, no sensitive surface. Change, run the focused
   test, answer in three lines. No plan file.
 - **Planned** — bounded feature, several files, or any sensitive surface. Write a
@@ -35,7 +37,8 @@ Escalate mid-task when evidence raises risk; state the reclassification.
   repo map, no full suite.
 - If `state/STATE.md` exists, read it first; do not re-explore.
 - Exploration budget: 8 reads or 3 rounds, then report gaps.
-- **UI:** stop after the checks pass and one rendered validation succeeds.
+- **UI:** stop when the task's named files and checks pass; rendered validation
+  only if asked.
 
 ## Skills
 
@@ -60,7 +63,7 @@ and excerpt. Otherwise mark it `UNVERIFIED` with the reason. Never claim done
 because files were edited.
 
 Run focused tests during work; the full suite at close. Filter noisy output with
-the installed `shrink-output` script before reading it.
+`shrink-output`.
 
 ## Memory
 

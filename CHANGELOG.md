@@ -60,6 +60,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Hermetic matrix 6: 8 runs, 7 completed. The kit used more tokens, tools, and
   time in all four fixtures; the UI kit hit the 5-minute timeout after all checks
   passed, and a 15-minute rerun completed in 223 s. No savings claim.
+- Tuned `ak-design` and the router for bounded UI: task scope wins, one direction,
+  8-tool target, stop after named checks. The UI total input fell 51% vs the
+  rerun and output 29%; it remains 84% above baseline. Router 897 tokens,
+  `ak-design` 1,399.
 
 ### Decisions
 

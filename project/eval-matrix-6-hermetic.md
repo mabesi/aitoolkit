@@ -93,6 +93,39 @@ total input +275.5%, output +104.8%, tools +243%, duration +88.6%. The first run
 spent 32.8k reasoning tokens and 12 tools; the rerun spent 9.6k reasoning and 24
 tools. The variance is large, but the premium is consistent in direction.
 
+## Tuning (2026-11-25)
+
+`ak-design` and the router were tuned for bounded tasks:
+
+- a fast path that uses exactly the named sections and files, skips product
+  discovery, picks one direction, writes once, and stops after the named checks;
+- an 8-tool target and a 12-tool stop;
+- no rendered validation unless the task asks for it;
+- the router now says: when the task names files, sections, or a stop condition,
+  follow it exactly; UI stops when the named files and checks pass.
+
+Token budgets after the change: `ak-design` 1,399 estimated tokens (soft limit
+1,500), router 897 (limit 900). Tests: 60/60.
+
+| Metric | Baseline | Kit first | Kit rerun | Kit tuned |
+|---|---:|---:|---:|---:|
+| Status | 0 | 143 (timeout) | 0 | 0 |
+| Duration | 118,405 ms | 300,126 ms | 223,278 ms | 204,595 ms |
+| Uncached input | 24,760 | 58,655 | 38,570 | 40,719 |
+| Cache read | 72,704 | 149,248 | 327,424 | 138,624 |
+| Total input | 97,464 | 207,903 | 365,994 | 179,343 |
+| Output | 9,236 | 16,642 | 18,918 | 13,398 |
+| Reasoning | 10,109 | 32,768 | 9,641 | 18,963 |
+| Tools | 7 | 12 | 24 | 11 |
+| Checks | 5/5 | 5/5 | 5/5 | 5/5 |
+
+Tuned vs rerun: total input **−51.0%**, output **−29.2%**, tools **−54.2%**,
+duration **−8.4%**. Tuned vs baseline: total input **+84.0%**, output **+45.1%**,
+tools **+57.1%**, duration **+72.8%**.
+
+The tuning reduced the excess substantially but did not eliminate it. One run
+per variant; three repetitions are required before treating this as stable.
+
 ## Findings
 
 1. **All eight fixtures pass when the UI run has enough time.** The first UI kit
@@ -109,6 +142,9 @@ tools. The variance is large, but the premium is consistent in direction.
 5. **The UI cost is variable and concentrated in design work.** The first run
    spent a 224-second reasoning block; the rerun used 24 tools and a large cache
    read. Both cost more than the baseline.
+6. **The bounded fast path helps.** Tuned vs rerun: total input −51%, output
+   −29%, tools −54%, duration −8%. Tuned vs baseline: total input +84%, output
+   +45%, tools +57%, duration +73%. The excess is smaller, not gone.
 
 ## Caveats
 
@@ -124,17 +160,17 @@ tools. The variance is large, but the premium is consistent in direction.
 ## Decision
 
 - **Do not claim token savings.** The clean signal points the other way.
-- **The timeout is resolved; the cost premium is not.** Three repetitions are now
-  the right next measurement if the goal is a defensible comparison; tuning
-  should come first if the goal is a cheaper kit.
+- **The timeout is resolved; tuning reduced the premium but did not remove it.**
+  Three repetitions are now the right next measurement if the goal is a
+  defensible comparison; further tuning should come first if the goal is a
+  cheaper kit.
 - The product case must rest on quality, verification, and rework reduction, or
   the kit must become cheaper. The current checks cannot prove the quality side.
 
 ## Next
 
-1. Decide the objective: measure the premium (three repetitions) or reduce it
-   (tuning).
-2. If measuring: three repetitions × four fixtures × two arms = 24 runs.
-3. If reducing: profile the design step, add a reasoning/output budget, and test
-   a lite profile for Direct/Planned tasks.
-4. Then repeat the full eight-fixture matrix.
+1. Confirm the tuning with three baseline + three tuned kit runs on
+   `ui-settings`.
+2. If the tuned premium holds, run the four-fixture matrix with three repetitions
+   (24 runs).
+3. If it does not hold, continue tuning `ak-design`/lite before scaling.

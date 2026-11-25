@@ -147,8 +147,11 @@ median uncached input +54%, total input +89%, output +66%, tools +57%, duration
 
 This is not a savings result. It is the first clean signal, and it shows the cost
 is behavioral rather than host contamination. The UI cost is variable: a
-224-second design-reasoning block in the first run, 24 tools in the rerun. Matrix
-6 is a single run per cell; three repetitions are the next measurement gate.
+224-second design-reasoning block in the first run, 24 tools in the rerun. A
+tuned `ak-design` fast path (explicit scope, 8-tool target, stop after named
+checks) reduced the rerun's total input by 51%, output by 29%, and tools by 54%;
+the tuned kit still used 84% more total input than baseline. Matrix 6 is a single
+run per cell; three repetitions are the next measurement gate.
 
 ## Limitations
 

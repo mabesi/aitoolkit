@@ -87,6 +87,20 @@ the router alone; reaching ≤900 total would require cutting about 209 tokens f
 the router plus descriptions. Treat that as an open optimization question, not a
 regression.
 
+## Evolution
+
+| Commit | Skills | Router | Metadata | Always-on | Bodies | References | Max skill |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `5452bb7` | 6 | 809 | 300 | 1,109 | 3,451 | 0 | 732 |
+| `234a579` | 7 | 809 | 353 | 1,162 | 4,583 | 659 | 1,132 |
+
+Adding `ak-design` moved **53 tokens** into the always-on prefix (its
+description) and **1,791 tokens** into on-demand material (1,132 body + 659
+reference). That is the intended shape: a new capability costs almost nothing
+until it is invoked.
+
+This table is a footprint record, not evidence of savings.
+
 ## Policy
 
 - A single record is not proof of savings.

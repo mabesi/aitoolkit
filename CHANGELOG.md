@@ -29,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   methodology in `project/token-history.md`.
 - Security: opt-in OpenCode least-privilege permission profile
   (`init --apply-permissions`) and a `doctor` permission audit.
+- Evaluation harness: eight deterministic fixtures, opt-in execution, JSONL run
+  records, and a pass-rate/token report (`evals/`).
 
 ### Decisions
 

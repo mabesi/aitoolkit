@@ -22,7 +22,9 @@
   "scripts": {
     "test": "node --test tests/",
     "tokens": "node scripts/measure-tokens.mjs",
-    "tokens:append": "node scripts/measure-tokens.mjs --append --if-changed"
+    "tokens:append": "node scripts/measure-tokens.mjs --append --if-changed",
+    "eval": "node evals/run.mjs",
+    "eval:report": "node evals/run.mjs report"
   },
   "keywords": [
     "ai-agents",

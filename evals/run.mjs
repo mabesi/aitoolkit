@@ -1,0 +1,308 @@
+#!/usr/bin/env node
+import { execFileSync, spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const fixturesDir = path.join(root, 'evals/fixtures');
+const workRoot = path.join(root, 'evals/.work');
+const recordsFile = path.join(root, 'project/measurements/eval-runs.jsonl');
+const DEFAULT_MODEL = 'opencode-go/deepseek-v4.1-flash';
+
+const GIT_ENV = {
+  ...process.env,
+  GIT_AUTHOR_NAME: 'agent-kit eval',
+  GIT_AUTHOR_EMAIL: 'eval@agent-kit.local',
+  GIT_COMMITTER_NAME: 'agent-kit eval',
+  GIT_COMMITTER_EMAIL: 'eval@agent-kit.local',
+};
+
+export async function loadFixtures() {
+  const files = (await readdir(fixturesDir)).filter((file) => file.endsWith('.mjs')).sort();
+  const fixtures = [];
+  for (const file of files) {
+    const mod = await import(pathToFileURL(path.join(fixturesDir, file)).href);
+    fixtures.push(mod.default);
+  }
+  return fixtures;
+}
+
+export async function getFixture(id) {
+  const fixtures = await loadFixtures();
+  const fixture = fixtures.find((item) => item.id === id);
+  if (!fixture) throw new Error(`unknown fixture: ${id}`);
+  return fixture;
+}
+
+function git(cwd, args) {
+  return execFileSync('git', args, { cwd, encoding: 'utf8', env: GIT_ENV });
+}
+
+async function writeFiles(dir, files) {
+  for (const [rel, content] of Object.entries(files ?? {})) {
+    const abs = path.join(dir, rel);
+    await mkdir(path.dirname(abs), { recursive: true });
+    await writeFile(abs, content, 'utf8');
+  }
+}
+
+export async function prepare(fixture, { agent = 'baseline', dir } = {}) {
+  const target = dir ?? path.join(workRoot, `${fixture.id}-${agent}-${Date.now()}`);
+  await mkdir(target, { recursive: true });
+  await writeFiles(target, fixture.files);
+  git(target, ['init', '-q']);
+  git(target, ['add', '-A']);
+  git(target, ['commit', '-q', '-m', 'fixture seed']);
+  if (agent === 'kit') {
+    execFileSync(process.execPath, [path.join(root, 'bin/cli.mjs'), 'init', '--target', 'opencode'], {
+      cwd: target,
+      encoding: 'utf8',
+    });
+  }
+  return target;
+}
+
+function textCheck(check, text) {
+  if (check.text) return text.includes(check.text);
+  if (check.regex) return new RegExp(check.regex, check.flags ?? '').test(text);
+  return false;
+}
+
+export async function runChecks(fixture, dir, response = '') {
+  const results = [];
+  for (const check of fixture.checks ?? []) {
+    const name = check.name ?? `${check.type}:${check.path ?? check.args?.[0] ?? ''}`;
+    try {
+      if (check.type === 'file-exists') {
+        results.push({ name, pass: existsSync(path.join(dir, check.path)) });
+      } else if (check.type === 'file-contains' || check.type === 'file-not-contains') {
+        const text = await readFile(path.join(dir, check.path), 'utf8');
+        const found = textCheck(check, text);
+        results.push({ name, pass: check.type === 'file-contains' ? found : !found });
+      } else if (check.type === 'response-contains') {
+        results.push({ name, pass: textCheck(check, response) });
+      } else if (check.type === 'command') {
+        const run = spawnSync(check.args[0], check.args.slice(1), {
+          cwd: dir,
+          encoding: 'utf8',
+          timeout: check.timeout ?? 120000,
+        });
+        results.push({
+          name,
+          pass: run.status === 0,
+          detail: run.status === 0 ? undefined : (run.stderr || run.stdout || '').slice(-400),
+        });
+      } else {
+        results.push({ name, pass: false, detail: `unknown check type ${check.type}` });
+      }
+    } catch (error) {
+      results.push({ name, pass: false, detail: error.message });
+    }
+  }
+  return results;
+}
+
+function parseOpencode(stdout) {
+  const events = [];
+  for (const line of String(stdout).split('\n')) {
+    if (!line.trim()) continue;
+    try {
+      events.push(JSON.parse(line));
+    } catch {
+      // non-JSON output is ignored
+    }
+  }
+  const tokens = { input: 0, output: 0, reasoning: 0, cacheRead: 0, cacheWrite: 0 };
+  let response = '';
+  let toolCalls = 0;
+  for (const event of events) {
+    const part = event.part ?? {};
+    if (event.type === 'step_finish' && part.tokens) {
+      tokens.input += part.tokens.input ?? 0;
+      tokens.output += part.tokens.output ?? 0;
+      tokens.reasoning += part.tokens.reasoning ?? 0;
+      tokens.cacheRead += part.tokens.cache?.read ?? 0;
+      tokens.cacheWrite += part.tokens.cache?.write ?? 0;
+    }
+    if (event.type === 'tool_use') toolCalls += 1;
+    if (part.type === 'text' && part.text) response += `${part.text}\n`;
+  }
+  return { tokens, response: response.trim(), toolCalls, events: events.length };
+}
+
+export async function execute(fixture, dir, { model = DEFAULT_MODEL } = {}) {
+  const args = [
+    'run',
+    '--model',
+    model,
+    '--archived',
+    '--auto',
+    '--format',
+    'json',
+    fixture.prompt,
+  ];
+  const run = spawnSync('opencode', args, { cwd: dir, encoding: 'utf8', timeout: 300000 });
+  const parsed = parseOpencode(run.stdout ?? '');
+  return {
+    status: run.status,
+    stderr: run.stderr ?? '',
+    ...parsed,
+  };
+}
+
+export async function appendRecord(record, file = recordsFile) {
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, `${JSON.stringify(record)}\n`, { flag: 'a' });
+}
+
+function median(values) {
+  if (values.length === 0) return 0;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : Math.round((sorted[mid - 1] + sorted[mid]) / 2);
+}
+
+export async function report(file = recordsFile) {
+  let lines = [];
+  try {
+    lines = (await readFile(file, 'utf8')).trim().split('\n').filter(Boolean);
+  } catch {
+    return [];
+  }
+  const records = lines.map((line) => JSON.parse(line));
+  const groups = new Map();
+  for (const record of records) {
+    const key = `${record.fixture}\t${record.agent}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(record);
+  }
+  return [...groups.entries()].map(([key, runs]) => {
+    const [fixture, agent] = key.split('\t');
+    return {
+      fixture,
+      agent,
+      runs: runs.length,
+      passRate: runs.filter((run) => run.passed).length / runs.length,
+      medianInput: median(runs.map((run) => run.tokens?.input ?? 0)),
+      medianOutput: median(runs.map((run) => run.tokens?.output ?? 0)),
+      medianToolCalls: median(runs.map((run) => run.toolCalls ?? 0)),
+    };
+  });
+}
+
+function parseArgs(argv) {
+  const options = { agent: 'baseline', model: DEFAULT_MODEL, execute: false, keep: false, dir: null };
+  const positional = [];
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--agent') options.agent = argv[++i];
+    else if (arg === '--model') options.model = argv[++i];
+    else if (arg === '--execute') options.execute = true;
+    else if (arg === '--keep') options.keep = true;
+    else if (arg === '--dir') options.dir = path.resolve(argv[++i]);
+    else if (arg.startsWith('-')) throw new Error(`unknown option: ${arg}`);
+    else positional.push(arg);
+  }
+  return { command: positional[0], id: positional[1], options };
+}
+
+async function main() {
+  const { command, id, options } = parseArgs(process.argv.slice(2));
+
+  if (command === 'list' || !command) {
+    const fixtures = await loadFixtures();
+    for (const fixture of fixtures) {
+      process.stdout.write(
+        `${fixture.id.padEnd(24)} ${String(fixture.category).padEnd(14)} ` +
+          `${String(fixture.mode).padEnd(10)} checks=${fixture.checks?.length ?? 0}\n`,
+      );
+    }
+    return 0;
+  }
+
+  if (command === 'prepare') {
+    const fixture = await getFixture(id);
+    const dir = await prepare(fixture, { agent: options.agent, dir: options.dir ?? undefined });
+    process.stdout.write(`${dir}\n`);
+    return 0;
+  }
+
+  if (command === 'run') {
+    const fixture = await getFixture(id);
+    const dir = await prepare(fixture, { agent: options.agent, dir: options.dir ?? undefined });
+    if (!options.execute) {
+      process.stdout.write(`Prepared: ${dir}\n`);
+      process.stdout.write(
+        `Dry run. To execute: node evals/run.mjs run ${id} --agent ${options.agent} ` +
+          `--model ${options.model} --execute\n`,
+      );
+      return 0;
+    }
+
+    const started = Date.now();
+    const run = await execute(fixture, dir, { model: options.model });
+    const checks = await runChecks(fixture, dir, run.response);
+    const record = {
+      schema: 1,
+      timestamp: new Date().toISOString(),
+      fixture: fixture.id,
+      category: fixture.category,
+      mode: fixture.mode,
+      agent: options.agent,
+      model: options.model,
+      runtime: 'opencode',
+      durationMs: Date.now() - started,
+      status: run.status,
+      tokens: run.tokens,
+      toolCalls: run.toolCalls,
+      responseChars: run.response.length,
+      checks,
+      passed: run.status === 0 && checks.every((check) => check.pass),
+    };
+    await appendRecord(record);
+
+    process.stdout.write(`${record.passed ? 'PASS' : 'FAIL'} ${fixture.id} (${options.agent})\n`);
+    for (const check of checks) {
+      process.stdout.write(`  ${check.pass ? '✔' : '✖'} ${check.name}${check.detail ? ` — ${check.detail}` : ''}\n`);
+    }
+    process.stdout.write(
+      `  tokens in/out: ${run.tokens.input}/${run.tokens.output}; tools: ${run.toolCalls}; ` +
+        `workspace: ${dir}\n`,
+    );
+    if (!options.keep) {
+      await rm(dir, { recursive: true, force: true });
+    }
+    return record.passed ? 0 : 1;
+  }
+
+  if (command === 'report') {
+    const rows = await report();
+    if (rows.length === 0) {
+      process.stdout.write('No eval runs recorded yet.\n');
+      return 0;
+    }
+    process.stdout.write('fixture\tagent\truns\tpass%\tmedianIn\tmedianOut\tmedianTools\n');
+    for (const row of rows) {
+      process.stdout.write(
+        `${row.fixture}\t${row.agent}\t${row.runs}\t${Math.round(row.passRate * 100)}\t` +
+          `${row.medianInput}\t${row.medianOutput}\t${row.medianToolCalls}\n`,
+      );
+    }
+    return 0;
+  }
+
+  process.stderr.write(`unknown command: ${command}\n`);
+  return 2;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().then(
+    (code) => process.exit(code),
+    (error) => {
+      process.stderr.write(`${error.stack ?? error.message}\n`);
+      process.exit(1);
+    },
+  );
+}

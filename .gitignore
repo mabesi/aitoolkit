@@ -7,6 +7,8 @@ dist/
 coverage/
 graphify-out/
 .agent-kit/
+.agents/
+.claude/skills/
 *.log
 *.tgz
 .DS_Store

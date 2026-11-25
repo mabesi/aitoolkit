@@ -1,0 +1,188 @@
+import { existsSync, lstatSync, mkdtempSync, readFileSync, readlinkSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import { stripBlock, upsertBlock } from '../lib/installer.mjs';
+import { resolveInside } from '../lib/fs-safe.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const bin = path.join(root, 'bin/cli.mjs');
+const BLOCK_START = '<!-- agent-kit:start -->';
+
+function run(cwd, args) {
+  return spawnSync(process.execPath, [bin, ...args], { cwd, encoding: 'utf8' });
+}
+
+function makeProject() {
+  const dir = mkdtempSync(path.join(tmpdir(), 'ak-install-'));
+  writeFileSync(path.join(dir, 'AGENTS.md'), '# Project\n\nKeep me.\n');
+  return dir;
+}
+
+function read(dir, rel) {
+  return readFileSync(path.join(dir, rel), 'utf8');
+}
+
+test('upsertBlock is idempotent and preserves surrounding content', () => {
+  const first = upsertBlock('# Project\n', '<!-- agent-kit:start -->\nX\n<!-- agent-kit:end -->');
+  const second = upsertBlock(first, '<!-- agent-kit:start -->\nY\n<!-- agent-kit:end -->');
+  assert.match(second, /# Project/);
+  assert.match(second, /\nY\n/);
+  assert.equal(second.split(BLOCK_START).length - 1, 1);
+});
+
+test('stripBlock removes only the managed block', () => {
+  const text = '# Project\n\n<!-- agent-kit:start -->\nX\n<!-- agent-kit:end -->\n\nTail\n';
+  assert.equal(stripBlock(text), '# Project\n\nTail');
+});
+
+test('resolveInside refuses paths that escape the project root', () => {
+  assert.throws(() => resolveInside('/tmp/project', '../secret'), /escapes project root/);
+  assert.throws(() => resolveInside('/tmp/project', '/etc/passwd'), /absolute path refused/);
+});
+
+test('init installs core files, a skill, an instruction block, and a manifest', () => {
+  const dir = makeProject();
+  try {
+    const result = run(dir, ['init', '--target', 'opencode']);
+    assert.equal(result.status, 0, result.stderr);
+    for (const rel of [
+      '.agent-kit/router.md',
+      '.agent-kit/state/STATE.md',
+      '.agent-kit/memory/PROJECT.md',
+      '.agent-kit/memory/decisions/ADR.template.md',
+      '.agent-kit/scripts/shrink-output.mjs',
+      '.agent-kit/scripts/review-packet.mjs',
+      '.agents/skills/ak-task/SKILL.md',
+      '.agent-kit/manifest.json',
+    ]) {
+      assert.ok(existsSync(path.join(dir, rel)), `missing ${rel}`);
+    }
+    const manifest = JSON.parse(read(dir, '.agent-kit/manifest.json'));
+    assert.equal(manifest.targets[0], 'opencode');
+    assert.equal(manifest.blocks.length, 1);
+    assert.ok(manifest.files.length >= 7);
+    const agents = read(dir, 'AGENTS.md');
+    assert.match(agents, /# Project/);
+    assert.equal(agents.split(BLOCK_START).length - 1, 1);
+    assert.ok(!existsSync(path.join(dir, 'CLAUDE.md')));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('init --target all creates the Claude Code symlink shim and block', () => {
+  const dir = makeProject();
+  try {
+    const result = run(dir, ['init', '--target', 'all']);
+    assert.equal(result.status, 0, result.stderr);
+    const link = path.join(dir, '.claude/skills/ak-task');
+    assert.ok(lstatSync(link).isSymbolicLink());
+    assert.equal(readlinkSync(link), '../../.agents/skills/ak-task');
+    assert.match(read(dir, 'CLAUDE.md'), /agent-kit:start/);
+    const manifest = JSON.parse(read(dir, '.agent-kit/manifest.json'));
+    assert.deepEqual(manifest.targets.sort(), ['claude', 'opencode']);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('a second init is a no-op', () => {
+  const dir = makeProject();
+  try {
+    assert.equal(run(dir, ['init']).status, 0);
+    const before = read(dir, 'AGENTS.md');
+    const second = run(dir, ['init']);
+    assert.equal(second.status, 0);
+    assert.match(second.stdout, /already installed/);
+    assert.equal(read(dir, 'AGENTS.md'), before);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('init --dry-run writes nothing', () => {
+  const dir = makeProject();
+  try {
+    const before = read(dir, 'AGENTS.md');
+    const result = run(dir, ['init', '--dry-run']);
+    assert.equal(result.status, 0, result.stderr);
+    assert.ok(!existsSync(path.join(dir, '.agent-kit')));
+    assert.equal(read(dir, 'AGENTS.md'), before);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('doctor passes on a clean install and fails on a missing file', () => {
+  const dir = makeProject();
+  try {
+    assert.equal(run(dir, ['init']).status, 0);
+    const clean = run(dir, ['doctor']);
+    assert.equal(clean.status, 0, clean.stdout);
+    assert.match(clean.stdout, /errors: 0/);
+
+    unlinkSync(path.join(dir, '.agent-kit/router.md'));
+    const broken = run(dir, ['doctor']);
+    assert.equal(broken.status, 3);
+    assert.match(broken.stdout, /missing: .agent-kit\/router\.md/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('uninstall preserves modified files and state, and removes the block', () => {
+  const dir = makeProject();
+  try {
+    assert.equal(run(dir, ['init']).status, 0);
+    writeFileSync(path.join(dir, '.agent-kit/router.md'), '# changed by user\n');
+    const result = run(dir, ['uninstall']);
+    assert.equal(result.status, 0, result.stderr);
+    assert.ok(existsSync(path.join(dir, '.agent-kit/router.md')));
+    assert.ok(existsSync(path.join(dir, '.agent-kit/state/STATE.md')));
+    assert.ok(!existsSync(path.join(dir, '.agent-kit/scripts/shrink-output.mjs')));
+    assert.ok(!existsSync(path.join(dir, '.agent-kit/manifest.json')));
+    assert.ok(!read(dir, 'AGENTS.md').includes(BLOCK_START));
+    assert.match(read(dir, 'AGENTS.md'), /# Project/);
+    assert.match(result.stdout, /modified/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('uninstall --purge-state --force removes state and modified files', () => {
+  const dir = makeProject();
+  try {
+    assert.equal(run(dir, ['init']).status, 0);
+    writeFileSync(path.join(dir, '.agent-kit/router.md'), '# changed by user\n');
+    const result = run(dir, ['uninstall', '--purge-state', '--force']);
+    assert.equal(result.status, 0, result.stderr);
+    assert.ok(!existsSync(path.join(dir, '.agent-kit/state')));
+    assert.ok(!existsSync(path.join(dir, '.agent-kit/router.md')));
+    assert.ok(!existsSync(path.join(dir, '.agents/skills/ak-task')));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('update preserves a modified router and is a no-op when clean', () => {
+  const dir = makeProject();
+  try {
+    assert.equal(run(dir, ['init']).status, 0);
+    const clean = run(dir, ['update']);
+    assert.equal(clean.status, 0, clean.stderr);
+    assert.match(clean.stdout, /Updated: 0/);
+
+    writeFileSync(path.join(dir, '.agent-kit/router.md'), '# changed by user\n');
+    const modified = run(dir, ['update']);
+    assert.equal(modified.status, 0, modified.stderr);
+    assert.match(modified.stdout, /modified/);
+    assert.equal(read(dir, '.agent-kit/router.md'), '# changed by user\n');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

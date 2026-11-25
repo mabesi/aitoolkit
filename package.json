@@ -5,6 +5,17 @@
   "description": "Lightweight engineering skills that make AI coding agents think before they type.",
   "license": "MIT",
   "type": "module",
+  "bin": {
+    "agent-kit": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "templates/",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
+  ],
   "engines": {
     "node": ">=18"
   },

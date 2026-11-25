@@ -154,3 +154,17 @@ every check passed. The router stayed under its 900-token cap (882).
 
 **Status:** working baseline. Model re-validation is pending; no savings claim is
 made from the change.
+
+## D-014 — 2026-11-25 — Matrix 2 outcome and next batch
+
+**Decision:** keep the router stop conditions, fix the two brittle checks, and do
+not run the full eight-fixture matrix yet.
+
+**Rationale:** the Direct fast path worked (`misleading-bug` 3/3, no timeout). UI
+remains the failure mode: baseline 3/3 timeouts, kit 2/3, and the one completed kit
+run used 54 tool calls. A full matrix now would mostly reproduce a known UI
+timeout and spend resources without new information. Kit input also remained
+higher than baseline in four of five fixtures, so no savings claim is possible.
+
+**Status:** settled. Next batch decision pending: longer UI timeout, stricter UI
+scope, or full matrix.

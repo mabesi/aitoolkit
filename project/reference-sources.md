@@ -9,7 +9,7 @@
 
 The planning inputs live in `specs/` on the maintainer's machine and are not
 committed. They are the authoritative source for the decisions recorded in
-`docs/spec-conflicts.md` and `docs/v1-v2-comparison.md`.
+`project/spec-conflicts.md` and `project/v1-v2-comparison.md`.
 
 | File | Role |
 |---|---|

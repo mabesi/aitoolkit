@@ -7,7 +7,7 @@ evaluation scenarios — not large code drops.
 ## Before you start
 
 - Read [`AGENTS.md`](./AGENTS.md). It is the project constitution.
-- Read [`docs/spec-conflicts.md`](./docs/spec-conflicts.md) to see which decisions
+- Read [`project/spec-conflicts.md`](./project/spec-conflicts.md) to see which decisions
   are settled and which are still open.
 - For a large change, open an issue first. Do not open a pull request that
   silently resolves a specification conflict.

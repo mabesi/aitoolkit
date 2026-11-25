@@ -1,7 +1,7 @@
 # Contributing
 
 > **Status:** structure only. Written in M1. See the root
-> [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the short version.
+> [`CONTRIBUTING.md`](../CONTRIBUTING.md) for the short version.
 
 ## Purpose
 

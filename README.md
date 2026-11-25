@@ -161,43 +161,44 @@ agent-kit installs one canonical skill tree into `.agents/skills/`. On
 
 Documented behavior is not proof of discovery. Each runtime is marked
 **verified** only after a real install probe; everything else stays
-**unverified**. See [docs/en/runtimes.md](./docs/en/runtimes.md).
+**unverified**. See [docs/runtimes.md](./docs/runtimes.md).
 
 ---
 
 ## Documentation
 
-The documentation is split by topic under [`docs/en`](./docs/en). Pages are
+The documentation is split by topic under [`docs`](./docs). Pages are
 scaffolded; content is written alongside the milestone that implements it.
 
-- [Index](./docs/en/index.md) — map of the documentation
-- [Introduction](./docs/en/introduction.md) — the problem and the approach
-- [Installation](./docs/en/installation.md) — init, update, doctor, uninstall
-- [Quick Start](./docs/en/quick-start.md) — first session and daily use
-- [Architecture](./docs/en/architecture.md) — router, skills, agents, scripts
-- [Workflows](./docs/en/workflows.md) — modes, verification, review, debugging
-- [Memory](./docs/en/memory.md) — session state, project memory, ADRs
-- [Runtimes](./docs/en/runtimes.md) — discovery paths and adapters
-- [CLI](./docs/en/cli.md) — commands, flags, manifest, exit codes
-- [Security](./docs/en/security.md) — permissions, untrusted data, prompt injection
-- [Design](./docs/en/design.md) — visual direction and validation
-- [Token economics](./docs/en/token-economics.md) — what is saved and how it is measured
-- [Evaluation](./docs/en/evaluation.md) — fixtures, metrics, honest claims
-- [Plugins](./docs/en/plugins.md) — optional graph, browser QA, deep security
-- [Roadmap](./docs/en/roadmap.md) — milestones and acceptance gates
-- [Contributing](./docs/en/contributing.md) — development workflow
-- [FAQ](./docs/en/faq.md) — common questions and limits
+- [Index](./docs/index.md) — map of the documentation
+- [Introduction](./docs/introduction.md) — the problem and the approach
+- [Installation](./docs/installation.md) — init, update, doctor, uninstall
+- [Quick Start](./docs/quick-start.md) — first session and daily use
+- [Architecture](./docs/architecture.md) — router, skills, agents, scripts
+- [Workflows](./docs/workflows.md) — modes, verification, review, debugging
+- [Memory](./docs/memory.md) — session state, project memory, ADRs
+- [Runtimes](./docs/runtimes.md) — discovery paths and adapters
+- [CLI](./docs/cli.md) — commands, flags, manifest, exit codes
+- [Security](./docs/security.md) — permissions, untrusted data, prompt injection
+- [Design](./docs/design.md) — visual direction and validation
+- [Token economics](./docs/token-economics.md) — what is saved and how it is measured
+- [Evaluation](./docs/evaluation.md) — fixtures, metrics, honest claims
+- [Plugins](./docs/plugins.md) — optional graph, browser QA, deep security
+- [Roadmap](./docs/roadmap.md) — milestones and acceptance gates
+- [Contributing](./docs/contributing.md) — development workflow
+- [FAQ](./docs/faq.md) — common questions and limits
 
-Project planning records live in [`docs/`](./docs):
+Project-control records live in [`project/`](./project), separate from the
+product documentation:
 
-- [Source inventory](./docs/source-inventory.md)
-- [Reference packages](./docs/reference-packages.md)
-- [Reference sources](./docs/reference-sources.md)
-- [Specification conflicts](./docs/spec-conflicts.md)
-- [v1 vs v2 analysis](./docs/v1-v2-comparison.md)
-- [Runtime compatibility](./docs/runtime-compatibility.md)
-- [Token economics](./docs/token-economics.md)
-- [Graphify report](./docs/graphify.md)
+- [Source inventory](./project/source-inventory.md)
+- [Reference packages](./project/reference-packages.md)
+- [Reference sources](./project/reference-sources.md)
+- [Specification conflicts](./project/spec-conflicts.md)
+- [v1 vs v2 analysis](./project/v1-v2-comparison.md)
+- [Runtime compatibility](./project/runtime-compatibility.md)
+- [Token economics](./project/token-economics-analysis.md)
+- [Graphify report](./project/graphify.md)
 
 ---
 
@@ -228,7 +229,8 @@ agent-kit/
 ├── templates/            # router, skills, memory templates, scripts (M1)
 ├── evals/                # fixtures and recorded runs (M2)
 ├── tests/                # unit, adapter, install/uninstall tests (M1)
-├── docs/                 # documentation and planning records
+├── docs/                 # product documentation (one page per topic)
+├── project/              # project-control records (decisions, evidence, plans)
 └── README.md
 ```
 
@@ -236,7 +238,7 @@ Reference material and specifications — `examples/` and `specs/` — are worki
 inputs kept only on the maintainer's machine. They are intentionally **not
 versioned**, not distributed, and not part of the npm package. Their pinned
 upstream revisions and restore commands are recorded in
-[`docs/reference-sources.md`](./docs/reference-sources.md).
+[`project/reference-sources.md`](./project/reference-sources.md).
 
 ---
 
@@ -249,7 +251,7 @@ upstream revisions and restore commands are recorded in
 | **M3 — Differentiation** | Design pipeline, browser QA plugin, additional runtimes, graph client | Per-runtime discovery probe passes; no unmeasured claims |
 
 Detailed scope, dependencies, and acceptance criteria:
-[docs/en/roadmap.md](./docs/en/roadmap.md).
+[docs/roadmap.md](./docs/roadmap.md).
 
 ---
 
@@ -273,7 +275,7 @@ Detailed scope, dependencies, and acceptance criteria:
 
 Contributions are welcome once the foundation lands. Read
 [CONTRIBUTING.md](./CONTRIBUTING.md) and
-[docs/en/contributing.md](./docs/en/contributing.md) first.
+[docs/contributing.md](./docs/contributing.md) first.
 
 The short version: open an issue before a large change, add tests, keep skills
 small, and do not add a public claim without an eval run.
@@ -297,7 +299,7 @@ Third-party reference material used during planning is kept locally and is
 neither versioned nor distributed. Where any of it informs the project, it
 remains under its own license (Apache-2.0 or MIT). See
 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) and
-[docs/reference-sources.md](./docs/reference-sources.md).
+[project/reference-sources.md](./project/reference-sources.md).
 
 ---
 

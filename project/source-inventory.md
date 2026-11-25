@@ -12,8 +12,8 @@ Status: reconnaissance complete; implementation not started.
 | Tracked source code | None. No `package.json`, `bin/`, `lib/`, `templates/`, `tests/`. |
 | Existing instructions | `AGENTS.md` (18 KB, project constitution). |
 | Specifications | 4 files in `specs/` (2,089 lines total) — **local only, not versioned**. |
-| Reference snapshots | `examples/` — populated locally, **not versioned** (see `docs/reference-sources.md`). |
-| Generated index | `graphify-out/` — detection done, graph build pending (see `docs/graphify.md`). |
+| Reference snapshots | `examples/` — populated locally, **not versioned** (see `project/reference-sources.md`). |
+| Generated index | `graphify-out/` — detection done, graph build pending (see `project/graphify.md`). |
 | Pre-existing user changes | None observed; directory was clean apart from the files above. |
 
 ## Specification files examined
@@ -60,7 +60,7 @@ by npm policy or similarity rules.
 ## Missing inputs that materially affect the plan
 
 1. **No developer decision between spec `03` (v1) and spec `04` (v2).** This is
-   the blocking conflict documented in `docs/spec-conflicts.md`.
+   the blocking conflict documented in `project/spec-conflicts.md`.
 2. **No chosen npm package identity.** `agent-kit` appears free, `forge-core` is
    taken, and no scope/organization has been named.
 3. **No Graphify semantic-extraction budget decision**, because the corpus is

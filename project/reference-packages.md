@@ -3,7 +3,7 @@
 Snapshots live in `examples/` on the maintainer's machine. They are **local
 reference material, not versioned**, and not shipped. Their pinned upstream
 revisions and restore commands are recorded in
-[`docs/reference-sources.md`](./reference-sources.md).
+[`project/reference-sources.md`](./reference-sources.md).
 
 ## Summary
 

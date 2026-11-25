@@ -34,18 +34,6 @@
 | [Contributing](./contributing.md) | Development workflow and review rules | M1 |
 | [FAQ](./faq.md) | Common questions and known limits | M3 |
 
-## Planning records
-
-The reasoning behind the design is kept in [`docs/`](../):
-
-- [Source inventory](../source-inventory.md)
-- [Reference packages](../reference-packages.md)
-- [Specification conflicts](../spec-conflicts.md)
-- [v1 vs v2 analysis](../v1-v2-comparison.md)
-- [Runtime compatibility](../runtime-compatibility.md)
-- [Token economics](../token-economics.md)
-- [Graphify report](../graphify.md)
-
 ## Documentation rules
 
 1. Every page states what is **implemented**, what is **planned**, and what is

@@ -2,7 +2,7 @@
 
 Date: 2026-11-25
 Inputs: `specs/02` (developer requirements), `specs/03` (v1.0.0), `specs/04` (v2 critique).
-Purpose: for each conflict in `docs/spec-conflicts.md`, compare the two proposed
+Purpose: for each conflict in `project/spec-conflicts.md`, compare the two proposed
 implementation structures and recommend a concrete middle point.
 
 The recommendations below are **proposals**, not approved decisions. Each one
@@ -362,7 +362,7 @@ Concrete behavior:
 Why: this is the same conclusion as C13's "prove discovery first", reached with
 actual documentation. It is strictly better than both v1 and v2: fewer files,
 no format translation, and no `.mdc` legacy path. Full evidence and risks:
-`docs/runtime-compatibility.md`.
+`project/runtime-compatibility.md`.
 
 ---
 
@@ -452,7 +452,8 @@ agent-kit/
 │   └── scripts/{shrink-output.mjs,review-packet.mjs}
 ├── evals/cases/                     # 8 fixtures + recorded runs
 ├── tests/                           # adapter fixtures, manifest, uninstall
-└── docs/
+├── docs/                            # product documentation
+└── project/                         # control records, plans, decision logs
 ```
 
 Surface: **1 router + 7 skills + 1 agent + 2 scripts + 3 memory templates**, versus

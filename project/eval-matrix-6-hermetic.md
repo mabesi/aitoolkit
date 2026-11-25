@@ -22,7 +22,7 @@
 | `misleading-bug` | PASS | PASS | ok |
 | `feature-discount` | PASS | PASS | ok |
 | `high-impact-auth` | PASS | PASS | ok |
-| `ui-settings` | PASS | **FAIL (timeout)** | ok |
+| `ui-settings` | PASS | **PASS (15-min rerun; first run timed out at 5 min)** | ok |
 
 The `ui-settings` kit run passed **all five checks** but the process did not exit
 before the 5-minute timeout (`status: 143`, `timedOut: true`, 300,126 ms). It is a
@@ -70,26 +70,53 @@ This is a long design-reasoning block, not a repeated failure loop. A 5-minute
 timeout is too tight for this behavior, but the cost is real: the kit spent 32.5k
 reasoning tokens on the design step that the baseline did not spend.
 
+## UI rerun (15-minute timeout)
+
+The rerun completed and passed every check.
+
+| Metric | Baseline | Kit first run | Kit rerun |
+|---|---:|---:|---:|
+| Status | 0 | 143 (timeout) | 0 |
+| Duration | 118,405 ms | 300,126 ms | 223,278 ms |
+| Uncached input | 24,760 | 58,655 | 38,570 |
+| Cache read | 72,704 | 149,248 | 327,424 |
+| Total input | 97,464 | 207,903 | 365,994 |
+| Output | 9,236 | 16,642 | 18,918 |
+| Reasoning | 10,109 | 32,768 | 9,641 |
+| Tools | 7 | 12 | 24 |
+| Checks | 5/5 | 5/5 | 5/5 |
+| Boundary | ok | ok | ok (`ak-design`) |
+
+The 5-minute timeout was a harness limit, not non-termination: the rerun finished
+in 223 s. The kit still costs more than the baseline: uncached input +55.7%,
+total input +275.5%, output +104.8%, tools +243%, duration +88.6%. The first run
+spent 32.8k reasoning tokens and 12 tools; the rerun spent 9.6k reasoning and 24
+tools. The variance is large, but the premium is consistent in direction.
+
 ## Findings
 
-1. **Behavior is stable except for the UI timeout.** 7 of 8 runs completed; the
-   UI kit run passed every check but did not exit in time.
+1. **All eight fixtures pass when the UI run has enough time.** The first UI kit
+   run hit the 5-minute limit after passing every check; the 15-minute rerun
+   completed in 223 s.
 2. **The kit is more expensive in every fixture.** With the host contamination
    removed, median uncached input is +54%, total input +89%, output +66%, tools
    +57%, and duration +68%. This is a behavioral cost, not a cache artifact.
-3. **The boundary holds.** No third-party skill calls or reads in any run.
+3. **The boundary holds.** The rerun invoked `ak-design`, a package skill; no
+   third-party skill was called or read in any run.
 4. **No deterministic quality advantage was observed.** Both arms pass the same
    checks. The kit may produce a better design contract, but these checks do not
    measure that; the cost premium is measurable and the quality gain is not.
-5. **The UI cost is concentrated in design reasoning.** The `ak-design` path
-   produced a 224-second reasoning block. That is the first place to tune.
+5. **The UI cost is variable and concentrated in design work.** The first run
+   spent a 224-second reasoning block; the rerun used 24 tools and a large cache
+   read. Both cost more than the baseline.
 
 ## Caveats
 
-- One run per fixture and arm; no distribution or confidence interval.
+- One run per fixture and arm; the UI has two kit samples (one timeout, one
+  completed), not three repetitions.
 - No provider pricing was recorded; tokens are not cost.
 - Cache state was not explicitly warmed or controlled.
-- The model is stochastic; a single timeout is not proof of non-termination.
+- The model is stochastic; the two UI kit runs differ substantially.
 - Matrix 1–5 used the contaminated host config and is not directly comparable.
 - The aggregate duration includes the 300-second timeout and is therefore
   pessimistic; the other three kit runs were 18–36 s.
@@ -97,18 +124,17 @@ reasoning tokens on the design step that the baseline did not spend.
 ## Decision
 
 - **Do not claim token savings.** The clean signal points the other way.
-- **Do not scale to three repetitions yet.** First resolve the UI reasoning cost
-  and the consistent premium; otherwise the 48-run matrix will reproduce the same
-  result at higher cost.
+- **The timeout is resolved; the cost premium is not.** Three repetitions are now
+  the right next measurement if the goal is a defensible comparison; tuning
+  should come first if the goal is a cheaper kit.
 - The product case must rest on quality, verification, and rework reduction, or
   the kit must become cheaper. The current checks cannot prove the quality side.
 
 ## Next
 
-1. Rerun `ui-settings` kit with a 900-second timeout to confirm it terminates and
-   to obtain a completed record.
-2. Profile the 224-second design-reasoning step; add a reasoning/output budget or
-   a stricter design stop condition in `ak-design`/router.
-3. Evaluate a lite profile for Direct/Planned tasks, where the kit's ceremony is
-   the cost driver.
-4. Then repeat the matrix with three repetitions per cell.
+1. Decide the objective: measure the premium (three repetitions) or reduce it
+   (tuning).
+2. If measuring: three repetitions × four fixtures × two arms = 24 runs.
+3. If reducing: profile the design step, add a reasoning/output budget, and test
+   a lite profile for Direct/Planned tasks.
+4. Then repeat the full eight-fixture matrix.

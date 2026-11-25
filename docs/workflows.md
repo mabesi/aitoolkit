@@ -25,6 +25,16 @@ File count is a hint, never the trigger.
 contracts, migrations, payments, and agent configuration start at Planned.
 Escalate mid-task when evidence raises risk and state the reclassification.
 
+## Stop conditions
+
+- **Direct:** read the target and its test, edit, run the focused test, stop. No
+  repository map and no full suite.
+- If `state/STATE.md` exists, read it first; do not re-explore the repository to
+  rediscover the task.
+- Exploration budget: 8 reads or 3 rounds, then report gaps and proceed with a
+  stated assumption.
+- **UI:** stop after the checks pass and one rendered validation succeeds.
+
 ## Acceptance criteria
 
 A criterion is observable and testable. Use given/when/then, or a concrete

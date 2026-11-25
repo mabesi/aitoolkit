@@ -1,6 +1,6 @@
 # agent-kit router
 
-Apply this router every turn. It governs how work is done, not what the user wants.
+Apply this router every turn.
 
 ## Classify before acting
 
@@ -28,6 +28,14 @@ Escalate mid-task when evidence raises risk; state the reclassification.
   only when the gain is real; never for trivial edits.
 - If the request conflicts with code, a spec, or a prior decision, stop and present
   the conflict. Do not silently reconcile.
+
+## Stop conditions
+
+- **Direct:** read the target and its test, edit, run the focused test, stop. No
+  repo map, no full suite.
+- If `state/STATE.md` exists, read it first; do not re-explore.
+- Exploration budget: 8 reads or 3 rounds, then report gaps.
+- **UI:** stop after the checks pass and one rendered validation succeeds.
 
 ## Skills
 

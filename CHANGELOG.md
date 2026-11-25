@@ -36,6 +36,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - First evaluation matrix: 16 runs, 13 completed, 3 timeouts; completed runs passed
   all checks. Router tuning identified (Direct fast path, memory-first, soft
   budget, UI stop condition).
+- Router stop conditions applied after the matrix; 882 estimated tokens, model
+  re-validation pending.
 
 ### Decisions
 

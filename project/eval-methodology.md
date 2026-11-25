@@ -100,8 +100,9 @@ Full table and analysis: `project/eval-matrix-1.md`.
 
 ## Required follow-up
 
-1. Router: Direct fast path, memory-first rule, soft exploration budget, UI stop
-   condition.
+1. ~~Router: Direct fast path, memory-first rule, soft exploration budget, UI stop
+   condition.~~ Implemented in `templates/core/router.md` (`D-013`); model re-run
+   pending.
 2. Harness: cache-aware cost reporting and a warm-cache protocol.
 3. Re-run at least three times per fixture after the router changes.
 4. No public claim from matrix 1.

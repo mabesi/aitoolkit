@@ -142,3 +142,15 @@ not about Python. The Python-specific evaluation was based on a misread and is
 cancelled.
 
 **Status:** settled. See `project/implementation-plan.md` §10.
+
+## D-013 — 2026-11-25 — Router stop conditions after matrix 1
+
+**Decision:** add a Direct fast path, a memory-first rule, an exploration budget of
+8 reads or 3 rounds, and a UI stop condition to the router.
+
+**Rationale:** matrix 1 found a 15-minute timeout on a Direct bug, re-exploration
+when `STATE.md` already described the task, and UI runs that kept polishing after
+every check passed. The router stayed under its 900-token cap (882).
+
+**Status:** working baseline. Model re-validation is pending; no savings claim is
+made from the change.

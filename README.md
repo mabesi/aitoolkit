@@ -214,6 +214,7 @@ product documentation:
 - [Evaluation matrix 4](./project/eval-matrix-4.md)
 - [Evaluation matrix 5](./project/eval-matrix-5.md)
 - [Cost analysis](./project/cost-analysis.md)
+- [Cost experiment plan](./project/cost-experiment-plan.md)
 - [Evaluation methodology](./project/eval-methodology.md)
 - [Release checklist](./project/release-checklist.md)
 - [Review summary](./project/review-2026-11-25.md)

@@ -126,6 +126,43 @@ tools **+57.1%**, duration **+72.8%**.
 The tuning reduced the excess substantially but did not eliminate it. One run
 per variant; three repetitions are required before treating this as stable.
 
+## UI repetitions (tuned, 3 per arm)
+
+| Metric | Baseline median | Kit median | Δ median |
+|---|---:|---:|---:|
+| Uncached input | 17,306 | 35,806 | **+106.9%** |
+| Total input | 79,235 | 155,496 | **+96.2%** |
+| Output | 8,462 | 13,080 | **+54.6%** |
+| Reasoning | 3,546 | 14,307 | **+303.5%** |
+| Tools | 7 | 9 | **+28.6%** |
+| Duration | 73,747 ms | 164,142 ms | **+122.6%** |
+
+All six runs passed (baseline 3/3, kit 3/3), with no boundary violations. The kit
+invoked `ak-design` in all three runs.
+
+The premium is consistent: the kit's uncached input was 35.3k–39.2k in every run,
+against a baseline range of 13.7k–37.3k. The median reasoning cost is four times
+the baseline. The tuning helped against the earlier rerun, but the kit still
+costs about twice the baseline on this bounded UI task.
+
+## Lite UI path (no ak-design)
+
+The router rule "bounded UI: Direct; skip `ak-design`" was tested once.
+
+| Run | Pass | Duration | Input | Cache read | Total input | Output | Reasoning | Tools | Skill calls |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Baseline | PASS | 118,405 ms | 24,760 | 72,704 | 97,464 | 9,236 | 10,109 | 7 | `[]` |
+| Tuned, with `ak-design` | PASS | 204,595 ms | 40,719 | 138,624 | 179,343 | 13,398 | 18,963 | 11 | `["ak-design"]` |
+| Lite, no `ak-design` | PASS | 274,886 ms | 52,861 | 121,472 | 174,333 | 13,688 | 32,426 | 8 | `[]` |
+
+Lite vs tuned: total input −2.8%, tools −27.3%, output +2.2%, duration +34.4%,
+reasoning +71%. Lite vs baseline: total input +78.9%, uncached input +113.5%,
+output +48.2%, tools +14.3%, duration +132.2%.
+
+The rule worked: no `ak-design` call. But the cost did not fall. Total input was
+flat, and duration and reasoning rose. The design task itself drives the
+reasoning; the skill load is not the sole cost.
+
 ## Findings
 
 1. **All eight fixtures pass when the UI run has enough time.** The first UI kit
@@ -145,6 +182,13 @@ per variant; three repetitions are required before treating this as stable.
 6. **The bounded fast path helps.** Tuned vs rerun: total input −51%, output
    −29%, tools −54%, duration −8%. Tuned vs baseline: total input +84%, output
    +45%, tools +57%, duration +73%. The excess is smaller, not gone.
+7. **Three repetitions confirm the premium.** Against baseline medians, the tuned
+   kit is +107% uncached input, +96% total input, +303% reasoning, +123% duration,
+   with 3/3 passes on both arms. The cost is consistent, not a single-run artifact.
+8. **Skipping `ak-design` does not reduce cost.** The lite path avoided the skill
+   and used fewer tools, but total input was −2.8% vs tuned and +78.9% vs
+   baseline; duration and reasoning increased. The cost driver is the model's
+   design reasoning, not the skill load.
 
 ## Caveats
 
@@ -160,17 +204,15 @@ per variant; three repetitions are required before treating this as stable.
 ## Decision
 
 - **Do not claim token savings.** The clean signal points the other way.
-- **The timeout is resolved; tuning reduced the premium but did not remove it.**
-  Three repetitions are now the right next measurement if the goal is a
-  defensible comparison; further tuning should come first if the goal is a
-  cheaper kit.
+- **Both the tuned skill and the lite path cost about twice the baseline.**
+  Prompt-level tuning has reached diminishing returns. The next lever is
+  model/effort routing, or accepting the cost and positioning on quality.
 - The product case must rest on quality, verification, and rework reduction, or
   the kit must become cheaper. The current checks cannot prove the quality side.
 
 ## Next
 
-1. Confirm the tuning with three baseline + three tuned kit runs on
-   `ui-settings`.
-2. If the tuned premium holds, run the four-fixture matrix with three repetitions
-   (24 runs).
-3. If it does not hold, continue tuning `ak-design`/lite before scaling.
+1. Decide: accept the cost and position on quality, or test a lower-effort model
+   variant for bounded tasks.
+2. Do not run the four-fixture matrix until that decision is made.
+3. Host portfolio optimization remains separate from the package.

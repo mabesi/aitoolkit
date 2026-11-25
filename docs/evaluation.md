@@ -150,8 +150,16 @@ is behavioral rather than host contamination. The UI cost is variable: a
 224-second design-reasoning block in the first run, 24 tools in the rerun. A
 tuned `ak-design` fast path (explicit scope, 8-tool target, stop after named
 checks) reduced the rerun's total input by 51%, output by 29%, and tools by 54%;
-the tuned kit still used 84% more total input than baseline. Matrix 6 is a single
-run per cell; three repetitions are the next measurement gate.
+the tuned kit still used 84% more total input than baseline.
+
+Three UI repetitions confirmed the premium: kit medians were +107% uncached
+input, +96% total input, +303% reasoning, and +123% duration, with 3/3 passes on
+both arms. A lite path that skipped `ak-design` also passed, but total input was
+flat (−2.8% vs tuned) and duration/reasoning rose; it remained +79% total input
+versus baseline. Prompt-level tuning has diminishing returns.
+
+The four-fixture matrix remains one run per cell; the UI repetitions are
+descriptive, not a confidence interval.
 
 ## Limitations
 

@@ -4,10 +4,11 @@ Apply this router every turn.
 
 ## Classify before acting
 
-Score the request on impact, risk, uncertainty, and reversibility. File count is a
-hint, never the trigger.
+Score impact, risk, uncertainty, and reversibility. File count is a hint, not the
+trigger.
 
 If the task names files, sections, or a stop condition, follow it exactly.
+Bounded UI (named files/sections/stop): Direct; skip `ak-design`.
 
 - **Direct** — local, reversible, no sensitive surface. Change, run the focused
   test, answer in three lines. No plan file.
@@ -54,7 +55,7 @@ Load only what the task needs.
 | `ak-secure` | Auth, secrets, data, inputs, configuration |
 | `ak-design` | Product understanding, direction, `DESIGN.md`, rendered check |
 
-If a skill is unavailable, follow this router and state what was skipped.
+If a skill is unavailable, state what was skipped.
 
 ## Completion
 
@@ -62,7 +63,7 @@ A task is done only when each acceptance criterion has evidence: command, result
 and excerpt. Otherwise mark it `UNVERIFIED` with the reason. Never claim done
 because files were edited.
 
-Run focused tests during work; the full suite at close. Filter noisy output with
+Run focused tests; full suite at close. Filter noisy output with
 `shrink-output`.
 
 ## Memory

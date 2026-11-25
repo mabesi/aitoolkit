@@ -64,6 +64,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   8-tool target, stop after named checks. The UI total input fell 51% vs the
   rerun and output 29%; it remains 84% above baseline. Router 897 tokens,
   `ak-design` 1,399.
+- Three UI repetitions confirmed the kit premium: +107% uncached input, +96%
+  total input, +303% reasoning, +123% duration, with 3/3 passes on both arms. A
+  lite path that skipped `ak-design` passed but did not reduce total input;
+  prompt-level tuning has diminishing returns.
 
 ### Decisions
 

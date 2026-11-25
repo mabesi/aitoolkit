@@ -1,8 +1,4 @@
 <p align="center">
-  <img src="banner.jpeg" alt="agent-kit — Engineering skills that make AI coding agents think before they type" width="100%" />
-</p>
-
-<p align="center">
   <img src="logo.png" alt="agent-kit logo: a robot face inside a toolkit briefcase" width="80" height="80" />
 </p>
 
@@ -25,6 +21,10 @@
 </p>
 
 ---
+
+<p align="center">
+  <img src="banner.jpeg" alt="agent-kit — Engineering skills that make AI coding agents think before they type" width="100%" />
+</p>
 
 ## Why agent-kit?
 

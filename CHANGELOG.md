@@ -19,7 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   versioned**; their pinned revisions are recorded in `project/reference-sources.md`.
 - Foundation slice: token-budgeted router, memory templates, deterministic
   `shrink-output` wrapper, `review-packet` with risk-surface detection and secret
-  redaction, frontmatter/token validator, and 19 passing tests.
+  redaction, frontmatter/token validator, hash-aware installer, and 33 passing
+  tests.
+- Core skills: `ak-task`, `ak-implement`, `ak-debug`, `ak-verify`, `ak-review`,
+  `ak-secure`.
 
 ### Decisions
 

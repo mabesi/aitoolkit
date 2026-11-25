@@ -141,51 +141,40 @@ Tests run with `node --test`; no external dependencies. CI runs the same command
 - **Deterministic first:** log filtering, review packet, manifest, and validation
   are scripts, not model calls.
 
-## 10. Local processing and Python
+## 10. Local scripts and token reduction
 
-**Principle:** token savings come from moving work out of the model into
-deterministic code, not from the language. Pick the language with the best
-available library and the lowest deployment cost for that specific job.
+A script helps when it replaces model reading, repeated tool calls, or a reliable
+deterministic judgment. It does not help when it only reformats the same volume or
+encodes a guess. Default runtime: Node with built-in modules only, zero third-party
+dependencies.
 
-**Constraint:** the npm core must stay Node-only. `npx agent-kit init` cannot
-require Python, and `init`, `doctor`, and `uninstall` must work on a machine with
-no Python installed.
+| Task | Helps | Replaces | Risk | Verdict |
+|---|---|---|---|---|
+| Log/output compression | High | Repeated reading of noisy test/build/lint output | Low | Core — built |
+| Review packet | High | Multiple git calls, full diff, untracked discovery | Low | Core — built |
+| Risk-surface detection | High | Manual judgment about sensitive paths and secret-like lines | Medium (heuristics) | Core helper, advisory |
+| Acceptance/evidence check | High | "Done" without evidence | Low (format check) | Core helper |
+| Test suggestion | Medium | Guessing which tests to run | Medium (may miss) | Helper with explicit uncertainty |
+| Manifest verification | High | Trust in installed files | Low | Core (installer/doctor) |
+| Eval runner | High | Manual benchmark bookkeeping | Low | M2 core |
+| Repo map | Medium | Initial exploration | Low | Helper or plugin |
+| Symbol references | Low | `rg` already does it | Low | Skip |
+| Secret scan | Medium | Manual grep | Medium (false positives) | External tool, lightweight fallback |
+| Design static check | Medium | Manual checklist | Medium | Plugin |
+| Context pack | Medium | Exploration reads | High (omission) | Defer |
+| Session cost report | Medium | Manual accounting | Medium (runtime-dependent) | Dev tool |
 
-Measured in this environment (2026-11-25): Node startup ~31 ms, Python 3.12.3
-startup ~13.5 ms. The difference is irrelevant next to model latency, so startup
-time is **not** a reason to choose Python.
+Rules:
 
-| Task | Language | Verdict | Reason |
-|---|---|---|---|
-| Log/output compression | Node | **Core, done** | Regex and streams; no library advantage |
-| Review packet / diff collection | Node | **Core** | `git` subprocess and string handling |
-| Frontmatter and token validation | Node | **Core, done** | No parsing advantage in Python |
-| Test selection from coverage | Node | **Core** | Parse lcov/JSON directly |
-| Manifest, backup, uninstall | Node | **Core** | Filesystem and crypto are native |
-| Python import/call/test map | Python (stdlib `ast`) | **Optional plugin** | `ast` is stdlib, zero third-party deps, and Node has no equivalent for Python code |
-| PDF/OCR/document extraction | Python | **Optional plugin** | `pypdf`/`tesseract` are clearly stronger; declare the dependency and fall back |
-| Local embeddings / semantic index | Python | **Deferred** | Powerful but heavy (model download, >100 MB); contradicts lightweight |
-| Eval statistics and distributions | Python | **Dev-only** | `statistics`/`numpy` convenience; not shipped, no runtime dependency |
-| Visual pixel diff | Node | **Core/plugin** | Playwright already provides screenshot comparison; add Python only if it proves insufficient |
-| SAST / dependency scanning | External tool | **Plugin** | Call semgrep/trivy/gitleaks; do not reimplement them in Python |
+1. Output must be bounded and structured. A script that emits the same volume saves
+   nothing.
+2. Deterministic: no network, no model call, no hidden state.
+3. Never replace verification with a guess. Mark uncertainty explicitly.
+4. Stable exit codes: 0 clean, 1 findings, 2 usage error, 3 unavailable.
+5. Zero third-party dependencies; Node built-in modules only.
+6. Tested on Linux, macOS, and Windows before being called supported.
+7. Advisory unless a gate explicitly blocks. A blocking gate must document its rule
+   and its false-positive behavior.
 
-### Rules for any Python component
-
-1. It is an **external command**, never imported by Node.
-2. It is **optional**. If Python or the library is missing, the flow degrades and
-   states what was skipped; it never blocks the core.
-3. Dependencies are declared, pinned, and never auto-installed.
-4. Output is bounded and structured, so it actually replaces model reading.
-5. It is tested on Linux, macOS, and Windows before being called supported.
-6. It is never required by `init`, `doctor`, or `uninstall`.
-
-### Highest-value candidate
-
-`py-intel` — a stdlib-only Python script for Python repositories that maps
-imports, definitions, references, and related tests, then returns a small
-`file:line` map. It targets the most expensive part of the workflow (exploration)
-without adding a third-party dependency. It is a plugin, not core, and only
-activates when the project is Python and Python is available.
-
-No savings claim is made for it until it is measured against the same exploration
-task without the script.
+Order: log filter (done) -> review packet (done, includes risk surfaces and
+secret redaction) -> acceptance check -> test suggestion -> M2 eval runner.

@@ -18,14 +18,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Local reference snapshots and specifications are intentionally **not
   versioned**; their pinned revisions are recorded in `project/reference-sources.md`.
 - Foundation slice: token-budgeted router, memory templates, deterministic
-  `shrink-output` wrapper, frontmatter/token validator, and 14 passing tests.
+  `shrink-output` wrapper, `review-packet` with risk-surface detection and secret
+  redaction, frontmatter/token validator, and 19 passing tests.
 
 ### Decisions
 
 - Repository private until M1.
 - Only the package is versioned (`specs/`, `examples/`, `graphify-out/` are local).
 - English-only artifacts.
-- Node-only core; Python is optional for plugins and developer-side analysis.
+- Node-only core; additional scripts are evaluated by task value, not by language.
 
 ### Not yet implemented
 

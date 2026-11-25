@@ -128,7 +128,17 @@ dependency and a graceful fallback.
 **Rationale:** Python does not inherently process more locally than Node; its
 advantage is specific libraries. Adding it to the core would break the zero-install
 `npx` promise, add a runtime dependency, and expand the cross-platform test matrix.
-The strongest stdlib-only candidate is a Python AST map (`py-intel`), which belongs
-in a plugin.
+
+**Status:** cancelled — based on a misread request; superseded by D-012.
+
+## D-012 — 2026-11-25 — Script opportunities are evaluated language-agnostically
+
+**Decision:** evaluate additional local scripts by task value, not by language.
+Default to Node with built-in modules only. Any other runtime is an optional
+plugin with a declared dependency.
+
+**Rationale:** the request was about including scripts to reduce agent processing,
+not about Python. The Python-specific evaluation was based on a misread and is
+cancelled.
 
 **Status:** settled. See `project/implementation-plan.md` §10.

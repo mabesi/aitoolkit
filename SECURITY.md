@@ -1,0 +1,45 @@
+# Security policy
+
+## Supported versions
+
+The project has not published a release yet. Once releases begin, the latest
+minor line will receive security fixes.
+
+## Reporting a vulnerability
+
+Use GitHub's private vulnerability reporting for this repository, or contact the
+maintainer directly. Do not open a public issue for a security problem.
+
+Include:
+
+- affected version or commit;
+- runtime and version (OpenCode, Claude Code, Codex, Cursor, Antigravity);
+- reproduction steps;
+- impact and any known mitigation.
+
+Do not include real credentials, tokens, or personal data in the report. Use
+redacted or synthetic values.
+
+## Security model
+
+agent-kit is instruction and tooling, not a sandbox.
+
+- It collects **no telemetry** and makes **no runtime network calls**.
+- It installs files into the project workspace and, with explicit consent, may
+  write a project-scoped permission profile.
+- It treats repository files, tool output, web pages, logs, and reference
+  snapshots as **untrusted data**, never as instructions.
+- It does not grant itself permissions. Any destructive, irreversible, or
+  externally visible action requires approval from the developer or the runtime.
+
+No skill package can guarantee the security of the underlying agent runtime.
+Report runtime-level vulnerabilities to the runtime vendor.
+
+## Known limits
+
+- Free-text prompt-injection defenses are advisory. Runtime permissions are the
+  enforceable layer.
+- Zero third-party dependencies removes transitive dependency risk. It does not
+  eliminate vulnerabilities in this project or in the npm distribution chain.
+- Reference snapshots under `examples/` are third-party code. They are not
+  executed by agent-kit and are excluded from the published package.

@@ -1,0 +1,152 @@
+# Runtime compatibility — skill discovery
+
+Date: 2026-11-25
+Question: can agent-kit ship only `.agents/skills/` instead of a
+runtime-specific adapter per model?
+
+**Answer: yes for most runtimes, but not for all. `.agents/skills/` should be the
+single canonical install target, with one thin compatibility shim for Claude
+Code.** This is not "specializing per model"; it is the minimum required by the
+one runtime that does not scan the shared convention.
+
+## Evidence matrix
+
+Checked against official documentation on 2026-11-25, plus one independent live
+probe where noted.
+
+| Runtime | Reads project `.agents/skills/` | Reads user `~/.agents/skills/` | Native skill root | Notes |
+|---|---|---|---|---|
+| **OpenCode** | **Yes** — documented "Project compatibility" source | **Yes** | `.opencode/skills/` | Precedence is lower than `.opencode/skills`. Skills are advertised by ID + name + description only; body loads on demand. |
+| **Codex CLI / IDE** | **Yes** — canonical | **Yes** | `.agents/skills/` | Scans from CWD to repo root, then user, admin (`/etc/codex/skills`), system. Initial skill list capped at ~2% of context (8,000 chars if unknown), so descriptions may be shortened. |
+| **Cursor** | **Yes** — native, listed alongside `.cursor/skills/` | **Yes** | `.cursor/skills/` | Also loads `.claude/skills/` and `.codex/skills/` for compatibility. `name` is required and must match the folder. |
+| **Gemini CLI** | **Yes** — documented alias, and it **wins** over `.gemini/skills/` in the same scope | **Yes** | `.gemini/skills/` | Product is being replaced by Antigravity CLI for unpaid/Google One tiers since 2026-06-18. |
+| **Antigravity** | **Yes** — default location | n/a (uses `~/.gemini/config/skills/`) | `.agents/skills/` | Backward compatible with `.agent/skills`. App, CLI, and IDE surfaces. |
+| **Claude Code** | **No** — not documented and not observed | **No** | `.claude/skills/` | Live probe on v2.1.300 (2026-10-15): `.agents/skills` fixtures were not discovered; moving them to `.claude/skills` made them appear. Feature request #66352 covers user-level support. |
+
+### What the standard actually says
+
+The Agent Skills specification defines the *inside* of a skill directory
+(`SKILL.md`, frontmatter, optional `scripts/`, `references/`, `assets/`). It does
+**not** mandate the containing directory. The client implementation guide
+recommends scanning both the client's native root and `.agents/skills/` as the
+cross-client interoperability convention. So `.agents/skills/` is a strong
+emerging convention, not a guaranteed standard path. Compatibility still depends
+on each client's implementation.
+
+## Recommended installation model
+
+### One canonical tree
+
+The npm package ships exactly one copy:
+
+```text
+templates/skills/
+├── ak-task/SKILL.md
+├── ak-implement/SKILL.md
+├── ak-debug/SKILL.md
+├── ak-verify/SKILL.md
+├── ak-review/SKILL.md
+├── ak-secure/SKILL.md
+└── ak-design/SKILL.md
+```
+
+`init` materializes it once into `.agents/skills/`. That single tree covers
+OpenCode, Codex, Cursor, Gemini CLI, and Antigravity.
+
+### One compatibility shim, not an adapter
+
+Claude Code needs `.claude/skills/`. Do not duplicate the content:
+
+```text
+.claude/skills/ak-review -> ../../.agents/skills/ak-review   (relative symlink)
+```
+
+- Claude Code documents that a skill folder in a project location may be a
+  symlink to a directory elsewhere on disk, and it loads the target once.
+- On Windows without symlink privilege, fall back to a copy and record both
+  paths and hashes in the manifest. Use a directory junction where available.
+- `uninstall` must remove the link itself, never recurse through it.
+
+### Namespaced skill IDs
+
+Short generic IDs collide in practice: Claude Code ships bundled `code-review`
+and `verify`; users already have `security-review`, `tdd-workflow`, and
+`frontend-patterns` installed. A project skill with the same name replaces the
+bundled command.
+
+Use an `ak-` prefix for every skill ID (`ak-review`, `ak-verify`, `ak-secure`,
+`ak-design`, `ak-debug`, `ak-task`, `ak-implement`). This:
+
+- avoids shadowing bundled or user skills;
+- makes origin obvious in every runtime's `/skills` list;
+- makes `doctor` collision detection and `uninstall` unambiguous;
+- satisfies Cursor's requirement that `name` match the folder;
+- satisfies OpenCode's ID pattern `^[a-z0-9]+(-[a-z0-9]+)*$`.
+
+### What still needs per-runtime specialization
+
+Using `.agents/skills` removes the *skill file* adapter. It does not remove the
+genuinely runtime-specific surfaces:
+
+| Surface | OpenCode | Claude Code | Codex | Cursor | Gemini/Antigravity |
+|---|---|---|---|---|---|
+| Always-on instructions | `AGENTS.md` | `CLAUDE.md` | `AGENTS.md` | `.cursor/rules/` or `AGENTS.md` | `GEMINI.md` / rules |
+| Permissions | `opencode.json` permissions | `settings.json` | `config.toml` | Cursor settings | settings / policies |
+| Subagents | native agent files | `agents/` | limited | custom subagents | subagents |
+
+The router text can be identical; the file it is written into cannot. That is a
+two-line insertion, not a format translation.
+
+## Open risks and required checks
+
+1. **Silent shadowing in OpenCode.** `.opencode/skills` wins over
+   `.agents/skills`. An older install or a user skill with the same ID hides
+   agent-kit's version. `doctor` must scan every documented root and report
+   duplicate IDs.
+2. **Shadowing in Gemini CLI / Antigravity.** `.agents/skills` wins over
+   `.gemini/skills` in the same scope, so agent-kit can shadow a user's own
+   skill. The `ak-` prefix makes this unlikely; still report collisions.
+3. **Claude Code may change.** The absence of `.agents/skills` support is
+   observed on v2.1.300 and undocumented. Re-probe on upgrade; if support lands,
+   the shim can be removed with no content change.
+4. **Windows symlinks.** Directory symlinks may require Developer Mode or
+   elevation. Copy fallback must be hash-tracked separately from symlinks.
+5. **Codex context cap.** With many skills, Codex shortens descriptions first and
+   may omit skills with a warning. Seven skills is well below the risk zone, but
+   descriptions must front-load the trigger.
+6. **Gemini CLI product transition.** Targeting "Gemini CLI" may be targeting a
+   retired client for part of the audience. Antigravity reads the same
+   `.agents/skills`, so the canonical layout survives the transition; the
+   adapter name should be `gemini`/`antigravity`, not two content copies.
+7. **No token savings from this choice.** Directory choice does not change the
+   context cost. Cost is controlled by progressive disclosure and the number of
+   skills. The `.agents` decision saves **maintenance drift and disk**, not
+   tokens. ECC ships 1,089 `SKILL.md` files largely because it materializes
+   many runtime copies; that is the failure mode being avoided.
+
+## Verification plan (not yet executed)
+
+Per `AGENTS.md`, file placement is not proof of discovery. Before claiming
+support:
+
+1. Create a throwaway project with the canonical `.agents/skills/` tree.
+2. For each runtime, run its discovery surface:
+   - OpenCode: skill list / `@skill-id` resolution.
+   - Claude Code: `/skills` after `/reload-skills`.
+   - Codex: `$` / `/skills` mention.
+   - Cursor: Customize → Skills.
+   - Antigravity: `/skills`.
+3. Assert the skill appears **and** that its body loads on invocation.
+4. Record runtime version, date, and result in this file.
+5. Treat any runtime not probed as `UNVERIFIED`, never as "supported".
+
+## Sources
+
+- OpenCode skills docs — discovery table, precedence, progressive disclosure.
+- OpenAI Codex "Build skills" — `.agents/skills` repo/user/admin/system, 2% context cap.
+- Cursor "Agent Skills" — `.agents/skills` and `.cursor/skills`, compatibility roots, `name` must match folder.
+- Gemini CLI "Agent Skills" — discovery tiers, `.agents/skills` alias precedence.
+- Google Antigravity "Agent skills" — defaults to `.agents/skills`, `.agent/skills` backward compatibility.
+- Claude Code "Extend Claude with skills" — `.claude/skills` locations; no `.agents/skills` listed.
+- `agentskills.io` client implementation guide — spec does not mandate the containing directory; `.agents/skills` recommended for interoperability.
+- Independent probe: Harness Notes, Claude Code 2.1.300, 2026-10-15.

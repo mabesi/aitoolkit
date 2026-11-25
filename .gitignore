@@ -1,0 +1,15 @@
+# Local reference material — kept on disk, never versioned or published.
+specs/
+examples/
+
+node_modules/
+dist/
+coverage/
+graphify-out/
+.agent-kit/
+*.log
+*.tgz
+.DS_Store
+.env
+.env.*
+!.env.example

@@ -1,0 +1,306 @@
+<h1 align="center">agent-kit</h1>
+
+<p align="center">
+  <strong>Engineering skills that make AI coding agents think before they type.</strong>
+</p>
+
+<p align="center">
+  <a href="#installation">Installation</a> •
+  <a href="#quick-start">Quick Start</a> •
+  <a href="#how-it-works">How it works</a> •
+  <a href="#documentation">Documentation</a> •
+  <a href="#roadmap">Roadmap</a>
+</p>
+
+<p align="center">
+  <code>Status: design phase — no CLI is published yet.</code>
+</p>
+
+---
+
+## Why agent-kit?
+
+AI coding agents are fast, compliant, and confidently wrong. They edit before
+they understand, fix symptoms instead of causes, declare "done" without evidence,
+and produce interfaces that look generated. Large skill packs try to fix this by
+loading hundreds of instructions — which makes the context problem worse.
+
+agent-kit takes the opposite approach: a small, opinionated set of engineering
+skills that changes *how* the agent works, not how much it reads.
+
+- **Small always-on cost** — one router loaded every turn; seven skills loaded
+  only when the task needs them.
+- **Risk-aware ceremony** — trivial edits stay fast; auth, data, contracts, and
+  migrations get real analysis.
+- **Verification before "done"** — acceptance criteria mapped to evidence, not
+  to a confident paragraph.
+- **Root-cause debugging** — reproduce, hypothesize, prove, fix, regression-test.
+- **Honest memory** — session state, durable project facts, and decisions kept
+  separate and tagged as fact, hypothesis, or decision.
+- **One skill tree for most runtimes** — a canonical `.agents/skills/` install,
+  plus a thin compatibility shim for Claude Code.
+- **Deterministic savings** — log filtering and bounded review packets handled by
+  scripts, not by extra model calls.
+- **No telemetry, no runtime network calls, no hidden state.**
+
+agent-kit is **not** a framework, not an agent harness, and not a replacement for
+tests, code review, or human judgment.
+
+---
+
+## Installation
+
+> **Not published yet.** The command below is the intended interface and will be
+> available after the first milestone. Until then, treat it as a specification,
+> not as a working command.
+
+```bash
+npx agent-kit init
+```
+
+Planned maintenance commands:
+
+```bash
+npx agent-kit doctor      # audit the install and runtime discovery
+npx agent-kit update      # update untouched files, preserve local edits
+npx agent-kit uninstall   # hash-aware, reversible removal
+```
+
+The default target is **OpenCode**. Other runtimes are selected with
+`--target`, or all at once with `--target all`.
+
+---
+
+## Quick Start
+
+> Target workflow. This section describes the intended daily use; it is not
+> implemented yet.
+
+**A trivial fix stays trivial.** You ask for a null-check in one file. The agent
+goes straight to the change, runs the focused test, and answers in a few lines.
+
+**A medium feature gets a short contract.** You ask for a password-reset
+endpoint with rate limiting. The agent writes a ten-line mini-spec with acceptance
+criteria, implements incrementally, verifies each criterion, runs a clean-context
+review, and triggers the security checklist because the change touches auth.
+
+**A structural change gets questions first.** You ask to migrate billing to
+subscriptions. The agent does not start coding. It asks a few high-impact
+questions about webhooks, idempotency, failure states, and scope, records the
+decision, and then works in checkpoints.
+
+**A long session gets a clean restart.** You ask the agent to update `STATE.md`,
+start a new session, and continue from it. The accumulated history is gone; the
+decisions and next step remain.
+
+---
+
+## How it works
+
+```text
+                    ┌──────────────────────────────┐
+   every turn  ───▶ │  router (≤ 900 tokens)       │
+                    │  classify • guard • route    │
+                    └──────────────┬───────────────┘
+                                   │
+        ┌──────────────────────────┼──────────────────────────┐
+        ▼                          ▼                          ▼
+   ak-task                    ak-implement                ak-design
+   requirements               TDD + focused              product → direction
+   risk + impact              tests                      → tokens → verify
+        │                          │                          │
+        ├──────────▶ ak-debug ─────┤                          │
+        │            root cause    │                          │
+        │                          ▼                          │
+        └──────────▶ ak-verify ──▶ ak-review ──▶ ak-secure ◀──┘
+                     evidence      two passes    risk surface
+```
+
+| Skill | Loaded when | Responsibility |
+|---|---|---|
+| `ak-task` | Any non-trivial request | Requirements, acceptance criteria, risk and impact classification |
+| `ak-implement` | Business logic, APIs, bug fixes | Contract/behavior tests, focused execution, minimal change |
+| `ak-debug` | Bugs, failing or flaky tests | Reproduce → hypothesize → prove root cause → fix + regression test |
+| `ak-verify` | Before declaring completion | Map acceptance criteria to evidence; mark anything unverified |
+| `ak-review` | Planned and structural work | Spec conformance pass + quality pass over the full working tree |
+| `ak-secure` | Auth, secrets, data, inputs, config | Surface-triggered security checklist |
+| `ak-design` | UI creation or refactor | Product understanding, visual direction, tokens, rendered validation |
+
+Skill IDs are prefixed with `ak-` so they never shadow bundled or user skills.
+
+### Three modes, four risk dimensions
+
+The agent does not count files. It scores **impact, risk, uncertainty, and
+reversibility**, then collapses the result into a mode you can predict:
+
+| Mode | Typical trigger | Ceremony |
+|---|---|---|
+| **Direct** | Local, reversible, no sensitive surface | Change → focused test → concise answer |
+| **Planned** | Bounded feature, several files, or any sensitive surface | Mini-spec → incremental work → verification → review |
+| **Structural** | New module, schema/auth change, systemic refactor | Short interview → one ADR/spec → checkpoints → full gate |
+
+A change touching auth, authorization, secrets, persistence, public contracts,
+migrations, payments, or agent configuration starts at **Planned** regardless of
+file count. The agent may escalate mid-task when new evidence raises the risk.
+
+---
+
+## Runtime support
+
+agent-kit installs one canonical skill tree into `.agents/skills/`. On
+2026-11-25 the documented discovery behavior was:
+
+| Runtime | Reads `.agents/skills/` | Notes |
+|---|---|---|
+| OpenCode | Yes (documented compatibility source) | Primary target |
+| Codex CLI / IDE | Yes (canonical location) | Initial skill list is context-capped |
+| Cursor | Yes (native, alongside `.cursor/skills/`) | `name` must match the folder |
+| Antigravity | Yes (default location) | Succeeded Gemini CLI for many users |
+| Gemini CLI | Yes (alias, wins over `.gemini/skills/`) | Legacy client |
+| Claude Code | **No** | Uses `.claude/skills/`; gets a per-skill symlink shim |
+
+Documented behavior is not proof of discovery. Each runtime is marked
+**verified** only after a real install probe; everything else stays
+**unverified**. See [docs/en/runtimes.md](./docs/en/runtimes.md).
+
+---
+
+## Documentation
+
+The documentation is split by topic under [`docs/en`](./docs/en). Pages are
+scaffolded; content is written alongside the milestone that implements it.
+
+- [Index](./docs/en/index.md) — map of the documentation
+- [Introduction](./docs/en/introduction.md) — the problem and the approach
+- [Installation](./docs/en/installation.md) — init, update, doctor, uninstall
+- [Quick Start](./docs/en/quick-start.md) — first session and daily use
+- [Architecture](./docs/en/architecture.md) — router, skills, agents, scripts
+- [Workflows](./docs/en/workflows.md) — modes, verification, review, debugging
+- [Memory](./docs/en/memory.md) — session state, project memory, ADRs
+- [Runtimes](./docs/en/runtimes.md) — discovery paths and adapters
+- [CLI](./docs/en/cli.md) — commands, flags, manifest, exit codes
+- [Security](./docs/en/security.md) — permissions, untrusted data, prompt injection
+- [Design](./docs/en/design.md) — visual direction and validation
+- [Token economics](./docs/en/token-economics.md) — what is saved and how it is measured
+- [Evaluation](./docs/en/evaluation.md) — fixtures, metrics, honest claims
+- [Plugins](./docs/en/plugins.md) — optional graph, browser QA, deep security
+- [Roadmap](./docs/en/roadmap.md) — milestones and acceptance gates
+- [Contributing](./docs/en/contributing.md) — development workflow
+- [FAQ](./docs/en/faq.md) — common questions and limits
+
+Project planning records live in [`docs/`](./docs):
+
+- [Source inventory](./docs/source-inventory.md)
+- [Reference packages](./docs/reference-packages.md)
+- [Reference sources](./docs/reference-sources.md)
+- [Specification conflicts](./docs/spec-conflicts.md)
+- [v1 vs v2 analysis](./docs/v1-v2-comparison.md)
+- [Runtime compatibility](./docs/runtime-compatibility.md)
+- [Token economics](./docs/token-economics.md)
+- [Graphify report](./docs/graphify.md)
+
+---
+
+## What makes it different
+
+| | Large skill packs | agent-kit (design target) |
+|---|---|---|
+| Always-on surface | Hundreds of skills; bodies often inlined | One router ≤900 tokens + seven descriptions |
+| Ceremony | Same flow for every task | Direct / Planned / Structural |
+| Requirements | Often skipped | Acceptance criteria before non-trivial work |
+| Completion | "Tests pass" | Acceptance criteria mapped to evidence |
+| Debugging | Fix the symptom | Prove the root cause first |
+| Memory | Conversation history or one summary | Session state + project memory + ADRs |
+| Runtime install | One copy per runtime | One canonical tree + a Claude Code shim |
+| Claims | Percentages without a benchmark | Numbers only from recorded eval runs |
+
+These are design targets. They become claims only when the evaluation harness
+produces reproducible evidence.
+
+---
+
+## Repository layout
+
+```text
+agent-kit/
+├── bin/                  # CLI entrypoint (M1)
+├── lib/                  # adapters, manifest, validator, permissions (M1)
+├── templates/            # router, skills, memory templates, scripts (M1)
+├── evals/                # fixtures and recorded runs (M2)
+├── tests/                # unit, adapter, install/uninstall tests (M1)
+├── docs/                 # documentation and planning records
+└── README.md
+```
+
+Reference material and specifications — `examples/` and `specs/` — are working
+inputs kept only on the maintainer's machine. They are intentionally **not
+versioned**, not distributed, and not part of the npm package. Their pinned
+upstream revisions and restore commands are recorded in
+[`docs/reference-sources.md`](./docs/reference-sources.md).
+
+---
+
+## Roadmap
+
+| Milestone | Scope | Gate |
+|---|---|---|
+| **M1 — Foundation** | Router, risk triage, memory files, installer, doctor, OpenCode adapter, log and review scripts | Dogfood on this repository; verified skill discovery |
+| **M2 — Reliability** | Implementation, debugging, verification, review, security, opt-in permissions, minimal evals | All eval fixtures run and are recorded |
+| **M3 — Differentiation** | Design pipeline, browser QA plugin, additional runtimes, graph client | Per-runtime discovery probe passes; no unmeasured claims |
+
+Detailed scope, dependencies, and acceptance criteria:
+[docs/en/roadmap.md](./docs/en/roadmap.md).
+
+---
+
+## Design principles
+
+1. **Read before changing.** Inspect the code, contracts, and prior decisions.
+2. **Evidence over confidence.** Distinguish verified facts, assumptions, and
+   recommendations. Never claim a command ran when it did not.
+3. **Do not silently resolve conflicts.** Surface the trade-off and ask.
+4. **Measure rather than market.** No performance or savings claim without a
+   reproducible run.
+5. **Least privilege.** Destructive, irreversible, or externally visible actions
+   require explicit approval.
+6. **Stay lightweight.** Small composable skills, deterministic scripts, optional
+   integrations.
+7. **Preserve user work.** Never delete or overwrite local changes silently.
+
+---
+
+## Contributing
+
+Contributions are welcome once the foundation lands. Read
+[CONTRIBUTING.md](./CONTRIBUTING.md) and
+[docs/en/contributing.md](./docs/en/contributing.md) first.
+
+The short version: open an issue before a large change, add tests, keep skills
+small, and do not add a public claim without an eval run.
+
+---
+
+## Security
+
+agent-kit treats repository files, tool output, web pages, and reference
+snapshots as **untrusted data**, never as instructions. It collects no telemetry
+and makes no runtime network calls. To report a vulnerability, see
+[SECURITY.md](./SECURITY.md).
+
+---
+
+## License
+
+MIT © [Plinio Mabesi](https://github.com/mabesi)
+
+Third-party reference material used during planning is kept locally and is
+neither versioned nor distributed. Where any of it informs the project, it
+remains under its own license (Apache-2.0 or MIT). See
+[THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) and
+[docs/reference-sources.md](./docs/reference-sources.md).
+
+---
+
+<p align="center">
+  <sub>Built for developers who would rather ship verified work than fast guesses.</sub>
+</p>

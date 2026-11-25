@@ -1,0 +1,29 @@
+{
+  "name": "agent-kit",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Lightweight engineering skills that make AI coding agents think before they type.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "ai-agents",
+    "coding-agent",
+    "agent-skills",
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "developer-tools"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mabesi/agent-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mabesi/agent-kit/issues"
+  },
+  "homepage": "https://github.com/mabesi/agent-kit#readme"
+}

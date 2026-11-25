@@ -71,6 +71,17 @@ Use the deterministic package footprint for package cost. Use session totals onl
 with cache read/write recorded and a warm-cache protocol. Do not cite session
 input totals as evidence of savings.
 
+## Coverage matrix observation
+
+The final 16-run coverage matrix passed every check on both arms. The kit used
+more input tokens in all eight fixtures: median 119,222 versus 18,060, while
+output tokens and tool calls were roughly equal. Prompt-cache variance explains
+part of the gap, not all of it.
+
+This is the opposite of a savings claim. The deterministic package footprint is
+small (router plus metadata); the observed premium is behavioral. Until it is
+understood and reduced, describe quality outcomes, not token savings.
+
 ## Claims policy
 
 A percentage is published only with:

@@ -205,3 +205,16 @@ and repeated polishing. The kit still used more input and tools, so no savings
 claim is made.
 
 **Status:** settled. Full coverage matrix pending.
+
+## D-018 — 2026-11-25 — Coverage matrix 5 outcome
+
+**Decision:** treat the fixture set as stable, do not claim token savings, and
+prioritize a cost investigation before the full 48-run matrix.
+
+**Rationale:** coverage was 16/16 with zero timeouts and all checks passing. But
+the kit used more input tokens in all eight fixtures (median 119,222 vs 18,060),
+while output tokens and tool calls were roughly equal. Cache state explains part
+of the gap, not all of it. The product case must rest on verified quality and
+first-pass acceptance unless the cost premium is reduced.
+
+**Status:** settled. Cost investigation and full matrix pending.

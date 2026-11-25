@@ -110,6 +110,17 @@ checks passing. The open-ended version had produced zero completed runs. The
 difference is scope, not timeout. The kit still used more input and tools on this
 task; no savings claim.
 
+## Fifth matrix: coverage (2026-11-25)
+
+16 runs, one per fixture and agent, with the final fixtures and router. All 16
+completed with status 0; every check passed. The kit used more input tokens in
+all eight fixtures (median 119,222 vs 18,060), while output tokens and tool calls
+were roughly equal. Cache state explains part of the gap, not all of it.
+
+The stable result is behavioral: both arms pass every task. The cost result is a
+warning. No savings claim is made, and a cost investigation precedes the full
+48-run matrix.
+
 ## Limitations
 
 - Deterministic checks cannot judge taste, architecture, or explanation quality.

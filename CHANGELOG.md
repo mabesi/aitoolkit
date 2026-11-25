@@ -43,6 +43,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Matrix 3: UI 30-minute timeout experiment; zero completed, all interrupted
   while polishing. Fixture bounded to DESIGN.md + settings.html.
 - Matrix 4: bounded UI fixture; 6/6 completed, zero timeouts, all checks passing.
+- Matrix 5: final coverage, 16/16 completed, zero timeouts, all checks passing.
+  Kit input was higher in 8/8 fixtures; no savings claim.
 
 ### Decisions
 

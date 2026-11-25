@@ -52,9 +52,11 @@ router within cap; install/uninstall idempotent.
 | M2.1 Skills | `ak-task`, `ak-implement`, `ak-debug`, `ak-verify`, `ak-review`, `ak-secure` | Each has a trigger, procedure, exit criteria, under budget | Core set shipped |
 | M2.2 Permissions | `init --apply-permissions` (opencode target) | Project-scoped, backed up, diff printed, no silent change | Shipped |
 | M2.3 Verification records | `STATE.md` verification section | Criterion → command → result, `UNVERIFIED` supported |
-| M2.4 Evaluation | `evals/` with 8 fixtures | All run and produce a record | First matrix executed; 3 timeouts; analysis in `project/eval-matrix-1.md` |
-| M2.5 Router tuning | Direct fast path, memory-first, soft exploration budget, UI stop condition | Re-run shows fewer timeouts and no check regressions | Direct fixed (3/3); bounded UI validated 6/6; coverage matrix pending |
-| M2.5 Regression guard | baseline comparison | A deliberate regression is detected |
+| M2.4 Evaluation | `evals/` with 8 fixtures | All run and produce a record | Coverage 16/16 pass; kit input higher in 8/8; full 48 pending |
+| M2.5 Router tuning | Direct fast path, memory-first, soft exploration budget, UI stop condition | Re-run shows fewer timeouts and no check regressions | Direct fixed (3/3); bounded UI 6/6; coverage 16/16 |
+| M2.6 Regression guard | baseline comparison | A deliberate regression is detected |
+| M2.7 Cost investigation | Instrument kit runs; identify the input premium; test a lite mode | Premium reduced without check regression | Pending |
+| M2.8 Full matrix | 8 × 2 × 3 with a cache-aware protocol | Distribution recorded; no unmeasured claim | Pending |
 
 Gate: all fixtures recorded; security-triggering change cannot pass without the
 checklist.

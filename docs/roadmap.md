@@ -28,12 +28,13 @@ Shipped:
   all sessions interrupted while polishing. Open-ended UI is a non-termination
   problem, not a time-budget problem.
 - Bounded UI retest (matrix 4): 6/6 completed, zero timeouts, all checks passing.
+- Coverage matrix 5: 16/16 completed, zero timeouts, all checks passing. Kit input
+  was higher in 8/8 fixtures, so no savings claim is made.
 
 Pending:
 
-- coverage matrix (8 fixtures × 2 agents × 1 run) with the final fixtures;
-- full eight-fixture matrix with three repetitions after coverage;
-- cache-aware cost protocol;
+- cost investigation: explain the kit input premium and test a lite mode;
+- full eight-fixture matrix with three repetitions and a cache-aware protocol;
 - browser-rendered validation.
 
 ## M3 — Differentiation

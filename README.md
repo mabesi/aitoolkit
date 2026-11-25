@@ -212,7 +212,10 @@ product documentation:
 - [Evaluation matrix 2](./project/eval-matrix-2.md)
 - [Evaluation matrix 3](./project/eval-matrix-3.md)
 - [Evaluation matrix 4](./project/eval-matrix-4.md)
+- [Evaluation matrix 5](./project/eval-matrix-5.md)
 - [Evaluation methodology](./project/eval-methodology.md)
+- [Release checklist](./project/release-checklist.md)
+- [Review summary](./project/review-2026-11-25.md)
 - [Graphify report](./project/graphify.md)
 
 ---

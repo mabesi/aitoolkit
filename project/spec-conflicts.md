@@ -277,44 +277,26 @@ that cause rework — which is the stated reason the project exists.
 
 ---
 
-## Decision log
+## Conflict decisions
 
-### 2026-11-25 — Graphify scope
+Governance decisions are recorded in `project/decisions.md`. This section keeps
+only the conflict-specific outcomes.
 
-**Decision:** defer the graph build until the architecture baseline is approved.
-**Rationale:** the corpus is 10,147 files / 11.3M words (22× the runbook file
-threshold) and no `GEMINI_API_KEY` is configured, so a full semantic build is an
-unapproved cost. Recorded in `project/graphify.md`.
-
-### 2026-11-25 — Package identity (C15)
-
-**Decision:** `agent-kit`.
-**Evidence:** npm HTTP 404 on 2026-11-25 (not currently published). Not a
-reservation; re-check before publication. Fallback: `@scope/agent-kit`.
-
-### 2026-11-25 — Reference material is local-only
-
-**Decision:** `specs/` and `examples/` are **not versioned**. They remain on the
-maintainer's disk as working inputs; the repository contains only the agent-kit
-project.
-**Rationale:** the combined snapshots are ~282 MB across ~10.6k files of
-third-party tests, docs, demos, and assets that the project never imports. The
-reproducible record is the pinned revision list in `project/reference-sources.md`.
-**Deviation note:** this supersedes the `AGENTS.md` guidance to preserve the
-example copies in the repository. `AGENTS.md` itself was not edited; the
-deviation is recorded here.
-
-### 2026-11-25 — Architecture baseline
-
-**Decision:** not yet made. The developer requested a per-item structural
-comparison with a recommended middle point for each conflict.
-**Output:** `project/v1-v2-comparison.md` (C1–C16, each with v1 structure, v2
-structure, recommended middle point, and rationale).
+- **C13 (Cursor adapter):** resolved by evidence. Cursor reads `.agents/skills/`
+  natively; neither `.mdc` conversion nor a `.cursor/skills` copy is required.
+  See `project/runtime-compatibility.md`.
+- **C15 (package identity):** `agent-kit`, subject to revalidation immediately
+  before publication.
+- **C12 (public claims):** no midpoint. Unmeasured numeric claims are prohibited.
 
 ## Status
 
-Architecture remains open, but the blocking work is now a **single confirmation**
-of the per-item recommendations in `project/v1-v2-comparison.md`, not an open-ended
-choice. Independent work already completed: repository inventory, reference
-snapshots, license check, Graphify detection. No architecture or code has been
-committed. Graph build deferred by developer decision.
+- **C1–C11, C14, C16:** the per-item recommendations in
+  `project/v1-v2-comparison.md` are the working baseline (`project/decisions.md`
+  D-006). They are not formally approved; a change requires a new decision entry.
+- **C13:** resolved by evidence.
+- **C15:** settled.
+- **Graphify:** full build deferred; a scoped build is pending a go/no-go.
+- **Repository:** private until M1.
+
+No package code has been committed yet.

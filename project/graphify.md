@@ -1,13 +1,17 @@
 # Graphify report
 
 Date: 2026-11-25
-Status: **detection complete; graph build deferred by developer decision on 2026-11-25.**
+Status: **detection complete; full build deferred. A scoped build is pending a
+developer go/no-go.**
 
-Deferral rationale: the corpus is 22× the runbook file threshold and no Gemini
-key is configured, so a full semantic build is an unapproved cost. Detection
-artifacts are retained so the build can resume without rescanning. Revisit after
-the architecture baseline is approved, indexing only the chosen architecture's
-inputs.
+Why deferred: the corpus is 22× the runbook file threshold and no Gemini key is
+configured, so a full semantic build is an unapproved cost. Detection artifacts
+are retained so the build can resume without rescanning.
+
+The developer's goal for the graph is **faster access to the context of all specs
+and examples**. The value assessment below answers that directly: the graph is
+useful for `examples/`, but not for the four specs, and a scoped build captures
+most of the value at a fraction of the cost.
 
 ## Environment
 
@@ -95,46 +99,60 @@ The Graphify runbook requires narrowing the corpus when it exceeds either
 threshold (`total_words > 2,000,000` or `total_files > 500`). This corpus is
 **22× the file threshold and 5.6× the word threshold**.
 
-Semantic extraction of 4,927 documents would require either:
+## Would the graph help planning?
 
-- a Gemini key (not configured), or
-- dispatching the host agent over roughly **200 chunks of 20–25 files** —
-  hundreds of model calls against third-party reference material, with a cost
-  that has not been approved.
+Partly. The honest breakdown:
 
-Building the full graph is therefore a resource decision, not a technical
-impossibility. Per `AGENTS.md`, it is reported rather than silently approximated.
+| Input | Size | Marginal value of a graph | Why |
+|---|---|---|---|
+| `specs/` | 4 files, ~2.1k lines | **Low** | They were already read in full. A graph adds navigation over material that fits in context, and risks adding an outdated summary between the agent and the source text. |
+| `examples/` skill and workflow docs | ~1,100 `SKILL.md` + agents/commands/rules | **High** | Cross-document discovery is the real problem: which command references which skill, which rule applies to which stack, where a concept like verification or memory is handled across ECC, Impeccable, and UIPRO. |
+| `examples/` code | ~5,100 code files | **Low for now** | AST extraction is free and deterministic, but the package design depends on the skill/workflow documents, not on ECC's or Impeccable's implementation code. |
+| `examples/` bulk docs, translations, demos, assets | ~3,800 docs + images | **Low** | Mostly duplicated translations, demos, screenshots, and changelogs. Indexing them adds noise and cost. |
+
+So the graph **would help**, but the benefit is concentrated in a small part of the
+corpus and is a convenience, not a blocker. It does not replace reading the
+original file: Graphify edges are `EXTRACTED`, `INFERRED`, or `AMBIGUOUS`, and the
+index can be stale.
+
+Recommended use:
+
+- **Now:** targeted `grep` plus direct reads. The key files for planning were found
+  quickly this way, and their conclusions are already recorded in `project/`.
+- **Scoped build (optional, recommended if approved):** index `specs/` plus the
+  canonical skill/agent/command/rule documents and the two design references.
+  Query it for cross-document discovery during M1–M3.
+- **Full build:** not recommended. The cost is disproportionate and the extra
+  material is mostly noise.
 
 ## Proposed scope (recommended, needs approval)
 
-Build a scoped navigation index that covers the material the plan actually
-depends on, and record exclusions explicitly:
+Two viable scopes. Both exclude bulk `docs/`, translations, demos, screenshots,
+and implementation code.
 
-| Scope | Included | Estimated files |
+| Scope | Included | Files |
 |---|---|---|
-| `specs/` | all 4 specifications | 4 |
-| ECC canonical skills | `examples/ecc/skills/**/SKILL.md` | 328 |
-| ECC roles and workflows | `examples/ecc/agents/*.md`, `examples/ecc/commands/*.md` | 171 |
-| ECC rules | `examples/ecc/rules/**/*.md` | ~40 |
-| Impeccable | `skill/SKILL.src.md`, `skill/reference/*.md`, `skill/agents/*.md`, `PRODUCT.md`, `DESIGN.md` | ~52 |
-| UI/UX Pro Max | `.claude/skills/**/SKILL.md`, `skill.json`, `src/ui-ux-pro-max/data/*.csv` metadata | ~15 |
-| Root | `AGENTS.md` | 1 |
+| **Tier A (recommended)** | `specs/`; ECC skills relevant to planning, architecture, verification, review, security, context, and UI; ECC `agents/` and the commands that drive those workflows; ECC `rules/`; Impeccable `SKILL.src.md`, `skill/reference/*`, `skill/agents/*`, `PRODUCT.md`, `DESIGN.md`; UIPRO `SKILL.md` files and data schemas | ~150–200 |
+| **Tier B (breadth)** | Tier A plus every canonical ECC skill (`examples/ecc/skills/**/SKILL.md`, 328) and all ECC agents/commands (171) | ~600 |
 
-About **610 documents**. Still large for semantic extraction, so a second
-narrowing may be needed (for example, ECC `skills/` limited to
-planning/architecture/verification/security/context skills, ≈40 files).
+Cost model: semantic extraction runs in chunks of 20–25 files bounded by ~6,000
+lines. Tier A is roughly 8–10 chunks; Tier B is roughly 25–30. Both are feasible
+with host subagents and no Gemini key, but Tier B costs several times more and
+adds many near-duplicate skills.
+
+Recommendation: **Tier A now**, expand to Tier B only if queries repeatedly miss
+material that Tier A excluded.
 
 Alternatives:
 
-1. **Scoped semantic graph (recommended).** ~100–200 curated docs; covers both
-   `specs/` and `examples/`; reproducible; bounded cost.
-2. **Code-only AST graph over `examples/`.** Free and deterministic, but it
-   indexes implementation code, not the skill/planning documents that matter
-   here. Low value for this planning phase.
-3. **Full semantic graph.** Maximum coverage, unapproved and expensive without a
-   Gemini key.
-4. **Defer the graph** until after the v1/v2 decision, then index only the chosen
-   architecture's inputs.
+1. **Tier A scoped semantic graph (recommended).** Covers the decision-relevant
+   material; bounded cost; reproducible.
+2. **Tier B broad graph.** Closer to "all examples", still excludes the 4.3M words
+   of bulk docs and demos; higher cost.
+3. **Code-only AST graph.** Free and deterministic, but indexes implementation
+   code rather than the skill documents that drive the design. Low value here.
+4. **No graph.** Targeted `grep` plus direct reads remains sufficient; the
+   conclusions are already recorded in `project/`.
 
 ## Freshness and coverage checks (to run after the build)
 

@@ -192,6 +192,7 @@ Project-control records live in [`project/`](./project), separate from the
 product documentation:
 
 - [Source inventory](./project/source-inventory.md)
+- [Decision log](./project/decisions.md)
 - [Reference packages](./project/reference-packages.md)
 - [Reference sources](./project/reference-sources.md)
 - [Specification conflicts](./project/spec-conflicts.md)

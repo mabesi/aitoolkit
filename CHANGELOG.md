@@ -38,6 +38,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   budget, UI stop condition).
 - Router stop conditions applied after the matrix; 882 estimated tokens, model
   re-validation pending.
+- Matrix 2: 30 runs, Direct timeout fixed (3/3), UI timeouts remain, two brittle
+  checks fixed. No savings claim.
 
 ### Decisions
 

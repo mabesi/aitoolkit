@@ -85,6 +85,17 @@ editing, UI work has no stop condition, and the kit re-explores a repository whe
 `STATE.md` already describes the task. Router tuning is required before a
 publishable run.
 
+## Second matrix (2026-11-25)
+
+30 runs across five fixtures, three repetitions each. The Direct fast path fixed
+the `misleading-bug` timeout (3/3 passing). UI remains the failure mode: the
+baseline timed out 3/3 and the kit 2/3; the one completed kit run used 54 tool
+calls. Two failures were brittle checks, not agent failures, and were fixed.
+
+Kit input remained higher than baseline in four of five fixtures. Prompt-cache
+variance dominates session totals, so this is not a savings result. No public
+claim is made.
+
 ## Limitations
 
 - Deterministic checks cannot judge taste, architecture, or explanation quality.

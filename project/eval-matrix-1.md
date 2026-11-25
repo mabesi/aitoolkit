@@ -10,7 +10,7 @@ Records: `project/measurements/eval-runs.jsonl`.
 **This is a smoke matrix, not a publishable benchmark.** One run per cell,
 a shared global runtime config, and prompt-cache variance make it unsuitable for
 a performance claim. The router was tuned after this matrix (`D-013`); the results
-describe the pre-tuning behavior.
+describe the pre-tuning behavior. Follow-up: `project/eval-matrix-2.md`.
 
 ## Results
 

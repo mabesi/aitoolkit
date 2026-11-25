@@ -106,3 +106,23 @@ Full table and analysis: `project/eval-matrix-1.md`.
 2. Harness: cache-aware cost reporting and a warm-cache protocol.
 3. Re-run at least three times per fixture after the router changes.
 4. No public claim from matrix 1.
+
+## Matrix 2 findings (2026-11-25)
+
+Full table: `project/eval-matrix-2.md`.
+
+- 30 runs, 5 fixtures × 2 agents × 3 repetitions, separate record file.
+- The Direct fast path worked: `misleading-bug` went from a 15-minute timeout to
+  3/3 completed and passing.
+- UI remains the failure mode: baseline 3/3 timeouts, kit 2/3 timeouts. The one
+  completed kit run used 54 tool calls and 149,548 median input tokens.
+- Two failures were check bugs, not model failures: the baseline used
+  `## Visual language` instead of `## Direction`, and the kit used the correct
+  escaped `image\/` regex. Both checks were relaxed.
+- Kit input remained higher than baseline in four of five fixtures. Cache
+  variance explains part of the gap, not all of it. No savings claim.
+- Completed behavior: baseline 12/12, kit 12/13 (the single failure was the
+  upload check bug).
+
+Next: stricter UI scope or step budget, re-run `security-upload` with the fixed
+check, then the full eight-fixture matrix with three repetitions.

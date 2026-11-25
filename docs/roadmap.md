@@ -21,11 +21,15 @@ Shipped:
   CSV reports, and a token chart;
 - first evaluation matrix: 16 runs, 13 completed, 3 timeouts;
 - router stop conditions after the matrix: Direct fast path, memory-first, 8-read
-  / 3-round budget, UI stop condition.
+  / 3-round budget, UI stop condition;
+- targeted matrix 2: 30 runs, Direct timeout fixed (3/3), UI timeouts remain,
+  two brittle checks fixed.
 
 Pending:
 
-- re-run the matrix at least three times per fixture after the router tuning;
+- stricter UI task scope or hard step budget;
+- re-run `security-upload` and the full eight-fixture matrix with three
+  repetitions after the check fixes;
 - cache-aware cost protocol;
 - browser-rendered validation.
 

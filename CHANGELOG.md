@@ -12,11 +12,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Repository scaffold: README, license, third-party notices, contribution and
   security policies.
 - Documentation structure under `docs/` (product) and `project/` (control records).
-- Planning records: source inventory, reference package inventory, specification
-  conflict register, v1/v2 comparison, runtime compatibility, token economics,
-  Graphify report.
+- Planning records: source inventory, decisions, specification, implementation
+  plan, specification conflict register, v1/v2 comparison, runtime compatibility,
+  token economics, Graphify report.
 - Local reference snapshots and specifications are intentionally **not
   versioned**; their pinned revisions are recorded in `project/reference-sources.md`.
+- Foundation slice: token-budgeted router, memory templates, deterministic
+  `shrink-output` wrapper, frontmatter/token validator, and 14 passing tests.
+
+### Decisions
+
+- Repository private until M1.
+- Only the package is versioned (`specs/`, `examples/`, `graphify-out/` are local).
+- English-only artifacts.
+- Node-only core; Python is optional for plugins and developer-side analysis.
 
 ### Not yet implemented
 

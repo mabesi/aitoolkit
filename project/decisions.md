@@ -93,3 +93,42 @@ recorded in `project/`.
 contract. Keeping it would duplicate decisions and invite drift.
 
 **Status:** settled.
+
+## D-009 — 2026-11-25 — No Graphify build for now
+
+**Decision:** do not build the graph. Use targeted search and direct reads.
+
+**Rationale:** the four specs were read in full and their conclusions are recorded.
+The remaining value is cross-document discovery inside `examples/`, which is a
+convenience, not a blocker. A Tier A build costs 8–10 semantic extraction batches
+and does not replace reading the source. Revisit only if reference queries become
+frequent enough to justify it.
+
+**Status:** settled. Revisit at M1 if needed.
+
+## D-010 — 2026-11-25 — Two planning documents instead of four
+
+**Decision:** consolidate the remaining planning deliverables into
+`project/specification.md` (authoritative product spec) and
+`project/implementation-plan.md` (planning synthesis, milestones, test strategy,
+and release path). Do not create separate `planning-synthesis.md` and
+`release-plan.md`.
+
+**Rationale:** four documents for the same decision set adds maintenance cost and
+invites drift. Two documents keep the source of truth obvious.
+
+**Status:** settled.
+
+## D-011 — 2026-11-25 — Node core, Python only as optional plugins
+
+**Decision:** the npm core stays Node-only. Python is allowed only for optional
+plugins or developer-side analysis, invoked as an external command with a declared
+dependency and a graceful fallback.
+
+**Rationale:** Python does not inherently process more locally than Node; its
+advantage is specific libraries. Adding it to the core would break the zero-install
+`npx` promise, add a runtime dependency, and expand the cross-platform test matrix.
+The strongest stdlib-only candidate is a Python AST map (`py-intel`), which belongs
+in a plugin.
+
+**Status:** settled. See `project/implementation-plan.md` §10.

@@ -193,6 +193,8 @@ product documentation:
 
 - [Source inventory](./project/source-inventory.md)
 - [Decision log](./project/decisions.md)
+- [Specification](./project/specification.md)
+- [Implementation plan](./project/implementation-plan.md)
 - [Reference packages](./project/reference-packages.md)
 - [Reference sources](./project/reference-sources.md)
 - [Specification conflicts](./project/spec-conflicts.md)

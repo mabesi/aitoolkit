@@ -150,12 +150,12 @@ A task is complete only when:
 | Product overview | `README.md` |
 | User documentation | `docs/` |
 | Decision log | `project/decisions.md` |
+| Authoritative specification | `project/specification.md` |
+| Implementation and release plan | `project/implementation-plan.md` |
 | Conflict register | `project/spec-conflicts.md` |
 | Architecture comparison | `project/v1-v2-comparison.md` |
 | Runtime evidence | `project/runtime-compatibility.md` |
 | Token analysis | `project/token-economics-analysis.md` |
-| Implementation plan | `project/implementation-plan.md` |
-| Release plan | `project/release-plan.md` |
 | Reference inputs | `specs/`, `examples/` (local, unversioned) |
 | Graph index | `graphify-out/` (local, generated, auxiliary) |
 

@@ -73,14 +73,15 @@ input totals as evidence of savings.
 
 ## Coverage matrix observation
 
-The final 16-run coverage matrix passed every check on both arms. The kit used
-more input tokens in all eight fixtures: median 119,222 versus 18,060, while
-output tokens and tool calls were roughly equal. Prompt-cache variance explains
-part of the gap, not all of it.
+The final 16-run coverage matrix passed every check on both arms. Raw input was
+higher for the kit in all eight fixtures (median 119,222 versus 18,060), while
+output tokens and tool calls were roughly equal. Session analysis shows the gap is
+dominated by prompt-cache misses: the kit loaded no skill bodies and used
+comparable read/tool counts.
 
-This is the opposite of a savings claim. The deterministic package footprint is
-small (router plus metadata); the observed premium is behavioral. Until it is
-understood and reduced, describe quality outcomes, not token savings.
+This is neither a savings claim nor a proven cost regression. Cost is unmeasured
+because cache state was not controlled. Use quality outcomes, not token numbers,
+until a cache-aware experiment exists.
 
 ## Claims policy
 

@@ -218,3 +218,16 @@ of the gap, not all of it. The product case must rest on verified quality and
 first-pass acceptance unless the cost premium is reduced.
 
 **Status:** settled. Cost investigation and full matrix pending.
+
+## D-019 — 2026-11-25 — Matrix 5 cost signal is cache-dominated
+
+**Decision:** do not treat the matrix-5 input totals as evidence of a kit cost
+premium. A cache-aware cost experiment is required before any cost claim.
+
+**Rationale:** session export shows zero skill-tool loads, comparable tool and read
+counts, and large differences in the split between uncached input and cache read.
+For example, `feature-discount` baseline had 11,216 uncached input and 850,432
+cache read; the kit had 166,035 uncached and 477,440 cache read. Raw input is not a
+valid comparison across these runs.
+
+**Status:** settled. Cost protocol required (see `project/cost-analysis.md`).

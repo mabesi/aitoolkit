@@ -113,13 +113,13 @@ task; no savings claim.
 ## Fifth matrix: coverage (2026-11-25)
 
 16 runs, one per fixture and agent, with the final fixtures and router. All 16
-completed with status 0; every check passed. The kit used more input tokens in
+completed with status 0; every check passed. Raw input was higher for the kit in
 all eight fixtures (median 119,222 vs 18,060), while output tokens and tool calls
-were roughly equal. Cache state explains part of the gap, not all of it.
+were roughly equal. Session analysis shows the gap is cache-dominated: the kit
+loaded no skill bodies and used comparable read/tool counts.
 
-The stable result is behavioral: both arms pass every task. The cost result is a
-warning. No savings claim is made, and a cost investigation precedes the full
-48-run matrix.
+The stable result is behavioral: both arms pass every task. Cost is unmeasured,
+not a proven regression. A cache-aware protocol precedes the full 48-run matrix.
 
 ## Limitations
 

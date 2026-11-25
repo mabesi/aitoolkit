@@ -55,8 +55,8 @@ router within cap; install/uninstall idempotent.
 | M2.4 Evaluation | `evals/` with 8 fixtures | All run and produce a record | Coverage 16/16 pass; kit input higher in 8/8; full 48 pending |
 | M2.5 Router tuning | Direct fast path, memory-first, soft exploration budget, UI stop condition | Re-run shows fewer timeouts and no check regressions | Direct fixed (3/3); bounded UI 6/6; coverage 16/16 |
 | M2.6 Regression guard | baseline comparison | A deliberate regression is detected |
-| M2.7 Cost investigation | Instrument kit runs; identify the input premium; test a lite mode | Premium reduced without check regression | Pending |
-| M2.8 Full matrix | 8 × 2 × 3 with a cache-aware protocol | Distribution recorded; no unmeasured claim | Pending |
+| M2.7 Cost investigation | Instrument kit runs; identify the input premium; test a lite mode | Cache-aware cost recorded; no unmeasured claim | Session analysis done; cache-aware experiment pending |
+| M2.8 Full matrix | 8 × 2 × 3 with a cache-aware protocol | Distribution recorded; no unmeasured claim | Blocked on M2.7 protocol |
 
 Gate: all fixtures recorded; security-triggering change cannot pass without the
 checklist.

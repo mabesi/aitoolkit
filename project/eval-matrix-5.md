@@ -38,8 +38,10 @@ This is a coverage pass, not a distribution. One run per cell.
 | Median tools | 11 | 11.5 |
 | Median duration | 55.6s | 71.8s |
 
-The kit used **more input tokens in all eight fixtures**. Median input was about
-6.6× the baseline in this sample. Output tokens and tool calls were roughly equal.
+The kit showed **more raw input tokens in all eight fixtures**. Median input was
+about 6.6× the baseline in this sample. Output tokens and tool calls were roughly
+equal. Session analysis shows this is **cache-dominated**, not a content or tool
+premium: see `project/cost-analysis.md`.
 
 ## Why this is not a savings claim
 
@@ -50,9 +52,10 @@ The kit used **more input tokens in all eight fixtures**. Median input was about
 - The agent-kit deterministic footprint is small (router 882 + metadata 353); the
   observed gap is behavioral, from extra reading and procedure.
 
-The honest statement is: **in this sample, the kit delivered correct behavior at
-a higher input-token cost.** That is the opposite of a savings claim and must be
-treated as a product problem, not a marketing detail.
+The honest statement is: **behavior is stable, but cost is unmeasured.** Raw input
+was higher, yet the split between uncached input and cache read explains most of
+the gap. The kit loaded no skill bodies through the skill tool and used comparable
+read/tool counts. Do not call this a cost regression or a saving.
 
 ## What worked
 
@@ -63,9 +66,8 @@ treated as a product problem, not a marketing detail.
 
 ## What needs work
 
-1. **Cost:** find out why kit runs read more and keep more context. Candidates:
-   router ceremony, skill loading, memory files, verification steps, or cache
-   misses caused by longer prompts.
+1. **Cost:** run a cache-aware experiment. Do not infer a premium from raw input;
+   record cached and uncached input separately and alternate the arms.
 2. **Distribution:** a 48-run matrix is needed before any public number. It should
    record cache read/write and report medians with spread.
 3. **Value story:** if the kit costs more tokens, its case must rest on verified

@@ -33,7 +33,7 @@ Shipped:
 
 Pending:
 
-- cost investigation: explain the kit input premium and test a lite mode;
+- cost investigation: session analysis done; cache-aware experiment and lite mode still pending;
 - full eight-fixture matrix with three repetitions and a cache-aware protocol;
 - browser-rendered validation.
 

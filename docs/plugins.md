@@ -1,34 +1,64 @@
 # Plugins
 
-> **Status:** structure only. Written in M3. No plugin is enabled by default.
+Status: **planned**. No plugin ships in the current package. The core install works
+with every plugin absent.
 
-## Purpose
+## Why plugins
 
-Let capability grow without growing the always-on core.
+The core stays small. A capability that depends on an external tool or a heavy
+runtime belongs in an optional plugin, installed only when the project needs it.
 
-## Planned sections
+## Contract
 
-1. **Plugin contract** — identifier, version, supported runtimes, external
-   dependencies, required tools, permissions, skills/hooks provided, install and
-   removal procedure, fallback when unavailable.
-2. **`graph-client`** — Graphify or another index as an auxiliary map; content-hash
-   freshness; fallback to `grep` and direct reads; never a source of truth.
-3. **`browser-qa`** — headless functional checks and screenshots for rendered
-   validation.
-4. **`deep-sec`** — SAST and dependency scanning; what it does and does not
-   replace.
-5. **Installation and removal** — `agent-kit plugin add|remove`; no automatic
-   download or execution without consent.
-6. **Failure behavior** — a missing plugin degrades to the core flow and states
-   the loss explicitly.
+Every plugin must declare:
 
-## Acceptance criteria
+- identifier and version;
+- supported runtimes;
+- external dependencies and required tools;
+- permissions it needs;
+- skills, hooks, or scripts it provides;
+- installation and removal procedure;
+- fallback behavior when the tool is unavailable.
 
-- Core install works with every plugin absent.
-- A plugin cannot silently expand permissions.
-- Removing a plugin leaves no orphaned trigger in the router.
+## Planned plugins
 
-## Open questions
+### `graph-client`
 
-- Whether plugins ship inside the npm package or are fetched on demand.
-- How to verify a third-party plugin without executing it.
+Uses Graphify or another index as an auxiliary map. It must check content hashes
+before trusting the index, fall back to `grep` and direct reads, and never treat
+the graph as the source of truth.
+
+### `browser-qa`
+
+Adds rendered and functional UI checks: screenshots at shipping sizes, form and
+flow interaction, and accessibility smoke checks. It is optional because it
+requires a browser runtime.
+
+### `deep-sec`
+
+Integrates external scanners (for example SAST or dependency audit). It calls the
+tool; it does not reimplement it. Findings are reported with `file:line` and
+severity.
+
+## Installation and removal
+
+Planned commands:
+
+```bash
+agent-kit plugin add <name>
+agent-kit plugin remove <name>
+```
+
+No plugin is downloaded or executed without explicit consent. Removal must leave
+no orphaned trigger in the router.
+
+## Failure behavior
+
+A missing plugin degrades to the core flow and states what was skipped. It never
+blocks installation, diagnosis, or uninstallation.
+
+## Security
+
+A plugin cannot silently expand permissions. Any external tool runs under the
+runtime's permission model, and its findings are evidence to confirm, not an
+automatic verdict.

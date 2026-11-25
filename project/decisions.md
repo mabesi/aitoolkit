@@ -168,3 +168,14 @@ higher than baseline in four of five fixtures, so no savings claim is possible.
 
 **Status:** settled. Next batch decision pending: longer UI timeout, stricter UI
 scope, or full matrix.
+
+## D-015 — 2026-11-25 — UI timeout experiment
+
+**Decision:** re-run `ui-settings` only, 3 baseline and 3 kit, with a 30-minute
+timeout and separate records.
+
+**Rationale:** matrix 2 left UI as the failure mode (baseline 3/3 timeouts, kit
+2/3). The experiment distinguishes a too-short time budget from a workflow that
+does not terminate.
+
+**Status:** running; outcome pending.

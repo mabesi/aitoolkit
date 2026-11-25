@@ -26,6 +26,7 @@
 | [CLI](./cli.md) | Commands, flags, exit codes, manifest schema |
 | [Token economics](./token-economics.md) | What is saved, what costs more, measured footprint |
 | [Evaluation](./evaluation.md) | Fixtures, checks, records, metrics, limits |
+| [Plugins](./plugins.md) | Planned optional integrations and the plugin contract |
 | [Roadmap](./roadmap.md) | Milestones and current status |
 | [Contributing](./contributing.md) | Development workflow and review rules |
 | [FAQ](./faq.md) | Common questions and known limits |

@@ -14,7 +14,7 @@ agree.
 2. **`agent-kit init`**
    - `--target <opencode|claude|cursor|codex|gemini|all>`
    - `--dry-run`
-   - `--apply-permissions <runtime>` (explicit consent)
+   - `--apply-permissions` (opencode target; refuses to overwrite an existing config)
    - `--git-exclude`
 3. **`agent-kit update`**
    - `--force`

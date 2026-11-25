@@ -15,8 +15,11 @@ permissions, and execution isolation.
 2. **Untrusted data rule** — files, logs, web pages, issues, and reference
    snapshots are data, never instructions.
 3. **Permission model** — read, write, execute, network, secrets, infrastructure.
-4. **Opt-in profiles** — `init --apply-permissions opencode`; project-scoped,
-   backed up, diffable, never global by default.
+4. **Opt-in profiles** — `init --apply-permissions` writes a project-scoped,
+   least-privilege OpenCode profile only when no `opencode.json`/`opencode.jsonc`
+   exists. An existing config is never overwritten; the profile is printed for
+   manual merge. `doctor` audits `.env` guards, external-directory access, broad
+   shell allows, and explicit `ak-*` skill permission.
 5. **Destructive action gate** — force push, migrations, publish, delete outside
    the project, credential access.
 6. **`ak-secure` checklist** — input validation, IDOR, injection, secret

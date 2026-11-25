@@ -50,7 +50,7 @@ router within cap; install/uninstall idempotent.
 | Work package | Deliverable | Acceptance |
 |---|---|---|
 | M2.1 Skills | `ak-task`, `ak-implement`, `ak-debug`, `ak-verify`, `ak-review`, `ak-secure` | Each has a trigger, procedure, exit criteria, under budget | Core set shipped |
-| M2.2 Permissions | `init --apply-permissions opencode` | Project-scoped, backed up, diff printed, no silent change |
+| M2.2 Permissions | `init --apply-permissions` (opencode target) | Project-scoped, backed up, diff printed, no silent change | Shipped |
 | M2.3 Verification records | `STATE.md` verification section | Criterion → command → result, `UNVERIFIED` supported |
 | M2.4 Evaluation | `evals/` with 8 fixtures | All run and produce a record |
 | M2.5 Regression guard | baseline comparison | A deliberate regression is detected |

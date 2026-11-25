@@ -10,6 +10,7 @@ import {
   uninstallProject,
   updateProject,
 } from '../lib/installer.mjs';
+import { applyPermissions, auditProjectPermissions } from '../lib/permissions.mjs';
 
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const templatesDir = path.join(packageRoot, 'templates');
@@ -37,6 +38,7 @@ function usage() {
     '  --dry-run                       Print the plan without writing',
     '  --force                         Remove or overwrite modified files',
     '  --purge-state                   Remove state and memory on uninstall',
+    '  --apply-permissions             Write the OpenCode least-privilege profile (opt-in)',
     '  --json                          Machine-readable doctor output',
     '  --version                       Print the version',
     '  --help                          Print this help',
@@ -44,7 +46,7 @@ function usage() {
 }
 
 function parseArgs(argv) {
-  const options = { targets: [], dryRun: false, force: false, purgeState: false, json: false };
+  const options = { targets: [], dryRun: false, force: false, purgeState: false, json: false, applyPermissions: false };
   let command = null;
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -53,6 +55,7 @@ function parseArgs(argv) {
     else if (arg === '--dry-run') options.dryRun = true;
     else if (arg === '--force') options.force = true;
     else if (arg === '--purge-state') options.purgeState = true;
+    else if (arg === '--apply-permissions') options.applyPermissions = true;
     else if (arg === '--json') options.json = true;
     else if (arg === '--target') {
       const value = argv[++i];
@@ -107,6 +110,9 @@ async function main(argv) {
 
   try {
     if (command === 'init') {
+      if (options.applyPermissions && !targets.includes('all') && !targets.includes('opencode')) {
+        throw new Error('--apply-permissions requires the opencode target');
+      }
       const result = await initProject(root, {
         templatesDir,
         targets,
@@ -115,14 +121,26 @@ async function main(argv) {
       });
       if (result.status === 'already-installed') {
         process.stdout.write('agent-kit is already installed. Use `agent-kit update` or `agent-kit doctor`.\n');
-        return 0;
+      } else {
+        process.stdout.write(
+          `${options.dryRun ? 'Plan' : 'Installed'} (${result.plan?.targets.join(', ') ?? result.manifest.targets.join(', ')})\n`,
+        );
+        printPlan(result);
+        if (!options.dryRun) {
+          process.stdout.write(`Manifest: .agent-kit/manifest.json\n`);
+        }
       }
-      process.stdout.write(
-        `${options.dryRun ? 'Plan' : 'Installed'} (${result.plan?.targets.join(', ') ?? result.manifest.targets.join(', ')})\n`,
-      );
-      printPlan(result);
-      if (!options.dryRun) {
-        process.stdout.write(`Manifest: .agent-kit/manifest.json\n`);
+      if (options.applyPermissions) {
+        const permissions = await applyPermissions(root, { dryRun: options.dryRun });
+        if (permissions.status === 'conflict') {
+          process.stdout.write(
+            `Permissions: skipped (${permissions.file} exists; merge the profile manually)\n`,
+          );
+        } else {
+          process.stdout.write(
+            `Permissions: ${permissions.status === 'dry-run' ? 'would write' : 'wrote'} ${permissions.file}\n`,
+          );
+        }
       }
       return 0;
     }
@@ -150,6 +168,9 @@ async function main(argv) {
 
     if (command === 'doctor') {
       const result = await doctorProject(root);
+      const permissions = await auditProjectPermissions(root);
+      result.errors.push(...permissions.errors);
+      result.warnings.push(...permissions.warnings);
       if (options.json) {
         process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
       } else {

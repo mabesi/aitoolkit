@@ -193,7 +193,6 @@ async function appendHistory(file, record, ifChanged) {
   if (
     ifChanged &&
     previous &&
-    previous.commit === record.commit &&
     previous.dirty === record.dirty &&
     JSON.stringify(previous.summary) === JSON.stringify(record.summary)
   ) {

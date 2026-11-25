@@ -27,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   from the canonical `.agents/skills/` tree (2026-11-25).
 - Token history: `scripts/measure-tokens.mjs`, JSONL series, CSV export, and
   methodology in `project/token-history.md`.
+- Security: opt-in OpenCode least-privilege permission profile
+  (`init --apply-permissions`) and a `doctor` permission audit.
 
 ### Decisions
 

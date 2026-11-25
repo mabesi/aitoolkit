@@ -33,8 +33,8 @@ npm run tokens:append          # append to the history if something changed
 node scripts/measure-tokens.mjs --format csv --out project/measurements/package-tokens.csv
 ```
 
-`--if-changed` compares commit, dirty state, and summary; it prevents
-duplicate records for the same state.
+`--if-changed` compares the dirty state and summary; it prevents duplicate
+records when the measured surface did not change.
 
 ## Record fields
 

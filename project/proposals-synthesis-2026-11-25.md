@@ -125,6 +125,12 @@ Tested with `XDG_CONFIG_HOME=/tmp/ak-config`: the patched config resolves to
 reports **2,188 tokens, 0 redundant bodies, 329 skills still discovered**. The
 test did not touch the real global config.
 
+A runtime probe on 2026-11-25 confirmed the behavior: both arms called
+`skill {id: verification-loop}` and answered `verification-loop`; the patched arm
+used **41,583 uncached input vs 74,158 control** (−32,575, **96.5%** of the
+static estimate). See `project/probe-host-cleanup-2026-11-25.md`. This is one
+prompt and one run per arm: evidence for the mechanism, not a savings claim.
+
 **Action:** check the installed version's schema before generating config.
 
 ### 3.5 Citation status
@@ -161,7 +167,7 @@ local file is recommended; it was not applied without asking.
 
 | ID | Mechanism | Source | Verdict | Effort | Evidence |
 |---|---|---|---|---|---|
-| A | Host cleanup via a reviewable diff, never auto-applied | ChatGPT, Gemini, Grok, Perplexity | **Adopt first** | Low | 33,760 static tokens; reversible |
+| A | Host cleanup via a reviewable diff, never auto-applied | ChatGPT, Gemini, Grok, Perplexity | **Adopt first** | Low | 33,760 static; 32,575 measured; reversible |
 | B | Opt-in project-local context policy (`tool_output`, `compaction`); additive only | Gemini + OpenCode docs | **Adopt** | Low–medium | Native, reversible; cannot remove global instructions |
 | C | Cache-safe editing rule: filter at ingestion, never rewrite mid-history or change tools/model mid-session | ChatGPT, Gemini, TokenEconomizer | **Adopt as a rule** | Low | Cache is prefix-based; tool changes force a full rewrite |
 | D | Deterministic loop guard: two identical failures → stop and change approach | Grok (TokenEconomizer), our timeouts | **Adopt** | Low | External 18–31% result uses a judge; our rule is cheaper |
@@ -243,6 +249,9 @@ grow.
    `opencode --standalone debug config`, and `audit-context`.
    Measured: instructions 12 → 1; tokens 35,948 → 2,188; redundant 0;
    skills 329 → 329. No global file was touched.
+0b. Runtime probe: both arms called `skill {id: verification-loop}` and answered
+   `verification-loop`; patched 41,583 uncached input vs 74,158 control
+   (−32,575). Evidence: `project/probe-host-cleanup-2026-11-25.md`.
 1. Back up `~/.config/opencode/opencode.json`.
 2. Generate a diff that removes the 11 `SKILL.md` paths from `instructions`.
 3. Apply only after review; restart; confirm the skills are still discovered.

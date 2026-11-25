@@ -217,6 +217,7 @@ product documentation:
 - [Cost experiment plan](./project/cost-experiment-plan.md)
 - [Token savings proposals](./project/token-savings-proposals.md)
 - [Proposal synthesis](./project/proposals-synthesis-2026-11-25.md)
+- [Host cleanup probe](./project/probe-host-cleanup-2026-11-25.md)
 - [Evaluation methodology](./project/eval-methodology.md)
 - [Release checklist](./project/release-checklist.md)
 - [Review summary](./project/review-2026-11-25.md)

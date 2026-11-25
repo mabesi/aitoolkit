@@ -50,8 +50,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `audit-context`: read-only host prefix audit; measured 35,948 always-on tokens,
   with 33,760 in 11 skill bodies duplicated by `skills.paths`. It also reports
   discovered skills and their metadata: **329 skills, ~29,462 tokens**. An
-  isolated `XDG_CONFIG_HOME` test of the host patch resolved to 1 instruction and
-  kept all 329 skills.
+  isolated `XDG_CONFIG_HOME` test resolved to 1 instruction and kept all 329
+  skills; a runtime probe kept the same `skill` invocation with **32,575 fewer
+  uncached input tokens** (41,583 vs 74,158).
 
 ### Decisions
 

@@ -95,6 +95,11 @@ translate this into a dollar figure without measurement.
 instruction instead of 12**; `audit-context` reported **2,188 tokens, 0 redundant
 bodies, and 329 skills still discovered**. The real global config was not touched.
 
+**Runtime probe (2026-11-25):** both arms called `skill {id: verification-loop}`
+and answered `verification-loop`. The patched arm used **41,583 uncached input vs
+74,158 control** (−32,575, 96.5% of the static estimate). One prompt, one run per
+arm; evidence in `project/probe-host-cleanup-2026-11-25.md`.
+
 **The remaining cost is larger than the router:** the host discovers **329
 skills** with **~29,462 estimated tokens of metadata**. After P1, host always-on
 is still **~31,650 tokens**. Portfolio size is the next lever; adding more skills

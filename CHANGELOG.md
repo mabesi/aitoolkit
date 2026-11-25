@@ -46,6 +46,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Matrix 5: final coverage, 16/16 completed, zero timeouts, all checks passing.
   Raw input was higher in 8/8, but session analysis shows a cache-dominated gap;
   cost is unmeasured and no claim is made.
+- `audit-context`: read-only host prefix audit; measured 35,948 always-on tokens,
+  with 33,760 in 11 skill bodies duplicated by `skills.paths`.
 
 ### Decisions
 

@@ -88,6 +88,11 @@ a hint only. Collapse the score into three modes:
 contracts, migrations, payments, and agent configuration start at Planned. The
 agent may escalate mid-task when new evidence raises risk.
 
+**Stop conditions:** Direct reads the target and its test, edits, runs the focused
+test, and stops. If `state/STATE.md` exists, it is read first and the repository is
+not re-explored. Exploration is capped at 8 reads or 3 rounds, then gaps are
+reported. UI work stops after the checks pass and one rendered validation succeeds.
+
 ### 6.3 Memory
 
 | File | Scope | Content |

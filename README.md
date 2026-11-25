@@ -208,6 +208,8 @@ product documentation:
 - [Runtime compatibility](./project/runtime-compatibility.md)
 - [Token economics](./project/token-economics-analysis.md)
 - [Token history](./project/token-history.md)
+- [Evaluation matrix 1](./project/eval-matrix-1.md)
+- [Evaluation methodology](./project/eval-methodology.md)
 - [Graphify report](./project/graphify.md)
 
 ---

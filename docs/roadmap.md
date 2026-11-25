@@ -17,11 +17,16 @@ Shipped:
 - seven skills: `ak-task`, `ak-implement`, `ak-debug`, `ak-verify`, `ak-review`,
   `ak-secure`, `ak-design`;
 - opt-in OpenCode permission profile and `doctor` audit;
-- evaluation harness with eight fixtures and JSONL records.
+- evaluation harness with eight fixtures, repeated-run support, JSONL records,
+  CSV reports, and a token chart;
+- first evaluation matrix: 16 runs, 13 completed, 3 timeouts;
+- router stop conditions after the matrix: Direct fast path, memory-first, 8-read
+  / 3-round budget, UI stop condition.
 
 Pending:
 
-- executed evaluation runs with recorded results;
+- re-run the matrix at least three times per fixture after the router tuning;
+- cache-aware cost protocol;
 - browser-rendered validation.
 
 ## M3 — Differentiation

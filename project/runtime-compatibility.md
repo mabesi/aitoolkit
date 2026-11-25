@@ -16,7 +16,7 @@ probe where noted.
 
 | Runtime | Reads project `.agents/skills/` | Reads user `~/.agents/skills/` | Native skill root | Notes |
 |---|---|---|---|---|
-| **OpenCode** | **Yes** — documented "Project compatibility" source | **Yes** | `.opencode/skills/` | Precedence is lower than `.opencode/skills`. Skills are advertised by ID + name + description only; body loads on demand. |
+| **OpenCode** | **Yes** — documented "Project compatibility" source; **verified 2.4.0 on 2026-11-25** | **Yes** | `.opencode/skills/` | Precedence is lower than `.opencode/skills`. Skills are advertised by ID + name + description only; body loads on demand. |
 | **Codex CLI / IDE** | **Yes** — canonical | **Yes** | `.agents/skills/` | Scans from CWD to repo root, then user, admin (`/etc/codex/skills`), system. Initial skill list capped at ~2% of context (8,000 chars if unknown), so descriptions may be shortened. |
 | **Cursor** | **Yes** — native, listed alongside `.cursor/skills/` | **Yes** | `.cursor/skills/` | Also loads `.claude/skills/` and `.codex/skills/` for compatibility. `name` is required and must match the folder. |
 | **Gemini CLI** | **Yes** — documented alias, and it **wins** over `.gemini/skills/` in the same scope | **Yes** | `.gemini/skills/` | Product is being replaced by Antigravity CLI for unpaid/Google One tiers since 2026-06-18. |
@@ -47,7 +47,7 @@ templates/skills/
 ├── ak-verify/SKILL.md
 ├── ak-review/SKILL.md
 ├── ak-secure/SKILL.md
-└── ak-design/SKILL.md
+└── ak-design/SKILL.md      # planned for M3
 ```
 
 `init` materializes it once into `.agents/skills/`. That single tree covers
@@ -124,21 +124,43 @@ two-line insertion, not a format translation.
    tokens. ECC ships 1,089 `SKILL.md` files largely because it materializes
    many runtime copies; that is the failure mode being avoided.
 
-## Verification plan (not yet executed)
+## Recorded probes
 
-Per `AGENTS.md`, file placement is not proof of discovery. Before claiming
-support:
+### OpenCode 2.4.0 — 2026-11-25 — PASS
 
-1. Create a throwaway project with the canonical `.agents/skills/` tree.
-2. For each runtime, run its discovery surface:
-   - OpenCode: skill list / `@skill-id` resolution.
-   - Claude Code: `/skills` after `/reload-skills`.
-   - Codex: `$` / `/skills` mention.
-   - Cursor: Customize → Skills.
-   - Antigravity: `/skills`.
-3. Assert the skill appears **and** that its body loads on invocation.
-4. Record runtime version, date, and result in this file.
-5. Treat any runtime not probed as `UNVERIFIED`, never as "supported".
+Setup: throwaway project under `/tmp/opencode/ak-discovery` with
+`agent-kit init --target all`, which produced `.agents/skills/ak-*` and the
+`.claude/skills/ak-*` symlink shim.
+
+Command:
+
+```bash
+opencode run --model opencode-go/deepseek-v4.1-flash --archived --auto \
+  --format json "Discovery check... list ak- skills; load ak-verify"
+```
+
+Result:
+
+- The model listed all six IDs: `ak-debug`, `ak-implement`, `ak-review`,
+  `ak-secure`, `ak-task`, `ak-verify`.
+- The `skill` tool loaded `ak-verify` successfully. The returned payload named
+  `base directory: /tmp/opencode/ak-discovery/.agents/skills/ak-verify`, proving
+  OpenCode selected the canonical `.agents` definition over the `.claude` shim.
+- No file reads or shell commands were used by the model for the listing.
+
+Tokens reported by the run (observation, not a controlled benchmark): first step
+75,085 input / 39 output; second step 588 input / 79 output with 77,056 cached.
+
+## Verification plan
+
+Per `AGENTS.md`, file placement is not proof of discovery. Remaining runtimes:
+
+1. Claude Code: `/skills` after `/reload-skills`.
+2. Codex: `$` / `/skills` mention.
+3. Cursor: Customize → Skills.
+4. Antigravity: `/skills`.
+5. Record runtime version, date, and result in this file.
+6. Treat any runtime not probed as `UNVERIFIED`, never as "supported".
 
 ## Sources
 

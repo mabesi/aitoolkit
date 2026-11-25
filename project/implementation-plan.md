@@ -41,8 +41,9 @@ Nothing in M2 or M3 is a prerequisite for M1.
 | M1.8 Doctor | layout, frontmatter, budget, duplicate IDs | Reports shadowing across documented roots |
 | M1.9 Tests | unit + install/uninstall | Fresh install → uninstall is byte-identical except preserved state |
 
-Gate: dogfood on this repository; OpenCode discovery verified; router within cap;
-install/uninstall idempotent.
+Gate: dogfood on this repository; OpenCode discovery verified (2.4.0,
+2026-11-25: six IDs listed and `ak-verify` loaded from `.agents/skills`);
+router within cap; install/uninstall idempotent.
 
 ## 4. M2 — Reliability
 

@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   tests.
 - Core skills: `ak-task`, `ak-implement`, `ak-debug`, `ak-verify`, `ak-review`,
   `ak-secure`.
+- Verification: OpenCode 2.4.0 discovered all six skills and loaded `ak-verify`
+  from the canonical `.agents/skills/` tree (2026-11-25).
 
 ### Decisions
 

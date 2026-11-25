@@ -38,6 +38,9 @@ test('auditContext detects redundant skill bodies and project footprint', async 
     assert.equal(report.redundant.length, 1);
     assert.equal(report.redundant[0].kind, 'skill-body');
     assert.ok(report.redundantTokens > 0);
+    assert.equal(report.hostSkills.length, 1);
+    assert.equal(report.hostSkills[0].id, 'demo');
+    assert.ok(report.hostSkillMetaTokens > 0);
     assert.equal(report.projectSkills.length, 1);
     assert.equal(report.projectSkills[0].id, 'ak-test');
     assert.ok(report.projectRouterTokens > 0);

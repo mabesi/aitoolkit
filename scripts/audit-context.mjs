@@ -47,7 +47,7 @@ function skillRoots(config) {
       ? configured.paths
       : [];
   const roots = values.filter((value) => typeof value === 'string' && !/^https?:/.test(value)).map(expand);
-  roots.push(path.join(homedir(), '.config/opencode/skills'));
+  if (roots.length === 0) roots.push(path.join(homedir(), '.config/opencode/skills'));
   return [...new Set(roots)];
 }
 
@@ -76,7 +76,15 @@ export async function auditContext({ configPath, projectRoot = root } = {}) {
   for (const dir of roots) {
     for (const file of await walk(dir)) {
       const info = await fileInfo(file);
-      if (info) skills.push({ ...info, id: path.basename(path.dirname(file)) });
+      if (!info) continue;
+      const id = path.basename(path.dirname(file));
+      const name = /^name:\s*(.+)$/m.exec(info.text)?.[1]?.replace(/^["']|["']$/g, '') ?? id;
+      const description = /^description:\s*(.+)$/m.exec(info.text)?.[1]?.replace(/^["']|["']$/g, '') ?? '';
+      skills.push({
+        ...info,
+        id,
+        metaTokens: estimateTokens(`${id}\n${name}\n${description}`),
+      });
     }
   }
   const byReal = new Map(skills.map((skill) => [skill.real, skill]));
@@ -120,6 +128,7 @@ export async function auditContext({ configPath, projectRoot = root } = {}) {
   }
 
   const hostTokens = host.reduce((sum, item) => sum + item.tokens, 0);
+  const hostSkillMetaTokens = skills.reduce((sum, skill) => sum + skill.metaTokens, 0);
   const redundant = host.filter((item) => item.duplicate && item.kind === 'skill-body');
   const redundantTokens = redundant.reduce((sum, item) => sum + item.tokens, 0);
   const projectRouter = project.find((item) => item.path === '.agent-kit/router.md');
@@ -130,6 +139,14 @@ export async function auditContext({ configPath, projectRoot = root } = {}) {
     skillsRoots: roots,
     host,
     hostTokens,
+    hostSkills: skills.map((skill) => ({
+      id: skill.id,
+      file: skill.file,
+      chars: skill.chars,
+      tokens: skill.tokens,
+      metaTokens: skill.metaTokens,
+    })),
+    hostSkillMetaTokens,
     hostChars: host.reduce((sum, item) => sum + item.chars, 0),
     redundant,
     redundantTokens,
@@ -153,6 +170,8 @@ function render(report) {
   }
   lines.push('');
   lines.push(`Host total: ${report.hostChars} chars, ~${report.hostTokens} tokens`);
+  lines.push(`Host skills discovered: ${report.hostSkills.length}`);
+  lines.push(`Host skill metadata: ~${report.hostSkillMetaTokens} tokens`);
   lines.push(`Redundant skill bodies: ${report.redundant.length}, ~${report.redundantTokens} tokens`);
   lines.push('');
   lines.push('Project files:');

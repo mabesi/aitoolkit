@@ -21,6 +21,13 @@ None of them found a lever larger than the host prefix. The package itself is
 ~1,235 always-on tokens; the host prefix is ~35,948, of which ~33,760 are
 duplicates. That ordering is now confirmed by five independent reviews.
 
+A second measurement changes the size of the remaining problem. The host
+discovers **329 skills** through `skills.paths`, and their always-on metadata is
+**~29,462 estimated tokens**. Total host always-on context is therefore
+**~65,410 tokens** (35,948 instructions + 29,462 metadata). Removing the 11
+duplicated bodies leaves **~31,650 tokens**, most of it skill metadata. The next
+lever is portfolio size, not the router.
+
 The useful disagreement is strategic, not technical:
 
 - **ChatGPT** argues the primary objective should be **cost per accepted task**,
@@ -101,12 +108,22 @@ export table and 10,760 in the JSONL. Medians still agree.
 **Action:** pick one source for published numbers and reconcile the other. Do not
 mix them in one table.
 
-### 3.4 The host config uses the older skills shape
+### 3.4 The host config uses the older skills shape, and instructions combine
 
 The active `~/.config/opencode/opencode.json` uses `skills: { paths: [...] }`.
 The current OpenCode documentation shows `skills: [ ... ]` (an array, also
 accepting URLs). `audit-context` already handles both. Any generated project
 config must target the installed version, not the documentation blindly.
+
+The `instructions` arrays from every config document are **combined**, not
+replaced. A project-local config therefore cannot remove the global 11 entries;
+it can only add. Removing them requires editing the global config or running with
+an isolated config root.
+
+Tested with `XDG_CONFIG_HOME=/tmp/ak-config`: the patched config resolves to
+**1 instruction** instead of 12, keeps `skills` unchanged, and `audit-context`
+reports **2,188 tokens, 0 redundant bodies, 329 skills still discovered**. The
+test did not touch the real global config.
 
 **Action:** check the installed version's schema before generating config.
 
@@ -145,7 +162,7 @@ local file is recommended; it was not applied without asking.
 | ID | Mechanism | Source | Verdict | Effort | Evidence |
 |---|---|---|---|---|---|
 | A | Host cleanup via a reviewable diff, never auto-applied | ChatGPT, Gemini, Grok, Perplexity | **Adopt first** | Low | 33,760 static tokens; reversible |
-| B | Opt-in project-local context policy (`tool_output`, `compaction`) | Gemini + OpenCode docs | **Adopt** | Low–medium | Native, reversible, does not touch global config |
+| B | Opt-in project-local context policy (`tool_output`, `compaction`); additive only | Gemini + OpenCode docs | **Adopt** | Low–medium | Native, reversible; cannot remove global instructions |
 | C | Cache-safe editing rule: filter at ingestion, never rewrite mid-history or change tools/model mid-session | ChatGPT, Gemini, TokenEconomizer | **Adopt as a rule** | Low | Cache is prefix-based; tool changes force a full rewrite |
 | D | Deterministic loop guard: two identical failures → stop and change approach | Grok (TokenEconomizer), our timeouts | **Adopt** | Low | External 18–31% result uses a judge; our rule is cheaper |
 | E | Learned repository facts in memory, injected at session start | TokenEconomizer, our memory templates | **Adapt** | Medium | Strong external result; ours can be model-free |
@@ -180,11 +197,13 @@ arms. This is the only combination that can produce a defensible first number.
 ### C2 — Local policy + cache safety (B + C)
 
 Generate `.opencode/opencode.json(c)` with `tool_output` limits and, if measured,
-`compaction` settings. Keep the global config untouched. Add the rule: **never
-change tools, skills, or model mid-session**; batch those changes between
-sessions. TokenEconomizer independently confirms this: a conversation resumed
-after its tool set changes must rewrite its whole history to the cache, so the
-plugin waits for an idle hour before changing tools.
+`compaction` settings. Keep the global config untouched. This is additive:
+`instructions` from all config documents are combined, so a local file cannot
+subtract the global 11 bodies. Add the rule: **never change tools, skills, or
+model mid-session**; batch those changes between sessions. TokenEconomizer
+independently confirms this: a conversation resumed after its tool set changes
+must rewrite its whole history to the cache, so the plugin waits for an idle hour
+before changing tools.
 
 ### C3 — Loop guard + memory (D + E)
 
@@ -219,10 +238,18 @@ grow.
 
 **Step 1 — approval needed (global config)**
 
+0. Dry run in an isolated config root:
+   `XDG_CONFIG_HOME=/tmp/ak-config`, copy the config, remove the 11 paths,
+   `opencode --standalone debug config`, and `audit-context`.
+   Measured: instructions 12 → 1; tokens 35,948 → 2,188; redundant 0;
+   skills 329 → 329. No global file was touched.
 1. Back up `~/.config/opencode/opencode.json`.
 2. Generate a diff that removes the 11 `SKILL.md` paths from `instructions`.
 3. Apply only after review; restart; confirm the skills are still discovered.
-4. Re-run `npm run audit:context`; expect ~35,948 → ~2,188 estimated tokens.
+4. Re-run `npm run audit:context`; expect ~35,948 → ~2,188 estimated tokens for
+   instructions, while **~29,462 tokens of skill metadata remain**.
+5. Decide the portfolio target: 329 skills at ~90 metadata tokens each is the
+   next dominant cost.
 
 **Step 2 — implementation (package, reversible)**
 
@@ -268,6 +295,7 @@ with a confidence interval that does not cross zero.
 ## 10. Verified sources
 
 - OpenCode, "Config": https://opencode.ai/docs/config/
+- OpenCode, "Instructions": https://opencode.ai/docs/instructions/
 - OpenCode, "Compaction": https://opencode.ai/docs/compaction/
 - Lindenbauer et al., "The Complexity Trap", arXiv:2508.21433v3.
 - Li et al., "TokenEconomizer", arXiv:2610.22732.

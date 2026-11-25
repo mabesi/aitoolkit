@@ -44,10 +44,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   while polishing. Fixture bounded to DESIGN.md + settings.html.
 - Matrix 4: bounded UI fixture; 6/6 completed, zero timeouts, all checks passing.
 - Matrix 5: final coverage, 16/16 completed, zero timeouts, all checks passing.
-  Raw input was higher in 8/8, but session analysis shows a cache-dominated gap;
-  cost is unmeasured and no claim is made.
+  Uncached input was higher in 8/8, but total input was not uniformly higher;
+  session analysis shows a cache-dominated gap, cost is unmeasured, and no claim
+  is made.
 - `audit-context`: read-only host prefix audit; measured 35,948 always-on tokens,
-  with 33,760 in 11 skill bodies duplicated by `skills.paths`.
+  with 33,760 in 11 skill bodies duplicated by `skills.paths`. It also reports
+  discovered skills and their metadata: **329 skills, ~29,462 tokens**. An
+  isolated `XDG_CONFIG_HOME` test of the host patch resolved to 1 instruction and
+  kept all 329 skills.
 
 ### Decisions
 

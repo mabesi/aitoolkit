@@ -90,14 +90,27 @@ estimated tokens per turn** per the audit, before cache effects. Cached input is
 cheaper, but the text still occupies the window and competes for attention. Do not
 translate this into a dollar figure without measurement.
 
+**Measured in an isolated config root (2026-11-25):** copying the config to
+`XDG_CONFIG_HOME=/tmp/ak-config` and removing the 11 paths resolved to **1
+instruction instead of 12**; `audit-context` reported **2,188 tokens, 0 redundant
+bodies, and 329 skills still discovered**. The real global config was not touched.
+
+**The remaining cost is larger than the router:** the host discovers **329
+skills** with **~29,462 estimated tokens of metadata**. After P1, host always-on
+is still **~31,650 tokens**. Portfolio size is the next lever; adding more skills
+makes this worse.
+
 **Remediation (requires approval, outside this repository):**
 
-1. Back up `~/.config/opencode/opencode.json`.
-2. Remove the 11 `SKILL.md` paths from `instructions`; keep the trimmed
+1. Dry-run in an isolated config root (as above); confirm 1 instruction and 329
+   skills discovered.
+2. Back up `~/.config/opencode/opencode.json`.
+3. Remove the 11 `SKILL.md` paths from `instructions`; keep the trimmed
    `INSTRUCTIONS.md`.
-3. Keep `skills.paths` pointing to `~/.config/opencode/skills`.
-4. Restart OpenCode and confirm the skills are still listed.
-5. Re-run `npm run audit:context` and the cache-aware A/B.
+4. Keep `skills.paths` pointing to `~/.config/opencode/skills`.
+5. Restart OpenCode and confirm the skills are still listed.
+6. Re-run `npm run audit:context` and the cache-aware A/B.
+7. Decide a skill-portfolio target; 329 is the next dominant cost.
 
 **How to measure:** record the always-on char/token count before and after; run
 the cache-aware A/B on five fixtures; confirm the skills are still discoverable

@@ -66,6 +66,27 @@ duplicate records for the same state.
   stay at zero.
 - CSV export carries the top-level summary columns for simple line charts.
 
+## Baseline — 2026-11-25
+
+First clean record (`commit 5452bb7`, `dirty: false`):
+
+| Metric | Value |
+|---|---:|
+| Skills | 6 |
+| Router | 809 |
+| Skill metadata | 300 |
+| **Always-on total** | **1,109** |
+| Skill bodies (on demand) | 3,451 |
+| Memory templates | 275 |
+| Largest skill | 732 |
+| Over soft / hard limit | 0 / 0 |
+
+The router is within its 900-token cap. The **total** always-on surface is 1,109
+because it includes the six skill descriptions. The original 900 target applied to
+the router alone; reaching ≤900 total would require cutting about 209 tokens from
+the router plus descriptions. Treat that as an open optimization question, not a
+regression.
+
 ## Policy
 
 - A single record is not proof of savings.

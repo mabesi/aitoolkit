@@ -57,6 +57,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Hermetic eval boundary: each run uses a temporary `XDG_CONFIG_HOME` with an
   empty `skills` array; non-`ak-*` skill calls or reads are recorded and fail the
   run. Tarball tests assert that only `templates/skills/ak-*` skills are shipped.
+- Hermetic matrix 6: 8 runs, 7 completed. The kit used more tokens, tools, and
+  time in all four fixtures; the UI kit passed every check but hit the 5-minute
+  timeout during finalization. No savings claim.
 
 ### Decisions
 

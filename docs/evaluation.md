@@ -125,13 +125,29 @@ task; no savings claim.
 ## Fifth matrix: coverage (2026-11-25)
 
 16 runs, one per fixture and agent, with the final fixtures and router. All 16
-completed with status 0; every check passed. Raw input was higher for the kit in
-all eight fixtures (median 119,222 vs 18,060), while output tokens and tool calls
-were roughly equal. Session analysis shows the gap is cache-dominated: the kit
-loaded no skill bodies and used comparable read/tool counts.
+completed with status 0; every check passed. Uncached input was higher for the kit
+in all eight fixtures (median 119,222 vs 18,060). Total input (uncached + cache
+read) was not uniformly higher: the kit was lower in four of eight, median
+654,311 vs 738,419. Output tokens and tool calls were roughly equal. Session
+analysis shows the split is cache-dominated: the kit loaded no skill bodies and
+used comparable read/tool counts.
 
 The stable result is behavioral: both arms pass every task. Cost is unmeasured,
 not a proven regression. A cache-aware protocol precedes the full 48-run matrix.
+
+## Sixth matrix: hermetic first pass (2026-11-25)
+
+8 runs, four fixtures, two arms, one run per cell, with an isolated config (no
+host skills or instructions). Seven runs completed; the kit's `ui-settings` run
+passed every check but hit the 5-minute timeout during finalization. The kit used
+more tokens, tools, and time in all four fixtures: median uncached input +54%,
+total input +89%, output +66%, tools +57%, duration +68%. No third-party skill
+was invoked.
+
+This is not a savings result. It is the first clean signal, and it shows the cost
+is behavioral rather than host contamination. The UI cost is concentrated in a
+224-second design-reasoning block. Matrix 6 is a single run per cell; three
+repetitions are blocked until the UI reasoning cost is addressed.
 
 ## Limitations
 

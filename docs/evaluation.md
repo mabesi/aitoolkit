@@ -96,6 +96,13 @@ Kit input remained higher than baseline in four of five fixtures. Prompt-cache
 variance dominates session totals, so this is not a savings result. No public
 claim is made.
 
+## Third matrix: UI timeout experiment (2026-11-25)
+
+Six `ui-settings` runs with a 30-minute timeout. Zero completed; all sessions were
+interrupted at 218–722 seconds while the agent kept polishing. A larger timeout did
+not help. The fixture is now bounded to `DESIGN.md` (Direction/Tokens/States) plus
+`settings.html`, with no browser and no extra files. A 6-run re-test is pending.
+
 ## Limitations
 
 - Deterministic checks cannot judge taste, architecture, or explanation quality.

@@ -126,3 +126,18 @@ Full table: `project/eval-matrix-2.md`.
 
 Next: stricter UI scope or step budget, re-run `security-upload` with the fixed
 check, then the full eight-fixture matrix with three repetitions.
+
+## Matrix 3 findings (2026-11-25)
+
+Full table: `project/eval-matrix-3.md`.
+
+- 6 runs of `ui-settings`, 30-minute timeout, 3 per agent.
+- Zero completed runs. Five ended with status 143 and one with status 1; all had
+  `outcome: interrupted` at 218–722 seconds, well below the timeout.
+- The agent was not stuck; it kept polishing (mobile nav wrap, pixel probe, digest
+  default). The router stop condition did not terminate the work.
+- Baseline check failures were heading rigidity (`Character`, `Visual direction`)
+  or incomplete writes; kit checks passed 3/3.
+- Conclusion: open-ended UI is a non-termination problem, not a timeout problem.
+  The fixture is now bounded to `DESIGN.md` (Direction/Tokens/States) plus
+  `settings.html`, no browser and no extra files. A 6-run re-test is pending.

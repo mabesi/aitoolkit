@@ -179,3 +179,17 @@ timeout and separate records.
 does not terminate.
 
 **Status:** running; outcome pending.
+
+## D-016 — 2026-11-25 — UI timeout experiment outcome
+
+**Decision:** replace the open-ended `ui-settings` fixture with a bounded scope:
+exactly `DESIGN.md` with `Direction`, `Tokens`, and `States`, plus `settings.html`,
+no browser and no extra files, with an explicit stop. Re-test with 6 runs before
+the full matrix.
+
+**Rationale:** a 30-minute timeout did not help. All six sessions were interrupted
+at 218–722 seconds, well below the timeout, while the agent kept polishing. The
+failure is non-termination on an open-ended task, not a time-budget problem. Some
+check failures were heading rigidity or incomplete writes.
+
+**Status:** fixture changed; 6-run re-test pending.

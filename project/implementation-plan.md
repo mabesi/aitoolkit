@@ -53,7 +53,7 @@ router within cap; install/uninstall idempotent.
 | M2.2 Permissions | `init --apply-permissions` (opencode target) | Project-scoped, backed up, diff printed, no silent change | Shipped |
 | M2.3 Verification records | `STATE.md` verification section | Criterion → command → result, `UNVERIFIED` supported |
 | M2.4 Evaluation | `evals/` with 8 fixtures | All run and produce a record | First matrix executed; 3 timeouts; analysis in `project/eval-matrix-1.md` |
-| M2.5 Router tuning | Direct fast path, memory-first, soft exploration budget, UI stop condition | Re-run shows fewer timeouts and no check regressions | Direct timeout fixed (3/3); UI timeouts remain; check fixes applied; full re-run pending |
+| M2.5 Router tuning | Direct fast path, memory-first, soft exploration budget, UI stop condition | Re-run shows fewer timeouts and no check regressions | Direct fixed (3/3); UI non-termination confirmed; bounded UI fixture ready; 6-run re-test pending |
 | M2.5 Regression guard | baseline comparison | A deliberate regression is detected |
 
 Gate: all fixtures recorded; security-triggering change cannot pass without the

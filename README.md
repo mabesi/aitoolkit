@@ -210,6 +210,7 @@ product documentation:
 - [Token history](./project/token-history.md)
 - [Evaluation matrix 1](./project/eval-matrix-1.md)
 - [Evaluation matrix 2](./project/eval-matrix-2.md)
+- [Evaluation matrix 3](./project/eval-matrix-3.md)
 - [Evaluation methodology](./project/eval-methodology.md)
 - [Graphify report](./project/graphify.md)
 

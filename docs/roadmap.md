@@ -23,13 +23,15 @@ Shipped:
 - router stop conditions after the matrix: Direct fast path, memory-first, 8-read
   / 3-round budget, UI stop condition;
 - targeted matrix 2: 30 runs, Direct timeout fixed (3/3), UI timeouts remain,
-  two brittle checks fixed.
+  two brittle checks fixed;
+- UI timeout experiment (matrix 3): 6 runs, 30-minute timeout, zero completed;
+  all sessions interrupted while polishing. Open-ended UI is a non-termination
+  problem, not a time-budget problem. Fixture is now bounded.
 
 Pending:
 
-- stricter UI task scope or hard step budget;
-- re-run `security-upload` and the full eight-fixture matrix with three
-  repetitions after the check fixes;
+- 6-run re-test of the bounded UI fixture;
+- full eight-fixture matrix with three repetitions after the bounded UI re-test;
 - cache-aware cost protocol;
 - browser-rendered validation.
 

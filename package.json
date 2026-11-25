@@ -14,7 +14,9 @@
     "templates/",
     "README.md",
     "LICENSE",
-    "THIRD-PARTY-NOTICES.md"
+    "THIRD-PARTY-NOTICES.md",
+    "logo.png",
+    "banner.jpeg"
   ],
   "engines": {
     "node": ">=18"

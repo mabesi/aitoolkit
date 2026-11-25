@@ -62,7 +62,7 @@ checklist.
 
 | Work package | Deliverable | Acceptance |
 |---|---|---|
-| M3.1 Design skill | `ak-design` + `DESIGN.md` contract | Direction rationale required for new surfaces |
+| M3.1 Design skill | `ak-design` + `DESIGN.md` contract | Direction rationale required for new surfaces | Shipped |
 | M3.2 Browser QA | optional plugin | Rendered check when available; `UNVERIFIED` otherwise |
 | M3.3 Runtimes | probes + adapters | Each claimed runtime has a dated probe |
 | M3.4 Graph client | optional plugin | Hash freshness; falls back to grep |

@@ -17,7 +17,7 @@ const entries = readdirSync(skillsDir, { withFileTypes: true })
   .sort();
 
 test('the core skill set is present', () => {
-  for (const id of ['ak-task', 'ak-implement', 'ak-debug', 'ak-verify', 'ak-review', 'ak-secure']) {
+  for (const id of ['ak-task', 'ak-implement', 'ak-debug', 'ak-verify', 'ak-review', 'ak-secure', 'ak-design']) {
     assert.ok(entries.includes(id), `missing ${id}`);
   }
 });

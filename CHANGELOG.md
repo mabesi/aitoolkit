@@ -31,6 +31,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`init --apply-permissions`) and a `doctor` permission audit.
 - Evaluation harness: eight deterministic fixtures, opt-in execution, JSONL run
   records, and a pass-rate/token report (`evals/`).
+- Design skill `ak-design` with a sectioned `DESIGN.md` contract and lazy-loaded
+  platform/accessibility reference.
 
 ### Decisions
 

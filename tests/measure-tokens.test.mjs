@@ -16,7 +16,7 @@ const script = path.resolve(
 test('measures the shipped agent-facing surface', async () => {
   const record = await measure();
   assert.equal(record.schema, 1);
-  assert.equal(record.summary.skills, 6);
+  assert.equal(record.summary.skills, 7);
   assert.ok(record.summary.routerTokens > 0);
   assert.ok(record.summary.routerTokens <= 900);
   assert.equal(

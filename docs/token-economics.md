@@ -59,6 +59,18 @@ Caching lowers the marginal price of a static prefix, but the prefix still occup
 the context window and still dilutes attention. It changes cost per token, not the
 need for a small prefix.
 
+## Session totals and prompt cache
+
+Session input totals are dominated by prompt-cache hits and misses. In the first
+evaluation matrix, one kit session missed the cache on two steps (75k and 80k
+uncached input), while the comparable baseline step had 70k cache-read and 6k
+uncached. The same content can therefore look 10× more expensive because of cache
+state alone.
+
+Use the deterministic package footprint for package cost. Use session totals only
+with cache read/write recorded and a warm-cache protocol. Do not cite session
+input totals as evidence of savings.
+
 ## Claims policy
 
 A percentage is published only with:

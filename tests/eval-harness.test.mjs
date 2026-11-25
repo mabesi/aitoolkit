@@ -83,17 +83,24 @@ test('appendRecord and report aggregate pass rate and median tokens', async () =
   try {
     const file = path.join(dir, 'runs.jsonl');
     await appendRecord(
-      { fixture: 'x', agent: 'kit', passed: true, tokens: { input: 100, output: 10 }, toolCalls: 2 },
+      { fixture: 'x', agent: 'kit', passed: true, status: 0, timedOut: false, tokens: { input: 100, output: 10 }, toolCalls: 2, checks: [{ pass: true }] },
       file,
     );
     await appendRecord(
-      { fixture: 'x', agent: 'kit', passed: false, tokens: { input: 300, output: 30 }, toolCalls: 4 },
+      { fixture: 'x', agent: 'kit', passed: false, status: 0, timedOut: false, tokens: { input: 300, output: 30 }, toolCalls: 4, checks: [{ pass: false }] },
+      file,
+    );
+    await appendRecord(
+      { fixture: 'x', agent: 'kit', passed: false, status: 143, timedOut: true, tokens: { input: 1000, output: 100 }, toolCalls: 9, checks: [{ pass: false }] },
       file,
     );
     const rows = await report(file);
     assert.equal(rows.length, 1);
-    assert.equal(rows[0].runs, 2);
+    assert.equal(rows[0].runs, 3);
+    assert.equal(rows[0].completed, 2);
+    assert.equal(rows[0].timeouts, 1);
     assert.equal(rows[0].passRate, 0.5);
+    assert.equal(rows[0].checksRate, 1 / 3);
     assert.equal(rows[0].medianInput, 200);
     assert.equal(rows[0].medianOutput, 20);
     assert.equal(rows[0].medianToolCalls, 3);

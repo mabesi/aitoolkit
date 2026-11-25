@@ -68,6 +68,18 @@ input/output tokens and tool calls.
 - Context recovery: `context-resume` passes after a clean start.
 - False positives: review findings that do not correspond to a real problem.
 
+## First matrix (2026-11-25)
+
+16 runs, one per fixture and agent. 13 completed; 3 timed out at 15 minutes.
+Completed runs passed every check: baseline 7/7, kit 6/6. No performance
+conclusion is drawn: one run per cell, a shared global runtime config, and
+prompt-cache variance are enough to invalidate a claim.
+
+The matrix did find behavior problems: a Direct bug can spend 15 minutes before
+editing, UI work has no stop condition, and the kit re-explores a repository when
+`STATE.md` already describes the task. Router tuning is required before a
+publishable run.
+
 ## Limitations
 
 - Deterministic checks cannot judge taste, architecture, or explanation quality.

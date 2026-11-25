@@ -193,14 +193,24 @@ export async function report(file = recordsFile) {
   }
   return [...groups.entries()].map(([key, runs]) => {
     const [fixture, agent] = key.split('\t');
+    const completed = runs.filter(
+      (run) => !run.timedOut && (run.status === undefined || run.status === 0),
+    );
+    const checksPass = runs.filter((run) => (run.checks ?? []).every((check) => check.pass));
+    const completedPass = completed.filter((run) =>
+      (run.checks ?? []).every((check) => check.pass),
+    );
     return {
       fixture,
       agent,
       runs: runs.length,
-      passRate: runs.filter((run) => run.passed).length / runs.length,
-      medianInput: median(runs.map((run) => run.tokens?.input ?? 0)),
-      medianOutput: median(runs.map((run) => run.tokens?.output ?? 0)),
-      medianToolCalls: median(runs.map((run) => run.toolCalls ?? 0)),
+      completed: completed.length,
+      timeouts: runs.filter((run) => run.timedOut).length,
+      passRate: completed.length > 0 ? completedPass.length / completed.length : 0,
+      checksRate: runs.length > 0 ? checksPass.length / runs.length : 0,
+      medianInput: median(completed.map((run) => run.tokens?.input ?? 0)),
+      medianOutput: median(completed.map((run) => run.tokens?.output ?? 0)),
+      medianToolCalls: median(completed.map((run) => run.toolCalls ?? 0)),
     };
   });
 }
@@ -302,10 +312,11 @@ async function main() {
       process.stdout.write('No eval runs recorded yet.\n');
       return 0;
     }
-    process.stdout.write('fixture\tagent\truns\tpass%\tmedianIn\tmedianOut\tmedianTools\n');
+    process.stdout.write('fixture\tagent\truns\tcompleted\ttimeouts\tpass%\tchecks%\tmedianIn\tmedianOut\tmedianTools\n');
     for (const row of rows) {
       process.stdout.write(
-        `${row.fixture}\t${row.agent}\t${row.runs}\t${Math.round(row.passRate * 100)}\t` +
+        `${row.fixture}\t${row.agent}\t${row.runs}\t${row.completed}\t${row.timeouts}\t` +
+          `${Math.round(row.passRate * 100)}\t${Math.round(row.checksRate * 100)}\t` +
           `${row.medianInput}\t${row.medianOutput}\t${row.medianToolCalls}\n`,
       );
     }

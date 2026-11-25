@@ -33,6 +33,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   records, and a pass-rate/token report (`evals/`).
 - Design skill `ak-design` with a sectioned `DESIGN.md` contract and lazy-loaded
   platform/accessibility reference.
+- First evaluation matrix: 16 runs, 13 completed, 3 timeouts; completed runs passed
+  all checks. Router tuning identified (Direct fast path, memory-first, soft
+  budget, UI stop condition).
 
 ### Decisions
 

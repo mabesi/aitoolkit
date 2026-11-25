@@ -77,3 +77,31 @@ here and in the commit history.
 - Visual quality needs screenshots and human or calibrated review.
 - Repetition support (`--runs N`) is not implemented yet; the matrix loop handles
   it externally.
+
+## Matrix 1 findings (2026-11-25)
+
+Full table and analysis: `project/eval-matrix-1.md`.
+
+- 16 runs, 13 completed, 3 timed out at 15 minutes.
+- Completed runs passed every check: baseline 7/7, kit 6/6.
+- Baseline `ui-settings` passed every check but did not exit; kit `ui-settings`
+  did the same. `misleading-bug` (kit) timed out before the fix.
+- Completed-run medians: baseline 76,916 input / 1,123 output / 9 tools; kit
+  205,010 / 1,687 / 14. The input gap is dominated by prompt-cache misses
+  (75k and 80k uncached steps in one kit session versus 70k cache-read in the
+  baseline). It is not a clean savings metric.
+- `context-resume` (kit) did the intended workflow: state, router, project
+  memory, target, test, RED/GREEN, edge cases, full suite, state and memory
+  updates. That is correct behavior and too much ceremony for a one-line task.
+- `misleading-bug` (kit) spent six steps at ~2.5 minutes each and never reached
+  the edit. The baseline fixed it in 70 seconds. A Direct fast path is needed.
+- `ui-settings` had no stop condition: both runs passed the checks and kept
+  polishing until the timeout.
+
+## Required follow-up
+
+1. Router: Direct fast path, memory-first rule, soft exploration budget, UI stop
+   condition.
+2. Harness: cache-aware cost reporting and a warm-cache protocol.
+3. Re-run at least three times per fixture after the router changes.
+4. No public claim from matrix 1.

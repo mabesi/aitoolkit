@@ -103,6 +103,13 @@ interrupted at 218–722 seconds while the agent kept polishing. A larger timeou
 not help. The fixture is now bounded to `DESIGN.md` (Direction/Tokens/States) plus
 `settings.html`, with no browser and no extra files. A 6-run re-test is pending.
 
+## Fourth matrix: bounded UI (2026-11-25)
+
+Six runs of the bounded `ui-settings` fixture completed with status 0 and all
+checks passing. The open-ended version had produced zero completed runs. The
+difference is scope, not timeout. The kit still used more input and tools on this
+task; no savings claim.
+
 ## Limitations
 
 - Deterministic checks cannot judge taste, architecture, or explanation quality.

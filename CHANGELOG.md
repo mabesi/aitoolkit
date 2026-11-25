@@ -41,7 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Matrix 2: 30 runs, Direct timeout fixed (3/3), UI timeouts remain, two brittle
   checks fixed. No savings claim.
 - Matrix 3: UI 30-minute timeout experiment; zero completed, all interrupted
-  while polishing. Fixture bounded to DESIGN.md + settings.html; re-test pending.
+  while polishing. Fixture bounded to DESIGN.md + settings.html.
+- Matrix 4: bounded UI fixture; 6/6 completed, zero timeouts, all checks passing.
 
 ### Decisions
 

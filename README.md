@@ -211,6 +211,7 @@ product documentation:
 - [Evaluation matrix 1](./project/eval-matrix-1.md)
 - [Evaluation matrix 2](./project/eval-matrix-2.md)
 - [Evaluation matrix 3](./project/eval-matrix-3.md)
+- [Evaluation matrix 4](./project/eval-matrix-4.md)
 - [Evaluation methodology](./project/eval-methodology.md)
 - [Graphify report](./project/graphify.md)
 

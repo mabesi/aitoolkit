@@ -141,3 +141,14 @@ Full table: `project/eval-matrix-3.md`.
 - Conclusion: open-ended UI is a non-termination problem, not a timeout problem.
   The fixture is now bounded to `DESIGN.md` (Direction/Tokens/States) plus
   `settings.html`, no browser and no extra files. A 6-run re-test is pending.
+
+## Matrix 4 findings (2026-11-25)
+
+Full table: `project/eval-matrix-4.md`.
+
+- Bounded `ui-settings`: 6/6 completed, zero timeouts, all checks passing.
+- The open-ended version: 0/6 completed. The difference is scope, not timeout.
+- Kit used 1.58× the baseline median input and ~2.8× the tools on this task.
+  Both passed; no savings claim.
+- A bounded task with an explicit deliverable and stop is now the eval pattern for
+  UI. Open-ended polish is out of scope for deterministic evaluation.

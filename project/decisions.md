@@ -193,3 +193,15 @@ failure is non-termination on an open-ended task, not a time-budget problem. Som
 check failures were heading rigidity or incomplete writes.
 
 **Status:** fixture changed; 6-run re-test pending.
+
+## D-017 — 2026-11-25 — Bounded UI fixture validated
+
+**Decision:** adopt the bounded `ui-settings` fixture and treat the open-ended
+version as a failed eval design. Proceed to a coverage matrix when authorized.
+
+**Rationale:** the bounded fixture produced 6/6 completed runs with all checks
+passing and zero timeouts; the open-ended version produced zero completed runs
+and repeated polishing. The kit still used more input and tools, so no savings
+claim is made.
+
+**Status:** settled. Full coverage matrix pending.

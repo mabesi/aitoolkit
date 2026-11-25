@@ -26,12 +26,13 @@ Shipped:
   two brittle checks fixed;
 - UI timeout experiment (matrix 3): 6 runs, 30-minute timeout, zero completed;
   all sessions interrupted while polishing. Open-ended UI is a non-termination
-  problem, not a time-budget problem. Fixture is now bounded.
+  problem, not a time-budget problem.
+- Bounded UI retest (matrix 4): 6/6 completed, zero timeouts, all checks passing.
 
 Pending:
 
-- 6-run re-test of the bounded UI fixture;
-- full eight-fixture matrix with three repetitions after the bounded UI re-test;
+- coverage matrix (8 fixtures × 2 agents × 1 run) with the final fixtures;
+- full eight-fixture matrix with three repetitions after coverage;
 - cache-aware cost protocol;
 - browser-rendered validation.
 

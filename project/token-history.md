@@ -93,11 +93,16 @@ regression.
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `5452bb7` | 6 | 809 | 300 | 1,109 | 3,451 | 0 | 732 |
 | `234a579` | 7 | 809 | 353 | 1,162 | 4,583 | 659 | 1,132 |
+| `6f0571c` | 7 | 882 | 353 | 1,235 | 4,583 | 659 | 1,132 |
 
 Adding `ak-design` moved **53 tokens** into the always-on prefix (its
 description) and **1,791 tokens** into on-demand material (1,132 body + 659
 reference). That is the intended shape: a new capability costs almost nothing
 until it is invoked.
+
+The router stop conditions added **73 always-on tokens** (809 → 882). They target
+the matrix-1 timeouts and over-exploration; model re-validation is pending, so this
+is a cost, not yet a proven saving.
 
 This table is a footprint record, not evidence of savings.
 

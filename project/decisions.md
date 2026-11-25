@@ -231,3 +231,29 @@ cache read; the kit had 166,035 uncached and 477,440 cache read. Raw input is no
 valid comparison across these runs.
 
 **Status:** settled. Cost protocol required (see `project/cost-analysis.md`).
+
+## D-020 — 2026-11-25 — Host cleanup applied and verified
+
+**Decision:** remove the 11 duplicated `SKILL.md` paths from the host
+`instructions`, keep `skills.paths`, and record the backup and rollback. Restart
+OpenCode before any cost measurement; do not treat the live session as a clean
+baseline.
+
+**Rationale:** `audit-context` measured 35,948 always-on tokens, of which 33,760
+were 11 skill bodies also available via `skills.paths`. An isolated
+`XDG_CONFIG_HOME` run resolved to 1 instruction and kept all 329 skills. A runtime
+probe kept the same `skill {id: verification-loop}` call and answer, with 32,575
+fewer uncached input tokens (41,583 vs 74,158; 96.5% of the static estimate). The
+global config was then patched and re-probed successfully (43,203 input; same
+skill call). After the patch, ~29,462 tokens of metadata for 329 skills remain
+always-on; the next lever is portfolio size.
+
+**Terminology note:** D-018 and D-019 used "input" for **uncached input**. Total
+input (uncached + cache read) was not uniformly higher; the kit was lower in four
+of eight fixtures, median 654,311 vs 738,419. The cache-aware experiment remains
+required.
+
+**Status:** applied. Backup at
+`~/.config/opencode/opencode.json.bak-20261125T171642`; rollback is `cp -p` of that
+file over `opencode.json` plus a restart. Evidence:
+`project/probe-host-cleanup-2026-11-25.md`.

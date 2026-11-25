@@ -100,6 +100,11 @@ and answered `verification-loop`. The patched arm used **41,583 uncached input v
 74,158 control** (−32,575, 96.5% of the static estimate). One prompt, one run per
 arm; evidence in `project/probe-host-cleanup-2026-11-25.md`.
 
+**Applied (2026-11-25):** the global config was patched after the probe. Backup:
+`~/.config/opencode/opencode.json.bak-20261125T171642`. Rollback: `cp -p` that file
+over `opencode.json` and restart. The global probe kept the same skill call
+(43,203 input). Restart OpenCode before the cache-aware A/B.
+
 **The remaining cost is larger than the router:** the host discovers **329
 skills** with **~29,462 estimated tokens of metadata**. After P1, host always-on
 is still **~31,650 tokens**. Portfolio size is the next lever; adding more skills

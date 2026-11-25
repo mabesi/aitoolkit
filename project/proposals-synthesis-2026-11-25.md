@@ -252,9 +252,12 @@ grow.
 0b. Runtime probe: both arms called `skill {id: verification-loop}` and answered
    `verification-loop`; patched 41,583 uncached input vs 74,158 control
    (−32,575). Evidence: `project/probe-host-cleanup-2026-11-25.md`.
-1. Back up `~/.config/opencode/opencode.json`.
-2. Generate a diff that removes the 11 `SKILL.md` paths from `instructions`.
-3. Apply only after review; restart; confirm the skills are still discovered.
+1. Back up `~/.config/opencode/opencode.json` — done:
+   `opencode.json.bak-20261125T171642`.
+2. Generate a diff that removes the 11 `SKILL.md` paths from `instructions` —
+   done.
+3. Applied 2026-11-25; restart OpenCode before measuring. Skills are still
+   discovered.
 4. Re-run `npm run audit:context`; expect ~35,948 → ~2,188 estimated tokens for
    instructions, while **~29,462 tokens of skill metadata remain**.
 5. Decide the portfolio target: 329 skills at ~90 metadata tokens each is the

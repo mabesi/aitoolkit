@@ -60,6 +60,40 @@ Sessions:
 - patched: `ses_debb6427fffe0pHlfqAlPWe3Uh`
 - control: `ses_debb5e473ffe4VOVsqQd8tNHth`
 
+## Applied globally (2026-11-25 17:16)
+
+The patch was applied to the real global config after the probe.
+
+| Item | Value |
+|---|---|
+| Backup | `~/.config/opencode/opencode.json.bak-20261125T171642` |
+| Backup SHA-256 | `6399c74a741c083e98d9a6e01643d3e009dc7ee5633c1880f3f967928d435b52` (12 instructions) |
+| New SHA-256 | `5f665be3ea23a0452a387ee7e43b8e6a9166e309ee9dc3351c4927ad2b92b41a` (1 instruction) |
+| Removed | 11 `SKILL.md` entries |
+| Kept | `instructions/INSTRUCTIONS.md` |
+| Resolved `instructions` | 1 |
+| Skills | 329, path unchanged |
+| `audit-context` | 2,188 tokens, 0 redundant |
+
+Global runtime probe: session `ses_deba55823ffe8D5poRF7PvRwL8`, status 0,
+`skill {id: verification-loop}`, response `verification-loop`, **input 43,203**,
+cache read 45,952, output 45, cache write 0. The absolute input is ~1.6k above the
+isolated patched arm because the real config directory also loads ambient
+agents/commands; the controlled comparison remains 41,583 vs 74,158.
+
+**Rollback:**
+
+```bash
+cp -p ~/.config/opencode/opencode.json.bak-20261125T171642 \
+  ~/.config/opencode/opencode.json
+```
+
+Then restart OpenCode.
+
+**Session note:** the live session received instruction-removal notices. Its
+prefix changed mid-session, so it is not a clean cost baseline. Restart OpenCode
+before the cache-aware A/B.
+
 ## What it proves
 
 - The patched config resolves without error.
@@ -67,6 +101,7 @@ Sessions:
 - The model still invokes `verification-loop` through the `skill` tool and returns
   the same answer.
 - The static per-turn estimate is reproduced at runtime within ~3.5%.
+- The same behavior holds after applying the patch to the real global config.
 
 ## What it does not prove
 

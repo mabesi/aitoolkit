@@ -52,7 +52,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   discovered skills and their metadata: **329 skills, ~29,462 tokens**. An
   isolated `XDG_CONFIG_HOME` test resolved to 1 instruction and kept all 329
   skills; a runtime probe kept the same `skill` invocation with **32,575 fewer
-  uncached input tokens** (41,583 vs 74,158).
+  uncached input tokens** (41,583 vs 74,158). The global config was then patched
+  with backup (`opencode.json.bak-20261125T171642`) and re-probed successfully.
 
 ### Decisions
 

@@ -5,7 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { appendRecord, loadFixtures, prepare, report, runChecks } from '../evals/run.mjs';
+import { appendRecord, loadFixtures, prepare, report, reportCsv, runChecks } from '../evals/run.mjs';
 
 test('loads eight unique fixtures', async () => {
   const fixtures = await loadFixtures();
@@ -83,15 +83,15 @@ test('appendRecord and report aggregate pass rate and median tokens', async () =
   try {
     const file = path.join(dir, 'runs.jsonl');
     await appendRecord(
-      { fixture: 'x', agent: 'kit', passed: true, status: 0, timedOut: false, tokens: { input: 100, output: 10 }, toolCalls: 2, checks: [{ pass: true }] },
+      { fixture: 'x', agent: 'kit', passed: true, status: 0, timedOut: false, tokens: { input: 100, output: 10, cacheRead: 1000 }, toolCalls: 2, checks: [{ pass: true }] },
       file,
     );
     await appendRecord(
-      { fixture: 'x', agent: 'kit', passed: false, status: 0, timedOut: false, tokens: { input: 300, output: 30 }, toolCalls: 4, checks: [{ pass: false }] },
+      { fixture: 'x', agent: 'kit', passed: false, status: 0, timedOut: false, tokens: { input: 300, output: 30, cacheRead: 3000 }, toolCalls: 4, checks: [{ pass: false }] },
       file,
     );
     await appendRecord(
-      { fixture: 'x', agent: 'kit', passed: false, status: 143, timedOut: true, tokens: { input: 1000, output: 100 }, toolCalls: 9, checks: [{ pass: false }] },
+      { fixture: 'x', agent: 'kit', passed: false, status: 143, timedOut: true, tokens: { input: 1000, output: 100, cacheRead: 9000 }, toolCalls: 9, checks: [{ pass: false }] },
       file,
     );
     const rows = await report(file);
@@ -103,7 +103,12 @@ test('appendRecord and report aggregate pass rate and median tokens', async () =
     assert.equal(rows[0].checksRate, 1 / 3);
     assert.equal(rows[0].medianInput, 200);
     assert.equal(rows[0].medianOutput, 20);
+    assert.equal(rows[0].medianCacheRead, 2000);
     assert.equal(rows[0].medianToolCalls, 3);
+
+    const csv = reportCsv(rows);
+    assert.match(csv.split('\n')[0], /^fixture,agent,runs,completed,timeouts,pass_rate/);
+    assert.match(csv.split('\n')[1], /^x,kit,3,2,1,0\.500,0\.333,200,20,2000,0,3$/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

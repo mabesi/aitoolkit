@@ -13,11 +13,15 @@ separately; no public performance claim is based on them yet.
 node evals/run.mjs list
 node evals/run.mjs prepare feature-discount --agent kit
 node evals/run.mjs run feature-discount --agent kit --model provider/model --execute
+node evals/run.mjs run feature-discount --agent kit --runs 3 --model provider/model --execute
 node evals/run.mjs report
+node evals/run.mjs report --format csv > project/measurements/eval-runs.csv
 ```
 
 - `run` without `--execute` prepares the workspace and prints the command.
-- `--keep` preserves the workspace; `--dir` selects a directory.
+- `--runs N` repeats with a fresh workspace per run.
+- `--keep` preserves the workspace; `--dir` selects a directory and cannot be
+  combined with `--runs > 1`.
 - `--timeout <ms>` defaults to 15 minutes.
 - Workspaces are created outside the repository, and each run uses a private
   standalone server so the agent sees only the fixture.

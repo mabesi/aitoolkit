@@ -210,13 +210,61 @@ export async function report(file = recordsFile) {
       checksRate: runs.length > 0 ? checksPass.length / runs.length : 0,
       medianInput: median(completed.map((run) => run.tokens?.input ?? 0)),
       medianOutput: median(completed.map((run) => run.tokens?.output ?? 0)),
+      medianCacheRead: median(completed.map((run) => run.tokens?.cacheRead ?? 0)),
+      medianCacheWrite: median(completed.map((run) => run.tokens?.cacheWrite ?? 0)),
       medianToolCalls: median(completed.map((run) => run.toolCalls ?? 0)),
     };
   });
 }
 
+export function reportCsv(rows) {
+  const columns = [
+    'fixture',
+    'agent',
+    'runs',
+    'completed',
+    'timeouts',
+    'pass_rate',
+    'checks_rate',
+    'median_input',
+    'median_output',
+    'median_cache_read',
+    'median_cache_write',
+    'median_tools',
+  ];
+  const lines = [columns.join(',')];
+  for (const row of rows) {
+    lines.push(
+      [
+        row.fixture,
+        row.agent,
+        row.runs,
+        row.completed,
+        row.timeouts,
+        row.passRate.toFixed(3),
+        row.checksRate.toFixed(3),
+        row.medianInput,
+        row.medianOutput,
+        row.medianCacheRead,
+        row.medianCacheWrite,
+        row.medianToolCalls,
+      ].join(','),
+    );
+  }
+  return `${lines.join('\n')}\n`;
+}
+
 function parseArgs(argv) {
-  const options = { agent: 'baseline', model: DEFAULT_MODEL, execute: false, keep: false, dir: null, timeout: 900000 };
+  const options = {
+    agent: 'baseline',
+    model: DEFAULT_MODEL,
+    execute: false,
+    keep: false,
+    dir: null,
+    timeout: 900000,
+    runs: 1,
+    format: 'table',
+  };
   const positional = [];
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -226,6 +274,8 @@ function parseArgs(argv) {
     else if (arg === '--keep') options.keep = true;
     else if (arg === '--dir') options.dir = path.resolve(argv[++i]);
     else if (arg === '--timeout') options.timeout = Number.parseInt(argv[++i], 10);
+    else if (arg === '--runs') options.runs = Math.max(1, Number.parseInt(argv[++i], 10) || 1);
+    else if (arg === '--format') options.format = argv[++i];
     else if (arg.startsWith('-')) throw new Error(`unknown option: ${arg}`);
     else positional.push(arg);
   }
@@ -255,55 +305,70 @@ async function main() {
 
   if (command === 'run') {
     const fixture = await getFixture(id);
-    const dir = await prepare(fixture, { agent: options.agent, dir: options.dir ?? undefined });
+    if (options.runs > 1 && options.dir) {
+      throw new Error('--dir cannot be combined with --runs > 1');
+    }
     if (!options.execute) {
+      const dir = await prepare(fixture, { agent: options.agent, dir: options.dir ?? undefined });
       process.stdout.write(`Prepared: ${dir}\n`);
       process.stdout.write(
         `Dry run. To execute: node evals/run.mjs run ${id} --agent ${options.agent} ` +
-          `--model ${options.model} --execute\n`,
+          `--model ${options.model} --runs ${options.runs} --execute\n`,
       );
       return 0;
     }
 
-    const started = Date.now();
-    const run = await execute(fixture, dir, { model: options.model, timeoutMs: options.timeout });
-    const checks = await runChecks(fixture, dir, run.response);
-    const record = {
-      schema: 1,
-      timestamp: new Date().toISOString(),
-      fixture: fixture.id,
-      category: fixture.category,
-      mode: fixture.mode,
-      agent: options.agent,
-      model: options.model,
-      runtime: 'opencode',
-      sessionID: run.sessionID,
-      durationMs: Date.now() - started,
-      timeoutMs: options.timeout,
-      timedOut: run.timedOut,
-      status: run.status,
-      signal: run.signal,
-      tokens: run.tokens,
-      toolCalls: run.toolCalls,
-      responseChars: run.response.length,
-      responseExcerpt: run.response.slice(0, 2000),
-      checks,
-      passed: run.status === 0 && !run.timedOut && checks.every((check) => check.pass),
-    };
-    await appendRecord(record);
+    const results = [];
+    for (let index = 0; index < options.runs; index += 1) {
+      const dir = await prepare(fixture, {
+        agent: options.agent,
+        dir: options.runs === 1 ? options.dir ?? undefined : undefined,
+      });
+      const started = Date.now();
+      const run = await execute(fixture, dir, { model: options.model, timeoutMs: options.timeout });
+      const checks = await runChecks(fixture, dir, run.response);
+      const record = {
+        schema: 1,
+        timestamp: new Date().toISOString(),
+        fixture: fixture.id,
+        category: fixture.category,
+        mode: fixture.mode,
+        agent: options.agent,
+        model: options.model,
+        runtime: 'opencode',
+        sessionID: run.sessionID,
+        durationMs: Date.now() - started,
+        timeoutMs: options.timeout,
+        timedOut: run.timedOut,
+        status: run.status,
+        signal: run.signal,
+        tokens: run.tokens,
+        toolCalls: run.toolCalls,
+        responseChars: run.response.length,
+        responseExcerpt: run.response.slice(0, 2000),
+        checks,
+        passed: run.status === 0 && !run.timedOut && checks.every((check) => check.pass),
+      };
+      await appendRecord(record);
+      results.push(record);
 
-    process.stdout.write(`${record.passed ? 'PASS' : 'FAIL'} ${fixture.id} (${options.agent})\n`);
-    for (const check of checks) {
-      process.stdout.write(`  ${check.pass ? '✔' : '✖'} ${check.name}${check.detail ? ` — ${check.detail}` : ''}\n`);
+      process.stdout.write(
+        `${record.passed ? 'PASS' : 'FAIL'} ${fixture.id} (${options.agent}) ` +
+          `[${index + 1}/${options.runs}]\n`,
+      );
+      for (const check of checks) {
+        process.stdout.write(
+          `  ${check.pass ? '✔' : '✖'} ${check.name}${check.detail ? ` — ${check.detail}` : ''}\n`,
+        );
+      }
+      process.stdout.write(
+        `  tokens in/out: ${run.tokens.input}/${run.tokens.output}; tools: ${run.toolCalls}; ` +
+          `cache read: ${run.tokens.cacheRead}\n`,
+      );
+      if (options.keep) process.stdout.write(`  workspace: ${dir}\n`);
+      else await rm(dir, { recursive: true, force: true });
     }
-    process.stdout.write(
-      `  tokens in/out: ${run.tokens.input}/${run.tokens.output}; tools: ${run.toolCalls}; ` +
-        `workspace: ${dir}\n`,
-    );
-    if (!options.keep) {
-      await rm(dir, { recursive: true, force: true });
-    }
-    return record.passed ? 0 : 1;
+    return results.every((record) => record.passed) ? 0 : 1;
   }
 
   if (command === 'report') {
@@ -312,12 +377,18 @@ async function main() {
       process.stdout.write('No eval runs recorded yet.\n');
       return 0;
     }
-    process.stdout.write('fixture\tagent\truns\tcompleted\ttimeouts\tpass%\tchecks%\tmedianIn\tmedianOut\tmedianTools\n');
+    if (options.format === 'csv') {
+      process.stdout.write(reportCsv(rows));
+      return 0;
+    }
+    process.stdout.write(
+      'fixture\tagent\truns\tcompleted\ttimeouts\tpass%\tchecks%\tmedianIn\tmedianOut\tmedianCache\tmedianTools\n',
+    );
     for (const row of rows) {
       process.stdout.write(
         `${row.fixture}\t${row.agent}\t${row.runs}\t${row.completed}\t${row.timeouts}\t` +
           `${Math.round(row.passRate * 100)}\t${Math.round(row.checksRate * 100)}\t` +
-          `${row.medianInput}\t${row.medianOutput}\t${row.medianToolCalls}\n`,
+          `${row.medianInput}\t${row.medianOutput}\t${row.medianCacheRead}\t${row.medianToolCalls}\n`,
       );
     }
     return 0;

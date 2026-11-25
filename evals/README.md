@@ -24,11 +24,14 @@ node evals/run.mjs list
 node evals/run.mjs prepare feature-discount --agent kit
 node evals/run.mjs run feature-discount --agent baseline --model provider/model
 node evals/run.mjs run feature-discount --agent kit --model provider/model --execute
+node evals/run.mjs run feature-discount --agent kit --runs 3 --model provider/model --execute
 node evals/run.mjs report
+node evals/run.mjs report --format csv > project/measurements/eval-runs.csv
 ```
 
-`--keep` preserves the workspace for inspection. `--dir` uses a specific
-directory instead of `evals/.work/`.
+`--runs N` prepares a fresh workspace for each run. `--keep` preserves the
+workspaces; `--dir` uses a specific directory and cannot be combined with
+`--runs > 1`.
 
 ## Fixtures
 
@@ -63,8 +66,9 @@ Each executed run appends one line to
 - input/output/reasoning/cache tokens and tool-call count;
 - per-check results and the overall pass flag.
 
-`report` groups runs and prints pass rate and median tokens. It is a small
-summary, not a statistical analysis.
+`report` groups runs and prints completed runs, timeouts, pass rate, checks rate,
+and median input/output/cache/tool calls. `report --format csv` emits the same
+summary for charts. It is a small summary, not a statistical analysis.
 
 ## Limitations
 

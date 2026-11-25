@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
@@ -108,7 +108,37 @@ export async function runChecks(fixture, dir, response = '') {
   return results;
 }
 
-function parseOpencode(stdout) {
+export async function createHermeticConfig() {
+  const dir = await mkdtemp(path.join(tmpdir(), 'agent-kit-eval-config-'));
+  const configDir = path.join(dir, 'opencode');
+  await mkdir(configDir, { recursive: true });
+  await writeFile(
+    path.join(configDir, 'opencode.json'),
+    `${JSON.stringify(
+      {
+        $schema: 'https://opencode.ai/config.json',
+        skills: [],
+      },
+      null,
+      2,
+    )}\n`,
+    'utf8',
+  );
+  return {
+    dir,
+    configDir,
+    cleanup: () => rm(dir, { recursive: true, force: true }),
+  };
+}
+
+export function validateSkillBoundary(skillCalls = []) {
+  const thirdParty = skillCalls
+    .map((id) => String(id))
+    .filter((id) => !id.startsWith('ak-'));
+  return { ok: thirdParty.length === 0, thirdParty };
+}
+
+export function parseOpencode(stdout) {
   const events = [];
   for (const line of String(stdout).split('\n')) {
     if (!line.trim()) continue;
@@ -122,6 +152,8 @@ function parseOpencode(stdout) {
   let response = '';
   let toolCalls = 0;
   let sessionID = null;
+  const skillCalls = [];
+  const skillReads = [];
   for (const event of events) {
     const part = event.part ?? {};
     if (event.sessionID) sessionID = event.sessionID;
@@ -132,37 +164,75 @@ function parseOpencode(stdout) {
       tokens.cacheRead += part.tokens.cache?.read ?? 0;
       tokens.cacheWrite += part.tokens.cache?.write ?? 0;
     }
-    if (event.type === 'tool_use') toolCalls += 1;
+    if (event.type === 'tool_use') {
+      toolCalls += 1;
+      const tool = part.tool ?? part.name;
+      const input = part.state?.input ?? part.input ?? {};
+      if (tool === 'skill') {
+        const id = input.id ?? input.name;
+        if (id) skillCalls.push(id);
+      }
+      if (tool === 'read' || tool === 'read_file') {
+        const file = input.filePath ?? input.path ?? input.file ?? '';
+        const match =
+          /\/skills\/([^/]+)\/SKILL\.md/.exec(file) ??
+          /\.agents\/skills\/([^/]+)\/SKILL\.md/.exec(file);
+        if (match) skillReads.push(match[1]);
+      }
+      if (tool === 'shell' || tool === 'bash') {
+        const command = input.command ?? '';
+        const regex = /\/skills\/([^/\s"']+)\/SKILL\.md/g;
+        let match;
+        while ((match = regex.exec(command)) !== null) skillReads.push(match[1]);
+      }
+    }
     if (part.type === 'text' && part.text) response += `${part.text}\n`;
   }
-  return { tokens, response: response.trim(), toolCalls, events: events.length, sessionID };
+  return {
+    tokens,
+    response: response.trim(),
+    toolCalls,
+    skillCalls,
+    skillReads,
+    events: events.length,
+    sessionID,
+  };
 }
 
 export async function execute(fixture, dir, { model = DEFAULT_MODEL, timeoutMs = 900000 } = {}) {
-  const args = [
-    '--standalone',
-    'run',
-    '--model',
-    model,
-    '--archived',
-    '--auto',
-    '--format',
-    'json',
-    fixture.prompt,
-  ];
-  const env = Object.fromEntries(
-    Object.entries(process.env).filter(([key]) => !key.startsWith('OPENCODE')),
-  );
-  env.PWD = dir;
-  const run = spawnSync('opencode', args, { cwd: dir, encoding: 'utf8', timeout: timeoutMs, env });
-  const parsed = parseOpencode(run.stdout ?? '');
-  return {
-    status: run.status,
-    signal: run.signal ?? null,
-    timedOut: run.signal === 'SIGTERM' || run.status === 143,
-    stderr: run.stderr ?? '',
-    ...parsed,
-  };
+  const hermetic = await createHermeticConfig();
+  try {
+    const args = [
+      '--standalone',
+      'run',
+      '--model',
+      model,
+      '--archived',
+      '--auto',
+      '--format',
+      'json',
+      fixture.prompt,
+    ];
+    const env = Object.fromEntries(
+      Object.entries(process.env).filter(([key]) => !key.startsWith('OPENCODE')),
+    );
+    env.PWD = dir;
+    env.XDG_CONFIG_HOME = hermetic.dir;
+    env.OPENCODE_DISABLE_CLAUDE_CODE = '1';
+    env.OPENCODE_DISABLE_CLAUDE_CODE_PROMPT = '1';
+    const run = spawnSync('opencode', args, { cwd: dir, encoding: 'utf8', timeout: timeoutMs, env });
+    const parsed = parseOpencode(run.stdout ?? '');
+    return {
+      status: run.status,
+      signal: run.signal ?? null,
+      timedOut: run.signal === 'SIGTERM' || run.status === 143,
+      stderr: run.stderr ?? '',
+      ...parsed,
+      boundary: validateSkillBoundary([...parsed.skillCalls, ...parsed.skillReads]),
+    };
+  } finally {
+    await hermetic.cleanup();
+  }
 }
 
 export async function appendRecord(record, file = recordsFile) {
@@ -346,10 +416,18 @@ async function main() {
         signal: run.signal,
         tokens: run.tokens,
         toolCalls: run.toolCalls,
+        skillCalls: run.skillCalls,
+        skillReads: run.skillReads,
+        boundaryOk: run.boundary.ok,
+        thirdPartySkills: run.boundary.thirdParty,
         responseChars: run.response.length,
         responseExcerpt: run.response.slice(0, 2000),
         checks,
-        passed: run.status === 0 && !run.timedOut && checks.every((check) => check.pass),
+        passed:
+          run.status === 0 &&
+          !run.timedOut &&
+          run.boundary.ok &&
+          checks.every((check) => check.pass),
       };
       await appendRecord(record, options.records);
       results.push(record);
@@ -367,6 +445,11 @@ async function main() {
         `  tokens in/out: ${run.tokens.input}/${run.tokens.output}; tools: ${run.toolCalls}; ` +
           `cache read: ${run.tokens.cacheRead}\n`,
       );
+      if (!run.boundary.ok) {
+        process.stdout.write(
+          `  BOUNDARY VIOLATION: third-party skills used: ${run.boundary.thirdParty.join(', ')}\n`,
+        );
+      }
       if (options.keep) process.stdout.write(`  workspace: ${dir}\n`);
       else await rm(dir, { recursive: true, force: true });
     }

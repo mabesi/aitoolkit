@@ -257,3 +257,25 @@ required.
 `~/.config/opencode/opencode.json.bak-20261125T171642`; rollback is `cp -p` of that
 file over `opencode.json` plus a restart. Evidence:
 `project/probe-host-cleanup-2026-11-25.md`.
+
+## D-021 — 2026-11-25 — Third-party skills are tools, not package content
+
+**Decision:** the package ships only `ak-*` skills. Tests and evals run with an
+isolated OpenCode config and must not invoke third-party skills. Third-party
+skills may be used to plan, control, or execute work on this repository, but they
+are never a runtime dependency or part of the product.
+
+**Rationale:** the target environment has none of the developer's global skills.
+`createHermeticConfig` gives each eval run a temporary config with an empty
+`skills` array; the harness records `boundaryOk` and `thirdPartySkills`, and a run
+that invokes or reads a non-`ak-*` skill cannot pass. A tarball test asserts that
+every shipped `SKILL.md` is under `templates/skills/ak-*`.
+
+**Verification:** one kit run of `misleading-bug` passed with `boundaryOk: true`,
+no third-party skill calls or reads, and 12,004 uncached input tokens. Evidence:
+`project/measurements/hermetic-boundary-check.json`. One run is not a savings
+claim; the earlier matrix used the contaminated host config and a different cache
+state.
+
+**Status:** settled. Implemented in `evals/run.mjs` and the package boundary
+tests.

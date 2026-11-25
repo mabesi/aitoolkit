@@ -27,6 +27,18 @@ node evals/run.mjs report --format csv > project/measurements/eval-runs.csv
 - Workspaces are created outside the repository, and each run uses a private
   standalone server so the agent sees only the fixture.
 
+## Hermetic boundary
+
+Each executed run uses a temporary `XDG_CONFIG_HOME` with an empty `skills` array.
+The developer's global instructions and skills are not loaded, and
+`OPENCODE_DISABLE_CLAUDE_CODE=1` prevents `.claude` skills from leaking in. Only
+the fixture workspace and the installed `ak-*` skills are available.
+
+A run that invokes or reads any non-`ak-*` skill is recorded with
+`boundaryOk: false` and `thirdPartySkills`, and it cannot pass. This is a package
+boundary, not a performance metric: the target environment has none of the
+developer's global skills.
+
 ## Fixtures
 
 | ID | Category | What it checks |
@@ -58,8 +70,8 @@ results as evidence to inspect, not as a verdict about quality.
 
 Every executed run appends one line to
 `project/measurements/eval-runs.jsonl` with fixture, agent, model, runtime,
-session, duration, timeout status, tokens, tool calls, response excerpt, per-check
-results, and the overall pass flag.
+session, duration, timeout status, tokens, tool calls, skill calls, skill reads,
+boundary status, response excerpt, per-check results, and the overall pass flag.
 
 `report` groups records by fixture and agent and prints pass rate plus median
 input/output tokens and tool calls.
@@ -125,7 +137,8 @@ not a proven regression. A cache-aware protocol precedes the full 48-run matrix.
 
 - Deterministic checks cannot judge taste, architecture, or explanation quality.
 - A single run proves nothing about a stochastic model.
-- The harness inherits the developer's global runtime configuration; it measures
-  the project-level install, not a fully clean machine.
+- The harness isolates the OpenCode config, but it still uses the developer's
+  model provider and credentials. It measures the project-level install, not a
+  different model or provider.
 - Visual quality needs screenshots and human or calibrated review.
 - No public number without repeated runs and recorded environment metadata.

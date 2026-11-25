@@ -54,6 +54,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   skills; a runtime probe kept the same `skill` invocation with **32,575 fewer
   uncached input tokens** (41,583 vs 74,158). The global config was then patched
   with backup (`opencode.json.bak-20261125T171642`) and re-probed successfully.
+- Hermetic eval boundary: each run uses a temporary `XDG_CONFIG_HOME` with an
+  empty `skills` array; non-`ak-*` skill calls or reads are recorded and fail the
+  run. Tarball tests assert that only `templates/skills/ak-*` skills are shipped.
 
 ### Decisions
 

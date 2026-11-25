@@ -1,11 +1,21 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { appendRecord, loadFixtures, prepare, report, reportCsv, runChecks } from '../evals/run.mjs';
+import {
+  appendRecord,
+  createHermeticConfig,
+  loadFixtures,
+  parseOpencode,
+  prepare,
+  report,
+  reportCsv,
+  runChecks,
+  validateSkillBoundary,
+} from '../evals/run.mjs';
 
 test('loads eight unique fixtures', async () => {
   const fixtures = await loadFixtures();
@@ -112,4 +122,57 @@ test('appendRecord and report aggregate pass rate and median tokens', async () =
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('hermetic eval config excludes host skills', async () => {
+  const config = await createHermeticConfig();
+  try {
+    const text = readFileSync(path.join(config.configDir, 'opencode.json'), 'utf8');
+    const parsed = JSON.parse(text);
+    assert.deepEqual(parsed.skills, []);
+    assert.ok(!text.includes('.config/opencode/skills'));
+    assert.ok(config.dir.startsWith(tmpdir()));
+  } finally {
+    await config.cleanup();
+  }
+  assert.equal(existsSync(config.dir), false);
+});
+
+test('skill boundary allows only ak-* skills', () => {
+  assert.deepEqual(validateSkillBoundary(['ak-task', 'ak-review']), {
+    ok: true,
+    thirdParty: [],
+  });
+  assert.deepEqual(validateSkillBoundary(['ak-task', 'impeccable']), {
+    ok: false,
+    thirdParty: ['impeccable'],
+  });
+  assert.equal(validateSkillBoundary([]).ok, true);
+});
+
+test('parseOpencode extracts skill calls and direct skill reads', () => {
+  const stdout = [
+    JSON.stringify({
+      type: 'tool_use',
+      part: { tool: 'skill', state: { input: { id: 'ak-task' } } },
+    }),
+    JSON.stringify({
+      type: 'tool_use',
+      part: {
+        tool: 'read',
+        state: { input: { filePath: '/home/x/.config/opencode/skills/impeccable/SKILL.md' } },
+      },
+    }),
+    JSON.stringify({
+      type: 'tool_use',
+      part: {
+        tool: 'shell',
+        state: { input: { command: 'cat .agents/skills/ak-review/SKILL.md' } },
+      },
+    }),
+  ].join('\n');
+
+  const parsed = parseOpencode(stdout);
+  assert.deepEqual(parsed.skillCalls, ['ak-task']);
+  assert.deepEqual(parsed.skillReads, ['impeccable', 'ak-review']);
 });

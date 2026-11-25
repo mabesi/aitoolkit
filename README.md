@@ -47,6 +47,8 @@ skills that changes *how* the agent works, not how much it reads.
   separate and tagged as fact, hypothesis, or decision.
 - **One skill tree for most runtimes** — a canonical `.agents/skills/` install,
   plus a thin compatibility shim for Claude Code.
+- **Hermetic tests** — evals run with an isolated OpenCode config; only the kit's
+  own `ak-*` skills are discoverable.
 - **Deterministic savings** — log filtering and bounded review packets handled by
   scripts, not by extra model calls.
 - **No telemetry, no runtime network calls, no hidden state.**

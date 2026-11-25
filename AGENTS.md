@@ -113,6 +113,17 @@ These are the current design targets. Changing one requires a recorded decision 
 11. **Stay small.** Small skills, deterministic scripts, optional integrations.
     No premature abstraction and no unnecessary dependencies.
 
+## Third-party skills are tools, not package content
+
+- The package ships only `ak-*` skills. Never copy, vendor, or depend on a
+  third-party skill in `templates/`, `lib/`, `bin/`, tests, fixtures, or docs.
+- Third-party skills may help plan, control, or execute work on this repository.
+  They are development tools, never a runtime dependency or part of the product.
+- Tests and evals must be hermetic: run with an isolated OpenCode config and
+  assert that only `ak-*` skills can be invoked. The target environment has none
+  of the developer's global skills.
+- A test that cannot pass without a third-party skill is a package defect.
+
 ## Definition of done
 
 A task is complete only when:

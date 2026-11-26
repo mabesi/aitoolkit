@@ -40,6 +40,19 @@ Do not use for typos, copy changes, or isolated edits with an obvious result.
 8. **Record the outcome.** Planned work goes into `.agent-kit/state/STATE.md`.
    Hard-to-reverse choices go into `.agent-kit/memory/decisions/`.
 
+## Comparison contract
+
+If the request claims cheaper, faster, better, or fewer tokens, name all four
+before planning:
+
+- comparator: which stack, arm, or baseline;
+- unit: cost per accepted task, not cost per reply;
+- quality gate: equal or better, and how it is measured;
+- falsification: what result would prove the claim false.
+
+If any is missing, stop and ask. A comparative claim without a comparator is a
+direction, not a requirement.
+
 ## Output
 
 ```text

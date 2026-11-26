@@ -4,6 +4,20 @@ The goal is to reduce the work a model must read, not to make prompts cryptic.
 Savings come from moving deterministic work into scripts and from loading
 specialized instructions only when needed.
 
+## Comparison contract
+
+"Reduce tokens" is a direction, not a claim. Before measuring, name:
+
+- **comparator:** bare system, inlined guidance, a large skill pack, a stack, or
+  a specific competitor;
+- **unit:** cost per accepted task, including retries and rework;
+- **quality gate:** equal or better on a named rubric;
+- **falsification:** what result would prove the claim false.
+
+The baseline-vs-kit matrix measures the overhead of loading the kit. It is not
+the savings claim. The savings claim compares equivalent guidance or a stack at
+equal quality.
+
 ## Always-on vs on-demand
 
 - **Always-on:** the router plus the skill name/description listing.
@@ -73,24 +87,30 @@ input totals as evidence of savings.
 
 ## Coverage matrix observation
 
-The final 16-run coverage matrix passed every check on both arms. Raw input was
-higher for the kit in all eight fixtures (median 119,222 versus 18,060), while
-output tokens and tool calls were roughly equal. Session analysis shows the gap is
-dominated by prompt-cache misses: the kit loaded no skill bodies and used
-comparable read/tool counts.
+The final 16-run coverage matrix passed every check on both arms. Uncached input
+was higher for the kit in all eight fixtures (median 119,222 versus 18,060),
+while output tokens and tool calls were roughly equal. Total input (uncached +
+cache read) was not uniformly higher: the kit was lower in four of eight fixtures,
+median 654,311 versus 738,419. Session analysis shows the gap is dominated by
+prompt-cache misses: the kit loaded no skill bodies and used comparable read/tool
+counts.
 
 This is neither a savings claim nor a proven cost regression. Cost is unmeasured
 because cache state was not controlled. Use quality outcomes, not token numbers,
-until a cache-aware experiment exists.
+until a cache-aware experiment exists. The baseline-vs-kit matrix is an overhead
+measurement; see the comparison contract above.
 
 ## Claims policy
 
 A percentage is published only with:
 
+- a named comparator and unit of value;
 - the same task, model, runtime, and configuration across arms;
 - at least three runs per fixture;
 - median and spread, not one result;
 - tokens and calls recorded, including retries;
+- a quality gate (equal or better);
+- a falsification statement;
 - cost per accepted task, not cost per reply.
 
 Until then, describe mechanisms, not savings.

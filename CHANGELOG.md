@@ -71,6 +71,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Competitive evaluation plan: savings is defined as cost per accepted task at
   equal quality versus equivalent stacks (ECC, GSD, SuperPowers, Impeccable,
   UIPRO, token tools), not versus a bare model.
+- Planning retrospective: the first "savings" test used a bare baseline, which
+  measures overhead, not savings against equivalent guidance or a stack. Added a
+  comparison contract to `ak-task`, a counterfactual rule to `AGENTS.md`, and
+  D-022.
+- Competitive installs: local, gitignored `competitors/` profiles for ECC,
+  Impeccable, UIPRO, GSD, and SuperPowers; each resolves only its own config dir.
 
 ### Decisions
 

@@ -112,6 +112,9 @@ These are the current design targets. Changing one requires a recorded decision 
     claim without a recorded run.
 11. **Stay small.** Small skills, deterministic scripts, optional integrations.
     No premature abstraction and no unnecessary dependencies.
+12. **Name the counterfactual.** No efficiency or savings claim without a named
+    comparison arm, a unit of value (cost per accepted task), and a quality gate.
+    If the request omits them, stop and ask before designing the measurement.
 
 ## Third-party skills are tools, not package content
 

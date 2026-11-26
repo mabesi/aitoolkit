@@ -4,6 +4,10 @@
 **Status:** first pass. **8 runs, 7 completed, 1 timeout. No savings claim.**
 **Records:** `project/measurements/eval-runs-hermetic-1.jsonl`.
 
+> **Comparison frame:** this matrix measures the kit's overhead against a bare
+> system. It is not the savings claim, which compares equivalent guidance or a
+> stack at equal quality. See `project/competitive-evaluation-plan.md`.
+
 ## Method
 
 - Model: `opencode-go/deepseek-v4.1-flash` on OpenCode 2.4.0.

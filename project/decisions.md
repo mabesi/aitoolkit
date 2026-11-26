@@ -279,3 +279,19 @@ state.
 
 **Status:** settled. Implemented in `evals/run.mjs` and the package boundary
 tests.
+
+## D-022 — 2026-11-25 — Efficiency claims require a named counterfactual
+
+**Decision:** no efficiency or savings claim without a named comparison arm, a
+unit of value (cost per accepted task), a quality gate, and a falsification.
+The baseline-vs-kit matrix is an overhead measurement, not a savings claim.
+
+**Rationale:** "reduce token usage" was operationalized as baseline (no kit) vs
+kit, which measures the cost of loading the kit. The intended comparators were
+inlined guidance, a large skill pack, a stack, or the pure system measured by
+total effort until acceptance. The spec already named "cost per accepted task";
+the harness did not implement it. The ambiguity caused rework and overbroad
+"no savings" conclusions.
+
+**Status:** settled. `ak-task` and `AGENTS.md` require a comparison contract; the
+competitive evaluation plan defines the arms and metrics.

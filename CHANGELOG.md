@@ -115,6 +115,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Impeccable/UIPRO; the valid protocol adds one arm-specific skill invocation
   line while keeping the product brief identical. Task 1 measured 16–27 min per
   arm; the full five-task batch is projected at 5–6 hours.
+- Personal design review batch: 15 cases, 14 completed, one Impeccable classifieds
+  run timed out after producing the page. Kit-full median 134.9k input/14.5 min;
+  UIPRO 167.2k/20.5 min; Impeccable 273.8k/32.6 min. Blind gallery generated;
+  quality review pending.
 
 ### Decisions
 

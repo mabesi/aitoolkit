@@ -240,6 +240,7 @@ product documentation:
 - [Personal design review plan](./project/design-personal-review-plan.md)
 - [Personal design review prompts](./project/design-personal-review-prompts.md)
 - [Personal design review sheet](./project/design-personal-review-sheet.md)
+- [Personal design results](./project/design-personal-results-2026-11-26.md)
 - [Hermetic matrix 6](./project/eval-matrix-6-hermetic.md)
 - [Evaluation methodology](./project/eval-methodology.md)
 - [Release checklist](./project/release-checklist.md)

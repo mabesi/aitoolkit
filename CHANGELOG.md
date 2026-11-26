@@ -111,6 +111,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Personal review prompts locked: prompt 5 reduced to one responsive site; five
   harness fixtures added; `--no-prompt-prefix` keeps the exact prompt identical
   across ak-design, Impeccable, and UIPRO.
+- Personal review activation finding: the generic wrapper did not activate
+  Impeccable/UIPRO; the valid protocol adds one arm-specific skill invocation
+  line while keeping the product brief identical. Task 1 measured 16–27 min per
+  arm; the full five-task batch is projected at 5–6 hours.
 
 ### Decisions
 

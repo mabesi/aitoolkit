@@ -41,7 +41,40 @@ helps show whether any design skill beats the model's default.
 The **user-facing prompt is identical** for all arms: the original prompt plus
 the shared wrapper in `project/design-personal-review-prompts.md`. Tool activation
 lives in each arm's config or in that shared wrapper ("use the design skill
-available in this environment"), never in an arm-specific sentence. Same model, runtime, timeout, fresh
+available in this environment"), never in an arm-specific sentence.
+
+### Activation measured (2026-11-26)
+
+The generic wrapper alone did **not** activate Impeccable or UIPRO on the first
+gas-depot run: both produced a page with `skillCalls: []`. Only kit-full loaded
+`ak-design`. A tool comparison without activation would be model-only.
+
+The valid protocol therefore adds one arm setup line before the product brief:
+
+```text
+Invoke the skill tool with id "<skill-id>" before writing.
+```
+
+| Arm | Skill id |
+|---|---|
+| ak-design | `ak-design` |
+| Impeccable | `impeccable` |
+| UIPRO | `ui-ux-pro-max` |
+
+The product brief and the shared wrapper remain identical. Only the tool
+invocation differs, which is part of using the tool, not part of the design ask.
+
+### Measured cost and time (task 1, gas depot)
+
+| Arm | Input | Output | Tools | Duration |
+|---|---:|---:|---:|---:|
+| Kit-full | 134,907 | 37,253 | 18 | 16.3 min |
+| Impeccable | 252,046 | 52,295 | 93 | 26.9 min |
+| UIPRO | 191,745 | 64,248 | 64 | 22.3 min |
+
+The prompts are much larger than the settings pilot. Five tasks × three arms is
+projected at **5–6 hours**. Run one task at a time and review the gallery before
+committing to the next; do not treat the full 15-case batch as a single sitting. Same model, runtime, timeout, fresh
 workspace, no host skills. One run per arm and task for the personal review;
 statistical repetitions remain part of the automated phase.
 

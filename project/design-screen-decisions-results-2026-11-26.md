@@ -88,15 +88,19 @@ leaves role ambiguity, and none of the three makes that ambiguity explicit. The
 second signal is that site prompts still default to hero-first, even when the
 skill’s own rule says to open on the user’s outcome.
 
-## Recommended next change
+## Follow-up (implemented)
 
-Add one line to `ak-design`’s first-screen rule: when the prompt does not name
-the role, state the assumed role in one line before the layout. Keep the rule
-short; the current skill is at 1,498 of 1,500 soft tokens.
+The recommended change is now in `ak-design` and the router:
 
-For sites, make the existing rule explicit: the primary control (search, booking,
-simulator) belongs in the first fold; a hero may support it but cannot push it
-below the fold.
+- every design path starts with a 3–5 line brief (one line on the bounded fast
+  path), covering product, role, outcome, first screen, secondary actions,
+  session length, and tone;
+- the router no longer offers `skip ak-design`;
+- the skill still states the assumed role when the input is one-shot.
+
+The probe itself remains a record of what the skills did **before** that change.
+It does not show that the new brief fixes the four role splits; that needs a
+rerun.
 
 No public claim until the user reads the answers and, if needed, a second
 reviewer repeats the probe.

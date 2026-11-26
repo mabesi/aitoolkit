@@ -67,4 +67,6 @@ test('the shipped router stays within its hard budget', () => {
   const result = validateRouter(text);
   assert.deepEqual(result.errors, []);
   assert.ok(result.tokens <= LIMITS.routerTokens);
+  assert.doesNotMatch(text, /skip `ak-design`/);
+  assert.match(text, /one-line\s+brief/);
 });

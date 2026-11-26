@@ -163,6 +163,10 @@ both arms. A lite path that skipped `ak-design` also passed, but total input was
 flat (−2.8% vs tuned) and duration/reasoning rose; it remained +79% total input
 versus baseline. Prompt-level tuning has diminishing returns.
 
+The router no longer exposes skipping `ak-design` as a default. Bounded UI uses
+the fast path with a one-line brief; the lite data above is historical. Decision
+D-025 records the change.
+
 The four-fixture matrix remains one run per cell; the UI repetitions are
 descriptive, not a confidence interval.
 

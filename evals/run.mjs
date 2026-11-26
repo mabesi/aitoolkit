@@ -91,7 +91,7 @@ export async function prepare(fixture, { agent = 'baseline', dir } = {}) {
     if (agent === 'kit-full') {
       const routerPath = path.join(target, '.agent-kit/router.md');
       const text = await readFile(routerPath, 'utf8');
-      const patched = text.replace(/^Bounded UI.*\n?/m, '');
+      const patched = text.replace(/^Bounded UI[^\n]*(?:\n(?!\n)[^\n]*)*\n?/m, '');
       if (patched === text) throw new Error('kit-full: lite UI rule not found in router');
       await writeFile(routerPath, patched, 'utf8');
     }

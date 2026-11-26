@@ -312,7 +312,7 @@ no interview.
 **Status:** settled. `ak-design` updated; targeted retest complete. Blind review:
 gas chose UIPRO; bank chose kit-full. The kit's gas filters were too large when
 wrapped, so the skill now says to keep filters compact and to state the assumed
-role when the request is ambiguous (1,496 tokens). Impeccable fails the bank
+role when the request is ambiguous (1,447 tokens). Impeccable fails the bank
 320/390 layout probe on a hidden city scroller. See
 `project/design-round2-results-2026-11-26.md`.
 
@@ -336,6 +336,25 @@ the app was for the customer or the operator. A developer cannot review the
 choice without that line.
 
 **Status:** settled. `ak-design` now says “state the assumed role” when the prompt
-is ambiguous, and keeps filters compact; the skill is 1,496 tokens. A one-off
+is ambiguous, and keeps filters compact; the skill is 1,447 tokens. A one-off
 retest embedded the role in the first line rather than printing a separate
 “assumed role” field, because the answer format did not ask for one.
+
+## D-025 — 2026-11-26 — A minimal design brief is mandatory
+
+**Decision:** every design task starts with a 3–5 line brief: product, primary
+user/role, the outcome that made them open it, first screen, secondary actions,
+session length, and tone. Bounded UI uses a one-line version. The brief may be
+minimal, but it is never skipped. If the task is one-shot, state the assumptions
+and proceed.
+
+**Rationale:** the 20-prompt probe showed that a business-only request leaves
+role and hierarchy underdetermined. In 16/20 cases the arms still converged on the
+obvious function, but four split by assumed role, and none stated it. A role
+assumption alone does not produce a navigation map. The interview is the control
+that prevents a plausible but wrong hierarchy. Round 2 also showed that the
+aligned brief changed the bank result.
+
+**Status:** settled. `ak-design` has “Minimal brief (always)”; the router fast
+path requires a one-line brief and no longer offers `skip ak-design`; tests
+enforce both.

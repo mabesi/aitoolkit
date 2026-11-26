@@ -22,7 +22,7 @@ Skip for backend-only work or a copy change with no visual effect.
 When the task names the files, sections, or a stop condition, follow it exactly:
 
 - use exactly the named sections and files; do not add the full contract;
-- skip product discovery and direction exploration unless the task asks for them;
+- run a one-line brief (user, outcome, first screen); never skip it;
 - pick one direction and state why in one line;
 - write each file once; do not iterate on polish;
 - run only the checks the task names; do not open a browser or capture screenshots
@@ -32,18 +32,15 @@ When the task names the files, sections, or a stop condition, follow it exactly:
 A bounded task is done when the named files and sections exist and the named checks
 pass. Keep the final answer to 3–5 lines.
 
-## 1. Understand the product
+## 1. Minimal brief (always)
 
-Answer briefly before choosing colors:
+Ask before layout; keep it to 3–5 lines:
 
-- What does the product do?
-- Who uses it, and in what context?
-- What is the single most important task?
-- Which information must dominate?
-- Is the session seconds, minutes, or hours?
-- Should it feel fast, trustworthy, precise, creative, or calm?
+- Product, primary user/role, and context.
+- The outcome that made them open it.
+- First screen, secondary actions, session length, tone.
 
-If the answer is unknown, ask. Do not invent a brand.
+If the task is one-shot, state the assumptions and proceed.
 
 ## 2. Choose the surface mode
 
@@ -86,8 +83,7 @@ and motion intent. It is not a list of forbidden clichés.
 
 ## First screen and layout
 
-- Name the user and outcome; ask if ambiguous, else state the assumed role.
-- Open on that outcome, not copy; secondary actions stay secondary.
+- Open on the brief's outcome, not copy; secondary actions stay secondary.
 - Pick the layout for the goal (rows, cards, map, grid); no default. Validate with
   the dev, else justify.
 - Filters/tabs wrap or scroll per the brief; keep compact, show affordance, keep

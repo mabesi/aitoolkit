@@ -133,9 +133,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   passes both; Impeccable fails bank's hidden city scroller. Blind review: gas
   chose UIPRO (kit filters too large when wrapped), bank chose kit-full.
   `ak-design` now keeps filters compact and states the assumed role when the
-  request is ambiguous (1,496 tokens). The bank stall was the host file watcher;
+  request is ambiguous (1,447 tokens). The bank stall was the host file watcher;
   `OPENCODE_DISABLE_FILEWATCHER=1` fixed it. Records:
   `project/measurements/eval-runs-personal-round2.jsonl`.
+- Design brief is mandatory on every design path, including bounded UI. `ak-design`
+  now opens with a 3–5 line brief (product, role, outcome, first screen,
+  secondary actions, session, tone); the router fast path requires a one-line
+  brief and no longer offers `skip ak-design`. The skill is 1,447 tokens.
+  Tests enforce both. D-025.
 - Screen decision probe: 20 business-only prompts × 3 arms, 60/60 completed.
   Median kit-full 6,982 in/306 out/1 tool/8s; Impeccable 8,535/330/2/12s; UIPRO
   9,317/438/3/16s. 16/20 main functions converged; condomínio, restaurante,

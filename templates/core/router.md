@@ -4,17 +4,17 @@ Apply this router every turn.
 
 ## Classify before acting
 
-Score impact, risk, uncertainty, and reversibility. File count is a hint, not the
+Score impact, risk, uncertainty, reversibility. File count is a hint, not the
 trigger.
 
-If the task names files, sections, or a stop condition, follow it exactly.
-Bounded UI (named files/sections/stop): Direct; skip `ak-design`.
+If the task names files, sections, or a stop, follow it exactly.
+Bounded UI (named files/sections/stop): Direct; `ak-design` fast path + one-line
+brief; no skip.
 
 - **Direct** — local, reversible, no sensitive surface. Change, run the focused
-  test, answer in three lines. No plan file.
+  test, answer in three lines.
 - **Planned** — bounded feature, several files, or any sensitive surface. Write a
-  10–15 line mini-spec with acceptance criteria, implement incrementally, verify,
-  then review.
+  10–15 line mini-spec with acceptance criteria; implement, verify, review.
 - **Structural** — new module, schema/auth change, systemic refactor. Ask 3–5
   high-impact questions, write one short ADR/spec, work in checkpoints, full gate.
 

@@ -5,8 +5,10 @@ render and work.
 
 ## Process
 
-1. **Understand the product:** what it does, who uses it, the main task,
-   information priority, session length, intended perception.
+1. **Run the minimal brief (always):** 3–5 lines for product, primary user/role,
+   outcome, first screen, secondary actions, session length, and tone. Ask if
+   unclear; if the task is one-shot, state the assumptions and proceed. The fast
+   path runs a one-line version; it is never skipped.
 2. **Choose a surface mode:** Persuade, Operate, Read, or Experience.
 3. **Read or create `DESIGN.md`:** only the sections the task needs.
 4. **Choose a direction:** two or three concrete options for a new surface or
@@ -47,7 +49,7 @@ Prefer real content over lorem ipsum, including long text.
 ## Platform
 
 - **Web:** responsive breakpoints, keyboard order, real viewport sizes, no
-  horizontal scroll.
+  unintended page scroll; contained scroll is allowed when the brief chooses it.
 - **Desktop:** information density, shortcuts, stable panels, native feel.
 - **Mobile:** 44px targets, thumb reach, one-handed navigation, safe areas.
 

@@ -36,6 +36,14 @@ test('every shipped skill is portable and within the soft budget', () => {
   }
 });
 
+test('ak-design requires a minimal brief on every path', () => {
+  const text = readFileSync(path.join(skillsDir, 'ak-design', 'SKILL.md'), 'utf8');
+  assert.match(text, /Minimal brief \(always\)/);
+  assert.match(text, /Ask before layout/);
+  assert.match(text, /never skip it/);
+  assert.doesNotMatch(text, /skip product discovery/i);
+});
+
 test('every skill description names a trigger', () => {
   for (const id of entries) {
     const text = readFileSync(path.join(skillsDir, id, 'SKILL.md'), 'utf8');

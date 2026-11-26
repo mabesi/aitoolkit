@@ -99,6 +99,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Personal design review plan: blind, same prompt for ka-design, Impeccable, and
   UIPRO; activation lives in each arm's config, not in the prompt; gallery and
   rubric scoring after the automated phase.
+- Personal design review protocol changed to layperson perception: first
+  impression, AI-generated look, audience fit, intuitiveness, visual pleasantness,
+  trust to ship, and overall rank. No technical scoring by the product owner.
 
 ### Decisions
 

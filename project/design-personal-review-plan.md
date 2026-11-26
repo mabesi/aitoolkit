@@ -78,25 +78,45 @@ prompt; the same prompt must be used for all arms.
 - A scoring sheet using `project/design-pilot-rubric.md`; mapping kept separately
   and revealed only after all scores are recorded.
 
-## Evaluation
+## Layperson evaluation
 
-The user scores each case 0–5 on:
+The user is not a designer. Do not ask for technical scores or design vocabulary.
+The review captures product-relevant perception:
 
-- product fit and hierarchy;
-- originality;
-- typography, color, spacing;
-- states and interaction;
-- accessibility and responsive behavior;
-- implementation quality.
+1. **First impression** — one sentence, before clicking anything.
+2. **AI-generated look** — No / Partly / Yes. If partly or yes, what triggers it?
+3. **Audience fit** — Does it look right for the product and the people who use
+   it? No / Partly / Yes, with one reason.
+4. **Intuitiveness** — Can you tell what to do without instructions?
+   No / Partly / Yes, and what confused you.
+5. **Visual pleasantness** — Dislike / Neutral / Like, with one reason.
+6. **Trust to ship** — Would you put this in front of a user?
+   No / Partly / Yes.
+7. **Overall rank** — 1st, 2nd, 3rd across the blinded cases.
 
-Plus a one-line comment and an overall preference. The user's review is the
-primary quality gate. A public claim still needs a second reviewer or must be
-labeled single-reviewer.
+Comments matter more than numbers. The full sheet is
+`project/design-personal-review-sheet.md`.
+
+### Why this is valid
+
+Technical design quality and perceived quality are different signals. The user is
+the product owner and a target user; their perception of clarity, audience fit,
+and "AI look" is directly relevant to whether the kit's design is usable as a
+product. The automated rubric remains a separate technical signal; neither one
+overrides the other.
+
+### Limits
+
+- One non-expert reviewer is directional, not a benchmark.
+- A public quality claim needs 3–5 target users with the same blind protocol, or
+  must be labeled single-reviewer.
+- Do not show the "AI tells" checklist before the first impression; record it
+  first, then inspect.
 
 ## Gate
 
-- If `ak-design` is not competitive on the user's rubric, do not claim design
-  superiority; iterate or reposition.
+- If `ak-design` is not competitive on the user's perception (rank, audience fit,
+  trust), do not claim design superiority; iterate or reposition.
 - If it is competitive and cheaper, the design claim has support.
 - If the premium tools win clearly, record that and adjust the product promise.
 

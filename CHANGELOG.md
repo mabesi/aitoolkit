@@ -96,6 +96,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   baseline 14.6k/68.1 s. Kit-lite was unstable at 28.4k/163.8 s, worse than the
   full path. The lite-skip rule is counterproductive in this sample; quality
   remains provisional pending blind review.
+- Personal design review plan: blind, same prompt for ka-design, Impeccable, and
+  UIPRO; activation lives in each arm's config, not in the prompt; gallery and
+  rubric scoring after the automated phase.
 
 ### Decisions
 

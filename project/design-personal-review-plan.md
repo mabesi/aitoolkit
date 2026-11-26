@@ -38,62 +38,43 @@ helps show whether any design skill beats the model's default.
 
 ## Same prompt, different activation
 
-The **user-facing prompt is identical** for all arms. Tool activation lives in
-each arm's config-level instruction, not in the prompt:
-
-```text
-Use the installed design skill for this task.
-```
-
-- `ak-design`: the kit's router/skill is installed; the instruction points to it.
-- Impeccable: the isolated config contains the skill; the same instruction.
-- UIPRO: the isolated config contains the skill; the same instruction.
-
-No arm gets a different task wording. Same model, runtime, timeout, fresh
+The **user-facing prompt is identical** for all arms: the original prompt plus
+the shared wrapper in `project/design-personal-review-prompts.md`. Tool activation
+lives in each arm's config or in that shared wrapper ("use the design skill
+available in this environment"), never in an arm-specific sentence. Same model, runtime, timeout, fresh
 workspace, no host skills. One run per arm and task for the personal review;
 statistical repetitions remain part of the automated phase.
 
 ## Prompt intake — five user prompts
 
-The maintainer will provide **five prompts**, each for a different design type.
-These replace the two examples below and become the tasks for the personal
-review.
+The maintainer provided five prompts on 2026-11-25. They are preserved verbatim
+in `project/design-personal-review-prompts.md`, with a shared test wrapper that is
+identical for every arm. The wrapper bounds the deliverable and constraints
+without dictating the visual design.
 
-Each prompt should include:
-
-- the product and what it does;
-- the audience and context;
-- the surface type (landing, dashboard, settings, mobile, editorial, data, etc.);
-- the required content or sections;
-- the deliverable file name(s);
-- constraints: self-contained, no external assets, responsive at 320 px,
-  keyboard/focus, empty/error/loading states;
-- what "done" means.
-
-Do **not** name a tool in the prompt. Activation stays in the arm config.
-Free-form prompts are fine; I will normalize them into the same structure and
-confirm before running.
+Do **not** name a tool in the prompt. Activation stays in the arm config or the
+shared wrapper ("use the design skill available in this environment").
 
 The personal review is **5 tasks × 3 arms = 15 cases**. One run per arm and task
 for the gallery; the automated phase keeps its repetitions. If a case is
 obviously broken, regenerate that case and record it.
 
-Suggested coverage, to avoid five versions of the same surface:
+Coverage actually provided:
 
-| Slot | Suggested type | Surface | Status |
+| Slot | Type | Surface | Status |
 |---|---|---|---|
-| 1 | Brand / marketing | Landing page | awaiting prompt |
-| 2 | Data-heavy | Dashboard | awaiting prompt |
-| 3 | Operational | Settings or form | awaiting prompt |
-| 4 | Mobile-first | App screen or flow | awaiting prompt |
-| 5 | Editorial / content | Article, docs, or portfolio | awaiting prompt |
+| 1 | Operational app | Gas depot order lifecycle | received |
+| 2 | Corporate site | Bank correspondent, branches and partner companies | received |
+| 3 | Map app | Geofenced classifieds, tiers, search/filter | received |
+| 4 | Marketplace | Crypto services checkout | received |
+| 5 | Luxury e-commerce | Women's store, site + app | received |
 
-The user can choose different types. The intake sheet is
-`project/design-personal-review-prompts.md`.
+The intake sheet is `project/design-personal-review-prompts.md`.
 
 ## Deliverables
 
-- Per arm and task: a self-contained HTML file and `DESIGN.md`.
+- Per arm and task: the self-contained HTML file(s) named in the prompt. No
+  `DESIGN.md` is required for the personal review; the task is the interface.
 - A gallery `review/index.html` with blind labels (Case A/B/C), iframes, and a
   desktop/mobile viewport toggle.
 - Screenshots at 1440 and 390 if a browser is available; otherwise the gallery

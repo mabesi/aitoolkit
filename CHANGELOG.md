@@ -104,6 +104,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   trust to ship, and overall rank. No technical scoring by the product owner.
 - Personal review prompt intake: five user-provided design tasks, same prompt
   across the three arms, 15 blind cases total; intake sheet added.
+- Five personal review prompts received and normalized: gas depot app, bank
+  correspondent site, geofenced classifieds, crypto services marketplace, luxury
+  women's store site + app. Original text preserved; shared wrapper bounds scope
+  and constraints only.
 
 ### Decisions
 

@@ -18,6 +18,7 @@ import {
   validateSkillBoundary,
 } from '../evals/run.mjs';
 import { buildRound2Prompt, round2PromptIds } from '../evals/design-personal-round2.mjs';
+import { buildScreenPrompt, screenPromptIds } from '../evals/design-screen-prompts.mjs';
 
 test('loads the fixture set', async () => {
   const fixtures = await loadFixtures();
@@ -60,6 +61,21 @@ test('round 2 prompts stay arm-neutral', () => {
   for (const id of round2PromptIds()) {
     const prompt = buildRound2Prompt(id);
     assert.match(prompt, /Entregue `index\.html`/);
+    assert.doesNotMatch(prompt, /ak-design|impeccable|ui-ux-pro-max/i);
+    assert.doesNotMatch(prompt, /Invoke the skill tool/i);
+  }
+});
+
+test('screen decision prompts cover 20 areas and stay text-only', () => {
+  const ids = screenPromptIds();
+  assert.equal(ids.length, 20);
+  assert.equal(new Set(ids).size, 20);
+  for (const id of ids) {
+    const prompt = buildScreenPrompt(id);
+    assert.match(prompt, /Responda somente em texto/);
+    assert.match(prompt, /Tela inicial:/);
+    assert.match(prompt, /Função principal:/);
+    assert.match(prompt, /Funções secundárias:/);
     assert.doesNotMatch(prompt, /ak-design|impeccable|ui-ux-pro-max/i);
     assert.doesNotMatch(prompt, /Invoke the skill tool/i);
   }

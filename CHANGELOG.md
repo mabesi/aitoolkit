@@ -68,6 +68,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   total input, +303% reasoning, +123% duration, with 3/3 passes on both arms. A
   lite path that skipped `ak-design` passed but did not reduce total input;
   prompt-level tuning has diminishing returns.
+- Competitive evaluation plan: savings is defined as cost per accepted task at
+  equal quality versus equivalent stacks (ECC, GSD, SuperPowers, Impeccable,
+  UIPRO, token tools), not versus a bare model.
 
 ### Decisions
 

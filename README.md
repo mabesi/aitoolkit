@@ -230,6 +230,7 @@ product documentation:
 - [Host cleanup probe](./project/probe-host-cleanup-2026-11-25.md)
 - [Token reduction report](./project/token-reduction-report-2026-11-25.md)
 - [Host skill portfolio audit](./project/host-skill-portfolio-audit-2026-11-25.md)
+- [Competitive evaluation plan](./project/competitive-evaluation-plan.md)
 - [Hermetic matrix 6](./project/eval-matrix-6-hermetic.md)
 - [Evaluation methodology](./project/eval-methodology.md)
 - [Release checklist](./project/release-checklist.md)

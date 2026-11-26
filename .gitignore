@@ -5,6 +5,9 @@ examples/
 # Local competitor installs used only for evaluation.
 competitors/
 
+# Local personal design review gallery and generated outputs.
+review-personal/
+
 # Local, unversioned diagnostic briefs
 TOKEN_REDUCTION_BRIEF.md
 

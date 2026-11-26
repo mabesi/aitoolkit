@@ -87,6 +87,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   No skill-tool activation was observed, so the result is provisional.
 - Added a `kit-full` eval arm that removes the lite UI rule, plus explicit
   per-arm activation instructions, to compare the full `ak-design` path.
+- Design calibration 2: activation verified (`ak-design`, `impeccable`,
+  `ui-ux-pro-max`). Kit-full used ~50.7k input/255 s, Impeccable ~97k/536 s,
+  UIPRO ~47.7k/240 s; provisional rubric 29.5/29.5/29. The kit-lite stayed at
+  ~12.7k input and 42 s. No public claim.
 
 ### Decisions
 

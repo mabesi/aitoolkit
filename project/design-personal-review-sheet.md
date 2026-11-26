@@ -42,6 +42,17 @@
 - **Which feels most like generic AI design?**
 - **Anything you would change in the winning case?**
 
+## Structural checks (after the first impression)
+
+- Does the first screen open on the primary function, not on explanatory copy?
+- At 320/390 px, are all filters, tabs, and buttons visible, wrapped, or
+  scrollable with a visible affordance? Horizontal scroll is allowed when the
+  brief chooses it; it must be discoverable and must not clip labels.
+- Are any labels, cards, or controls clipped or half-visible?
+- Can a list be scanned quickly, with detail only after selection?
+- Does the palette/type/shape feel specific to this product, or could it belong
+  to any product?
+
 ## Optional, after the first impression
 
 Only after recording the first impression, check for common AI tells:

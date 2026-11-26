@@ -84,6 +84,15 @@ and motion intent. It is not a list of forbidden clichés.
 4. Platform behavior.
 5. Accessibility floor.
 
+## First screen and lists
+
+- Name the primary user and task; ask if ambiguous, or state the assumption.
+- Open on the task, not copy; secondary actions stay secondary.
+- Lists scan: compact rows; detail on select.
+- Filters/tabs wrap or scroll per the brief; if scrolling, show affordance and
+  keep labels. Check 320.
+- Derive palette/type/shape from the product; generic fails.
+
 ## 6. Platform notes
 
 - **Web:** responsive breakpoints, keyboard order, real viewport sizes, no

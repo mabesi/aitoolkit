@@ -104,6 +104,35 @@ Coverage actually provided:
 
 The intake sheet is `project/design-personal-review-prompts.md`.
 
+## Next round — aligned brief and interview
+
+The first round used generic one-shot prompts. The user's feedback exposed two
+gaps: the primary role/task was ambiguous (gas depot vs customer; bank simulator
+vs institutional copy), and all arms defaulted to similar text-heavy layouts.
+
+Round 2 changes the protocol:
+
+1. The `ak-design` arm runs a short interview (3–5 questions) to establish the
+   primary user, primary task, first screen, secondary actions, and tone.
+2. The answers become a shared brief, identical for all arms, so the comparison
+   remains fair.
+3. Use the user's clarifications:
+   - **Gas:** depot staff app; first screen is the order queue; status filters;
+     approve/dispatch; less text.
+   - **Bank:** first screen is the loan simulator; current loans and branch
+     locator are secondary.
+   - **Classifieds:** compact list for scanning; detail on selection; filters
+     visible or scrollable with an affordance.
+   - **Crypto:** marketplace/services first; distinct palette; less text.
+   - **Luxury:** tabs; product-first; high-end.
+4. Start with **gas and bank** (2 tasks × 3 arms) and a 320/390 overflow check.
+5. If the kit improves, repeat the full five tasks; if not, iterate before any
+   design claim.
+
+Pattern choice (wrap vs horizontal scroll) is the brief's call. The test checks
+that the chosen pattern is discoverable and that labels are not clipped; it does
+not ban horizontal scrolling.
+
 ## Deliverables
 
 - Per arm and task: the self-contained HTML file(s) named in the prompt. No

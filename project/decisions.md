@@ -295,3 +295,22 @@ the harness did not implement it. The ambiguity caused rework and overbroad
 
 **Status:** settled. `ak-task` and `AGENTS.md` require a comparison contract; the
 competitive evaluation plan defines the arms and metrics.
+
+## D-023 — 2026-11-26 — Kit design is cheaper but not preferred
+
+**Decision:** do not claim design superiority. Update `ak-design` with
+first-screen, compact-list, visible-overflow, and product-specific-direction
+rules; retest with an aligned brief and a short interview before any claim.
+
+**Rationale:** in the blind personal review, UIPRO was preferred in 3/5 tasks,
+kit-full 1/5, Impeccable 1/5. The kit was the cheapest and fastest arm, but the
+review found clipped filter chips with a hidden scrollbar, text-first home
+screens, oversized or half-visible cards, and a default cream/black/green palette.
+The gas role and the bank primary function were ambiguous; the one-shot test had
+no interview.
+
+**Status:** settled. `ak-design` updated; targeted retest pending.
+
+The rule added to `ak-design` does not ban horizontal scrolling. It requires the
+brief to choose the pattern and the UI to expose the affordance without clipping
+labels.

@@ -119,6 +119,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   run timed out after producing the page. Kit-full median 134.9k input/14.5 min;
   UIPRO 167.2k/20.5 min; Impeccable 273.8k/32.6 min. Blind gallery generated;
   quality review pending.
+- Personal design review result: UIPRO preferred 3/5, kit 1/5, Impeccable 1/5.
+  Kit was cheaper/faster but not preferred; defects: clipped filter chips with
+  hidden scrollbar, text-first home screens, oversized cards, default palette.
+  `ak-design` now carries first-screen, compact-list, visible-overflow, and
+  product-specific-direction rules (1,499 tokens). D-023. Horizontal scroll is
+  allowed when the brief chooses it; the rule requires a visible affordance and
+  intact labels, not a ban.
 
 ### Decisions
 

@@ -55,20 +55,47 @@ page.
   **−55.5%**.
 - Kit vs UIPRO: input **−19.3%**, output −33.4%, tools −75.4%, duration
   **−29.3%**.
-- UIPRO beat the kit on the gas-depot and bank-site tasks by a small margin; the
-  kit won on the classifieds, crypto, and luxury tasks.
+- On input/time, UIPRO beat the kit on gas and bank by a small margin; the kit
+  was cheaper on classifieds, crypto, and luxury.
 - Impeccable was the most expensive and slowest on every task, and hit the only
   timeout.
 
-## What this does and does not show
+## User review (blind, mapping opened after)
 
-It shows the kit is the **most consistent** and, on median, the cheapest and
-fastest arm across five different design surfaces. It does not show that the kit
-is the best design: that is the user's blind review.
+The user chose not to fill the score sheet because all arms looked too similar;
+the decision was partly taste. The review was blind; the mapping was opened only
+after the choices.
 
-The design tools sometimes produced larger, more elaborate pages; the kit's
-pages are generally smaller and more direct. Whether that is better is a product
-judgment, not a token count.
+| Task | Case | Arm | Reason |
+|---|---|---|---|
+| Gas depot | C | UIPRO | A/B hid status filters with no visible scrollbar; C showed only three statuses but was the least broken |
+| Bank site | C | UIPRO | all text-first; chosen by taste |
+| Classifieds | A | kit-full | compact, scannable list; B/C had oversized or half-clipped cards |
+| Crypto | B | UIPRO | only arm with a distinct black/orange palette; all lacked a task-first home |
+| Luxury | B | Impeccable | tabs helped; the kit also had tabs; chosen by taste |
+
+**Preference: UIPRO 3/5, kit-full 1/5, Impeccable 1/5.**
+
+Concrete defects:
+
+- **Gas filters:** the kit and Impeccable use horizontal overflow with a hidden
+  scrollbar; labels are clipped and there is no affordance. UIPRO avoided the
+  overflow by showing only three statuses, which is incomplete. **Horizontal
+  scroll is not the defect**; the hidden affordance and clipped labels are. The
+  brief may choose horizontal scroll.
+- **Bank and crypto first screens:** both lead with text; the primary function is
+  not immediately available.
+- **Classifieds:** UIPRO/Impeccable cards are too large or half-visible; the kit's
+  compact list is the only one that scans quickly.
+- **Palette:** most arms defaulted to cream/black/green; UIPRO's crypto palette
+  was the exception.
+- **Role ambiguity:** the gas prompt did not say depot staff vs customer; the bank
+  prompt did not say the simulator is the primary function. The one-shot test had
+  no interview or alternative exploration.
+
+The kit is cheaper and faster, but **not preferred overall**. Its wins are list
+scanability and cost; its losses are first-screen focus, density, overflow, and
+visual differentiation.
 
 ## Caveats
 
@@ -82,10 +109,10 @@ judgment, not a token count.
 
 ## Next
 
-1. Open `review-personal/index.html`, view each task's A/B/C at desktop and
-   mobile.
-2. Fill `review-personal/score-sheet.md` without opening `mapping.json`.
-3. Unblind after scoring; decide whether the kit's design is competitive and
-   whether the lite rule should change.
-4. If the result is positive, repeat with a second reviewer; if negative, iterate
-   on `ak-design` before any claim.
+1. `ak-design` now has first-screen, compact-list, visible-overflow, and
+   product-specific-direction rules (1,499 tokens).
+2. Round 2: run a short interview to produce an aligned brief, give the same brief
+   to every arm, and start with gas and bank (2 tasks × 3 arms). Add a 320/390
+   overflow check.
+3. If the kit improves, repeat the full five tasks; if not, iterate before any
+   design claim.

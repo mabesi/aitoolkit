@@ -268,6 +268,8 @@ export async function execute(
     if (stack.home) env.HOME = stack.home;
     env.OPENCODE_DISABLE_CLAUDE_CODE = '1';
     env.OPENCODE_DISABLE_CLAUDE_CODE_PROMPT = '1';
+    env.OPENCODE_DISABLE_FILEWATCHER = '1';
+    env.OPENCODE_DISABLE_AUTOUPDATE = '1';
     const started = Date.now();
     const run = spawnSync('opencode', args, { cwd: dir, encoding: 'utf8', timeout: timeoutMs, env });
     const elapsed = Date.now() - started;

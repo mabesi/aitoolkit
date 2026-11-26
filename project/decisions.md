@@ -317,3 +317,18 @@ the layout (rows, cards, map, grid, canvas) is chosen for that screen's goal and
 validated with the developer. If the agent must decide alone, it states why the
 choice fits. Wrap vs scroll is likewise the brief's call; whichever is chosen
 must be discoverable and must not clip labels.
+
+## D-024 — 2026-11-26 — Business-only prompts need a stated role assumption
+
+**Decision:** when a design request names only the business, the answer must state
+the assumed user/role before the layout. Do not present a silent inference as
+fact.
+
+**Rationale:** in the 20-prompt screen probe, 16/20 had the same main function
+across kit-full, Impeccable, and UIPRO, but four divided by role: condomínio,
+restaurante, posto, and gráfica. All answers were defensible; none said whether
+the app was for the customer or the operator. A developer cannot review the
+choice without that line.
+
+**Status:** settled. `ak-design` already asks for the primary user; the next edit
+should make the fallback explicit without exceeding the 1,500-token soft limit.

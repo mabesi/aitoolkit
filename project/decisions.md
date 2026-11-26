@@ -309,7 +309,10 @@ screens, oversized or half-visible cards, and a default cream/black/green palett
 The gas role and the bank primary function were ambiguous; the one-shot test had
 no interview.
 
-**Status:** settled. `ak-design` updated; targeted retest pending.
+**Status:** settled. `ak-design` updated; targeted retest complete, blind review
+pending. Gas and bank both pass the 320/390 layout probe for kit-full; Impeccable
+fails the bank city scroller. See
+`project/design-round2-results-2026-11-26.md`.
 
 The rules added to `ak-design` do not prescribe a layout or ban horizontal
 scrolling. The first screen delivers the outcome that made the user open the app;

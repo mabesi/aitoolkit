@@ -234,6 +234,7 @@ product documentation:
 - [Planning retrospective](./project/planning-retrospective-2026-11-25.md)
 - [Competitor pins](./project/competitor-pins.md)
 - [Competitor probe](./project/competitor-probe-2026-11-25.md)
+- [Design pilot rubric](./project/design-pilot-rubric.md)
 - [Hermetic matrix 6](./project/eval-matrix-6-hermetic.md)
 - [Evaluation methodology](./project/eval-methodology.md)
 - [Release checklist](./project/release-checklist.md)

@@ -12,6 +12,19 @@ const workRoot = path.join(tmpdir(), 'opencode', 'agent-kit-evals');
 const recordsFile = path.join(root, 'project/measurements/eval-runs.jsonl');
 const DEFAULT_MODEL = 'opencode-go/deepseek-v4.1-flash';
 
+const STACKS = {
+  baseline: { config: 'hermetic', allow: [] },
+  kit: { config: 'hermetic', allow: ['ak-'] },
+  impeccable: {
+    config: path.join(root, 'competitors/profiles/impeccable'),
+    allow: ['impeccable'],
+  },
+  uipro: {
+    config: path.join(root, 'competitors/profiles/uipro'),
+    allow: ['ui-ux-pro-max'],
+  },
+};
+
 const GIT_ENV = {
   ...process.env,
   GIT_AUTHOR_NAME: 'agent-kit eval',
@@ -131,11 +144,12 @@ export async function createHermeticConfig() {
   };
 }
 
-export function validateSkillBoundary(skillCalls = []) {
-  const thirdParty = skillCalls
+export function validateSkillBoundary(skillCalls = [], allow = ['ak-']) {
+  const unexpected = skillCalls
     .map((id) => String(id))
-    .filter((id) => !id.startsWith('ak-'));
-  return { ok: thirdParty.length === 0, thirdParty };
+    .filter((id) => id !== 'skills')
+    .filter((id) => !allow.some((rule) => (rule.endsWith('-') ? id.startsWith(rule) : id === rule)));
+  return { ok: unexpected.length === 0, unexpected, thirdParty: unexpected };
 }
 
 export function parseOpencode(stdout) {
@@ -170,7 +184,7 @@ export function parseOpencode(stdout) {
       const input = part.state?.input ?? part.input ?? {};
       if (tool === 'skill') {
         const id = input.id ?? input.name;
-        if (id) skillCalls.push(id);
+        if (id && id !== 'skills') skillCalls.push(id);
       }
       if (tool === 'read' || tool === 'read_file') {
         const file = input.filePath ?? input.path ?? input.file ?? '';
@@ -199,8 +213,17 @@ export function parseOpencode(stdout) {
   };
 }
 
-export async function execute(fixture, dir, { model = DEFAULT_MODEL, timeoutMs = 900000 } = {}) {
-  const hermetic = await createHermeticConfig();
+export async function execute(
+  fixture,
+  dir,
+  { model = DEFAULT_MODEL, timeoutMs = 900000, agent = 'baseline' } = {},
+) {
+  const stack = STACKS[agent];
+  if (!stack) throw new Error(`unknown agent/stack: ${agent}`);
+  if (stack.config !== 'hermetic' && !existsSync(stack.config)) {
+    throw new Error(`missing competitor profile: ${stack.config}`);
+  }
+  const hermetic = stack.config === 'hermetic' ? await createHermeticConfig() : null;
   try {
     const args = [
       '--standalone',
@@ -217,7 +240,9 @@ export async function execute(fixture, dir, { model = DEFAULT_MODEL, timeoutMs =
       Object.entries(process.env).filter(([key]) => !key.startsWith('OPENCODE')),
     );
     env.PWD = dir;
-    env.XDG_CONFIG_HOME = hermetic.dir;
+    if (hermetic) env.XDG_CONFIG_HOME = hermetic.dir;
+    else env.OPENCODE_CONFIG_DIR = stack.config;
+    if (stack.home) env.HOME = stack.home;
     env.OPENCODE_DISABLE_CLAUDE_CODE = '1';
     env.OPENCODE_DISABLE_CLAUDE_CODE_PROMPT = '1';
     const run = spawnSync('opencode', args, { cwd: dir, encoding: 'utf8', timeout: timeoutMs, env });
@@ -228,10 +253,10 @@ export async function execute(fixture, dir, { model = DEFAULT_MODEL, timeoutMs =
       timedOut: run.signal === 'SIGTERM' || run.status === 143,
       stderr: run.stderr ?? '',
       ...parsed,
-      boundary: validateSkillBoundary([...parsed.skillCalls, ...parsed.skillReads]),
+      boundary: validateSkillBoundary([...parsed.skillCalls, ...parsed.skillReads], stack.allow),
     };
   } finally {
-    await hermetic.cleanup();
+    if (hermetic) await hermetic.cleanup();
   }
 }
 
@@ -377,6 +402,7 @@ async function main() {
 
   if (command === 'run') {
     const fixture = await getFixture(id);
+    if (!STACKS[options.agent]) throw new Error(`unknown agent/stack: ${options.agent}`);
     if (options.runs > 1 && options.dir) {
       throw new Error('--dir cannot be combined with --runs > 1');
     }
@@ -397,7 +423,11 @@ async function main() {
         dir: options.runs === 1 ? options.dir ?? undefined : undefined,
       });
       const started = Date.now();
-      const run = await execute(fixture, dir, { model: options.model, timeoutMs: options.timeout });
+      const run = await execute(fixture, dir, {
+        model: options.model,
+        timeoutMs: options.timeout,
+        agent: options.agent,
+      });
       const checks = await runChecks(fixture, dir, run.response);
       const record = {
         schema: 1,
@@ -420,6 +450,7 @@ async function main() {
         skillReads: run.skillReads,
         boundaryOk: run.boundary.ok,
         thirdPartySkills: run.boundary.thirdParty,
+        unexpectedSkills: run.boundary.unexpected,
         responseChars: run.response.length,
         responseExcerpt: run.response.slice(0, 2000),
         checks,
@@ -447,7 +478,7 @@ async function main() {
       );
       if (!run.boundary.ok) {
         process.stdout.write(
-          `  BOUNDARY VIOLATION: third-party skills used: ${run.boundary.thirdParty.join(', ')}\n`,
+          `  BOUNDARY VIOLATION: unexpected skills used: ${run.boundary.unexpected.join(', ')}\n`,
         );
       }
       if (options.keep) process.stdout.write(`  workspace: ${dir}\n`);

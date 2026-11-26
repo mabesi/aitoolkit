@@ -125,6 +125,9 @@ These are the current design targets. Changing one requires a recorded decision 
 - Tests and evals must be hermetic: run with an isolated OpenCode config and
   assert that only `ak-*` skills can be invoked. The target environment has none
   of the developer's global skills.
+- Competitor evaluation arms are not package tests: they run in isolated
+  profiles with an explicit per-arm allowlist. Package tests and agent-kit arms
+  remain `ak-*` only.
 - A test that cannot pass without a third-party skill is a package defect.
 
 ## Definition of done

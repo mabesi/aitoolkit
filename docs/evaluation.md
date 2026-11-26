@@ -29,15 +29,20 @@ node evals/run.mjs report --format csv > project/measurements/eval-runs.csv
 
 ## Hermetic boundary
 
-Each executed run uses a temporary `XDG_CONFIG_HOME` with an empty `skills` array.
-The developer's global instructions and skills are not loaded, and
-`OPENCODE_DISABLE_CLAUDE_CODE=1` prevents `.claude` skills from leaking in. Only
-the fixture workspace and the installed `ak-*` skills are available.
+Each executed run uses a temporary `XDG_CONFIG_HOME` with an empty `skills` array
+for the baseline and agent-kit arms. The developer's global instructions and
+skills are not loaded, and `OPENCODE_DISABLE_CLAUDE_CODE=1` prevents `.claude`
+skills from leaking in. Only the fixture workspace and the installed `ak-*`
+skills are available.
 
-A run that invokes or reads any non-`ak-*` skill is recorded with
-`boundaryOk: false` and `thirdPartySkills`, and it cannot pass. This is a package
-boundary, not a performance metric: the target environment has none of the
-developer's global skills.
+Competitor arms use their own `OPENCODE_CONFIG_DIR` and an explicit allowlist for
+that arm (for example `impeccable` or `ui-ux-pro-max`). Any skill outside the
+arm's allowlist is a boundary violation. Package tests and agent-kit arms remain
+`ak-*` only.
+
+A run that invokes or reads a skill outside its allowlist is recorded with
+`boundaryOk: false` and `unexpectedSkills`, and it cannot pass. This is a package
+boundary, not a performance metric.
 
 ## Fixtures
 

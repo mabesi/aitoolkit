@@ -79,6 +79,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Impeccable, UIPRO, GSD, and SuperPowers; each resolves only its own config dir.
   Phase 0 probe: all five loaded their expected skill. ECC used 46.3k input on the
   identical one-skill probe; UIPRO/Impeccable/GSD/SuperPowers used 6.5k–10.9k.
+- Eval harness stack isolation: `--agent` accepts `baseline`, `kit`, `impeccable`,
+  and `uipro`; competitor arms use their own `OPENCODE_CONFIG_DIR` and an explicit
+  skill allowlist. Design pilot rubric added.
 
 ### Decisions
 

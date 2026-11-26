@@ -141,13 +141,22 @@ test('hermetic eval config excludes host skills', async () => {
 test('skill boundary allows only ak-* skills', () => {
   assert.deepEqual(validateSkillBoundary(['ak-task', 'ak-review']), {
     ok: true,
+    unexpected: [],
     thirdParty: [],
   });
   assert.deepEqual(validateSkillBoundary(['ak-task', 'impeccable']), {
     ok: false,
+    unexpected: ['impeccable'],
     thirdParty: ['impeccable'],
   });
   assert.equal(validateSkillBoundary([]).ok, true);
+});
+
+test('competitor stacks allow only their own skills', () => {
+  assert.equal(validateSkillBoundary(['impeccable'], ['impeccable']).ok, true);
+  assert.equal(validateSkillBoundary(['ui-ux-pro-max'], ['ui-ux-pro-max']).ok, true);
+  assert.equal(validateSkillBoundary(['gsd-help'], ['gsd-']).ok, true);
+  assert.equal(validateSkillBoundary(['ak-task'], ['impeccable']).ok, false);
 });
 
 test('parseOpencode extracts skill calls and direct skill reads', () => {

@@ -37,28 +37,38 @@ Invoke the skill tool with id "<skill-id>" before writing.
 
 ## 20 prompts
 
-1. Padaria de bairro: encomendas para retirada.
-2. Clínica odontológica: marcar consulta sem ligar.
-3. Oficina mecânica: acompanhar conserto e aprovar orçamento.
-4. Escola de idiomas: aulas, tarefas e pagamentos do aluno.
-5. Academia: treino do dia e check-in.
-6. Petshop: banho e tosa, acompanhar o pet.
-7. Biblioteca municipal: buscar, reservar e ver empréstimos.
-8. Condomínio: reservas, avisos e portaria.
-9. Agência de viagens: pacotes prontos e atendimento.
-10. Imobiliária: aluguel e contato com corretor.
-11. Restaurante: delivery e acompanhamento do pedido.
-12. Posto: pagamento do abastecimento e pontos.
-13. Produtor rural: painel de lavouras, chuva e gastos.
-14. ONG: doações e cadastro de voluntários.
-15. Prefeitura: IPTU, iluminação e agendamentos.
-16. Estúdio de tatuagem: portfólio e agenda.
-17. Gráfica: envio de arquivo, material e orçamento.
-18. Transportadora: rastreio e prazo.
-19. Salão de beleza: agendamento e escolha de serviço.
-20. Cursos online: continuar de onde parou.
+Each prompt names only the business and, sometimes, the surface or a qualifier.
+It does not list features, screens, or user goals; the skill must infer them.
+
+1. Crie um template de app de padaria.
+2. Crie um layout de clínica odontológica particular que atende convênios.
+3. Quero um design de um site responsivo para academia de bairro.
+4. Crie um template de app para uma oficina mecânica.
+5. Quero um layout de app para uma escola de idiomas.
+6. Crie um design de app para um petshop.
+7. Quero um layout de site para uma biblioteca municipal.
+8. Crie um template de app para moradores de um condomínio residencial.
+9. Quero um design de site para uma agência de viagens.
+10. Crie um layout de site para uma imobiliária de aluguel.
+11. Quero um template de app para um restaurante de bairro.
+12. Crie um design de app para um posto de combustível.
+13. Quero um layout de painel para um produtor rural.
+14. Crie um design de site para uma ONG.
+15. Quero um template de portal para uma prefeitura.
+16. Crie um layout de site para um estúdio de tatuagem.
+17. Quero um design de sistema para uma gráfica.
+18. Crie um template de app para uma transportadora.
+19. Quero um layout de app para um salão de beleza.
+20. Crie um design de plataforma de cursos online.
 
 Full text: `evals/design-screen-prompts.mjs`.
+
+## What the skill must infer
+
+The prompt does not say what the main function is. A good answer makes a
+defensible choice for that business, then subordinates the rest. A weak answer
+lists every possible feature, turns the first screen into a dashboard, or gives
+the same generic home to several different businesses.
 
 ## Runs
 

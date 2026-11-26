@@ -72,6 +72,9 @@ test('screen decision prompts cover 20 areas and stay text-only', () => {
   assert.equal(new Set(ids).size, 20);
   for (const id of ids) {
     const prompt = buildScreenPrompt(id);
+    const productAsk = prompt.split('\n\n')[0];
+    assert.match(productAsk, /^(Crie|Quero)/);
+    assert.ok(productAsk.length < 120, `${id}: product ask is too detailed`);
     assert.match(prompt, /Responda somente em texto/);
     assert.match(prompt, /Tela inicial:/);
     assert.match(prompt, /Função principal:/);

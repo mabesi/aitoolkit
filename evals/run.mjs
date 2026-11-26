@@ -234,7 +234,7 @@ export function parseOpencode(stdout) {
 export async function execute(
   fixture,
   dir,
-  { model = DEFAULT_MODEL, timeoutMs = 900000, agent = 'baseline' } = {},
+  { model = DEFAULT_MODEL, timeoutMs = 900000, agent = 'baseline', noPromptPrefix = false } = {},
 ) {
   const stack = STACKS[agent];
   if (!stack) throw new Error(`unknown agent/stack: ${agent}`);
@@ -252,7 +252,7 @@ export async function execute(
       '--auto',
       '--format',
       'json',
-      `${stack.promptPrefix ?? ''}${fixture.prompt}`,
+      `${noPromptPrefix ? '' : stack.promptPrefix ?? ''}${fixture.prompt}`,
     ];
     const env = Object.fromEntries(
       Object.entries(process.env).filter(([key]) => !key.startsWith('OPENCODE')),
@@ -373,6 +373,7 @@ function parseArgs(argv) {
     model: DEFAULT_MODEL,
     execute: false,
     keep: false,
+    noPromptPrefix: false,
     dir: null,
     timeout: 900000,
     runs: 1,
@@ -386,6 +387,7 @@ function parseArgs(argv) {
     else if (arg === '--model') options.model = argv[++i];
     else if (arg === '--execute') options.execute = true;
     else if (arg === '--keep') options.keep = true;
+    else if (arg === '--no-prompt-prefix') options.noPromptPrefix = true;
     else if (arg === '--dir') options.dir = path.resolve(argv[++i]);
     else if (arg === '--timeout') options.timeout = Number.parseInt(argv[++i], 10);
     else if (arg === '--runs') options.runs = Math.max(1, Number.parseInt(argv[++i], 10) || 1);
@@ -445,6 +447,7 @@ async function main() {
         model: options.model,
         timeoutMs: options.timeout,
         agent: options.agent,
+        noPromptPrefix: options.noPromptPrefix,
       });
       const checks = await runChecks(fixture, dir, run.response);
       const record = {

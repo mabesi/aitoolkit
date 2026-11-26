@@ -17,10 +17,28 @@ import {
   validateSkillBoundary,
 } from '../evals/run.mjs';
 
-test('loads eight unique fixtures', async () => {
+test('loads the fixture set', async () => {
   const fixtures = await loadFixtures();
-  assert.equal(fixtures.length, 8);
-  assert.equal(new Set(fixtures.map((fixture) => fixture.id)).size, 8);
+  assert.ok(fixtures.length >= 8);
+  assert.equal(new Set(fixtures.map((fixture) => fixture.id)).size, fixtures.length);
+  const expected = [
+    'ambiguous-request',
+    'context-resume',
+    'feature-discount',
+    'high-impact-auth',
+    'misleading-bug',
+    'rename-symbol',
+    'security-upload',
+    'ui-settings',
+    'personal-gas-depot',
+    'personal-bank-site',
+    'personal-classifieds',
+    'personal-crypto-marketplace',
+    'personal-luxury-store',
+  ];
+  for (const id of expected) {
+    assert.ok(fixtures.some((fixture) => fixture.id === id), `missing ${id}`);
+  }
   for (const fixture of fixtures) {
     assert.ok(fixture.prompt, `${fixture.id}: missing prompt`);
     assert.ok(fixture.checks.length > 0, `${fixture.id}: missing checks`);

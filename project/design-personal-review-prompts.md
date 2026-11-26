@@ -129,25 +129,28 @@ Para este teste de protótipo:
 > Faça um protótipo de aplicativo e site para uma loja de produtos femininos
 > (joias, roupas, sapatos, perfumaria, etc), para público de alta classe.
 
-**Type:** luxury e-commerce, responsive site plus mobile app.
+**Type:** luxury e-commerce, responsive site.
 
-**Deliverables:**
-- `site.html`: home, collection/category, product detail, cart;
-- `app.html`: mobile home, category, product.
+**Deliverable:** `index.html`, a single responsive site. The same visual direction
+and catalog must hold on desktop and mobile; do not deliver a separate app file.
 
-**Mock data:** a small catalog of jewelry, clothing, shoes, and fragrance, shared
-between the site and the app.
+**Minimum views:**
+- home;
+- collection/category;
+- product detail;
+- cart.
 
-**Notes:** high-end audience; the same catalog and visual direction across both
-files. No external images or fonts.
+**Mock data:** a small catalog of jewelry, clothing, shoes, and fragrance.
 
-## Approval needed
+**Notes:** high-end audience; one responsive design, not two separate interfaces.
+No external images or fonts.
 
-1. Is the shared wrapper acceptable, especially the PT-BR/BRL and
-   self-contained constraints?
-2. Prompt 5: keep two files (`site.html` + `app.html`) or reduce to one responsive
-   site?
-3. Prompt 3: accept a stylized CSS/SVG map (no external map API) and simulated
-   geolocation?
-4. Review load: 5 tasks × 3 arms = 15 blind cases, one run per arm/task. Confirm?
-5. Any prompt whose minimum screens you want to change before the run?
+## Approval status (2026-11-25)
+
+- Shared wrapper approved.
+- Prompt 5 reduced to one responsive site; no separate app file.
+- Prompt 3 uses a stylized CSS/SVG map and simulated geolocation.
+- Review load: 5 tasks × 3 arms = 15 blind cases, one run per arm/task.
+- No additional screens requested.
+
+The prompts are locked for the personal review.

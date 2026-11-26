@@ -67,7 +67,7 @@ Coverage actually provided:
 | 2 | Corporate site | Bank correspondent, branches and partner companies | received |
 | 3 | Map app | Geofenced classifieds, tiers, search/filter | received |
 | 4 | Marketplace | Crypto services checkout | received |
-| 5 | Luxury e-commerce | Women's store, site + app | received |
+| 5 | Luxury e-commerce | Women's store, one responsive site | received |
 
 The intake sheet is `project/design-personal-review-prompts.md`.
 

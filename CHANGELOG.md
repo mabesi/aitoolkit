@@ -108,6 +108,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   correspondent site, geofenced classifieds, crypto services marketplace, luxury
   women's store site + app. Original text preserved; shared wrapper bounds scope
   and constraints only.
+- Personal review prompts locked: prompt 5 reduced to one responsive site; five
+  harness fixtures added; `--no-prompt-prefix` keeps the exact prompt identical
+  across ak-design, Impeccable, and UIPRO.
 
 ### Decisions
 

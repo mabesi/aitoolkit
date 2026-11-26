@@ -31,3 +31,6 @@ graphify-out/
 
 # Local screen-decision outputs and report.
 review-screen-decisions/
+
+# Local behavior probe outputs.
+review-behavior-probe/

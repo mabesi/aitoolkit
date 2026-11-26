@@ -31,7 +31,8 @@
     "eval:report": "node evals/run.mjs report",
     "eval:screen": "node evals/run-screen-decisions.mjs",
     "eval:screen:report": "node evals/report-screen-decisions.mjs",
-    "eval:compare": "node scripts/compare-evals.mjs"
+    "eval:compare": "node scripts/compare-evals.mjs",
+    "eval:behavior": "node evals/run-behavior-probe.mjs"
   },
   "keywords": [
     "ai-agents",

@@ -19,6 +19,7 @@ import {
 } from '../evals/run.mjs';
 import { buildRound2Prompt, round2PromptIds } from '../evals/design-personal-round2.mjs';
 import { buildScreenPrompt, screenPromptIds } from '../evals/design-screen-prompts.mjs';
+import { DESIGNS, INTENTS } from '../evals/behavior-probe-prompts.mjs';
 
 test('loads the fixture set', async () => {
   const fixtures = await loadFixtures();
@@ -81,6 +82,22 @@ test('screen decision prompts cover 20 areas and stay text-only', () => {
     assert.match(prompt, /Funções secundárias:/);
     assert.doesNotMatch(prompt, /ak-design|impeccable|ui-ux-pro-max/i);
     assert.doesNotMatch(prompt, /Invoke the skill tool/i);
+  }
+});
+
+test('behavior probe covers intent routing and design models', () => {
+  assert.equal(INTENTS.length, 7);
+  assert.equal(DESIGNS.length, 12);
+  assert.equal(new Set(INTENTS.map((item) => item.id)).size, INTENTS.length);
+  assert.equal(new Set(DESIGNS.map((item) => item.id)).size, DESIGNS.length);
+  for (const item of INTENTS) {
+    assert.ok(item.expected.length > 0, `${item.id}: missing expected skill`);
+    assert.ok(item.prompt, `${item.id}: missing prompt`);
+  }
+  for (const item of DESIGNS) {
+    assert.match(item.prompt, /Modelo de abertura:/);
+    assert.match(item.prompt, /Direções visuais:/);
+    assert.doesNotMatch(item.prompt, /ak-design|impeccable|ui-ux-pro-max/i);
   }
 });
 

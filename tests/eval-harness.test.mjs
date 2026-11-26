@@ -61,6 +61,18 @@ test('prepare with agent=kit installs the router and skills', async () => {
   }
 });
 
+test('prepare with agent=kit-full removes the lite UI rule', async () => {
+  const fixture = (await loadFixtures()).find((item) => item.id === 'feature-discount');
+  const dir = mkdtempSync(path.join(tmpdir(), 'ak-eval-kit-full-'));
+  try {
+    const prepared = await prepare(fixture, { agent: 'kit-full', dir });
+    const router = readFileSync(path.join(prepared, '.agent-kit/router.md'), 'utf8');
+    assert.ok(!/Bounded UI/.test(router));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('runChecks handles file, response, and command checks', async () => {
   const dir = mkdtempSync(path.join(tmpdir(), 'ak-eval-checks-'));
   try {

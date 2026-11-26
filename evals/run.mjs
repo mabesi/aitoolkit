@@ -13,15 +13,26 @@ const recordsFile = path.join(root, 'project/measurements/eval-runs.jsonl');
 const DEFAULT_MODEL = 'opencode-go/deepseek-v4.1-flash';
 
 const STACKS = {
-  baseline: { config: 'hermetic', allow: [] },
-  kit: { config: 'hermetic', allow: ['ak-'] },
+  baseline: { config: 'hermetic', allow: [], promptPrefix: '' },
+  kit: {
+    config: 'hermetic',
+    allow: ['ak-'],
+    promptPrefix: 'Use the installed agent-kit workflow for this task. ',
+  },
+  'kit-full': {
+    config: 'hermetic',
+    allow: ['ak-'],
+    promptPrefix: 'Invoke the skill tool with id "ak-design" before writing. ',
+  },
   impeccable: {
     config: path.join(root, 'competitors/profiles/impeccable'),
     allow: ['impeccable'],
+    promptPrefix: 'Invoke the skill tool with id "impeccable" before writing. ',
   },
   uipro: {
     config: path.join(root, 'competitors/profiles/uipro'),
     allow: ['ui-ux-pro-max'],
+    promptPrefix: 'Invoke the skill tool with id "ui-ux-pro-max" before writing. ',
   },
 };
 
@@ -72,11 +83,18 @@ export async function prepare(fixture, { agent = 'baseline', dir } = {}) {
   git(target, ['init', '-q']);
   git(target, ['add', '-A']);
   git(target, ['commit', '-q', '-m', 'fixture seed']);
-  if (agent === 'kit') {
+  if (agent === 'kit' || agent === 'kit-full') {
     execFileSync(process.execPath, [path.join(root, 'bin/cli.mjs'), 'init', '--target', 'opencode'], {
       cwd: target,
       encoding: 'utf8',
     });
+    if (agent === 'kit-full') {
+      const routerPath = path.join(target, '.agent-kit/router.md');
+      const text = await readFile(routerPath, 'utf8');
+      const patched = text.replace(/^Bounded UI.*\n?/m, '');
+      if (patched === text) throw new Error('kit-full: lite UI rule not found in router');
+      await writeFile(routerPath, patched, 'utf8');
+    }
   }
   return target;
 }
@@ -234,7 +252,7 @@ export async function execute(
       '--auto',
       '--format',
       'json',
-      fixture.prompt,
+      `${stack.promptPrefix ?? ''}${fixture.prompt}`,
     ];
     const env = Object.fromEntries(
       Object.entries(process.env).filter(([key]) => !key.startsWith('OPENCODE')),

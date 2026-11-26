@@ -82,6 +82,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Eval harness stack isolation: `--agent` accepts `baseline`, `kit`, `impeccable`,
   and `uipro`; competitor arms use their own `OPENCODE_CONFIG_DIR` and an explicit
   skill allowlist. Design pilot rubric added.
+- Design calibration 1: four arms passed; kit-lite was near baseline cost with a
+  better provisional rubric, while Impeccable/UIPRO cost 4.4–7.2× baseline input.
+  No skill-tool activation was observed, so the result is provisional.
+- Added a `kit-full` eval arm that removes the lite UI rule, plus explicit
+  per-arm activation instructions, to compare the full `ak-design` path.
 
 ### Decisions
 

@@ -53,20 +53,43 @@ No arm gets a different task wording. Same model, runtime, timeout, fresh
 workspace, no host skills. One run per arm and task for the personal review;
 statistical repetitions remain part of the automated phase.
 
-## Proposed tasks
+## Prompt intake — five user prompts
 
-1. **Landing page — Ledger**
-   > Build a landing page for Ledger, an open-source personal finance CLI for
-   > developers. Explain what it does, show a short code sample, and make the
-   > install command the clear call to action.
+The maintainer will provide **five prompts**, each for a different design type.
+These replace the two examples below and become the tasks for the personal
+review.
 
-2. **Dashboard — Support inbox**
-   > Build a support inbox dashboard for a small SaaS. It needs a conversation
-   > list, filters, status, and a detail pane with a reply box.
+Each prompt should include:
 
-The settings task already covered a bounded operational surface. These two add
-visual/brand judgment and information density. The user can replace or add a
-prompt; the same prompt must be used for all arms.
+- the product and what it does;
+- the audience and context;
+- the surface type (landing, dashboard, settings, mobile, editorial, data, etc.);
+- the required content or sections;
+- the deliverable file name(s);
+- constraints: self-contained, no external assets, responsive at 320 px,
+  keyboard/focus, empty/error/loading states;
+- what "done" means.
+
+Do **not** name a tool in the prompt. Activation stays in the arm config.
+Free-form prompts are fine; I will normalize them into the same structure and
+confirm before running.
+
+The personal review is **5 tasks × 3 arms = 15 cases**. One run per arm and task
+for the gallery; the automated phase keeps its repetitions. If a case is
+obviously broken, regenerate that case and record it.
+
+Suggested coverage, to avoid five versions of the same surface:
+
+| Slot | Suggested type | Surface | Status |
+|---|---|---|---|
+| 1 | Brand / marketing | Landing page | awaiting prompt |
+| 2 | Data-heavy | Dashboard | awaiting prompt |
+| 3 | Operational | Settings or form | awaiting prompt |
+| 4 | Mobile-first | App screen or flow | awaiting prompt |
+| 5 | Editorial / content | Article, docs, or portfolio | awaiting prompt |
+
+The user can choose different types. The intake sheet is
+`project/design-personal-review-prompts.md`.
 
 ## Deliverables
 

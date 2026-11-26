@@ -16,6 +16,7 @@ import {
   runChecks,
   validateSkillBoundary,
 } from '../evals/run.mjs';
+import { buildRound2Prompt, round2PromptIds } from '../evals/design-personal-round2.mjs';
 
 test('loads the fixture set', async () => {
   const fixtures = await loadFixtures();
@@ -35,6 +36,8 @@ test('loads the fixture set', async () => {
     'personal-classifieds',
     'personal-crypto-marketplace',
     'personal-luxury-store',
+    'personal-gas-depot-r2',
+    'personal-bank-site-r2',
   ];
   for (const id of expected) {
     assert.ok(fixtures.some((fixture) => fixture.id === id), `missing ${id}`);
@@ -42,6 +45,15 @@ test('loads the fixture set', async () => {
   for (const fixture of fixtures) {
     assert.ok(fixture.prompt, `${fixture.id}: missing prompt`);
     assert.ok(fixture.checks.length > 0, `${fixture.id}: missing checks`);
+  }
+});
+
+test('round 2 prompts stay arm-neutral', () => {
+  for (const id of round2PromptIds()) {
+    const prompt = buildRound2Prompt(id);
+    assert.match(prompt, /Entregue `index\.html`/);
+    assert.doesNotMatch(prompt, /ak-design|impeccable|ui-ux-pro-max/i);
+    assert.doesNotMatch(prompt, /Invoke the skill tool/i);
   }
 });
 

@@ -38,7 +38,7 @@ Ask before layout; keep it to 3–5 lines:
 
 - Product, primary user/role, and context.
 - The outcome that made them open it.
-- First screen, secondary actions, session length, tone.
+- First screen, secondary actions, navigation map, session length, tone.
 
 If the task is one-shot, state the assumptions and proceed.
 

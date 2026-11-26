@@ -77,6 +77,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   D-022.
 - Competitive installs: local, gitignored `competitors/` profiles for ECC,
   Impeccable, UIPRO, GSD, and SuperPowers; each resolves only its own config dir.
+  Phase 0 probe: all five loaded their expected skill. ECC used 46.3k input on the
+  identical one-skill probe; UIPRO/Impeccable/GSD/SuperPowers used 6.5k–10.9k.
 
 ### Decisions
 

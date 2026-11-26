@@ -223,6 +223,12 @@ modify the global config, and do not redistribute their content.
 6. Is the consolidation claim (kit vs stack) in scope for the first public
    statement, or only after the single-tool claims?
 
+**Phase 0 status (2026-11-25):** ECC, Impeccable, UIPRO, GSD Core, and
+SuperPowers are installed in `competitors/`, each with its own config dir, and
+all five passed a runtime discovery probe. Caveman, RTK, and TokenEconomizer are
+deferred to Phase 3. See `project/competitor-pins.md` and
+`project/competitor-probe-2026-11-25.md`.
+
 ## 12. Immediate next step
 
 Approve Phase 0: install the selected competitors in isolated directories, pin

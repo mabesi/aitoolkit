@@ -22,14 +22,21 @@ from the npm tarball.
 |---|---|---|---|---|---|---|
 | agent-kit | repo working tree | `node bin/cli.mjs init --target opencode` | workspace `.agent-kit` + `.agents/skills` | 7 | MIT | working |
 | baseline | none | — | hermetic `skills: []` | 0 | — | working |
-| ECC | 2.2.3 (`repoVersion`) | copy of installed `~/.config/opencode/skills` + `instructions` + `agents` + `commands` | `competitors/profiles/ecc` | 329 | verify | installed, static config verified |
-| Impeccable | 4.10.0 | copy of installed skill | `competitors/profiles/impeccable` | 1 | Apache 2.0 | installed, static config verified |
-| UIPRO (UI UX Pro Max) | 2.2.3 | `npx --yes uipro-cli@2.2.3 init --ai opencode --offline --force` | `competitors/profiles/uipro` | 1 | verify (CC-BY-NC claimed) | installed, static config verified |
-| GSD Core | 1.23.0 | `npx --yes @opengsd/gsd-core@1.23.0 --opencode --global --config-dir competitors/gsd/config --profile=core` | `competitors/gsd/config` | 8 | MIT | installed, static config verified |
-| SuperPowers | v7.0.2 (plugin pin) | `plugins: ["superpowers@git+https://github.com/obra/superpowers.git#v7.0.2"]` | `competitors/profiles/superpowers` | plugin-provided | MIT | installed config, runtime unverified |
+| ECC | 2.2.3 (`repoVersion`) | copy of installed `~/.config/opencode/skills` + `instructions` + `agents` + `commands` | `competitors/profiles/ecc` | 329 | verify | installed, runtime verified |
+| Impeccable | 4.10.0 | copy of installed skill | `competitors/profiles/impeccable` | 1 | Apache 2.0 | installed, runtime verified |
+| UIPRO (UI UX Pro Max) | 2.2.3 | `npx --yes uipro-cli@2.2.3 init --ai opencode --offline --force` | `competitors/profiles/uipro` | 1 | verify (CC-BY-NC claimed) | installed, runtime verified |
+| GSD Core | 1.23.0 | `npx --yes @opengsd/gsd-core@1.23.0 --opencode --global --config-dir competitors/gsd/config --profile=core` | `competitors/gsd/config` | 8 | MIT | installed, runtime verified |
+| SuperPowers | v7.0.2 (plugin pin) | `plugins: ["superpowers@git+https://github.com/obra/superpowers.git#v7.0.2"]` | `competitors/profiles/superpowers` | plugin-provided | MIT | installed, runtime verified |
 | Caveman | 4.2.0 (npm `@caveman-ai/cli`) | not installed | `competitors/caveman` (reserved) | — | Apache 2.0 | phase 3 |
 | RTK | binary (no cargo installed) | not installed | `competitors/rtk` (reserved) | — | Apache-2.0 / BUSL-1.1 | phase 3 |
 | TokenEconomizer | repo pin needed | not installed | `competitors/tokeneconomizer` (reserved) | — | MIT | phase 3 |
+
+## Runtime probe
+
+One prompt per arm; all five loaded their expected skill. Input tokens on the
+identical one-skill probe: ECC 46,314; SuperPowers 10,936; Impeccable 8,236;
+UIPRO 7,979; GSD 6,497. This is context cost, not a task benchmark. Evidence:
+`project/competitor-probe-2026-11-25.md`.
 
 ## Layouts
 

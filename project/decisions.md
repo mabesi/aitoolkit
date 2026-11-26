@@ -309,9 +309,11 @@ screens, oversized or half-visible cards, and a default cream/black/green palett
 The gas role and the bank primary function were ambiguous; the one-shot test had
 no interview.
 
-**Status:** settled. `ak-design` updated; targeted retest complete, blind review
-pending. Gas and bank both pass the 320/390 layout probe for kit-full; Impeccable
-fails the bank city scroller. See
+**Status:** settled. `ak-design` updated; targeted retest complete. Blind review:
+gas chose UIPRO; bank chose kit-full. The kit's gas filters were too large when
+wrapped, so the skill now says to keep filters compact and to state the assumed
+role when the request is ambiguous (1,496 tokens). Impeccable fails the bank
+320/390 layout probe on a hidden city scroller. See
 `project/design-round2-results-2026-11-26.md`.
 
 The rules added to `ak-design` do not prescribe a layout or ban horizontal
@@ -333,5 +335,7 @@ restaurante, posto, and gráfica. All answers were defensible; none said whether
 the app was for the customer or the operator. A developer cannot review the
 choice without that line.
 
-**Status:** settled. `ak-design` already asks for the primary user; the next edit
-should make the fallback explicit without exceeding the 1,500-token soft limit.
+**Status:** settled. `ak-design` now says “state the assumed role” when the prompt
+is ambiguous, and keeps filters compact; the skill is 1,496 tokens. A one-off
+retest embedded the role in the first line rather than printing a separate
+“assumed role” field, because the answer format did not ask for one.

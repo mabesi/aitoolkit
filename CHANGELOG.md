@@ -130,9 +130,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Design round 2 complete: gas and bank with an aligned brief. Kit-full cheapest
   and fastest in both, and passes the 320/390 layout probe in both. UIPRO also
-  passes both; Impeccable fails bank's hidden city scroller. Blind review pending.
-  The bank stall was the host file watcher; `OPENCODE_DISABLE_FILEWATCHER=1` fixed
-  it. Records: `project/measurements/eval-runs-personal-round2.jsonl`.
+  passes both; Impeccable fails bank's hidden city scroller. Blind review: gas
+  chose UIPRO (kit filters too large when wrapped), bank chose kit-full.
+  `ak-design` now keeps filters compact and states the assumed role when the
+  request is ambiguous (1,496 tokens). The bank stall was the host file watcher;
+  `OPENCODE_DISABLE_FILEWATCHER=1` fixed it. Records:
+  `project/measurements/eval-runs-personal-round2.jsonl`.
 - Screen decision probe: 20 business-only prompts × 3 arms, 60/60 completed.
   Median kit-full 6,982 in/306 out/1 tool/8s; Impeccable 8,535/330/2/12s; UIPRO
   9,317/438/3/16s. 16/20 main functions converged; condomínio, restaurante,

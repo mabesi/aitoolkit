@@ -86,12 +86,12 @@ and motion intent. It is not a list of forbidden clichés.
 
 ## First screen and layout
 
-- Name the primary user and the outcome; ask if ambiguous, else state it.
+- Name the user and outcome; ask if ambiguous, else state the assumed role.
 - Open on that outcome, not copy; secondary actions stay secondary.
 - Pick the layout for the goal (rows, cards, map, grid); no default. Validate with
-  the dev; if forced, justify.
-- Filters/tabs wrap or scroll per the brief; if scrolling, show affordance and
-  keep labels. Check 320.
+  the dev, else justify.
+- Filters/tabs wrap or scroll per the brief; keep compact, show affordance, keep
+  labels. Check 320.
 - Derive palette/type/shape from the product; generic fails.
 
 ## 6. Platform notes

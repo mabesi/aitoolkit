@@ -236,6 +236,7 @@ product documentation:
 - [Competitor probe](./project/competitor-probe-2026-11-25.md)
 - [Design pilot rubric](./project/design-pilot-rubric.md)
 - [Design calibration 1](./project/design-calibration-2026-11-25.md)
+- [Design pilot 3 reps](./project/design-pilot-3rep-2026-11-25.md)
 - [Hermetic matrix 6](./project/eval-matrix-6-hermetic.md)
 - [Evaluation methodology](./project/eval-methodology.md)
 - [Release checklist](./project/release-checklist.md)

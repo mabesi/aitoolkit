@@ -91,6 +91,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `ui-ux-pro-max`). Kit-full used ~50.7k input/255 s, Impeccable ~97k/536 s,
   UIPRO ~47.7k/240 s; provisional rubric 29.5/29.5/29. The kit-lite stayed at
   ~12.7k input and 42 s. No public claim.
+- Design pilot, 3 repetitions (15 runs): all passed and activated. Medians:
+  kit-full 19.5k input/80.6 s, UIPRO 32.8k/158.4 s, Impeccable 82.5k/456.3 s,
+  baseline 14.6k/68.1 s. Kit-lite was unstable at 28.4k/163.8 s, worse than the
+  full path. The lite-skip rule is counterproductive in this sample; quality
+  remains provisional pending blind review.
 
 ### Decisions
 

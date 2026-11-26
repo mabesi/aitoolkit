@@ -47,6 +47,18 @@ function gitStatus(dir) {
   }
 }
 
+function gitCommitBaseline(dir) {
+  const env = {
+    ...process.env,
+    GIT_AUTHOR_NAME: 'agent-kit probe',
+    GIT_AUTHOR_EMAIL: 'probe@agent-kit.local',
+    GIT_COMMITTER_NAME: 'agent-kit probe',
+    GIT_COMMITTER_EMAIL: 'probe@agent-kit.local',
+  };
+  execFileSync('git', ['add', '-A'], { cwd: dir, env, encoding: 'utf8' });
+  execFileSync('git', ['commit', '-q', '-m', 'tooling baseline'], { cwd: dir, env, encoding: 'utf8' });
+}
+
 function statusText(run) {
   if (run.timedOut) return 'timed out';
   if (run.status !== 0) return `exited ${run.status}`;
@@ -68,6 +80,7 @@ async function runIntent(item, options) {
     checks: item.checks ?? [],
   };
   const dir = await prepare(fixture, { agent: 'kit' });
+  gitCommitBaseline(dir);
   const started = Date.now();
   try {
     const run = await execute(fixture, dir, {
@@ -128,6 +141,7 @@ async function runDesign(item, options) {
     files: { 'README.md': '# Design probe\n' },
   };
   const dir = await prepare(fixture, { agent: 'kit' });
+  gitCommitBaseline(dir);
   const started = Date.now();
   try {
     const run = await execute(fixture, dir, {
@@ -136,8 +150,10 @@ async function runDesign(item, options) {
       agent: 'kit',
     });
     const changed = gitStatus(dir);
-    const modelLine = /Modelo de abertura:\s*(.+)/i.exec(run.response)?.[1]?.trim() ?? '';
-    const hasDirections = /Direções visuais:/i.test(run.response);
+    const rawModel = /Modelo de abertura:\s*(.+)/i.exec(run.response)?.[1]?.trim() ?? '';
+    const modelLine = rawModel.replace(/^\*+\s*/, '').replace(/\*+$/, '').trim();
+    const directionCount = (run.response.match(/\bDire[çc][ãa]o\s*\d/gi) ?? []).length;
+    const hasDirections = /Dire[çc][õo]es visuais/i.test(run.response) || directionCount >= 3;
     const record = {
       schema: 1,
       timestamp: new Date().toISOString(),

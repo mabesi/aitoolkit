@@ -122,10 +122,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Personal design review result: UIPRO preferred 3/5, kit 1/5, Impeccable 1/5.
   Kit was cheaper/faster but not preferred; defects: clipped filter chips with
   hidden scrollbar, text-first home screens, oversized cards, default palette.
-  `ak-design` now carries first-screen, compact-list, visible-overflow, and
-  product-specific-direction rules (1,499 tokens). D-023. Horizontal scroll is
-  allowed when the brief chooses it; the rule requires a visible affordance and
-  intact labels, not a ban.
+  `ak-design` now carries outcome-first, layout-choice, visible-overflow, and
+  product-specific-direction rules (1,498 tokens). D-023. No layout is a default:
+  the first screen delivers the outcome the user opened the app for, the pattern
+  follows that goal and is validated with the developer, and horizontal scroll is
+  allowed when the brief chooses it (visible affordance, intact labels).
 
 ### Decisions
 

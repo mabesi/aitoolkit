@@ -299,7 +299,7 @@ competitive evaluation plan defines the arms and metrics.
 ## D-023 — 2026-11-26 — Kit design is cheaper but not preferred
 
 **Decision:** do not claim design superiority. Update `ak-design` with
-first-screen, compact-list, visible-overflow, and product-specific-direction
+outcome-first, layout-choice, visible-overflow, and product-specific-direction
 rules; retest with an aligned brief and a short interview before any claim.
 
 **Rationale:** in the blind personal review, UIPRO was preferred in 3/5 tasks,
@@ -311,6 +311,9 @@ no interview.
 
 **Status:** settled. `ak-design` updated; targeted retest pending.
 
-The rule added to `ak-design` does not ban horizontal scrolling. It requires the
-brief to choose the pattern and the UI to expose the affordance without clipping
-labels.
+The rules added to `ak-design` do not prescribe a layout or ban horizontal
+scrolling. The first screen delivers the outcome that made the user open the app;
+the layout (rows, cards, map, grid, canvas) is chosen for that screen's goal and
+validated with the developer. If the agent must decide alone, it states why the
+choice fits. Wrap vs scroll is likewise the brief's call; whichever is chosen
+must be discoverable and must not clip labels.

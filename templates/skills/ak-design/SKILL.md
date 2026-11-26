@@ -84,19 +84,20 @@ and motion intent. It is not a list of forbidden clichés.
 4. Platform behavior.
 5. Accessibility floor.
 
-## First screen and lists
+## First screen and layout
 
-- Name the primary user and task; ask if ambiguous, or state the assumption.
-- Open on the task, not copy; secondary actions stay secondary.
-- Lists scan: compact rows; detail on select.
+- Name the primary user and the outcome; ask if ambiguous, else state it.
+- Open on that outcome, not copy; secondary actions stay secondary.
+- Pick the layout for the goal (rows, cards, map, grid); no default. Validate with
+  the dev; if forced, justify.
 - Filters/tabs wrap or scroll per the brief; if scrolling, show affordance and
   keep labels. Check 320.
 - Derive palette/type/shape from the product; generic fails.
 
 ## 6. Platform notes
 
-- **Web:** responsive breakpoints, keyboard order, real viewport sizes, no
-  horizontal scroll.
+- **Web:** breakpoints, keyboard order, real viewports, no unintended page
+  scroll; contained scroll is allowed.
 - **Desktop:** information density, shortcuts, stable panels, native feel.
 - **Mobile:** 44px targets, thumb reach, one-handed navigation, safe areas,
   orientation.
@@ -146,6 +147,4 @@ alone.
 ## Anti-patterns
 
 - Choosing an aesthetic before understanding the task.
-- Copying a trend with no product reason.
 - Shipping a beautiful form that does not submit.
-- A design system that exists only in the prompt.

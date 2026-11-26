@@ -97,6 +97,16 @@ The kit is cheaper and faster, but **not preferred overall**. Its wins are list
 scanability and cost; its losses are first-screen focus, density, overflow, and
 visual differentiation.
 
+### Follow-up correction
+
+The first fix after the review prescribed compact lists. The maintainer clarified
+that compact lists are valid for a comparison-heavy list, not for every app. The
+rule is now **outcome-first**: the first screen delivers the result that made the
+user open the app (simulate a loan, order gas, scan a document, see the inbox,
+choose a food type, upload or edit a video). The layout (rows, cards, map, grid,
+editor canvas) is chosen for that screen and validated with the developer. If the
+agent must decide without the developer, it states why the choice fits.
+
 ## Caveats
 
 - One run per task and arm; no confidence interval.
@@ -109,8 +119,9 @@ visual differentiation.
 
 ## Next
 
-1. `ak-design` now has first-screen, compact-list, visible-overflow, and
-   product-specific-direction rules (1,499 tokens).
+1. `ak-design` now has outcome-first and layout-choice rules: pick the pattern
+   per screen goal, validate with the dev, justify when forced; compact lists are
+   one option, not a default (1,498 tokens).
 2. Round 2: run a short interview to produce an aligned brief, give the same brief
    to every arm, and start with gas and bank (2 tasks × 3 arms). Add a 320/390
    overflow check.

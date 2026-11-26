@@ -133,6 +133,12 @@ Pattern choice (wrap vs horizontal scroll) is the brief's call. The test checks
 that the chosen pattern is discoverable and that labels are not clipped; it does
 not ban horizontal scrolling.
 
+The first screen is tested against the outcome that made the user open the app:
+simulate a loan, order gas, scan a document, see the inbox, choose a food type,
+upload or edit a video. The layout follows that goal; compact rows, cards, map,
+grid, and editor canvas are options, not defaults. The kit asks; if it must decide
+without the developer, it states why the choice fits.
+
 ## Deliverables
 
 - Per arm and task: the self-contained HTML file(s) named in the prompt. No

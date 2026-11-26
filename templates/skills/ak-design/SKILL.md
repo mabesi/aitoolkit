@@ -36,22 +36,17 @@ pass. Keep the final answer to 3–5 lines.
 
 Ask before layout; keep it to 3–5 lines:
 
-- Product, primary user/role, context, and whether it is commercial or direct
-  utility.
+- Product, primary user/role, context, and the opening intent.
 - The outcome that made them open it.
 - First screen, secondary actions, navigation map, session length, tone.
 
 If the task is one-shot, state the assumptions and proceed.
 
-## 2. Choose the surface mode
+## 2. Choose the opening model
 
-- **Persuade:** the visitor decides or acts. Landing, marketing, pricing.
-- **Operate:** the visitor completes a task. App, dashboard, editor, settings.
-- **Read:** the visitor understands. Docs, articles, help.
-- **Experience:** the artifact leads. Portfolio, gallery, showcase.
-
-The mode sets ambition. Operate and Read reward restraint; Persuade and
-Experience reward a point of view.
+Pick one or more: dashboard, direct tool, workspace, catalog, feed, inbox,
+landing, map. Segment is context, not the model; products can combine them. Ask
+the five questions in `references/app-models.md` when unsure.
 
 ## 3. Read or create DESIGN.md
 
@@ -85,8 +80,9 @@ and motion intent. It is not a list of forbidden clichés.
 ## First screen and layout
 
 - Open on the brief's outcome, not copy; secondary actions stay secondary.
-- Commercial may show name, logo, slogan, contact; direct utility opens on the
-  tool, with no hero, slogan, or "open" gate.
+- The opening model sets the first element; a direct tool opens on the tool, not
+  behind an "open" button. Brand leads only for landing or institutional pages;
+  otherwise it supports the task.
 - Pick the layout for the goal (rows, cards, map, grid); no default. Validate with
   the dev, else justify.
 - Filters/tabs wrap or scroll per the brief; keep compact, show affordance, keep

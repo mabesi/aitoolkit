@@ -41,9 +41,31 @@ test('ak-design requires a minimal brief on every path', () => {
   assert.match(text, /Minimal brief \(always\)/);
   assert.match(text, /Ask before layout/);
   assert.match(text, /never skip it/);
-  assert.match(text, /Commercial may show/);
-  assert.match(text, /direct utility opens on the\s+tool/);
+  assert.match(text, /opening model/i);
+  assert.match(text, /direct tool opens on the tool/i);
+  assert.match(text, /references\/app-models\.md/);
   assert.doesNotMatch(text, /skip product discovery/i);
+});
+
+test('the app-model reference covers the model set and questions', () => {
+  const text = readFileSync(
+    path.join(skillsDir, 'ak-design', 'references', 'app-models.md'),
+    'utf8',
+  );
+  for (const model of [
+    'Dashboard',
+    'Direct tool',
+    'Workspace',
+    'Catalog',
+    'Feed',
+    'Inbox',
+    'Landing',
+    'Map',
+  ]) {
+    assert.match(text, new RegExp(`\\| ${model} \\|`), `missing model ${model}`);
+  }
+  assert.match(text, /Five questions/);
+  assert.match(text, /A product can combine/);
 });
 
 test('every skill description names a trigger', () => {

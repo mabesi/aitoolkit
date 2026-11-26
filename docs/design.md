@@ -17,18 +17,30 @@ render and work.
    accessibility.
 6. **Validate:** static, functional, and rendered where a capture tool exists.
 
-## Commercial or direct utility
+## Opening intent and model
 
-The first screen depends on what the product is for:
+Do not classify the product as a binary “commercial or utility”. Ask why the user
+opens it, then choose one or more opening models:
 
-- **Commercial:** the company, logo, name, slogan, contact, and trust signals
-  are legitimate. They support the main task; they do not replace it.
-- **Direct utility:** a converter, calculator, scanner, or similar tool opens on
-  the tool itself. No hero, slogan, welcome screen, or “open calculator” button.
-  The user came to convert or calculate now.
+| Model | First element | Fits |
+|---|---|---|
+| Dashboard | Status summary and frequent actions | Banking, management, health, productivity |
+| Direct tool | The tool itself, ready to use | Calculator, converter, scanner |
+| Workspace | Open/create a file plus recents | PDF, image, video, audio, design editors |
+| Catalog | Search, categories, items | E-commerce, marketplace, library, menu |
+| Feed | Recommended content | Social, news, streaming |
+| Inbox | Conversations or a work queue | Messaging, support, notifications, operations |
+| Landing | Identity, offer, primary action | Event, portfolio, campaign, institutional page |
+| Map | Map plus search | Navigation, geolocation, delivery, local discovery |
 
-Both still start with the minimal brief. The difference is what belongs on the
-first screen, not whether discovery happens.
+Segment and brand are context, not the model. A bank can open on a dashboard, a
+bakery on a catalog, a PDF converter on the tool, and a conference on a landing
+page. A product can combine models: a dashboard home, a catalog for products, and
+an inbox for support. The opening model is the one that serves the first repeated
+task.
+
+The five questions and the category map are lazily loaded from
+`templates/skills/ak-design/references/app-models.md`.
 
 ## `DESIGN.md`
 

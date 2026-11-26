@@ -312,7 +312,8 @@ no interview.
 **Status:** settled. `ak-design` updated; targeted retest complete. Blind review:
 gas chose UIPRO; bank chose kit-full. The kit's gas filters were too large when
 wrapped, so the skill now says to keep filters compact and to state the assumed
-role when the request is ambiguous (1,447 tokens). Impeccable fails the bank
+role when the request is ambiguous, within the 1,500-token soft limit. Impeccable
+fails the bank
 320/390 layout probe on a hidden city scroller. See
 `project/design-round2-results-2026-11-26.md`.
 
@@ -336,7 +337,7 @@ the app was for the customer or the operator. A developer cannot review the
 choice without that line.
 
 **Status:** settled. `ak-design` now says “state the assumed role” when the prompt
-is ambiguous, and keeps filters compact; the skill is 1,447 tokens. A one-off
+is ambiguous, and keeps filters compact, within the 1,500-token soft limit. A one-off
 retest embedded the role in the first line rather than printing a separate
 “assumed role” field, because the answer format did not ask for one.
 
@@ -359,22 +360,25 @@ aligned brief changed the bank result.
 path requires a one-line brief and no longer offers `skip ak-design`; tests
 enforce both.
 
-## D-026 — 2026-11-26 — Route by intent; separate commercial from utility
+## D-026 — 2026-11-26 — Route by intent; infer the opening model
 
 **Decision:** the router names the developer's goal(s) before scoring risk:
 review, security, new design, visual refresh, new project, new feature, or bug.
 A request can have several; keep the order. Each intent selects a lead skill, and
 a review or security request is not permission to redesign or refactor.
 
-`ak-design` also classifies the product as **commercial** or **direct utility**.
-Commercial products may show name, logo, slogan, contact, and trust signals.
-Direct utilities open on the tool itself: no hero, slogan, welcome screen, or
-“open calculator” gate.
+`ak-design` chooses the opening model by **why the user opens the app**, not by a
+binary commercial/utility split. The models are dashboard, direct tool,
+workspace, catalog, feed, inbox, landing, and map. Segment and brand are context.
+A product can combine models; the opening priority decides the first screen. The
+five questions and category map live in `references/app-models.md`.
 
-**Rationale:** the risk score alone could not separate “review this” from “renew
-this design” or “build this from scratch”. A review could drift into edits, and a
-visual refresh could lose structure. The screen probe also showed a default
-site pattern of hero-first; a calculator or PDF converter cannot pay that cost.
+**Rationale:** the earlier commercial/utility pair was too rigid. The taxonomy in
+`categorias_app.md` shows several commercial and utility sub-types, and the same
+segment can use different opening models. A bank dashboard, a bakery catalog, a
+PDF tool, and a conference landing page are not two categories. The model also
+handles the case where the developer has not decided yet: ask why the user opens
+it.
 
-**Status:** settled. Router has an intent table; `ak-design` has the
-commercial/utility rule; tests enforce both.
+**Status:** settled. Router has an intent table; `ak-design` has the opening-model
+step and lazy reference; tests enforce both.

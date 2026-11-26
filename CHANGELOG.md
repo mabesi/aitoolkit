@@ -138,9 +138,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `project/measurements/eval-runs-personal-round2.jsonl`.
 - Router routes by developer intent first: review, security, new design, visual
   refresh, new project, new feature, bug; a request can have several. `ak-design`
-  separates commercial products (brand/contact allowed) from direct utilities
-  (open on the tool; no hero, slogan, or “open” gate). D-026. Router 896 tokens;
-  `ak-design` 1,497; 66 tests pass.
+  chooses the opening model from the user's reason to open the app: dashboard,
+  direct tool, workspace, catalog, feed, inbox, landing, or map. Segment and brand
+  are context; models can combine. The category map and five questions live in a
+  lazy reference. D-026. Router 896 tokens; `ak-design` 1,463; 67 tests pass.
 - Design brief is mandatory on every design path, including bounded UI. `ak-design`
   now opens with a 3–5 line brief (product, role, outcome, first screen,
   secondary actions, session, tone); the router fast path requires a one-line

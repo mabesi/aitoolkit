@@ -38,6 +38,7 @@ test('the packed tarball contains only package files', () => {
   assert.ok(paths.includes('templates/core/router.md'));
   assert.ok(paths.includes('templates/skills/ak-design/SKILL.md'));
   assert.ok(paths.includes('templates/skills/ak-design/references/design-contract.md'));
+  assert.ok(paths.includes('templates/skills/ak-design/references/app-models.md'));
 
   const skillFiles = paths.filter((file) => file.endsWith('/SKILL.md'));
   assert.ok(skillFiles.length > 0, 'expected at least one shipped skill');

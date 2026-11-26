@@ -102,5 +102,11 @@ The probe itself remains a record of what the skills did **before** that change.
 It does not show that the new brief fixes the four role splits; that needs a
 rerun.
 
+The binary commercial/utility distinction was also removed. `ak-design` now
+chooses among eight opening models (dashboard, direct tool, workspace, catalog,
+feed, inbox, landing, map) based on why the user opens the app; segment is
+context, and models can combine. See
+`templates/skills/ak-design/references/app-models.md`.
+
 No public claim until the user reads the answers and, if needed, a second
 reviewer repeats the probe.

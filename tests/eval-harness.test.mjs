@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import {
   appendRecord,
   createHermeticConfig,
+  isTimedOut,
   loadFixtures,
   parseOpencode,
   prepare,
@@ -46,6 +47,13 @@ test('loads the fixture set', async () => {
     assert.ok(fixture.prompt, `${fixture.id}: missing prompt`);
     assert.ok(fixture.checks.length > 0, `${fixture.id}: missing checks`);
   }
+});
+
+test('detects a timeout even when the CLI exits non-zero', () => {
+  assert.equal(isTimedOut({ status: 1, signal: null, elapsed: 2411595, timeoutMs: 2400000 }), true);
+  assert.equal(isTimedOut({ status: null, signal: 'SIGTERM', elapsed: 1, timeoutMs: 2400000 }), true);
+  assert.equal(isTimedOut({ status: 1, signal: null, elapsed: 1000, timeoutMs: 2400000 }), false);
+  assert.equal(isTimedOut({ status: 0, signal: null, elapsed: 1000, timeoutMs: 2400000 }), false);
 });
 
 test('round 2 prompts stay arm-neutral', () => {

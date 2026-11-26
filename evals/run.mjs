@@ -231,6 +231,11 @@ export function parseOpencode(stdout) {
   };
 }
 
+export function isTimedOut({ status, signal, elapsed, timeoutMs }) {
+  if (signal === 'SIGTERM' || status === 143) return true;
+  return status !== 0 && elapsed >= timeoutMs - 5000;
+}
+
 export async function execute(
   fixture,
   dir,
@@ -263,12 +268,19 @@ export async function execute(
     if (stack.home) env.HOME = stack.home;
     env.OPENCODE_DISABLE_CLAUDE_CODE = '1';
     env.OPENCODE_DISABLE_CLAUDE_CODE_PROMPT = '1';
+    const started = Date.now();
     const run = spawnSync('opencode', args, { cwd: dir, encoding: 'utf8', timeout: timeoutMs, env });
+    const elapsed = Date.now() - started;
     const parsed = parseOpencode(run.stdout ?? '');
     return {
       status: run.status,
       signal: run.signal ?? null,
-      timedOut: run.signal === 'SIGTERM' || run.status === 143,
+      timedOut: isTimedOut({
+        status: run.status,
+        signal: run.signal,
+        elapsed,
+        timeoutMs,
+      }),
       stderr: run.stderr ?? '',
       ...parsed,
       boundary: validateSkillBoundary([...parsed.skillCalls, ...parsed.skillReads], stack.allow),

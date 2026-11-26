@@ -60,6 +60,8 @@ sections.
 
 ## 4. Choose a direction
 
+- Vary identity, palette, layout, and components independently; a recolor is not
+  a direction. See `references/visual-directions.md`.
 - **New surface or redesign:** propose two or three concrete directions only when
   the task asks for options or the surface is unbounded. Otherwise choose one and
   state why in one line. Do not select a preset by name.

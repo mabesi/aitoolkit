@@ -18,6 +18,20 @@ committed. They are the authoritative source for the decisions recorded in
 | `03_universal_ai_agent_skill_kit_specification.md` | v1.0.0 specification |
 | `04_AnaliseCritica_Spec_Agent-Kit.md` | Critical review and v2 proposal |
 
+## Design taxonomy inputs
+
+Provided by the maintainer on 2026-11-26. Local reference, not package content.
+
+| File | Role |
+|---|---|
+| `specs/categorias_app.md` | Functional categories, opening intents, and screen models |
+| `specs/designs_app.md` | Visual identities, palette structures, and layout compositions |
+
+The distilled, versioned output is
+`templates/skills/ak-design/references/app-models.md` and
+`templates/skills/ak-design/references/visual-directions.md`. The analysis is in
+`project/design-taxonomy-2026-11-26.md`.
+
 ## Reference packages
 
 Retrieved **2026-11-25**. Not dependencies, not distributed, not versioned.

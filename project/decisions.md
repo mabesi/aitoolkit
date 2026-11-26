@@ -382,3 +382,19 @@ it.
 
 **Status:** settled. Router has an intent table; `ak-design` has the opening-model
 step and lazy reference; tests enforce both.
+
+## D-027 — 2026-11-26 — Visual identity is a separate axis
+
+**Decision:** after choosing the opening model, choose a visual direction across
+five independent dimensions: palette, layout, components, typography, and
+imagery/motion. Use the 12-identity, 8-palette, 9-layout library as vocabulary,
+not as a fixed template. A recolor of the same layout is not a new direction.
+
+**Rationale:** `designs_app.md` shows that identical functions can look completely
+different, and that varying only color produces near-duplicates. Earlier rounds
+also produced repeated cream/black/green pages. The identity must change type,
+components, composition, and imagery when it changes.
+
+**Status:** settled. `ak-design` points to
+`references/visual-directions.md`; always-on skill is 1,499 tokens; tests enforce
+the reference and the 12 identities.

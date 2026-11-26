@@ -42,6 +42,32 @@ task.
 The five questions and the category map are lazily loaded from
 `templates/skills/ak-design/references/app-models.md`.
 
+## Visual identity
+
+Structure and identity are independent. Two products can share the same opening
+model and look nothing alike; two products can share a palette and still need
+different composition. A recolor is not a new direction.
+
+Choose five dimensions explicitly:
+
+1. Palette
+2. Layout
+3. Components
+4. Typography
+5. Imagery and motion
+
+The reference library offers twelve identities: corporate classic, corporate
+premium, technological, minimalist, friendly commercial, promotional, editorial,
+organic, vintage, futuristic, playful 3D, and brutalist. It also lists eight
+palette structures (mono, analogous, complementary, triadic, neutral, neon,
+pastel, earthy) and nine layout compositions (single column, split, bento,
+masonry, sidebar, full-bleed, cards, map-first, immersive).
+
+Combine them independently. A corporate classic and a futuristic dashboard must
+differ in type, components, imagery, and composition, not only in hue. The
+detailed library is lazily loaded from
+`templates/skills/ak-design/references/visual-directions.md`.
+
 ## `DESIGN.md`
 
 Required sections:

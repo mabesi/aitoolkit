@@ -136,6 +136,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   request is ambiguous (1,447 tokens). The bank stall was the host file watcher;
   `OPENCODE_DISABLE_FILEWATCHER=1` fixed it. Records:
   `project/measurements/eval-runs-personal-round2.jsonl`.
+- Design taxonomy extracted from `specs/categorias_app.md` and
+  `specs/designs_app.md`. Added lazy visual library: 12 identities, 8 palette
+  structures, 9 layout compositions, five dimensions; `ak-design` rejects a
+  recolor as a new direction. D-027. `ak-design` 1,499 tokens; tests 68.
 - Router routes by developer intent first: review, security, new design, visual
   refresh, new project, new feature, bug; a request can have several. `ak-design`
   chooses the opening model from the user's reason to open the app: dashboard,

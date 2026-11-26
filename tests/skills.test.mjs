@@ -68,6 +68,33 @@ test('the app-model reference covers the model set and questions', () => {
   assert.match(text, /A product can combine/);
 });
 
+test('the visual-directions reference separates identity from structure', () => {
+  const text = readFileSync(
+    path.join(skillsDir, 'ak-design', 'references', 'visual-directions.md'),
+    'utf8',
+  );
+  for (const identity of [
+    'Corporate classic',
+    'Corporate premium',
+    'Technological',
+    'Minimalist',
+    'Friendly commercial',
+    'Promotional',
+    'Editorial',
+    'Organic',
+    'Vintage',
+    'Futuristic',
+    'Playful 3D',
+    'Brutalist',
+  ]) {
+    assert.match(text, new RegExp(`\\| ${identity} \\|`), `missing identity ${identity}`);
+  }
+  assert.match(text, /Five dimensions/);
+  assert.match(text, /recolor is not a new direction/);
+  assert.match(text, /Palette structures/);
+  assert.match(text, /Layout compositions/);
+});
+
 test('every skill description names a trigger', () => {
   for (const id of entries) {
     const text = readFileSync(path.join(skillsDir, id, 'SKILL.md'), 'utf8');

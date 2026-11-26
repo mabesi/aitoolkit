@@ -1,6 +1,25 @@
 # Workflows
 
-Ceremony should match risk, not file count.
+Ceremony should match risk and intent, not file count.
+
+## Intent first
+
+Name what the developer wants before choosing a path. A request can have more
+than one goal; keep the order.
+
+| Intent | Lead | Then |
+|---|---|---|
+| Review | `ak-review` | `ak-verify`; no edits unless asked |
+| Security | `ak-secure` | `ak-verify`; findings before fixes |
+| New design | `ak-design` | brief, direction, `DESIGN.md` |
+| Visual refresh | `ak-design` | preserve structure, identity, copy |
+| New project | `ak-task` | `ak-design` if UI, implement, verify |
+| New feature | `ak-task` | implement, verify, review |
+| Bug | `ak-debug` | verify, regression test |
+
+A review request is not permission to redesign. A security request is not
+permission to refactor. A visual refresh preserves behavior and structure; a new
+project starts from the brief.
 
 ## Risk dimensions
 

@@ -136,6 +136,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   request is ambiguous (1,447 tokens). The bank stall was the host file watcher;
   `OPENCODE_DISABLE_FILEWATCHER=1` fixed it. Records:
   `project/measurements/eval-runs-personal-round2.jsonl`.
+- Router routes by developer intent first: review, security, new design, visual
+  refresh, new project, new feature, bug; a request can have several. `ak-design`
+  separates commercial products (brand/contact allowed) from direct utilities
+  (open on the tool; no hero, slogan, or “open” gate). D-026. Router 896 tokens;
+  `ak-design` 1,497; 66 tests pass.
 - Design brief is mandatory on every design path, including bounded UI. `ak-design`
   now opens with a 3–5 line brief (product, role, outcome, first screen,
   secondary actions, session, tone); the router fast path requires a one-line

@@ -358,3 +358,23 @@ aligned brief changed the bank result.
 **Status:** settled. `ak-design` has “Minimal brief (always)”; the router fast
 path requires a one-line brief and no longer offers `skip ak-design`; tests
 enforce both.
+
+## D-026 — 2026-11-26 — Route by intent; separate commercial from utility
+
+**Decision:** the router names the developer's goal(s) before scoring risk:
+review, security, new design, visual refresh, new project, new feature, or bug.
+A request can have several; keep the order. Each intent selects a lead skill, and
+a review or security request is not permission to redesign or refactor.
+
+`ak-design` also classifies the product as **commercial** or **direct utility**.
+Commercial products may show name, logo, slogan, contact, and trust signals.
+Direct utilities open on the tool itself: no hero, slogan, welcome screen, or
+“open calculator” gate.
+
+**Rationale:** the risk score alone could not separate “review this” from “renew
+this design” or “build this from scratch”. A review could drift into edits, and a
+visual refresh could lose structure. The screen probe also showed a default
+site pattern of hero-first; a calculator or PDF converter cannot pay that cost.
+
+**Status:** settled. Router has an intent table; `ak-design` has the
+commercial/utility rule; tests enforce both.

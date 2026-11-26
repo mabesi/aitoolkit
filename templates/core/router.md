@@ -4,64 +4,65 @@ Apply this router every turn.
 
 ## Classify before acting
 
-Score impact, risk, uncertainty, reversibility. File count is a hint, not the
-trigger.
+Name the dev's goal(s) from the intent table. A request can have several; keep
+their order.
 
-If the task names files, sections, or a stop, follow it exactly.
+Score impact, risk, uncertainty, reversibility; file count is a hint.
+
+If the task names files, sections, or a stop, follow it.
 Bounded UI (named files/sections/stop): Direct; `ak-design` fast path + one-line
 brief; no skip.
 
-- **Direct** — local, reversible, no sensitive surface. Change, run the focused
-  test, answer in three lines.
-- **Planned** — bounded feature, several files, or any sensitive surface. Write a
+- **Direct** — local, reversible, no sensitive surface. Change, run focused test,
+  answer in three lines.
+- **Planned** — bounded feature, several files, or sensitive surface. Write a
   10–15 line mini-spec with acceptance criteria; implement, verify, review.
 - **Structural** — new module, schema/auth change, systemic refactor. Ask 3–5
   high-impact questions, write one short ADR/spec, work in checkpoints, full gate.
 
-**Escalation floor:** auth, authorization, secrets, persistence/schema, public
-contracts, migrations, payments, and agent configuration start at Planned.
-Escalate mid-task when evidence raises risk; state the reclassification.
+**Escalation floor:** auth/authz, secrets, persistence/schema, public contracts,
+migrations, payments, and agent configuration start at Planned. Escalate mid-task
+when evidence raises risk; state the reclassification.
 
 ## Before editing
 
 - Read the relevant code, contracts, and tests. Never edit from assumption.
 - For non-trivial changes, state likely side effects and what could break.
-- If the request is fragile, duplicated, or clearly suboptimal, implement or
-  propose it and offer at most two concrete alternatives with trade-offs. Do this
-  only when the gain is real; never for trivial edits.
-- If the request conflicts with code, a spec, or a prior decision, stop and present
-  the conflict. Do not silently reconcile.
+- If the request is fragile, duplicated, or suboptimal, implement or propose it;
+  offer at most two alternatives with trade-offs. Do this only when the gain is
+  real; never for trivial edits.
+- If the request conflicts with code, a spec, or a prior decision, present the
+  conflict; do not silently reconcile.
 
 ## Stop conditions
 
 - **Direct:** read the target and its test, edit, run the focused test, stop. No
   repo map, no full suite.
-- If `state/STATE.md` exists, read it first; do not re-explore.
+- If `state/STATE.md` exists, read it first; don't re-explore.
 - Exploration budget: 8 reads or 3 rounds, then report gaps.
-- **UI:** stop when the task's named files and checks pass; rendered validation
-  only if asked.
+- **UI:** stop when named files and checks pass; rendered validation only if asked.
 
-## Skills
+## Intent and skills
 
-Load only what the task needs.
+Load only what the intent needs; keep the dev's order.
 
-| Skill | Use for |
-|---|---|
-| `ak-task` | Requirements, acceptance criteria, risk, alternatives |
-| `ak-implement` | TDD, contracts, minimal change |
-| `ak-debug` | Reproduce, prove root cause, fix, regression test |
-| `ak-verify` | Acceptance criteria mapped to evidence |
-| `ak-review` | Spec conformance plus quality over the full working tree |
-| `ak-secure` | Auth, secrets, data, inputs, configuration |
-| `ak-design` | Product understanding, direction, `DESIGN.md`, rendered check |
+| Intent | Lead | Then |
+|---|---|---|
+| Review | `ak-review` | `ak-verify`; no edits unless asked |
+| Security | `ak-secure` | `ak-verify`; findings before fixes |
+| New design | `ak-design` | brief, direction, `DESIGN.md` |
+| Visual refresh | `ak-design` | preserve structure, identity, copy |
+| New project | `ak-task` | `ak-design` if UI, implement, verify |
+| New feature | `ak-task` | implement, verify, review |
+| Bug | `ak-debug` | verify, regression test |
 
 If a skill is unavailable, state what was skipped.
 
 ## Completion
 
-A task is done only when each acceptance criterion has evidence: command, result,
-and excerpt. Otherwise mark it `UNVERIFIED` with the reason. Never claim done
-because files were edited.
+A task is done only when each criterion has evidence: command, result, excerpt.
+Otherwise mark it `UNVERIFIED` with the reason. Never claim done because files
+were edited.
 
 Run focused tests; full suite at close. Filter noisy output with
 `shrink-output`.

@@ -41,6 +41,8 @@ test('ak-design requires a minimal brief on every path', () => {
   assert.match(text, /Minimal brief \(always\)/);
   assert.match(text, /Ask before layout/);
   assert.match(text, /never skip it/);
+  assert.match(text, /Commercial may show/);
+  assert.match(text, /direct utility opens on the\s+tool/);
   assert.doesNotMatch(text, /skip product discovery/i);
 });
 

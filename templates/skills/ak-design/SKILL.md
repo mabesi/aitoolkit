@@ -36,7 +36,8 @@ pass. Keep the final answer to 3–5 lines.
 
 Ask before layout; keep it to 3–5 lines:
 
-- Product, primary user/role, and context.
+- Product, primary user/role, context, and whether it is commercial or direct
+  utility.
 - The outcome that made them open it.
 - First screen, secondary actions, navigation map, session length, tone.
 
@@ -84,6 +85,8 @@ and motion intent. It is not a list of forbidden clichés.
 ## First screen and layout
 
 - Open on the brief's outcome, not copy; secondary actions stay secondary.
+- Commercial may show name, logo, slogan, contact; direct utility opens on the
+  tool, with no hero, slogan, or "open" gate.
 - Pick the layout for the goal (rows, cards, map, grid); no default. Validate with
   the dev, else justify.
 - Filters/tabs wrap or scroll per the brief; keep compact, show affordance, keep

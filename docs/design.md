@@ -17,6 +17,19 @@ render and work.
    accessibility.
 6. **Validate:** static, functional, and rendered where a capture tool exists.
 
+## Commercial or direct utility
+
+The first screen depends on what the product is for:
+
+- **Commercial:** the company, logo, name, slogan, contact, and trust signals
+  are legitimate. They support the main task; they do not replace it.
+- **Direct utility:** a converter, calculator, scanner, or similar tool opens on
+  the tool itself. No hero, slogan, welcome screen, or “open calculator” button.
+  The user came to convert or calculate now.
+
+Both still start with the minimal brief. The difference is what belongs on the
+first screen, not whether discovery happens.
+
 ## `DESIGN.md`
 
 Required sections:

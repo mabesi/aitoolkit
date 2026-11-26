@@ -29,6 +29,11 @@ Agents and hooks are planned, not shipped.
 
 ## Router
 
+The router first names the developer's goal(s): review, security, new design,
+visual refresh, new project, new feature, or bug. A request can have more than
+one, and the order matters. The intent selects the lead skill; the risk
+classification then selects the ceremony.
+
 The router classifies a request by impact, risk, uncertainty, and reversibility.
 It collapses the score into three modes:
 

@@ -44,6 +44,7 @@ test('loads the fixture set', async () => {
     'personal-crypto-marketplace',
     'personal-crypto-marketplace-brief',
     'personal-luxury-store',
+    'personal-luxury-store-brief',
     'model-split-file-compressor',
     'model-split-file-compressor-brief',
     'model-split-radiology-clinic',

@@ -40,3 +40,6 @@ review-kit-ab/
 
 # Local model-split design outputs.
 review-model-split/
+
+# Local final design matrix.
+review-design-matrix/

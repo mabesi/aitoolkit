@@ -1,6 +1,7 @@
 # Competitive evaluation plan — 2026-11-25
 
-**Status:** proposed. No competitor has been installed or run for this plan yet.
+**Status:** Phase 0 complete. Design arms are installed and probed; the final
+five-task design matrix is in progress. The engineering matrix is pending.
 **Purpose:** define the claims agent-kit is allowed to make, the metrics that
 prove them, and how to collect comparable data.
 **Rule:** no savings claim without a measured, cache-aware, per-accepted-task
@@ -231,7 +232,7 @@ deferred to Phase 3. See `project/competitor-pins.md` and
 
 ## 12. Immediate next step
 
-Approve Phase 0: install the selected competitors in isolated directories, pin
-versions, measure always-on footprints, and fill the capability matrix. That is
-deterministic and cheap. Then run the design pilot (Phase 1) with three
-repetitions.
+Run the final five-task design matrix with the approved briefs, then review it
+blind. After that, run the engineering matrix with the isolated competitor
+profiles and the acceptance gates above. The single-run design matrix is a
+quality/cost comparison, not a reliability claim.

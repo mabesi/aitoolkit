@@ -4,7 +4,7 @@
 **Status:** reviewed. Old kit won classifieds and crypto; current kit won luxury.
 The targeted crypto rerun fixed layout but not the visual/first-screen intent.
 Briefed crypto fixed its intent. Briefed classifieds fixed the main function but
-needed a v2 for navigation and density; v2 is under review.
+needed a v2 for navigation and density, then a v3 for the Meus Grupos/participation split. v3 is under review.
 **Question:** did the updated `ak-design` change the three remaining surfaces for
 the better?
 **Tasks:** classifieds, crypto marketplace, luxury store. Same prompts, model,
@@ -225,6 +225,35 @@ redundant with the shortcut, and is the point to check in review.
 
 v2 is more expensive than v1 (193.8k vs 154.3k input) but uses fewer tools. It is
 still far cheaper than the no-brief run (338.6k/132 tools).
+
+### Classifieds brief v3
+
+v2 still had a semantic ambiguity: “Meus Grupos” pointed at the participation
+list, while the list was titled “Seus grupos”. v3 makes the split explicit:
+
+- the “Meus Grupos” shortcut opens a **separate management page** for groups the
+  user created;
+- the home list is **“Grupos que participo”**, used to open group ads;
+- management lists only created groups, with level/radius, members, pending ads,
+  and manage/moderate actions; it does not show the ad feed.
+
+Result:
+
+| Version | Input | Output | Tools | Duration | 320/390 |
+|---|---:|---:|---:|---:|---|
+| old | 139,792 | 43,683 | 5 | 15 min | fail |
+| brief v1 | 154,253 | 42,156 | 26 | 21 min | pass |
+| brief v2 | 193,763 | 47,407 | 13 | 27 min | pass |
+| brief v3 | 250,112 | 55,559 | 79 | 28 min | pass |
+
+v3 has the four tabs, the shortcut to management, the “Grupos que participo”
+list, a visible radius range slider, compact ad rows, and contextual moderation.
+The home still has a page head “Seus grupos, no seu raio” above the shortcut;
+that may be redundant, and is the remaining review point.
+
+Cost rose with each briefed iteration (154k → 193k → 250k input). v3 is still
+below the no-brief run in input (338k) but uses 79 tools versus 132. The extra
+cost buys a management page and clearer navigation, not just polish.
 
 ## Limits
 

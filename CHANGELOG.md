@@ -160,8 +160,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   main function. Review pending.
 - Classifieds brief v2: four tabs, “Meus Grupos” shortcut, Criar/Buscar in
   content, radius range slider, compact ad rows, contextual moderation controls.
-  193.8k input, 47.4k output, 13 tools, 27 min; layout passes. A “Seus grupos”
-  section heading remains after the shortcut; review pending.
+  193.8k input, 47.4k output, 13 tools, 27 min; layout passes. Review found a
+  semantic ambiguity between “Meus Grupos” and the participation list.
+- Classifieds brief v3: “Meus Grupos” shortcut opens a separate management page;
+  home list is “Grupos que participo”. 250.1k input, 55.6k output, 79 tools,
+  28 min; layout passes. A page head “Seus grupos, no seu raio” remains; review
+  pending.
 - Behavior probe: 19/19 text cases passed. Intent routing selected the expected
   skill for review, security, new design, refresh, new project, new feature, and
   bug; review/security made no edits; bug fix passed its test. Twelve design

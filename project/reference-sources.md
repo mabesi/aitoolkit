@@ -20,15 +20,15 @@ committed. They are the authoritative source for the decisions recorded in
 
 ## Design taxonomy inputs
 
-Provided by the maintainer on 2026-11-26. Local reference, not package content.
+Provided by the maintainer on 2026-11-27. Local reference, not package content.
 
 | File | Role |
 |---|---|
-| `specs/categorias_app.md` | Functional categories, opening intents, and screen models |
-| `specs/designs_app.md` | Visual identities, palette structures, and layout compositions |
+| `specs/app-design-options.md` | Consolidated functional, navigation, layout, and visual taxonomy |
 
-The distilled, versioned output is
-`templates/skills/ak-design/references/app-models.md` and
+The earlier `categorias_app.md` and `designs_app.md` are archived in
+`specs/archive/` and are no longer the active input. The distilled, versioned
+output is `templates/skills/ak-design/references/app-models.md` and
 `templates/skills/ak-design/references/visual-directions.md`. The analysis is in
 `project/design-taxonomy-2026-11-26.md`.
 

@@ -10,7 +10,8 @@ render and work.
    tone. For each tab or shortcut, name its label, destination, and what it is
    not. Ask if unclear; if the task is one-shot, state the assumptions and
    proceed. The fast path runs a one-line version; it is never skipped.
-2. **Choose a surface mode:** Persuade, Operate, Read, or Experience.
+2. **Choose the opening model and navigation:** what appears first, and how the
+   user reaches the other areas.
 3. **Read or create `DESIGN.md`:** only the sections the task needs.
 4. **Choose a direction:** two or three concrete options for a new surface or
    redesign, with a rationale; preserve identity for a refinement.
@@ -26,13 +27,13 @@ opens it, then choose one or more opening models:
 | Model | First element | Fits |
 |---|---|---|
 | Dashboard | Status summary and frequent actions | Banking, management, health, productivity |
-| Direct tool | The tool itself, ready to use | Calculator, converter, scanner |
-| Workspace | Open/create a file plus recents | PDF, image, video, audio, design editors |
+| Direct tool / workspace | The tool, file, or open project | Calculator, converter, scanner, editor |
 | Catalog | Search, categories, items | E-commerce, marketplace, library, menu |
 | Feed | Recommended content | Social, news, streaming |
 | Inbox | Conversations or a work queue | Messaging, support, notifications, operations |
 | Landing | Identity, offer, primary action | Event, portfolio, campaign, institutional page |
-| Map | Map plus search | Navigation, geolocation, delivery, local discovery |
+| Map-first | Map plus search | Navigation, geolocation, delivery, local discovery |
+| Player / immersive | Media and essential controls | Video, music, podcast, audiobook, 3D |
 
 Segment and brand are context, not the model. A bank can open on a dashboard, a
 bakery on a catalog, a PDF converter on the tool, and a conference on a landing
@@ -40,7 +41,7 @@ page. A product can combine models: a dashboard home, a catalog for products, an
 an inbox for support. The opening model is the one that serves the first repeated
 task.
 
-The five questions and the category map are lazily loaded from
+The decision layers and category map are lazily loaded from
 `templates/skills/ak-design/references/app-models.md`.
 
 When the brief does not specify otherwise, the default follows the model. Task
@@ -58,6 +59,15 @@ Landing, campaign, event, and institutional pages open on the message: the
 headline, slogan, explanation, and story are the content, not a page head to
 remove. The brief may override either default.
 
+## Navigation
+
+Home is a destination; navigation is the mechanism for reaching the other
+destinations. Use three to five global destinations in a bottom bar, tabs for
+related views, a sidebar or drawer for many areas on larger screens, a hub for
+independent tasks, a stepper for sequential flows, and search as navigation for
+large catalogs. Do not hide essential functions behind gestures or put every
+action in the global navigation.
+
 ## Visual identity
 
 Structure and identity are independent. Two products can share the same opening
@@ -72,12 +82,12 @@ Choose five dimensions explicitly:
 4. Typography
 5. Imagery and motion
 
-The reference library offers twelve identities: corporate classic, corporate
-premium, technological, minimalist, friendly commercial, promotional, editorial,
-organic, vintage, futuristic, playful 3D, and brutalist. It also lists eight
-palette structures (mono, analogous, complementary, triadic, neutral, neon,
-pastel, earthy) and nine layout compositions (single column, split, bento,
-masonry, sidebar, full-bleed, cards, map-first, immersive).
+The reference library offers twenty style families: corporate classic, corporate
+premium, technological, friendly commercial, minimalist, editorial, promotional,
+financial/data terminal, fitness, wellness, gamified, futuristic, vintage,
+brutalist, glassmorphism, neumorphism, flat, 3D/claymorphism, skeuomorphism, and
+native platform/design system. It also lists twelve palette families and
+twenty-six layout compositions.
 
 Combine them independently. A corporate classic and a futuristic dashboard must
 differ in type, components, imagery, and composition, not only in hue. Name one

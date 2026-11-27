@@ -369,14 +369,15 @@ A request can have several; keep the order. Each intent selects a lead skill, an
 a review or security request is not permission to redesign or refactor.
 
 `ak-design` chooses the opening model by **why the user opens the app**, not by a
-binary commercial/utility split. The models are dashboard, direct tool,
-workspace, catalog, feed, inbox, landing, and map. Segment and brand are context.
-A product can combine models; the opening priority decides the first screen. The
-five questions and category map live in `references/app-models.md`.
+binary commercial/utility split. The models are dashboard, direct
+tool/workspace, catalog, feed, inbox, landing, map-first, and player. Segment and
+brand are context. A product can combine models; the opening priority decides the
+first screen. The seven decision layers and category map live in
+`references/app-models.md`.
 
-**Rationale:** the earlier commercial/utility pair was too rigid. The taxonomy in
-`categorias_app.md` shows several commercial and utility sub-types, and the same
-segment can use different opening models. A bank dashboard, a bakery catalog, a
+**Rationale:** the earlier commercial/utility pair was too rigid. The consolidated
+taxonomy in `app-design-options.md` shows several commercial and utility
+sub-types, and the same segment can use different opening models. A bank dashboard, a bakery catalog, a
 PDF tool, and a conference landing page are not two categories. The model also
 handles the case where the developer has not decided yet: ask why the user opens
 it.
@@ -388,11 +389,11 @@ step and lazy reference; tests enforce both.
 
 **Decision:** after choosing the opening model, choose a visual direction across
 five independent dimensions: palette, layout, components, typography, and
-imagery/motion. Use the 12-identity, 8-palette, 9-layout library as vocabulary,
+imagery/motion. Use the 20-style, 12-palette, 26-layout library as vocabulary,
 not as a fixed template. A recolor of the same layout is not a new direction.
 
-**Rationale:** `designs_app.md` shows that identical functions can look completely
-different, and that varying only color produces near-duplicates. Earlier rounds
+**Rationale:** `app-design-options.md` shows that identical functions can look
+completely different, and that varying only color produces near-duplicates. Earlier rounds
 also produced repeated cream/black/green pages. The identity must change type,
 components, composition, and imagery when it changes.
 

@@ -45,9 +45,9 @@ If one-shot, state assumptions and proceed.
 
 ## 2. Choose the opening model
 
-Pick one or more: dashboard, direct tool, workspace, catalog, feed, inbox,
-landing, map. Segment is context, not the model; products can combine them. Ask
-the five questions in `references/app-models.md` when unsure.
+Pick one or more: dashboard, direct tool/workspace, catalog, feed, inbox,
+landing, map, player. Segment is context, not the model; products can combine
+them. Use the seven layers in `references/app-models.md` when unsure.
 
 ## 3. Read or create DESIGN.md
 
@@ -59,10 +59,8 @@ task names another set, use it and add nothing.
 
 ## 4. Choose a direction
 
-- Read `references/visual-directions.md`; name one identity, one palette, one
-  layout. A recolor or default cream/paper is not a direction.
-- Identities: corporate classic, premium, technological, minimalist, friendly,
-  promotional, editorial, organic, vintage, futuristic, playful 3D, brutalist.
+- Read `references/visual-directions.md`; name one of its 20 styles, one palette,
+  one layout. A recolor or default cream/paper is not a direction.
 - Unbounded or asked: propose two or three directions. Otherwise choose one and
   state why in one line. Do not name a preset.
 - **Refinement:** preserve identity, behavior, and copy; change only the scope.
@@ -81,9 +79,11 @@ A direction covers type, color, spacing, surfaces, motion.
 
 - By model: one-task tool action-first, no header/plans; multi-function tasks
   main action first, header ok; campaigns message-first. Brief wins.
+- Home is a destination; navigation is separate. Keep 3–5 global destinations,
+  not every action.
 - First element follows the model: catalog→search, feed→content, inbox→
-  conversations, map→map, tool→tool; no gate before it. Brand leads only on
-  landing.
+  conversations, map→map, tool→tool, player→play; no gate before it. Brand leads
+  only on landing.
 - Pick the layout for the goal (rows, cards, map, grid); no default. Validate with
   dev or justify.
 - Filters/tabs wrap or scroll per the brief; keep compact, show affordance, keep

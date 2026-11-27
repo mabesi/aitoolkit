@@ -47,7 +47,8 @@ test('ak-design requires a minimal brief on every path', () => {
   assert.match(text, /no\s+header\/plans/i);
   assert.match(text, /multi-function tasks\s+main action first/i);
   assert.match(text, /campaigns message-first/i);
-  assert.match(text, /Identities: corporate classic/i);
+  assert.match(text, /20 styles/i);
+  assert.match(text, /seven layers/i);
   assert.match(text, /Horizontal scroll:/i);
   assert.match(text, /references\/app-models\.md/);
   assert.match(text, /references\/visual-directions\.md/);
@@ -61,21 +62,26 @@ test('the app-model reference covers the model set and questions', () => {
   );
   for (const model of [
     'Dashboard',
-    'Direct tool',
-    'Workspace',
+    'Direct tool / Workspace',
     'Catalog',
     'Feed',
     'Inbox',
     'Landing',
-    'Map',
+    'Map-first',
+    'Player / immersive',
   ]) {
     assert.match(text, new RegExp(`\\| ${model} \\|`), `missing model ${model}`);
   }
-  assert.match(text, /Five questions/);
-  assert.match(text, /A product can combine/);
+  assert.match(text, /Twelve intents/);
+  assert.match(text, /can combine/);
   assert.match(text, /Task versus message/);
   assert.match(text, /Single-purpose utility/);
   assert.match(text, /Multi-function task/);
+  assert.match(text, /Navigation patterns/);
+  assert.match(text, /Output template/);
+  assert.match(text, /\| A11 /);
+  assert.match(text, /\| B14 /);
+  assert.match(text, /\| C15 /);
 });
 
 test('the visual-directions reference separates identity from structure', () => {
@@ -85,24 +91,33 @@ test('the visual-directions reference separates identity from structure', () => 
   );
   for (const identity of [
     'Corporate classic',
-    'Corporate premium',
-    'Technological',
-    'Minimalist',
+    'Corporate premium / luxury',
+    'Technological / modern SaaS',
     'Friendly commercial',
-    'Promotional',
-    'Editorial',
-    'Organic',
-    'Vintage',
-    'Futuristic',
-    'Playful 3D',
-    'Brutalist',
+    'Minimalist',
+    'Editorial / Swiss',
+    'Promotional / high-stimulus retail',
+    'Financial / data terminal',
+    'Fitness / sport',
+    'Wellness / natural / organic',
+    'Gamified / playful',
+    'Futuristic / sci-fi / cyberpunk',
+    'Vintage / retro',
+    'Brutalist / neo-brutalist',
+    'Glassmorphism',
+    'Neumorphism / soft UI',
+    'Flat / Flat 2.0',
+    '3D / claymorphism',
+    'Skeuomorphism',
+    'Native platform / design system',
   ]) {
     assert.match(text, new RegExp(`\\| ${identity} \\|`), `missing identity ${identity}`);
   }
   assert.match(text, /Five dimensions/);
   assert.match(text, /recolor is not a new direction/);
-  assert.match(text, /Palette structures/);
+  assert.match(text, /Palette families/);
   assert.match(text, /Layout compositions/);
+  assert.match(text, /Color roles/);
 });
 
 test('every skill description names a trigger', () => {

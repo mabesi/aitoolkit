@@ -165,6 +165,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   content, radius range slider, compact ad rows, contextual moderation controls.
   193.8k input, 47.4k output, 13 tools, 27 min; layout passes. Review found a
   semantic ambiguity between “Meus Grupos” and the participation list.
+- Consolidated design taxonomy adopted from `specs/app-design-options.md`:
+  40 categories, 8 opening models, 10 extra home patterns, 7 navigation
+  patterns, 26 layouts, 20 visual styles, and 12 palette families. The two prior
+  specs are archived under `specs/archive/`. `ak-design` is 1,491 tokens; 69 tests
+  pass.
 - Model split probe: compression, radiology, jazz. Radiology and jazz matched
 their models; the compressor still opened with topbar, hero, and plans even after
 the tool-noun default. The one-shot prompt is the limiting factor; a two-turn

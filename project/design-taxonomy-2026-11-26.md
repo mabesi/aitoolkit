@@ -67,7 +67,7 @@ direction step in `ak-design`.
   dimensions; a recolor is rejected.
 - The full category map, five questions, twelve identities, eight palette
   structures, and nine compositions are lazy references, not always-on tokens.
-- Always-on size: `ak-design` 1,499 tokens, router 896 tokens.
+- Always-on size: `ak-design` 1,497 tokens, router 896 tokens.
 - Tests: 68/68.
 
 ## What is not shown

@@ -94,7 +94,7 @@ library existed but did not change the output.
 - rejects a default cream/paper direction and a recolor;
 - maps the first element to the opening model: catalog→search, feed→content,
   inbox→conversations, map→map, tool→tool, with no gate before it;
-- stays at 1,472 tokens; 69 tests pass.
+- stays at 1,497 tokens; 69 tests pass.
 
 These are guardrails, not proof. The next test is a targeted crypto rerun: does
 it choose a technological/futuristic/dark direction and open on search?

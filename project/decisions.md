@@ -400,4 +400,4 @@ components, composition, and imagery when it changes.
 output: all six pages shared cream/paper and similar foregrounds, and crypto did
 not feel futuristic or dark. `ak-design` now requires reading the reference and
 naming one identity, palette, and layout, and rejects the default cream/paper.
-The skill is 1,472 tokens; a targeted crypto rerun is pending.
+The skill is 1,497 tokens. The targeted crypto rerun fixed layout but not the visual/first-screen intent; the brief fixed the visual intent. A horizontal-scroll validation rule was added.

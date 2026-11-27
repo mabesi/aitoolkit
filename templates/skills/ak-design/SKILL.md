@@ -34,9 +34,9 @@ pass. Keep the final answer to 3–5 lines.
 
 ## 1. Minimal brief (always)
 
-Ask before layout; keep it to 3–5 lines:
+Ask before layout; 3–5 lines:
 
-- Product, primary role, context, opening intent.
+- Product, role, context, opening intent.
 - Why they open it.
 - First screen, secondary actions, navigation (each tab/shortcut: label,
   destination, what it is not), session, tone.
@@ -67,7 +67,7 @@ task names another set, use it and add nothing.
   state why in one line. Do not name a preset.
 - **Refinement:** preserve identity, behavior, and copy; change only the scope.
 
-A direction covers type, color roles, spacing, surfaces, and motion, not clichés.
+A direction covers type, color, spacing, surfaces, motion, not clichés.
 
 ## 5. Implement in order
 
@@ -79,10 +79,11 @@ A direction covers type, color roles, spacing, surfaces, and motion, not cliché
 
 ## First screen and layout
 
-- Open on the brief's outcome, not copy; secondary actions stay secondary.
+- Open on the outcome; no page head, greeting, slogan, or copy before the first
+  action. Keep secondary actions secondary.
 - First element follows the model: catalog→search, feed→content, inbox→
   conversations, map→map, tool→tool; no gate before it. Brand leads only on
-  landing/institutional.
+  landing.
 - Pick the layout for the goal (rows, cards, map, grid); no default. Validate with
   the dev, else justify.
 - Filters/tabs wrap or scroll per the brief; keep compact, show affordance, keep

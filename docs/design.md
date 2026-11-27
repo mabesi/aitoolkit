@@ -43,6 +43,9 @@ task.
 The five questions and the category map are lazily loaded from
 `templates/skills/ak-design/references/app-models.md`.
 
+The first element is the model's first element. No page head, greeting, slogan,
+or copy comes before it; brand leads only on a landing page.
+
 ## Visual identity
 
 Structure and identity are independent. Two products can share the same opening

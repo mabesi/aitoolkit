@@ -3,8 +3,11 @@
 **Date:** 2026-11-26
 **Status:** reviewed. Old kit won classifieds and crypto; current kit won luxury.
 The targeted crypto rerun fixed layout but not the visual/first-screen intent.
-Briefed crypto fixed its intent; the scroller rule then fixed its 320/390 layout. Briefed classifieds fixed the main function but
-needed a v2 for navigation and density, then a v3 for the Meus Grupos/participation split. v3 is under review.
+Briefed crypto fixed its intent; the scroller rule then fixed its 320/390
+layout. Briefed classifieds fixed the main function but needed a v2 for
+navigation and density, then a v3 for the Meus Grupos/participation split. v3
+was chosen, with one header defect; v4 removes it. Crypto scroller accepted.
+
 **Question:** did the updated `ak-design` change the three remaining surfaces for
 the better?
 **Tasks:** classifieds, crypto marketplace, luxury store. Same prompts, model,
@@ -267,6 +270,20 @@ that may be redundant, and is the remaining review point.
 Cost rose with each briefed iteration (154k → 193k → 250k input). v3 is still
 below the no-brief run in input (338k) but uses 79 tools versus 132. The extra
 cost buys a management page and clearer navigation, not just polish.
+
+### Review of v3
+
+Case B (v3) was chosen. The management shortcut, the “Grupos que participo”
+list, Criar/Buscar after the list, the four tabs, the radius control, and the
+compact ad rows all worked. The only defect was a page head — “Seus grupos, no
+seu raio” — printed before the “Meus Grupos” shortcut. v4 removes it; the brief
+now says the home starts directly on the shortcut.
+
+### Crypto scroller review
+
+Case A (brief after the scroller rule) was chosen. The category bar now shows a
+scrollbar, and the service list was considered good. This closes the crypto
+review.
 
 ## Limits
 

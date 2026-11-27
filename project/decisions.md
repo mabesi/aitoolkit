@@ -401,3 +401,17 @@ output: all six pages shared cream/paper and similar foregrounds, and crypto did
 not feel futuristic or dark. `ak-design` now requires reading the reference and
 naming one identity, palette, and layout, and rejects the default cream/paper.
 The skill is 1,497 tokens. The targeted crypto rerun fixed layout but not the visual/first-screen intent; the brief fixed the visual intent. A horizontal-scroll validation rule was added.
+
+## D-028 — 2026-11-27 — No page head before the first action
+
+**Decision:** the first screen starts with the opening model's first element. Do
+not put a page head, greeting, slogan, or explanatory copy before the first
+action. Brand leads only on a landing page.
+
+**Rationale:** classifieds v3, crypto, and luxury all inserted a page head or
+intro above the shortcut/search, pushing the task down. The maintainer rejected
+it repeatedly. The v4 classifieds brief states that the home starts directly on
+the “Meus Grupos” shortcut.
+
+**Status:** settled. `ak-design` first-screen rule updated; v4 classifieds rerun
+pending.

@@ -47,12 +47,18 @@ estimate, not a tokenizer.
 |---|---:|---:|---:|---:|---:|---:|
 | `5452bb7` | 6 | 809 | 300 | 1,109 | 3,451 | 0 |
 | `234a579` | 7 | 809 | 353 | 1,162 | 4,583 | 659 |
+| `51b7c86` | 7 | 896 | 353 | 1,249 | 5,064 | 3,086 |
+
+At `51b7c86`, `ak-design` is the largest skill at 1,497 tokens; its three
+references add 3,086 lazy tokens, not always-on. The always-on value includes
+the router, skill metadata, and memory templates.
 
 The router is within its 900-token cap. The total always-on value includes the
 skill descriptions; the original 900 target applied to the router alone.
 
-Adding `ak-design` cost 53 always-on tokens and 1,791 on-demand tokens. That is
-the intended shape.
+Adding `ak-design` cost 53 always-on tokens and 1,791 on-demand tokens at the
+time of `234a579`. The current figure is 1,497 body tokens plus 3,086 lazy
+reference tokens; the earlier number is historical, not current.
 
 History and chart-ready data live in `project/measurements/` and are described in
 `project/token-history.md`.

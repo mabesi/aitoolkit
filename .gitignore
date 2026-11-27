@@ -37,3 +37,6 @@ review-behavior-probe/
 
 # Local kit A/B gallery.
 review-kit-ab/
+
+# Local model-split design outputs.
+review-model-split/

@@ -153,6 +153,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   output, 75 tools, 22 min. Still fails the 320/390 probe on “Filtrar por
   categoria” (`scrollbar-width: none`, no cue). Brief fixed intent, not scroll
   validation.
+- Crypto scroller rerun after the validation rule: 200.5k input, 47.5k output,
+  65 tools, 20 min; 320/390 passes. Dark/search-first preserved; category strip now
+  has a visible affordance.
 - Classifieds brief rerun: first screen is “Meus grupos”, map is create/search,
   levels 1–4 colored, creator moderation and ad approval present. Cost 154.3k
   input, 42.2k output, 26 tools, 21 min; layout passes 320/390. Far cheaper than

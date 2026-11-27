@@ -3,7 +3,7 @@
 **Date:** 2026-11-26
 **Status:** reviewed. Old kit won classifieds and crypto; current kit won luxury.
 The targeted crypto rerun fixed layout but not the visual/first-screen intent.
-Briefed crypto fixed its intent. Briefed classifieds fixed the main function but
+Briefed crypto fixed its intent; the scroller rule then fixed its 320/390 layout. Briefed classifieds fixed the main function but
 needed a v2 for navigation and density, then a v3 for the Meus Grupos/participation split. v3 is under review.
 **Question:** did the updated `ak-design` change the three remaining surfaces for
 the better?
@@ -150,6 +150,20 @@ probe on “Filtrar por categoria”: `scrollbar-width: none` with no mask or ar
 So the brief fixed the intent and the visual direction; it did not fix the
 horizontal-scroll execution. That is a validation defect, not a briefing defect.
 
+### Crypto scroller rerun
+
+After adding the horizontal-scroll validation rule, the same briefed task was
+run again:
+
+| Crypto version | Input | Output | Tools | Duration | 320/390 |
+|---|---:|---:|---:|---:|---|
+| brief before rule | 190,114 | 49,807 | 75 | 22 min | fail |
+| brief after rule | 200,476 | 47,515 | 65 | 20 min | **pass** |
+
+The page remains dark (`#07090a`), search-first, and free of hero copy. The
+category strip now has a visible affordance, so the layout probe passes. The
+rule cost 10k more input but used 10 fewer tools and 2 fewer minutes.
+
 ## Classifieds brief rerun — function fixed
 
 The maintainer supplied the missing app intent:
@@ -174,7 +188,6 @@ The briefed page opens on **Meus grupos**, with Criar Grupo and Buscar Grupos;
 the map is a separate surface. It shows levels 1–4 with distinct colors, a
 creation radius, group roles, ad moderation (approve/remove), and ban controls.
 Layout passes at 320/390.
-
 This is the first classifieds version that matches the intended main function.
 It is also far cheaper than the no-brief current version, though slightly more
 expensive than the old one. The palette is warm cream/terracotta; that fits a

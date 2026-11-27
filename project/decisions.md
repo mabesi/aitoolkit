@@ -423,9 +423,10 @@ classifieds is approved: 167.6k input / 24 tools / 19 min, layout pass.
 
 **Decision:** within task models, distinguish two shapes. A single-purpose
 utility has one dominant action and opens directly on it — camera, upload, scan —
-with no header and minimal or no secondary functions. A multi-function task still
-puts its most-used action first, but a header with logo, name, menu, settings, or
-help is allowed; secondary functions stay subordinate.
+with no header, no pricing or plans unless the brief asks, and minimal or no
+secondary functions. A multi-function task still puts its most-used action first,
+but a header with logo, name, menu, settings, or help is allowed; secondary
+functions stay subordinate.
 
 **Rationale:** “task app” was too broad. A document scanner and a classifieds app
 are both task models, but the scanner should not inherit the classifieds header,

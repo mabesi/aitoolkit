@@ -43,8 +43,9 @@ test('ak-design requires a minimal brief on every path', () => {
   assert.match(text, /never skip it/);
   assert.match(text, /opening model/i);
   assert.match(text, /First element follows the model/i);
-  assert.match(text, /By model: one-task action-first/i);
-  assert.match(text, /multi-function tasks main action first/i);
+  assert.match(text, /By model: one-task tool action-first/i);
+  assert.match(text, /no\s+header\/plans/i);
+  assert.match(text, /multi-function tasks\s+main action first/i);
   assert.match(text, /campaigns message-first/i);
   assert.match(text, /Identities: corporate classic/i);
   assert.match(text, /Horizontal scroll:/i);

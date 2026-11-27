@@ -165,6 +165,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   content, radius range slider, compact ad rows, contextual moderation controls.
   193.8k input, 47.4k output, 13 tools, 27 min; layout passes. Review found a
   semantic ambiguity between “Meus Grupos” and the participation list.
+- Model split probe: compression, radiology, jazz. Radiology and jazz matched
+their models; the compressor still opened with topbar, hero, and plans even after
+the tool-noun default. The one-shot prompt is the limiting factor; a two-turn
+brief is required. Records: `project/measurements/eval-runs-model-split.jsonl`.
 - Task models split: single-purpose utilities open directly on the action (camera,
   upload, scan) with no header; multi-function tasks keep the main action first
   but allow a header with logo/name/menu/settings/help. D-029. `ak-design` is

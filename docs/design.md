@@ -46,8 +46,10 @@ The five questions and the category map are lazily loaded from
 When the brief does not specify otherwise, the default follows the model. Task
 models split in two:
 
-- **Single-purpose utility:** one action, no header, secondary functions minimal
-  or absent. A scanner opens the camera; a converter opens “carregar imagem”.
+- **Single-purpose utility:** one action, no header, no pricing or plans unless
+  the brief asks, secondary functions minimal or absent. A scanner opens the
+  camera; a converter opens “carregar imagem”. A tool noun defaults here unless
+  the brief says product or service.
 - **Multi-function task:** the most-used action comes first, but a header with
   logo, name, menu, settings, or help is allowed; secondary functions stay
   subordinate.

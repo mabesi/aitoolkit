@@ -67,7 +67,7 @@ task names another set, use it and add nothing.
   state why in one line. Do not name a preset.
 - **Refinement:** preserve identity, behavior, and copy; change only the scope.
 
-A direction covers type, color, spacing, surfaces, motion, not clichés.
+A direction covers type, color, spacing, surfaces, motion.
 
 ## 5. Implement in order
 
@@ -79,13 +79,13 @@ A direction covers type, color, spacing, surfaces, motion, not clichés.
 
 ## First screen and layout
 
-- By model: one-task action-first; multi-function tasks main action first,
-  header ok; campaigns message-first. Brief overrides.
+- By model: one-task tool action-first, no header/plans; multi-function tasks
+  main action first, header ok; campaigns message-first. Brief wins.
 - First element follows the model: catalog→search, feed→content, inbox→
   conversations, map→map, tool→tool; no gate before it. Brand leads only on
   landing.
 - Pick the layout for the goal (rows, cards, map, grid); no default. Validate with
-  the dev, else justify.
+  dev or justify.
 - Filters/tabs wrap or scroll per the brief; keep compact, show affordance, keep
   labels. Check 320.
 - Derive palette/type/shape from the product; generic fails.

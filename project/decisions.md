@@ -401,7 +401,7 @@ components, composition, and imagery when it changes.
 output: all six pages shared cream/paper and similar foregrounds, and crypto did
 not feel futuristic or dark. `ak-design` now requires reading the reference and
 naming one identity, palette, and layout, and rejects the default cream/paper.
-The skill is 1,497 tokens. The targeted crypto rerun fixed layout but not the visual/first-screen intent; the brief fixed the visual intent. A horizontal-scroll validation rule was added.
+The skill is 1,491 tokens. The targeted crypto rerun fixed layout but not the visual/first-screen intent; the brief fixed the visual intent. A horizontal-scroll validation rule was added.
 
 ## D-028 — 2026-11-27 — Default first screen, not a page-head ban
 
@@ -435,4 +435,4 @@ and the classifieds app should not lose its navigation. The hierarchy decides:
 one action versus several with a dominant one.
 
 **Status:** settled. `ak-design` first-screen rule and
-`references/app-models.md` state the split; the always-on skill is 1,500 tokens.
+`references/app-models.md` state the split; the always-on skill is 1,491 tokens.

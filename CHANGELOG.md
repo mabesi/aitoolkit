@@ -165,6 +165,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   content, radius range slider, compact ad rows, contextual moderation controls.
   193.8k input, 47.4k output, 13 tools, 27 min; layout passes. Review found a
   semantic ambiguity between “Meus Grupos” and the participation list.
+- Model split two-step compressor: personal utility brief produced a dropzone-first
+  page with no header, hero, history, or plans. 65.6k input, 15.9k output, 13
+  tools, 9 min; 320/390 pass. One-shot had failed the same default.
 - Consolidated design taxonomy adopted from `specs/app-design-options.md`:
   40 categories, 8 opening models, 10 extra home patterns, 7 navigation
   patterns, 26 layouts, 20 visual styles, and 12 palette families. The two prior
@@ -177,7 +180,7 @@ brief is required. Records: `project/measurements/eval-runs-model-split.jsonl`.
 - Task models split: single-purpose utilities open directly on the action (camera,
   upload, scan) with no header; multi-function tasks keep the main action first
   but allow a header with logo/name/menu/settings/help. D-029. `ak-design` is
-  1,500 tokens; 69 tests pass.
+  1,491 tokens; 69 tests pass.
 - Classifieds brief v4: home starts directly on the “Meus Grupos” shortcut, no
   page head. 167.6k input, 43.9k output, 24 tools, 19 min; layout passes. It is
   cheaper than v3 (−33% input, −70% tools). Approved by the maintainer. D-028

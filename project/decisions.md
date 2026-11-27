@@ -434,5 +434,7 @@ are both task models, but the scanner should not inherit the classifieds header,
 and the classifieds app should not lose its navigation. The hierarchy decides:
 one action versus several with a dominant one.
 
-**Status:** settled. `ak-design` first-screen rule and
-`references/app-models.md` state the split; the always-on skill is 1,491 tokens.
+**Status:** settled and behaviorally validated. The model-split probe approved
+the two-step compressor, radiology, and jazz on desktop and mobile. `ak-design`
+first-screen rule and `references/app-models.md` state the split; the always-on
+skill is 1,491 tokens.

@@ -5,7 +5,8 @@
 multi-function task app, and a message/campaign app.
 **Protocol:** one kit-full run per prompt, same wrapper, page + 320/390 layout
 check. **Result:** radiology and jazz matched the model directly; the compressor
-needed a two-step brief and then matched it.
+needed a two-step brief and then matched it. **Approved by the maintainer**, on
+desktop and mobile, including the one-shot vs two-step comparison.
 
 ## Prompts
 
@@ -66,6 +67,12 @@ states no header and no pricing/plans for that shape, with the brief able to
 override. The compressor rerun still failed; the default was present but not
 applied in a one-shot prompt. The two-step brief then produced the correct
 single-purpose shape.
+
+## Review
+
+The maintainer approved all three examples on desktop and mobile. The two-step
+compressor is the accepted version; the one-shot remains as the failure case.
+The design loop for these three model types is closed.
 
 ## Limits
 

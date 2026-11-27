@@ -165,9 +165,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   content, radius range slider, compact ad rows, contextual moderation controls.
   193.8k input, 47.4k output, 13 tools, 27 min; layout passes. Review found a
   semantic ambiguity between “Meus Grupos” and the participation list.
-- Model split two-step compressor: personal utility brief produced a dropzone-first
-  page with no header, hero, history, or plans. 65.6k input, 15.9k output, 13
-  tools, 9 min; 320/390 pass. One-shot had failed the same default.
+- Model split probe approved on desktop and mobile: two-step compressor,
+  radiology, and jazz. The two-step compressor produced a dropzone-first page
+  with no header, hero, history, or plans (65.6k input, 15.9k output, 13 tools,
+  9 min; 320/390 pass). One-shot had failed the same default.
 - Consolidated design taxonomy adopted from `specs/app-design-options.md`:
   40 categories, 8 opening models, 10 extra home patterns, 7 navigation
   patterns, 26 layouts, 20 visual styles, and 12 palette families. The two prior

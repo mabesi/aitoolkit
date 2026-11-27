@@ -37,6 +37,12 @@ answer leaked a preamble; the rest were clean.
 Records: `project/measurements/eval-runs-behavior-probe.jsonl`.
 Results: `project/behavior-probe-results-2026-11-26.md`.
 
+## Model split
+
+Approved on desktop and mobile: two-step compressor, radiology, and jazz. The
+two-step compressor starts on the dropzone with no header, hero, history, or
+plans. The design loop for the three model types is closed.
+
 ## Release readiness
 
 - `npm pack --dry-run`: 28 files, 163.5 kB; no `project/`, `tests/`, `evals/`,

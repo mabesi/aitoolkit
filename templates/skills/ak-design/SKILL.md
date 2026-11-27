@@ -36,11 +36,12 @@ pass. Keep the final answer to 3–5 lines.
 
 Ask before layout; keep it to 3–5 lines:
 
-- Product, primary user/role, context, and the opening intent.
-- The outcome that made them open it.
-- First screen, secondary actions, navigation map, session length, tone.
+- Product, primary role, context, opening intent.
+- Why they open it.
+- First screen, secondary actions, navigation (each tab/shortcut: label,
+  destination, what it is not), session, tone.
 
-If the task is one-shot, state the assumptions and proceed.
+If one-shot, state assumptions and proceed.
 
 ## 2. Choose the opening model
 

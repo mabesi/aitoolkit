@@ -7,7 +7,8 @@ render and work.
 
 1. **Run the minimal brief (always):** 3–5 lines for product, primary user/role,
    outcome, first screen, secondary actions, navigation map, session length, and
-   tone. Ask if unclear; if the task is one-shot, state the assumptions and
+   tone. For each tab or shortcut, name its label, destination, and what it is
+   not. Ask if unclear; if the task is one-shot, state the assumptions and
    proceed. The fast path runs a one-line version; it is never skipped.
 2. **Choose a surface mode:** Persuade, Operate, Read, or Experience.
 3. **Read or create `DESIGN.md`:** only the sections the task needs.

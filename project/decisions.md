@@ -345,9 +345,10 @@ retest embedded the role in the first line rather than printing a separate
 
 **Decision:** every design task starts with a 3–5 line brief: product, primary
 user/role, the outcome that made them open it, first screen, secondary actions,
-navigation map, session length, and tone. Bounded UI uses a one-line version. The
-brief may be minimal, but it is never skipped. If the task is one-shot, state the
-assumptions and proceed.
+navigation map (each tab/shortcut: label, destination, what it is not), session
+length, and tone. Bounded UI uses a one-line version. The brief may be minimal,
+but it is never skipped. If the task is one-shot, state the assumptions and
+proceed.
 
 **Rationale:** the 20-prompt probe showed that a business-only request leaves
 role and hierarchy underdetermined. In 16/20 cases the arms still converged on the

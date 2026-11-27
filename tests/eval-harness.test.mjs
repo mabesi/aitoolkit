@@ -37,6 +37,7 @@ test('loads the fixture set', async () => {
     'personal-gas-depot',
     'personal-bank-site',
     'personal-classifieds',
+    'personal-classifieds-brief',
     'personal-crypto-marketplace',
     'personal-crypto-marketplace-brief',
     'personal-luxury-store',

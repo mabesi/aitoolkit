@@ -3,6 +3,7 @@
 **Date:** 2026-11-26
 **Status:** reviewed. Old kit won classifieds and crypto; current kit won luxury.
 The targeted crypto rerun fixed layout but not the visual/first-screen intent.
+Briefed crypto and classifieds runs fixed their intended function; review pending.
 **Question:** did the updated `ak-design` change the three remaining surfaces for
 the better?
 **Tasks:** classifieds, crypto marketplace, luxury store. Same prompts, model,
@@ -147,6 +148,36 @@ probe on “Filtrar por categoria”: `scrollbar-width: none` with no mask or ar
 
 So the brief fixed the intent and the visual direction; it did not fix the
 horizontal-scroll execution. That is a validation defect, not a briefing defect.
+
+## Classifieds brief rerun — function fixed
+
+The maintainer supplied the missing app intent:
+
+- any user can create groups and ads; ads can go in groups they created or joined;
+- first screen is **Meus grupos**, created groups first, then joined groups, with
+  Criar Grupo and Buscar Grupos always visible;
+- the map is the create/search surface, not the home; existing groups are colored
+  circles by level; creating a group shows the radius circle at the current
+  position;
+- group creators moderate: ban participants, approve or remove ads.
+
+Result:
+
+| Version | Input | Output | Tools | Duration | 320/390 |
+|---|---:|---:|---:|---:|---|
+| old | 139,792 | 43,683 | 5 | 15 min | fail |
+| current no brief | 338,564 | 81,293 | 132 | 30 min | fail |
+| current with brief | 154,253 | 42,156 | 26 | 21 min | **pass** |
+
+The briefed page opens on **Meus grupos**, with Criar Grupo and Buscar Grupos;
+the map is a separate surface. It shows levels 1–4 with distinct colors, a
+creation radius, group roles, ad moderation (approve/remove), and ban controls.
+Layout passes at 320/390.
+
+This is the first classifieds version that matches the intended main function.
+It is also far cheaper than the no-brief current version, though slightly more
+expensive than the old one. The palette is warm cream/terracotta; that fits a
+local classifieds product, and no dark direction was requested.
 
 ## Limits
 

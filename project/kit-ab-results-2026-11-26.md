@@ -124,6 +124,30 @@ technical, futuristic, or premium before building, then name the identity and
 palette. The same applies to classifieds: the main function was wrong because the
 prompt did not capture the intended app, not because the cards were too large.
 
+## Crypto brief rerun — visual intent fixed
+
+The maintainer answered a three-question brief:
+
+- direction: **cyberpunk**;
+- audience: **tech/crypto professionals**;
+- first screen: **search for services**, with Categorias, Oferecer Serviço, and
+  Minha Conta as secondary shortcuts.
+
+The resulting page is the first version that meets the visual and first-screen
+intent:
+
+- background `#06080b`, dark/cyberpunk, high contrast;
+- search is the first element in `main`; the `h1` is screen-reader only;
+- no hero headline or paragraph before the search;
+- Categorias, Oferecer Serviço, and Minha Conta are subordinate.
+
+Cost: **190,114 input / 49,807 output / 75 tools / 22 min**. The brief run is
+more expensive than every earlier version, and still fails the 320/390 layout
+probe on “Filtrar por categoria”: `scrollbar-width: none` with no mask or arrow.
+
+So the brief fixed the intent and the visual direction; it did not fix the
+horizontal-scroll execution. That is a validation defect, not a briefing defect.
+
 ## Limits
 
 - One run per side and task; no confidence interval.

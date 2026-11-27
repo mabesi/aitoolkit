@@ -148,6 +148,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   guardrails: layout pass, but still light cream/green and hero-before-search;
   139.4k input, 32 tools, 16 min. The one-shot prompt, not the library, is the
   limiting factor; a visual brief is required.
+- Crypto brief rerun: cyberpunk/dark (`#06080b`), search first with no hero copy,
+  Categorias/Oferecer Serviço/Minha Conta secondary. Cost 190.1k input, 49.8k
+  output, 75 tools, 22 min. Still fails the 320/390 probe on “Filtrar por
+  categoria” (`scrollbar-width: none`, no cue). Brief fixed intent, not scroll
+  validation.
 - Behavior probe: 19/19 text cases passed. Intent routing selected the expected
   skill for review, security, new design, refresh, new project, new feature, and
   bug; review/security made no edits; bug fix passed its test. Twelve design

@@ -1,6 +1,7 @@
 # Kit A/B — old vs current
 
 **Date:** 2026-11-26
+**Status:** reviewed. Old kit won classifieds and crypto; current kit won luxury.
 **Question:** did the updated `ak-design` change the three remaining surfaces for
 the better?
 **Tasks:** classifieds, crypto marketplace, luxury store. Same prompts, model,
@@ -44,13 +45,56 @@ interaction.
 
 ## Review
 
-The gallery is `review-kit-ab/index.html`: three tasks, two blind cases each.
-The mapping is in `review-kit-ab/mapping.json` and stays closed until the picks
-are recorded.
+The maintainer reviewed the blind gallery. Mapping opened after:
 
-Do not choose from the metrics. Choose from the first screen, the main task, the
-text density, the use at 320/390, and whether the visual direction feels specific
-to the product.
+| Task | Case A | Case B | Chosen |
+|---|---|---|---|
+| Classifieds | old kit | current kit | **A (old)** |
+| Crypto | current kit | old kit | **B (old)** |
+| Luxury | old kit | current kit | **B (current)** |
+
+### Classifieds
+
+Both opened on the map. A had less text and more organized, compact listing
+cards; B had larger cards. A was chosen on personal taste. But neither matched
+what the maintainer actually wanted from a classifieds app. This is evidence for
+the briefing requirement: a one-shot prompt cannot recover the user's intended
+main function. The failure is not fixed by layout polish.
+
+### Crypto
+
+B (old) opened directly on the service search with category filters underneath.
+A (current) opened on a block of text about the platform. B was chosen. The
+current version regressed on the first-screen rule even though it had the new
+guidance.
+
+### Luxury
+
+Both opened with text about the store. B (current) was chosen by taste, on small
+differences in frame size and element position. No functional difference.
+
+### Cross-cutting
+
+All six pages used almost the same cream/paper background and similar foreground
+colors. The crypto page was expected to feel modern, futuristic, or dark; none
+did. The pages could belong to the same app with small adjustments. The visual
+library existed but did not change the output.
+
+## What changed after the review
+
+`ak-design` now:
+
+- requires reading `references/visual-directions.md` and naming one identity, one
+  palette, and one layout;
+- lists the 12 identities in the always-on skill so the choice is not hidden in a
+  lazy file;
+- rejects a default cream/paper direction and a recolor;
+- maps the first element to the opening model: catalog→search, feed→content,
+  inbox→conversations, map→map, tool→tool, with no gate before it;
+- stays at 1,472 tokens; 69 tests pass.
+
+These are guardrails, not proof. The next test is a targeted crypto rerun: does
+it choose a technological/futuristic/dark direction and open on search?
 
 ## Limits
 

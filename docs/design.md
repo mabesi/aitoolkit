@@ -64,9 +64,10 @@ pastel, earthy) and nine layout compositions (single column, split, bento,
 masonry, sidebar, full-bleed, cards, map-first, immersive).
 
 Combine them independently. A corporate classic and a futuristic dashboard must
-differ in type, components, imagery, and composition, not only in hue. The
-detailed library is lazily loaded from
-`templates/skills/ak-design/references/visual-directions.md`.
+differ in type, components, imagery, and composition, not only in hue. Name one
+identity, one palette structure, and one layout composition; a recolor or a
+default cream/paper surface is not a direction. The detailed library is lazily
+loaded from `templates/skills/ak-design/references/visual-directions.md`.
 
 ## `DESIGN.md`
 

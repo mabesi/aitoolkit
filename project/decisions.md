@@ -395,6 +395,8 @@ different, and that varying only color produces near-duplicates. Earlier rounds
 also produced repeated cream/black/green pages. The identity must change type,
 components, composition, and imagery when it changes.
 
-**Status:** settled. `ak-design` points to
-`references/visual-directions.md`; always-on skill is 1,499 tokens; tests enforce
-the reference and the 12 identities.
+**Status:** the library is in place, but the A/B showed that it did not change the
+output: all six pages shared cream/paper and similar foregrounds, and crypto did
+not feel futuristic or dark. `ak-design` now requires reading the reference and
+naming one identity, palette, and layout, and rejects the default cream/paper.
+The skill is 1,472 tokens; a targeted crypto rerun is pending.

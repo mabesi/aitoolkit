@@ -50,26 +50,23 @@ the five questions in `references/app-models.md` when unsure.
 
 ## 3. Read or create DESIGN.md
 
-Read the project `DESIGN.md` if it exists, loading only the sections the task
-needs. If it does not exist, create it from `references/design-contract.md`
-before editing UI.
+Read `DESIGN.md` if present; load only the sections needed. If absent, create it
+from `references/design-contract.md` before editing UI.
 
-Required sections: Product, Mode, Direction, Tokens, Components, Platform,
-States. If the task names a different set, use exactly that set and do not add
-sections.
+Required: Product, Mode, Direction, Tokens, Components, Platform, States. If the
+task names another set, use it and add nothing.
 
 ## 4. Choose a direction
 
-- Vary identity, palette, layout, and components independently; a recolor is not
-  a direction. See `references/visual-directions.md`.
-- **New surface or redesign:** propose two or three concrete directions only when
-  the task asks for options or the surface is unbounded. Otherwise choose one and
-  state why in one line. Do not select a preset by name.
-- **Refinement:** preserve the incumbent identity, behavior, and copy. Change
-  only what is in scope.
+- Read `references/visual-directions.md`; name one identity, one palette, one
+  layout. A recolor or default cream/paper is not a direction.
+- Identities: corporate classic, premium, technological, minimalist, friendly,
+  promotional, editorial, organic, vintage, futuristic, playful 3D, brutalist.
+- Unbounded or asked: propose two or three directions. Otherwise choose one and
+  state why in one line. Do not name a preset.
+- **Refinement:** preserve identity, behavior, and copy; change only the scope.
 
-A direction includes typography, color roles, spacing rhythm, surface treatment,
-and motion intent. It is not a list of forbidden clichés.
+A direction covers type, color roles, spacing, surfaces, and motion, not clichés.
 
 ## 5. Implement in order
 
@@ -82,9 +79,9 @@ and motion intent. It is not a list of forbidden clichés.
 ## First screen and layout
 
 - Open on the brief's outcome, not copy; secondary actions stay secondary.
-- The opening model sets the first element; a direct tool opens on the tool, not
-  behind an "open" button. Brand leads only for landing or institutional pages;
-  otherwise it supports the task.
+- First element follows the model: catalog→search, feed→content, inbox→
+  conversations, map→map, tool→tool; no gate before it. Brand leads only on
+  landing/institutional.
 - Pick the layout for the goal (rows, cards, map, grid); no default. Validate with
   the dev, else justify.
 - Filters/tabs wrap or scroll per the brief; keep compact, show affordance, keep

@@ -138,10 +138,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `project/measurements/eval-runs-personal-round2.jsonl`.
 - Kit A/B (old vs current `ak-design`) on classifieds, crypto, luxury. Current
   cheaper/faster on crypto and luxury; classifieds regressed to 338.6k input,
-  132 tools, 30 min. Classifieds still hides a horizontal selector; crypto
-  regressed on the 320/390 layout probe; luxury passes both. Blind review
-  pending. Records: `project/measurements/eval-runs-kit-ab.jsonl`; results:
-  `project/kit-ab-results-2026-11-26.md`.
+  132 tools, 30 min. Blind review: old won classifieds and crypto; current won
+  luxury. All six shared cream/paper palettes; crypto did not feel futuristic or
+  dark; current crypto opened on text instead of search. Classifieds did not match
+  the intended app, confirming the need for a real brief. `ak-design` now requires
+  an identity/palette/layout choice and maps the first element to the opening
+  model (1,472 tokens). Records: `project/measurements/eval-runs-kit-ab.jsonl`;
+  results: `project/kit-ab-results-2026-11-26.md`.
 - Behavior probe: 19/19 text cases passed. Intent routing selected the expected
   skill for review, security, new design, refresh, new project, new feature, and
   bug; review/security made no edits; bug fix passed its test. Twelve design

@@ -144,7 +144,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the intended app, confirming the need for a real brief. `ak-design` now requires
   an identity/palette/layout choice and maps the first element to the opening
   model (1,472 tokens). Records: `project/measurements/eval-runs-kit-ab.jsonl`;
-  results: `project/kit-ab-results-2026-11-26.md`.
+  results: `project/kit-ab-results-2026-11-26.md`. Targeted crypto rerun after the
+  guardrails: layout pass, but still light cream/green and hero-before-search;
+  139.4k input, 32 tools, 16 min. The one-shot prompt, not the library, is the
+  limiting factor; a visual brief is required.
 - Behavior probe: 19/19 text cases passed. Intent routing selected the expected
   skill for review, security, new design, refresh, new project, new feature, and
   bug; review/security made no edits; bug fix passed its test. Twelve design

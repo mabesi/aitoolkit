@@ -2,6 +2,7 @@
 
 **Date:** 2026-11-26
 **Status:** reviewed. Old kit won classifieds and crypto; current kit won luxury.
+The targeted crypto rerun fixed layout but not the visual/first-screen intent.
 **Question:** did the updated `ak-design` change the three remaining surfaces for
 the better?
 **Tasks:** classifieds, crypto marketplace, luxury store. Same prompts, model,
@@ -95,6 +96,33 @@ library existed but did not change the output.
 
 These are guardrails, not proof. The next test is a targeted crypto rerun: does
 it choose a technological/futuristic/dark direction and open on search?
+
+## Targeted crypto rerun — failed the visual test
+
+Run after the guardrails above, same prompt and model.
+
+| Version | Input | Output | Tools | Duration | 320/390 |
+|---|---:|---:|---:|---:|---|
+| old | 113,227 | 38,109 | 3 | 13 min | pass |
+| current before guardrails | 96,497 | 36,046 | 6 | 9 min | fail |
+| current after guardrails | 139,445 | 44,030 | 32 | 16 min | pass |
+
+The layout failure is fixed. The two visual criteria are not:
+
+- the page still uses a light cream/green surface (`--bg: #F2F4EE`, lime accent),
+  not a modern/futuristic/dark direction;
+- the hero headline and paragraph still come before the search field; the model
+  kept the marketplace as a landing page with search inside the hero.
+
+The guardrail text existed, but the model did not apply it. This is not proof
+that the library is wrong; it is proof that a one-shot prompt without a visual
+brief does not choose a direction the user wants.
+
+The correct next step is not another hard-coded rule (“crypto must be dark”). It
+is the missing brief: ask whether the product should feel trustworthy, friendly,
+technical, futuristic, or premium before building, then name the identity and
+palette. The same applies to classifieds: the main function was wrong because the
+prompt did not capture the intended app, not because the cards were too large.
 
 ## Limits
 

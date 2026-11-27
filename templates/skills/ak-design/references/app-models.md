@@ -48,6 +48,10 @@ The opening element follows the model:
 - **Task models** — direct tool, workspace, catalog, feed, inbox, map, dashboard —
   start on the action or content. A page head, slogan, or explanatory paragraph
   before the first control is the default failure.
+  - **Single-purpose utility:** one action, no header, secondary functions minimal
+    or absent. Scanner opens the camera; converter opens “load image”.
+  - **Multi-function task:** main action first, but a header with logo, name,
+    menu, settings, or help is allowed; secondary functions stay subordinate.
 - **Message models** — landing, campaign, event, institutional page — start on the
   message. The headline, slogan, explanation, story, and call to action are the
   product; removing them would remove the content.

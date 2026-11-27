@@ -44,10 +44,17 @@ The five questions and the category map are lazily loaded from
 `templates/skills/ak-design/references/app-models.md`.
 
 When the brief does not specify otherwise, the default follows the model. Task
-models (tool, workspace, catalog, feed, inbox, map, dashboard) open on the action
-or content. Landing, campaign, event, and institutional pages open on the
-message: the headline, slogan, explanation, and story are the content, not a page
-head to remove. The brief may override either default.
+models split in two:
+
+- **Single-purpose utility:** one action, no header, secondary functions minimal
+  or absent. A scanner opens the camera; a converter opens “carregar imagem”.
+- **Multi-function task:** the most-used action comes first, but a header with
+  logo, name, menu, settings, or help is allowed; secondary functions stay
+  subordinate.
+
+Landing, campaign, event, and institutional pages open on the message: the
+headline, slogan, explanation, and story are the content, not a page head to
+remove. The brief may override either default.
 
 ## Visual identity
 

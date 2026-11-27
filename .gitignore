@@ -34,3 +34,6 @@ review-screen-decisions/
 
 # Local behavior probe outputs.
 review-behavior-probe/
+
+# Local kit A/B gallery.
+review-kit-ab/

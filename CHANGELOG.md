@@ -136,6 +136,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   request is ambiguous (1,447 tokens). The bank stall was the host file watcher;
   `OPENCODE_DISABLE_FILEWATCHER=1` fixed it. Records:
   `project/measurements/eval-runs-personal-round2.jsonl`.
+- Kit A/B (old vs current `ak-design`) on classifieds, crypto, luxury. Current
+  cheaper/faster on crypto and luxury; classifieds regressed to 338.6k input,
+  132 tools, 30 min. Classifieds still hides a horizontal selector; crypto
+  regressed on the 320/390 layout probe; luxury passes both. Blind review
+  pending. Records: `project/measurements/eval-runs-kit-ab.jsonl`; results:
+  `project/kit-ab-results-2026-11-26.md`.
 - Behavior probe: 19/19 text cases passed. Intent routing selected the expected
   skill for review, security, new design, refresh, new project, new feature, and
   bug; review/security made no edits; bug fix passed its test. Twelve design

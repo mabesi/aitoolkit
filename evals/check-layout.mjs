@@ -96,9 +96,15 @@ const PROBE = `(() => {
   const offscreen = [];
   for (const el of document.querySelectorAll('button,a[href],input,select,textarea,label,h1,h2,h3,p,li,[role="button"]')) {
     if (!visible(el) || scrollerAncestor(el) || el.closest('svg')) continue;
+    const label = text(el);
+    const position = getComputedStyle(el).position;
+    const skipLink = el.matches('a[href^="#"]') &&
+      (/(skip|pular|saltar)/i.test(label) ||
+        (/(ir para|go to)/i.test(label) && position === 'absolute' && el.getBoundingClientRect().left < 0));
+    if (skipLink) continue;
     const r = el.getBoundingClientRect();
     if (r.right > vw + 2 || r.left < -2) {
-      offscreen.push({ tag: el.tagName.toLowerCase(), text: text(el), left: Math.round(r.left), right: Math.round(r.right) });
+      offscreen.push({ tag: el.tagName.toLowerCase(), text: label, left: Math.round(r.left), right: Math.round(r.right) });
     }
   }
   const clipped = [];

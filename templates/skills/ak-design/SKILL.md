@@ -100,6 +100,8 @@ A direction covers type, color roles, spacing, surfaces, and motion, not cliché
 
 - **Static:** contrast, hierarchy, spacing, states, consistency with `DESIGN.md`,
   with `file:line` findings.
+- **Horizontal scroll:** every scroller has a visible cue at 320; wrap it or add
+  a mask/arrow.
 - **Functional:** forms submit, buttons act, validation and error paths work,
   keyboard navigation works.
 - **Rendered:** only when the task asks for it and a capture tool is available.

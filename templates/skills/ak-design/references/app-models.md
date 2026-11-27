@@ -41,6 +41,21 @@ choose the opening model. A bank can open on a dashboard; a bakery can open on a
 catalog; a PDF converter opens on the tool; a conference app opens on a landing
 page.
 
+## Task versus message
+
+The opening element follows the model:
+
+- **Task models** — direct tool, workspace, catalog, feed, inbox, map, dashboard —
+  start on the action or content. A page head, slogan, or explanatory paragraph
+  before the first control is the default failure.
+- **Message models** — landing, campaign, event, institutional page — start on the
+  message. The headline, slogan, explanation, story, and call to action are the
+  product; removing them would remove the content.
+
+A family-health awareness campaign is a message model: text-heavy is correct. A
+PDF converter is a task model: the tool comes first. A commercial site can combine
+both: a landing entry and a catalog once the user starts shopping.
+
 ## Combination rule
 
 One product can use several models:

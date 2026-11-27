@@ -13,8 +13,8 @@ No publication or public claim was made.
   rows, contextual moderation.
 - 167.6k input / 43.9k output / 24 tools / 19 min; 320/390 passes.
 - The home starts directly on the “Meus Grupos” shortcut; no page head.
-- Approved by the maintainer. D-028: this is the default when the brief does not
-  specify, not a prohibition on page heads.
+- Approved by the maintainer. D-028: the default is model-dependent — task apps
+  open on the action; campaign/landing pages open on the message.
 - Gallery: `review-kit-ab/classifieds-brief-v4/index.html`.
 
 ### Crypto

@@ -43,8 +43,9 @@ test('ak-design requires a minimal brief on every path', () => {
   assert.match(text, /never skip it/);
   assert.match(text, /opening model/i);
   assert.match(text, /First element follows the model/i);
-  assert.match(text, /Default: first action/i);
-  assert.match(text, /brief may\s+override/i);
+  assert.match(text, /Default by model/i);
+  assert.match(text, /task models open on the action/i);
+  assert.match(text, /landing\/campaign opens on the\s+message/i);
   assert.match(text, /Identities: corporate classic/i);
   assert.match(text, /Horizontal scroll:/i);
   assert.match(text, /references\/app-models\.md/);
@@ -71,6 +72,7 @@ test('the app-model reference covers the model set and questions', () => {
   }
   assert.match(text, /Five questions/);
   assert.match(text, /A product can combine/);
+  assert.match(text, /Task versus message/);
 });
 
 test('the visual-directions reference separates identity from structure', () => {

@@ -404,15 +404,17 @@ The skill is 1,497 tokens. The targeted crypto rerun fixed layout but not the vi
 
 ## D-028 — 2026-11-27 — Default first screen, not a page-head ban
 
-**Decision:** when the brief does not specify otherwise, the first screen starts
-on the opening model's first element. No page head, greeting, slogan, or
-explanatory copy before it. A page head is allowed when the brief or planning
-calls for it; this is a default, not a prohibition.
+**Decision:** when the brief does not specify otherwise, the default first
+element follows the opening model. Task models — tool, workspace, catalog, feed,
+inbox, map, dashboard — open on the action or content. Landing, campaign, event,
+and institutional pages open on the message: headline, slogan, explanation, and
+story are the content, not a page head to strip. The brief may override.
 
 **Rationale:** classifieds v3, crypto, and luxury inserted a page head or intro
 above the shortcut/search without the brief asking for it. The maintainer
 rejected the unrequested text, then approved v4, which starts on the “Meus
-Grupos” shortcut. The lesson is about unspecified defaults, not a universal ban.
+Grupos” shortcut. A family-health awareness campaign is the opposite case: its
+text, title, and slogan are the product. The model, not a universal rule, decides.
 
-**Status:** settled. `ak-design` states the default and the override. v4
+**Status:** settled. `ak-design` states the model-dependent default. v4
 classifieds is approved: 167.6k input / 24 tools / 19 min, layout pass.

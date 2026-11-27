@@ -43,9 +43,11 @@ task.
 The five questions and the category map are lazily loaded from
 `templates/skills/ak-design/references/app-models.md`.
 
-When the brief does not specify otherwise, start on the model's first element.
-A page head, greeting, slogan, or copy is allowed when the brief or planning
-calls for it; the default is not a prohibition.
+When the brief does not specify otherwise, the default follows the model. Task
+models (tool, workspace, catalog, feed, inbox, map, dashboard) open on the action
+or content. Landing, campaign, event, and institutional pages open on the
+message: the headline, slogan, explanation, and story are the content, not a page
+head to remove. The brief may override either default.
 
 ## Visual identity
 

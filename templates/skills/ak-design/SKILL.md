@@ -79,8 +79,8 @@ A direction covers type, color, spacing, surfaces, motion, not clichés.
 
 ## First screen and layout
 
-- Default: first action, no page head, greeting, slogan, or copy. The brief may
-  override.
+- Default by model: task models open on the action; landing/campaign opens on the
+  message. The brief may override.
 - First element follows the model: catalog→search, feed→content, inbox→
   conversations, map→map, tool→tool; no gate before it. Brand leads only on
   landing.

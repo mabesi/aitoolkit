@@ -6,7 +6,8 @@ The targeted crypto rerun fixed layout but not the visual/first-screen intent.
 Briefed crypto fixed its intent; the scroller rule then fixed its 320/390
 layout. Briefed classifieds fixed the main function but needed a v2 for
 navigation and density, then a v3 for the Meus Grupos/participation split. v3
-was chosen, with one header defect; v4 removes it. Crypto scroller accepted.
+was chosen, with one header defect; v4 removes it and is under review. Crypto
+scroller accepted.
 
 **Question:** did the updated `ak-design` change the three remaining surfaces for
 the better?
@@ -270,6 +271,20 @@ that may be redundant, and is the remaining review point.
 Cost rose with each briefed iteration (154k → 193k → 250k input). v3 is still
 below the no-brief run in input (338k) but uses 79 tools versus 132. The extra
 cost buys a management page and clearer navigation, not just polish.
+
+### Classifieds brief v4
+
+v4 keeps the v3 information architecture and removes the page head. The home
+starts directly on the “Meus Grupos” shortcut; “Grupos que participo” follows.
+
+| Version | Input | Output | Tools | Duration | 320/390 |
+|---|---:|---:|---:|---:|---|
+| brief v3 | 250,112 | 55,559 | 79 | 28 min | pass |
+| brief v4 | 167,602 | 43,883 | 24 | 19 min | pass |
+
+v4 is cheaper than v3 (−33% input, −70% tools) and removes the last reported
+defect. It is slightly above the old version in input (167.6k vs 139.8k) but
+matches the intended function and layout. Review of the v4 gallery is pending.
 
 ### Review of v3
 

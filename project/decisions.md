@@ -413,5 +413,6 @@ intro above the shortcut/search, pushing the task down. The maintainer rejected
 it repeatedly. The v4 classifieds brief states that the home starts directly on
 the “Meus Grupos” shortcut.
 
-**Status:** settled. `ak-design` first-screen rule updated; v4 classifieds rerun
-pending.
+**Status:** settled. `ak-design` first-screen rule updated. v4 classifieds starts
+directly on the “Meus Grupos” shortcut, passes 320/390, and costs 167.6k input /
+24 tools / 19 min; review pending.

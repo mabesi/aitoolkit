@@ -158,6 +158,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   input, 42.2k output, 26 tools, 21 min; layout passes 320/390. Far cheaper than
   the no-brief current run (338.6k/132 tools/30 min) and matches the intended
   main function. Review pending.
+- Classifieds brief v2: four tabs, “Meus Grupos” shortcut, Criar/Buscar in
+  content, radius range slider, compact ad rows, contextual moderation controls.
+  193.8k input, 47.4k output, 13 tools, 27 min; layout passes. A “Seus grupos”
+  section heading remains after the shortcut; review pending.
 - Behavior probe: 19/19 text cases passed. Intent routing selected the expected
   skill for review, security, new design, refresh, new project, new feature, and
   bug; review/security made no edits; bug fix passed its test. Twelve design

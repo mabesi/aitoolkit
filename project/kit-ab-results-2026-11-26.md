@@ -3,7 +3,8 @@
 **Date:** 2026-11-26
 **Status:** reviewed. Old kit won classifieds and crypto; current kit won luxury.
 The targeted crypto rerun fixed layout but not the visual/first-screen intent.
-Briefed crypto and classifieds runs fixed their intended function; review pending.
+Briefed crypto fixed its intent. Briefed classifieds fixed the main function but
+needed a v2 for navigation and density; v2 is under review.
 **Question:** did the updated `ak-design` change the three remaining surfaces for
 the better?
 **Tasks:** classifieds, crypto marketplace, luxury store. Same prompts, model,
@@ -178,6 +179,52 @@ This is the first classifieds version that matches the intended main function.
 It is also far cheaper than the no-brief current version, though slightly more
 expensive than the old one. The palette is warm cream/terracotta; that fits a
 local classifieds product, and no dark direction was requested.
+
+### Review of the briefed version
+
+Mapping opened: A = old, B = with brief, C = no brief.
+
+The brief fixed the main function, but B still has five problems:
+
+1. **“Meus grupos” as a heading:** B printed the text; the maintainer wanted a
+   shortcut to My Groups, not a title. This was a briefing communication failure.
+2. **Tabs disappeared:** Criar Grupo and Buscar Grupos took the place of the
+   bottom tab bar. The navigation tabs are missing.
+3. **No radius slider:** the map shows levels, but the slider that indicates the
+   group radius is gone.
+4. **Moderation over-explained:** B shows who is moderator and text saying only
+   the moderator can ban participants. The role badge is useful; the explanatory
+   text is not.
+5. **Large ad cards:** B and C use large cards. A's compact ad list is preferred.
+
+The next brief must state the navigation explicitly: which tabs exist, where
+Criar/Buscar live, what the first screen is, and how the radius slider behaves.
+The visual direction is not the blocker now; the information architecture is.
+
+### Classifieds brief v2
+
+Clarified answers:
+
+- a **shortcut** to My Groups on the home, not a page title;
+- bottom tabs: **Meus Grupos / Mapa / Anúncios / Perfil**;
+- Criar/Buscar after the shortcut or the group list, never replacing the tabs.
+
+Result:
+
+| Version | Input | Output | Tools | Duration | 320/390 |
+|---|---:|---:|---:|---:|---|
+| old | 139,792 | 43,683 | 5 | 15 min | fail |
+| brief v1 | 154,253 | 42,156 | 26 | 21 min | pass |
+| brief v2 | 193,763 | 47,407 | 13 | 27 min | pass |
+
+v2 has the four tabs, the “Meus Grupos” shortcut card, Criar/Buscar in the
+content, a visible radius range slider on the map, compact ad rows, and
+moderator controls without the explanatory “only the moderator can ban” text.
+The shortcut is followed by a section heading “Seus grupos”; that may still be
+redundant with the shortcut, and is the point to check in review.
+
+v2 is more expensive than v1 (193.8k vs 154.3k input) but uses fewer tools. It is
+still far cheaper than the no-brief run (338.6k/132 tools).
 
 ## Limits
 

@@ -38,6 +38,7 @@ test('loads the fixture set', async () => {
     'personal-bank-site',
     'personal-classifieds',
     'personal-classifieds-brief',
+    'personal-classifieds-brief-v2',
     'personal-crypto-marketplace',
     'personal-crypto-marketplace-brief',
     'personal-luxury-store',

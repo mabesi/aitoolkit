@@ -167,7 +167,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   semantic ambiguity between “Meus Grupos” and the participation list.
 - Classifieds brief v4: home starts directly on the “Meus Grupos” shortcut, no
   page head. 167.6k input, 43.9k output, 24 tools, 19 min; layout passes. It is
-  cheaper than v3 (−33% input, −70% tools). Review pending.
+  cheaper than v3 (−33% input, −70% tools). Approved by the maintainer. D-028
+  clarified: this is the default when the brief does not specify, not a
+  prohibition on page heads.
 - Classifieds brief v3: “Meus Grupos” shortcut opens a separate management page;
   home list is “Grupos que participo”. 250.1k input, 55.6k output, 79 tools,
   28 min; layout passes. A page head “Seus grupos, no seu raio” remains; review

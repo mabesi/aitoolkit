@@ -402,17 +402,17 @@ not feel futuristic or dark. `ak-design` now requires reading the reference and
 naming one identity, palette, and layout, and rejects the default cream/paper.
 The skill is 1,497 tokens. The targeted crypto rerun fixed layout but not the visual/first-screen intent; the brief fixed the visual intent. A horizontal-scroll validation rule was added.
 
-## D-028 — 2026-11-27 — No page head before the first action
+## D-028 — 2026-11-27 — Default first screen, not a page-head ban
 
-**Decision:** the first screen starts with the opening model's first element. Do
-not put a page head, greeting, slogan, or explanatory copy before the first
-action. Brand leads only on a landing page.
+**Decision:** when the brief does not specify otherwise, the first screen starts
+on the opening model's first element. No page head, greeting, slogan, or
+explanatory copy before it. A page head is allowed when the brief or planning
+calls for it; this is a default, not a prohibition.
 
-**Rationale:** classifieds v3, crypto, and luxury all inserted a page head or
-intro above the shortcut/search, pushing the task down. The maintainer rejected
-it repeatedly. The v4 classifieds brief states that the home starts directly on
-the “Meus Grupos” shortcut.
+**Rationale:** classifieds v3, crypto, and luxury inserted a page head or intro
+above the shortcut/search without the brief asking for it. The maintainer
+rejected the unrequested text, then approved v4, which starts on the “Meus
+Grupos” shortcut. The lesson is about unspecified defaults, not a universal ban.
 
-**Status:** settled. `ak-design` first-screen rule updated. v4 classifieds starts
-directly on the “Meus Grupos” shortcut, passes 320/390, and costs 167.6k input /
-24 tools / 19 min; review pending.
+**Status:** settled. `ak-design` states the default and the override. v4
+classifieds is approved: 167.6k input / 24 tools / 19 min, layout pass.

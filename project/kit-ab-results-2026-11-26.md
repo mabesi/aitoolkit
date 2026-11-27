@@ -284,7 +284,8 @@ starts directly on the “Meus Grupos” shortcut; “Grupos que participo” fo
 
 v4 is cheaper than v3 (−33% input, −70% tools) and removes the last reported
 defect. It is slightly above the old version in input (167.6k vs 139.8k) but
-matches the intended function and layout. Review of the v4 gallery is pending.
+matches the intended function and layout. The maintainer approved v4; the rule is
+a default when the brief is silent, not a ban on page heads.
 
 ### Review of v3
 

@@ -43,8 +43,9 @@ task.
 The five questions and the category map are lazily loaded from
 `templates/skills/ak-design/references/app-models.md`.
 
-The first element is the model's first element. No page head, greeting, slogan,
-or copy comes before it; brand leads only on a landing page.
+When the brief does not specify otherwise, start on the model's first element.
+A page head, greeting, slogan, or copy is allowed when the brief or planning
+calls for it; the default is not a prohibition.
 
 ## Visual identity
 

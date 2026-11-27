@@ -5,16 +5,17 @@ No publication or public claim was made.
 
 ## Design loop
 
-### Classifieds v3
+### Classifieds v4 (approved)
 
 - Home has a “Meus Grupos” shortcut to a separate management page; the home list
   is “Grupos que participo”.
 - Four bottom tabs, Criar/Buscar in the content, radius range slider, compact ad
   rows, contextual moderation.
-- 250.1k input / 55.6k output / 79 tools / 28 min; 320/390 passes.
-- Gallery: `review-kit-ab/classifieds-brief-v3/index.html`.
-- Remaining review point: the home page head “Seus grupos, no seu raio” may be
-  redundant above the shortcut.
+- 167.6k input / 43.9k output / 24 tools / 19 min; 320/390 passes.
+- The home starts directly on the “Meus Grupos” shortcut; no page head.
+- Approved by the maintainer. D-028: this is the default when the brief does not
+  specify, not a prohibition on page heads.
+- Gallery: `review-kit-ab/classifieds-brief-v4/index.html`.
 
 ### Crypto
 
@@ -24,6 +25,7 @@ No publication or public claim was made.
   passes 320/390.
 - Brief before rule: 190.1k / 49.8k / 75 tools / 22 min, layout fail.
 - Brief after rule: 200.5k / 47.5k / 65 tools / 20 min, layout pass.
+- Approved by the maintainer.
 - Gallery: `review-kit-ab/crypto-scroll/index.html`.
 
 ## Behavior probe
@@ -47,12 +49,11 @@ Results: `project/behavior-probe-results-2026-11-26.md`.
 
 ## Pending
 
-1. Review the classifieds v3 and crypto scroller galleries.
-2. If accepted, run the full five-task design matrix with competitor arms.
-3. Run the engineering matrix (ECC, GSD, SuperPowers, baseline) with quality and
+1. Run the full five-task design matrix with competitor arms.
+2. Run the engineering matrix (ECC, GSD, SuperPowers, baseline) with quality and
    cost-per-accepted-task gates.
-4. Second reviewer for the design claim.
-5. Revalidate npm name, account, 2FA, and trusted publishing before release.
+3. Second reviewer for the design claim.
+4. Revalidate npm name, account, 2FA, and trusted publishing before release.
 
 ## Current limits
 

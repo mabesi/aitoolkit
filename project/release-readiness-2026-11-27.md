@@ -3,11 +3,13 @@
 **Purpose:** verify the current package can be installed and audited from a clean
 directory. This is not a publication approval.
 
+**Updated:** 2026-11-30 — added `ak-api` and `ak-docs`, updated logo.
+
 ## Package surface
 
 Command: `npm pack --dry-run`
 
-- 28 files, 163.5 kB packed, 229.2 kB unpacked.
+- 33 files, 346.2 kB packed (the larger logo accounts for most of the growth).
 - Includes `bin/`, `lib/`, `templates/`, README, license, and the design
   references (`app-models.md`, `visual-directions.md`).
 - Excludes `project/`, `tests/`, `evals/`, `specs/`, `review-*`, `examples/`, and
@@ -16,9 +18,10 @@ Command: `npm pack --dry-run`
 
 ## Clean install
 
-Directory: `/tmp/opencode/ak-install-check` (outside the repository).
+Directory: `/tmp/opencode/ak-install-check2` (outside the repository).
 
 ```bash
+cd /tmp/opencode/ak-install-check2
 node /home/plinio/Projetos/AI/agent-kit/bin/cli.mjs init --target opencode
 node /home/plinio/Projetos/AI/agent-kit/bin/cli.mjs doctor
 node /home/plinio/Projetos/AI/agent-kit/bin/cli.mjs init --target opencode --apply-permissions
@@ -27,7 +30,7 @@ node /home/plinio/Projetos/AI/agent-kit/bin/cli.mjs doctor
 
 Results:
 
-- install wrote router, state, memory, scripts, seven skills, and design
+- install wrote router, state, memory, scripts, nine skills, and design/API/docs
   references;
 - first doctor: 0 errors, 1 expected warning (no permission profile);
 - after `--apply-permissions`: doctor 0 errors, 0 warnings;
@@ -36,7 +39,7 @@ Results:
 
 ## Tests
 
-`npm test`: **69/69 passing**.
+`npm test`: **70/70 passing**.
 
 ## What is verified
 

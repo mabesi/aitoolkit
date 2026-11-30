@@ -49,10 +49,12 @@ estimate, not a tokenizer.
 | `234a579` | 7 | 809 | 353 | 1,162 | 4,583 | 659 |
 | `51b7c86` | 7 | 896 | 353 | 1,249 | 5,064 | 3,086 |
 | `5bc20aa` | 7 | 896 | 353 | 1,249 | 5,058 | 7,034 |
+| `df11226` | 9 | 894 | 459 | 1,353 | 7,075 | 9,952 |
 
-At `5bc20aa`, `ak-design` is the largest skill at 1,491 tokens; its three
-references add 7,034 lazy tokens, not always-on. The always-on value is unchanged
-at 1,249. The expanded taxonomy costs on demand, not every turn.
+At `df11226`, nine skills cost 1,353 always-on; `ak-design` is still the largest
+body at 1,500 tokens. The lazy references total 9,952, including the API and
+documentation references. The new skills add metadata and on-demand bodies, not
+inlined content.
 
 The router is within its 900-token cap. The total always-on value includes the
 skill descriptions; the original 900 target applied to the router alone.

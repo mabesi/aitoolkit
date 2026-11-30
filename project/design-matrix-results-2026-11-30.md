@@ -1,6 +1,7 @@
 # Design matrix — results
 
 **Date:** 2026-11-30
+**Status:** reviewed. Kit preferred 3/5; UIPRO 1/5; Impeccable 1/5.
 **Tasks:** gas depot, bank site, classifieds, crypto marketplace, luxury store.
 **Arms:** kit-full, Impeccable, UIPRO. One run per task and arm.
 **Protocol:** same brief per task, identical wrapper, one arm-specific skill
@@ -63,14 +64,34 @@ It does **not** show design quality. All 15 pages need the blind review. The
 matrix uses one run per cell and parallel arms; absolute token counts include
 contention and are not comparable to solo runs.
 
-## Review
+## Blind review
 
-Gallery: `review-design-matrix/index.html`, five tasks with three blind cases
-each. Mapping is sealed in `review-design-matrix/mapping.json` until the picks are
-recorded.
+Mapping opened after the choices.
 
-Review for: first-screen task, hierarchy, text density, 320/390 usability, visual
-specificity, and whether the page could belong to another product.
+| Task | Chosen | Arm | Reason |
+|---|---|---|---|
+| Gas | B | kit-full | All opened on the order queue; kit had less text and more compact cards. All three looked very similar. |
+| Bank | B | UIPRO | UIPRO was light and shorter; Impeccable was dark; kit was light. All put text before the main function. UIPRO put secondary functions after the main action; kit put them before. UIPRO's header “Fale” modal was good. |
+| Classifieds | C | Impeccable | Most direct; compact ads; only it kept the map visible with the radius bar, while A/B covered the map with the new-group panel on mobile. Best colors/design. |
+| Crypto | A | kit-full | All similar palette. UIPRO cut category buttons on mobile; Impeccable overlaid screens. UIPRO/Impeccable had no category scroll; kit did. |
+| Luxury | A | kit-full | A/B dark, C light. All product-first. A and C showed one product plus collection link; B showed product then categories. A's design was the most satisfying. |
+
+**Tally: kit-full 3/5, UIPRO 1/5, Impeccable 1/5.**
+
+Defects found:
+
+- **Kit bank:** secondary functions before the primary action, plus text before it.
+- **Kit classifieds:** the new-group panel covered the map on mobile; direct and
+  compact otherwise.
+- **UIPRO crypto:** category buttons cut off on mobile and no scroll affordance.
+- **Impeccable crypto:** screens overlapped, hiding background content on mobile
+  and desktop.
+- **Impeccable classifieds:** covered the map with the new-group panel on mobile.
+- **Cross-cutting:** gas pages were nearly identical; crypto shared the same
+  palette; the kit wins 3/5 but not by visual differentiation alone.
+
+The review is single-reviewer and one run per cell. It supports “competitive and
+often preferred”, not “universally better”.
 
 ## Files
 

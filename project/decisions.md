@@ -438,3 +438,20 @@ one action versus several with a dominant one.
 the two-step compressor, radiology, and jazz on desktop and mobile. `ak-design`
 first-screen rule and `references/app-models.md` state the split; the always-on
 skill is 1,491 tokens.
+
+## D-030 — 2026-11-30 — Final design matrix: competitive, not universal
+
+**Decision:** do not claim that the kit is the best design system. The five-task
+blind matrix gives kit-full 3/5, UIPRO 1/5, Impeccable 1/5. Fix the concrete
+defects before any public design claim: bank secondary actions before the main
+task, classifieds new-group panel covering the map on mobile, and the remaining
+visual convergence in gas/crypto.
+
+**Rationale:** the kit was the cheapest and fastest arm and passed every layout
+recheck, but it lost bank to UIPRO and classifieds to Impeccable. Gas pages were
+nearly identical, crypto shared one palette, and the classifieds panel blocked the
+map. The result supports “competitive and often preferred”, not “universally
+better”.
+
+**Status:** settled. Results:
+`project/design-matrix-results-2026-11-30.md`. Single reviewer, one run per cell.

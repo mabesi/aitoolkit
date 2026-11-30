@@ -1,6 +1,7 @@
 # Session status — 2026-11-27
 
 **Purpose:** handoff after the autonomous design and release-readiness work.
+**Updated:** 2026-11-30 — final design matrix reviewed.
 No publication or public claim was made.
 
 ## Design loop
@@ -42,6 +43,16 @@ Results: `project/behavior-probe-results-2026-11-26.md`.
 Approved on desktop and mobile: two-step compressor, radiology, and jazz. The
 two-step compressor starts on the dropzone with no header, hero, history, or
 plans. The design loop for the three model types is closed.
+
+## Final design matrix
+
+Five tasks × three arms, blind review: **kit-full 3/5, UIPRO 1/5, Impeccable
+1/5**. Kit won gas, crypto, and luxury; UIPRO won bank; Impeccable won
+classifieds. Kit was cheapest/fastest and passed all layout rechecks, but bank
+secondary actions came before the main task and the classifieds new-group panel
+covered the map on mobile. Do not claim universal design superiority. D-030.
+Results: `project/design-matrix-results-2026-11-30.md`; gallery:
+`review-design-matrix/index.html`.
 
 ## Release readiness
 

@@ -169,6 +169,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   radiology, and jazz. The two-step compressor produced a dropzone-first page
   with no header, hero, history, or plans (65.6k input, 15.9k output, 13 tools,
   9 min; 320/390 pass). One-shot had failed the same default.
+- Corrected the engineering pilot record: kit read `ak-secure` directly
+  (`skillReads`), so there was no skipped security skill. Added the per-task cost
+  table and the artifact audit. Kit's feature cell is 52% of its input at 12.2×
+  baseline; baseline artifacts were comparable in four of five tasks and weaker
+  only on upload validation (SVG accepted).
 - Engineering matrix pilot: 25/25 pass across baseline, kit, ECC, GSD, and
   SuperPowers; no boundary violations/timeouts. Cache-aware median total input:
   baseline 57.5k, kit 182k, ECC 467k, GSD 565k, SuperPowers 158k. Kit did not

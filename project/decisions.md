@@ -520,3 +520,10 @@ does show the kit completes the tasks and stays within bounds, not that it saves
 
 **Status:** settled. Next: fix security activation, add a review task and three
 repetitions, then price the runs before any claim.
+
+**Correction (2026-11-30):** the initial reading said the kit skipped `ak-secure`
+on the upload task. The record's `skillReads` shows it read `ak-task`,
+`ak-verify`, `ak-implement`, and `ak-secure` directly from disk, without the
+skill tool. Activation happened; the metric must count reads. Also, the feature
+cell alone is 749k of the kit's 1.45M total input (52%) at 12.2× baseline for an
+equivalent artifact. That is the cost defect to fix, not security activation.

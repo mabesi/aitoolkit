@@ -505,3 +505,18 @@ duplicating API/security/design content.
 **Status:** settled. Eleven skills; router 897 tokens; always-on 1,460 tokens;
 `ak-data` 963 body / 1,423 lazy reference; `ak-backend` 904 / 1,269. Clean
 install: doctor 0 errors/0 warnings; tests 71/71.
+
+## D-034 — 2026-11-30 — Engineering pilot: pass, not a savings claim
+
+**Decision:** do not claim engineering savings or superior quality from the
+five-task pilot. All 25 cells passed after two checker fixes, but the kit was not
+the cheapest: its cache-aware total input median was 182k versus 158k for
+SuperPowers, 57.5k for baseline, 467k for ECC, and 565k for GSD. Kit also failed
+to activate `ak-secure` on the upload-validation task.
+
+**Rationale:** small deterministic tasks reward the bare model; the kit's
+planning/verification overhead does not pay for itself in this sample. The pilot
+does show the kit completes the tasks and stays within bounds, not that it saves.
+
+**Status:** settled. Next: fix security activation, add a review task and three
+repetitions, then price the runs before any claim.

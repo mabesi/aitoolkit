@@ -46,3 +46,6 @@ review-design-matrix/
 
 # Local design fix comparisons.
 review-design-fix/
+
+# Local engineering matrix logs.
+review-engineering-matrix/

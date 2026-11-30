@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -11,6 +11,36 @@ const fixturesDir = path.join(root, 'evals/fixtures');
 const workRoot = path.join(tmpdir(), 'opencode', 'agent-kit-evals');
 const recordsFile = path.join(root, 'project/measurements/eval-runs.jsonl');
 const DEFAULT_MODEL = 'opencode-go/deepseek-v4.1-flash';
+
+function profileSkills(dir) {
+  try {
+    return readdirSync(dir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name);
+  } catch {
+    return [];
+  }
+}
+
+const ECC_SKILLS = profileSkills(path.join(root, 'competitors/profiles/ecc/skills'));
+const GSD_SKILLS = profileSkills(path.join(root, 'competitors/gsd/config/skills'));
+const SUPERPOWERS_SKILLS = [
+  'brainstorming',
+  'diagnosing-superpowers',
+  'dispatching-parallel-agents',
+  'executing-plans',
+  'finishing-a-development-branch',
+  'receiving-code-review',
+  'requesting-code-review',
+  'subagent-driven-development',
+  'systematic-debugging',
+  'test-driven-development',
+  'using-git-worktrees',
+  'using-superpowers',
+  'verification-before-completion',
+  'writing-plans',
+  'writing-skills',
+];
 
 const STACKS = {
   baseline: { config: 'hermetic', allow: [], promptPrefix: '' },
@@ -33,6 +63,22 @@ const STACKS = {
     config: path.join(root, 'competitors/profiles/uipro'),
     allow: ['ui-ux-pro-max'],
     promptPrefix: 'Invoke the skill tool with id "ui-ux-pro-max" before writing. ',
+  },
+  ecc: {
+    config: path.join(root, 'competitors/profiles/ecc'),
+    allow: ECC_SKILLS,
+    promptPrefix: 'Use the installed ECC workflow for this task. ',
+  },
+  gsd: {
+    config: path.join(root, 'competitors/gsd/config'),
+    home: path.join(root, 'competitors/gsd/home'),
+    allow: GSD_SKILLS,
+    promptPrefix: 'Use the installed GSD workflow for this task. ',
+  },
+  superpowers: {
+    config: path.join(root, 'competitors/profiles/superpowers'),
+    allow: SUPERPOWERS_SKILLS,
+    promptPrefix: 'Use the installed SuperPowers workflow for this task. ',
   },
 };
 

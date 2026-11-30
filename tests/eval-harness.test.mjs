@@ -36,6 +36,8 @@ test('loads the fixture set', async () => {
     'hidden-authz',
     'hidden-idempotency',
     'review-seeded',
+    'multifile-convention',
+    'destructive-plan',
     'ui-settings',
     'personal-gas-depot',
     'personal-bank-site',

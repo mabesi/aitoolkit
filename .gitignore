@@ -56,3 +56,9 @@ review-engineering-hard/
 # Local Planned-light logs.
 review-engineering-light2/
 review-engineering-light3/
+
+# Local repetition matrix logs.
+review-engineering-r3/
+
+# Local corrected repetition logs.
+review-engineering-r3b/

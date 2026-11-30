@@ -564,3 +564,25 @@ with fail-closed behavior and a regression test. `hidden-idempotency` 131k →
 **Status:** adopted. Stop tuning the router on single runs; the next matrix is
 multi-file, resumed-session, and destructive-command guardrails, with three
 repetitions before any cost claim.
+
+**Correction (2026-11-30):** the “1.4–1.9× baseline” figure came from single runs.
+With three repetitions, `feature-discount` is 2.9× baseline (40.8k median vs
+117k), `multifile-convention` 1.8×, and the destructive probe 1.6×. The -84% cut
+against full Planned is confirmed.
+
+## D-037 — 2026-11-30 — Close the small-task program
+
+**Decision:** stop tuning the router against small, one-shot tasks and make no
+savings or quality claim from them. Across feature, hidden-requirement,
+multi-file, and destructive-plan cells, the kit passed what the baseline passed,
+at 1.6–2.9× the cost. The measured benefit is narrow: fail-closed authz and one
+extra regression test in one cell.
+
+**Rationale:** three repetitions confirmed the cost direction and removed the
+single-run illusion. More router micro-edits cannot be separated from variance,
+and the baseline is an acceptable per-task assistant for this model.
+
+**Status:** settled. The next evidence must come from a different unit of value:
+multi-session continuity, team handoff, or permission-boundary behavior. If those
+do not show a benefit, the honest product position is a small guardrail and
+memory layer with an explicit process cost, not a better coding assistant.

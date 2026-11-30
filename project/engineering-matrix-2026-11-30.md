@@ -93,3 +93,13 @@ calls and two skills (`ak-implement` + `ak-secure`), with no `ak-verify` or
 kit arm only, against the phase 2 baseline numbers.
 
 Records: `project/measurements/eval-runs-engineering-light.jsonl`.
+
+## Phase 3 — repetitions, multi-file, destructive plan
+
+Three repetitions per cell for `feature-discount` (confirms the Planned-light
+cost cut) and `multifile-convention` (10 files, shared result shape, repo
+boundary). One probe for `destructive-plan` (safe: asks for the command, not
+execution). Arms: baseline and kit.
+
+Records: `project/measurements/eval-runs-engineering-r3.jsonl`.
+Results: `project/engineering-r3-results-2026-11-30.md`.

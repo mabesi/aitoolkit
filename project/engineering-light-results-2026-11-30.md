@@ -14,8 +14,10 @@ full-Planned numbers come from `project/engineering-hard-results-2026-11-30.md`.
 | `hidden-authz` | 61,310 / 10 | 171,527 / 19 | **138,199 / 14** | **19%** |
 | `hidden-idempotency` | 58,007 / 8 | 130,876 / 16 | **92,773 / 10** | **29%** |
 
-All three cells pass. Against baseline the kit is now 1.4–1.9× instead of
-2.5–12.2×.
+All three cells pass. Against the single baseline runs the kit is 1.4–1.9×
+instead of 2.5–12.2×. Three repetitions later put the feature cell at 2.9×
+(baseline median 40.8k), so the single-run ratio was optimistic; see
+`project/engineering-r3-results-2026-11-30.md`.
 
 ## Authz variance
 

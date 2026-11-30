@@ -169,6 +169,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   radiology, and jazz. The two-step compressor produced a dropzone-first page
   with no header, hero, history, or plans (65.6k input, 15.9k output, 13 tools,
   9 min; 320/390 pass). One-shot had failed the same default.
+- Repetition matrix: 3 reps for feature and multi-file, 1 destructive probe.
+  Both arms pass every cell. Kit: feature 2.9× baseline input (117k vs 40.8k
+  median), multi-file 1.8×, destructive 1.6×. Corrected the earlier 1.4–1.9×
+  figure. Closed the small-task program; no savings or quality claim. D-037.
 - Planned-light: a one-file sensitive change loads only `ak-implement` +
   `ak-secure`, ≤10 tool calls, one regression test, no verify/review. Feature
   cell 749k → 118k input, 42 → 14 tools, still passing; authz 172k → 138k;

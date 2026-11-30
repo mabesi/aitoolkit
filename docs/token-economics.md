@@ -51,10 +51,11 @@ estimate, not a tokenizer.
 | `5bc20aa` | 7 | 896 | 353 | 1,249 | 5,058 | 7,034 |
 | `df11226` | 9 | 894 | 459 | 1,353 | 7,075 | 9,952 |
 | `5e836a2` | 11 | 897 | 563 | 1,460 | 8,942 | 12,644 |
+| `3857b61` | 11 | 898 | 563 | 1,461 | 8,999 | 12,644 |
 
-At `5e836a2`, eleven skills cost 1,460 always-on; `ak-design` is still the
-largest body at 1,500 tokens. The lazy references total 12,644. The new skills
-add metadata and on-demand bodies, not inlined content.
+At `3857b61`, eleven skills cost 1,461 always-on; `ak-design` is still the
+largest body at 1,500 tokens. The Direct path and review scoping changed
+skill bodies, not the always-on surface. The lazy references total 12,644.
 
 The router is within its 900-token cap. The total always-on value includes the
 skill descriptions; the original 900 target applied to the router alone.

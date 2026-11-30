@@ -17,7 +17,7 @@ const entries = readdirSync(skillsDir, { withFileTypes: true })
   .sort();
 
 test('the core skill set is present', () => {
-  for (const id of ['ak-task', 'ak-implement', 'ak-debug', 'ak-verify', 'ak-review', 'ak-secure', 'ak-design']) {
+  for (const id of ['ak-task', 'ak-implement', 'ak-debug', 'ak-verify', 'ak-review', 'ak-secure', 'ak-design', 'ak-api', 'ak-docs']) {
     assert.ok(entries.includes(id), `missing ${id}`);
   }
 });
@@ -34,6 +34,18 @@ test('every shipped skill is portable and within the soft budget', () => {
       `${id}: ${result.tokens} tokens exceeds ${LIMITS.skillSoftTokens}`,
     );
   }
+});
+
+test('api and docs skills codify their boundaries', () => {
+  const api = readFileSync(path.join(skillsDir, 'ak-api', 'SKILL.md'), 'utf8');
+  const docs = readFileSync(path.join(skillsDir, 'ak-docs', 'SKILL.md'), 'utf8');
+  assert.match(api, /OpenAPI 3\.1/);
+  assert.match(api, /RFC 9457/);
+  assert.match(api, /consumed/);
+  assert.match(api, /references\/api-contract\.md/);
+  assert.match(docs, /Diátaxis/);
+  assert.match(docs, /project's language/);
+  assert.match(docs, /references\/doc-patterns\.md/);
 });
 
 test('ak-design requires a minimal brief on every path', () => {

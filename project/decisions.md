@@ -474,3 +474,18 @@ rule is context preservation, not a fixed map layout.
 it. Classifieds rerun passes and uses a bottom sheet over the full-screen map.
 Bank rerun still shows hero copy before the simulator and fails on “Filiais por
 cidade”; bank needs an explicit brief, not another global rule.
+
+## D-032 — 2026-11-30 — Add API and documentation skills
+
+**Decision:** add `ak-api` and `ak-docs` now; defer `ak-data` and `ak-backend`.
+OpenAPI is required when the API is public or consumed by another app/team; a
+typed schema is enough for a solo full-stack app. Generated documentation uses
+the project's language; package artifacts stay English. The research folder moves
+to unversioned `specs/api_data_doc_research/`.
+
+**Rationale:** API and documentation are the two most reused gaps across
+projects. The research is strong but enterprise-heavy; this keeps the kit small
+and rejects API guilds/portals, microservices by default, and docs portals.
+
+**Status:** settled. Nine skills; router 894 tokens; always-on 1,353 tokens;
+`ak-api` 1,033 body / 1,423 lazy reference; `ak-docs` 975 / 1,433.

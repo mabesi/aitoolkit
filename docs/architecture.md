@@ -15,6 +15,8 @@ own the model, the runtime, or the network.
 | `ak-review` | Spec conformance plus quality over the full working tree | On demand |
 | `ak-secure` | Surface-triggered security checklist | On demand |
 | `ak-design` | Product understanding, direction, contract, validation | On demand |
+| `ak-api` | API contract, errors, pagination, auth, versioning | On demand |
+| `ak-docs` | README, guides, reference, ADR, runbook, changelog | On demand |
 | `shrink-output.mjs` | Filters noisy tool output before it enters context | Script |
 | `review-packet.mjs` | Bounded review packet with risk surfaces | Script |
 

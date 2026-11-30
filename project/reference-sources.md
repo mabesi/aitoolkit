@@ -32,6 +32,15 @@ output is `templates/skills/ak-design/references/app-models.md` and
 `templates/skills/ak-design/references/visual-directions.md`. The analysis is in
 `project/design-taxonomy-2026-11-26.md`.
 
+## API, data, and documentation research
+
+Local research input, not package content. Moved from `project/` to the
+unversioned reference area.
+
+| File | Role |
+|---|---|
+| `specs/api_data_doc_research/` | API, data, documentation, and lifecycle research; distilled into `ak-api`, `ak-docs`, and the new-skills plan |
+
 ## Reference packages
 
 Retrieved **2026-11-25**. Not dependencies, not distributed, not versioned.

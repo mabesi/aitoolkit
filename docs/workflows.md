@@ -11,6 +11,8 @@ than one goal; keep the order.
 |---|---|---|
 | Review | `ak-review` | `ak-verify`; no edits unless asked |
 | Security | `ak-secure` | `ak-verify`; findings before fixes |
+| API | `ak-api` | contract, errors, versioning, tests |
+| Docs | `ak-docs` | type, audience, examples, docs-as-code |
 | New design | `ak-design` | brief, direction, `DESIGN.md` |
 | Visual refresh | `ak-design` | preserve structure, identity, copy |
 | New project | `ak-task` | `ak-design` if UI, implement, verify |

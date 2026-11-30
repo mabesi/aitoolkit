@@ -14,8 +14,8 @@ Shipped:
 
 Shipped:
 
-- seven skills: `ak-task`, `ak-implement`, `ak-debug`, `ak-verify`, `ak-review`,
-  `ak-secure`, `ak-design`;
+- nine skills: `ak-task`, `ak-implement`, `ak-debug`, `ak-verify`, `ak-review`,
+  `ak-secure`, `ak-design`, `ak-api`, `ak-docs`;
 - opt-in OpenCode permission profile and `doctor` audit;
 - evaluation harness with eight fixtures, repeated-run support, JSONL records,
   CSV reports, and a token chart;

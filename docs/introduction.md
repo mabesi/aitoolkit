@@ -5,7 +5,7 @@ understand, fix symptoms instead of causes, declare completion without evidence,
 and produce interfaces with no design intent. Large skill packs try to help by
 loading hundreds of instructions, which makes the context problem worse.
 
-agent-kit takes the opposite approach: a small router, seven procedures loaded on
+agent-kit takes the opposite approach: a small router, nine procedures loaded on
 demand, deterministic scripts, and a completion rule based on evidence.
 
 ## What it changes
@@ -18,6 +18,8 @@ demand, deterministic scripts, and a completion rule based on evidence.
 - **Review:** spec conformance and quality over the full working tree.
 - **Security:** checks triggered by the surface the change touches.
 - **Design:** product understanding, a deliberate direction, and validation.
+- **API:** contract-first design, errors, pagination, auth, and versioning.
+- **Documentation:** README, quickstart, guides, reference, and runbooks.
 - **Memory:** session state, durable facts, and decisions kept separate.
 
 ## What it is not

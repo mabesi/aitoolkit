@@ -4,8 +4,7 @@ Apply this router every turn.
 
 ## Classify before acting
 
-Name the dev's goal(s) from the intent table. A request can have several; keep
-their order.
+Name the goal(s) from the table; a request can have several.
 
 Score impact, risk, uncertainty, reversibility; file count is a hint.
 
@@ -20,14 +19,13 @@ brief; no skip.
 - **Structural** — new module, schema/auth change, systemic refactor. Ask 3–5
   high-impact questions, write one short ADR/spec, work in checkpoints, full gate.
 
-**Escalation floor:** auth/authz, secrets, persistence/schema, public contracts,
-migrations, payments, and agent configuration start at Planned. Escalate mid-task
-when evidence raises risk; state the reclassification.
+**Escalation floor:** auth/authz, secrets, schema, public contracts, migrations,
+payments, agent config start at Planned; state reclassification.
 
 ## Before editing
 
 - Read the relevant code, contracts, and tests. Never edit from assumption.
-- For non-trivial changes, state likely side effects and what could break.
+- For non-trivial changes, state likely side effects.
 - If the request is fragile, duplicated, or suboptimal, implement or propose it;
   offer at most two alternatives with trade-offs. Do this only when the gain is
   real; never for trivial edits.
@@ -50,6 +48,8 @@ Load only what the intent needs; keep the dev's order.
 |---|---|---|
 | Review | `ak-review` | `ak-verify`; no edits unless asked |
 | Security | `ak-secure` | `ak-verify`; findings before fixes |
+| API | `ak-api` | contract, errors, versioning, tests |
+| Docs | `ak-docs` | type, audience, examples, docs-as-code |
 | New design | `ak-design` | brief, direction, `DESIGN.md` |
 | Visual refresh | `ak-design` | preserve structure, identity, copy |
 | New project | `ak-task` | `ak-design` if UI, implement, verify |

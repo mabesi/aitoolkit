@@ -128,7 +128,22 @@ const PROBE = `(() => {
     if (!/(auto|scroll)/.test(cs.overflowX)) continue;
     if (el.scrollWidth <= el.clientWidth + 1) continue;
     const r = el.getBoundingClientRect();
-    const mask = (cs.maskImage && cs.maskImage !== 'none') || (cs.webkitMaskImage && cs.webkitMaskImage !== 'none');
+    const ownMask = (cs.maskImage && cs.maskImage !== 'none') || (cs.webkitMaskImage && cs.webkitMaskImage !== 'none');
+    const parent = el.parentElement;
+    const pseudoFade = [el, parent].filter(Boolean).some((node) =>
+      ['::before', '::after'].some((pseudo) => {
+        const ps = getComputedStyle(node, pseudo);
+        const width = Number.parseFloat(ps.width);
+        return ps.content !== 'none' && ps.content !== 'normal' && width > 4 &&
+          /gradient/.test(ps.backgroundImage || '');
+      }));
+    const siblingFade = [...(parent ? parent.children : [])].some((sib) => {
+      if (sib === el) return false;
+      const ss = getComputedStyle(sib);
+      return ss.position === 'absolute' && Number.parseFloat(ss.width) > 4 &&
+        /gradient/.test(ss.backgroundImage || '');
+    });
+    const mask = ownMask || pseudoFade || siblingFade;
     const control = [...(el.parentElement ? el.parentElement.children : [])].some((sib) =>
       sib !== el && /(next|próxim|proxim|anterior|prev|arrow|seta|→|←)/i.test(sib.getAttribute('aria-label') || sib.textContent || ''));
     let edgePeek = false;

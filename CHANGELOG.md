@@ -169,6 +169,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   radiology, and jazz. The two-step compressor produced a dropzone-first page
   with no header, hero, history, or plans (65.6k input, 15.9k output, 13 tools,
   9 min; 320/390 pass). One-shot had failed the same default.
+- Design matrix complete: 5 tasks × 3 arms, 15 pages. Kit median 168.9k input /
+  52.7k output / 81 tools / 21 min and 5/5 layout rechecks; UIPRO 226.3k / 59.3k /
+  50 / 27 min and 4/5; Impeccable 286.6k / 70.0k / 110 / 40 min and 3/5, with a
+  crypto timeout. Blind review pending. The checker now ignores skip links and
+  recognizes parent/sibling fade affordances. Results:
+  `project/design-matrix-results-2026-11-30.md`.
 - Consolidated design taxonomy adopted from `specs/app-design-options.md`:
   40 categories, 8 opening models, 10 extra home patterns, 7 navigation
   patterns, 26 layouts, 20 visual styles, and 12 palette families. The two prior

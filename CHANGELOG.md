@@ -169,6 +169,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   radiology, and jazz. The two-step compressor produced a dropzone-first page
   with no header, hero, history, or plans (65.6k input, 15.9k output, 13 tools,
   9 min; 320/390 pass). One-shot had failed the same default.
+- Cheap Direct path: one-file changes with clear criteria skip `ak-task` and
+  `ak-review`; Direct is capped at 2 files / 8 tool calls and Planned at 20;
+  small reviews use the diff. `ak-task` may proceed on stated assumptions.
+  Router 898 tokens; tests 72.
+- Hard-task pilot: 3 hidden-requirement tasks, baseline vs kit, 6/6 pass. The
+  baseline inferred authz, idempotency, and the seeded review defects. Kit cost
+  2.5× input, 2× tools, 2.5× time; its real wins were fail-closed authz and two
+  regression tests. D-035. No quality claim.
 - Corrected the engineering pilot record: kit read `ak-secure` directly
   (`skillReads`), so there was no skipped security skill. Added the per-task cost
   table and the artifact audit. Kit's feature cell is 52% of its input at 12.2×

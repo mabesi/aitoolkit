@@ -36,6 +36,17 @@ test('every shipped skill is portable and within the soft budget', () => {
   }
 });
 
+test('router keeps the cheap Direct path and review scope', () => {
+  const router = readFileSync(
+    path.resolve(path.dirname(skillsDir), 'core/router.md'),
+    'utf8',
+  );
+  assert.match(router, /no `ak-task`, no mini-spec, no `ak-review`/);
+  assert.match(router, /2 files, 8 tool calls/);
+  assert.match(router, /review the diff, not the tree/);
+  assert.match(router, /skip `ak-task`; state assumptions and proceed/);
+});
+
 test('api and docs skills codify their boundaries', () => {
   const api = readFileSync(path.join(skillsDir, 'ak-api', 'SKILL.md'), 'utf8');
   const docs = readFileSync(path.join(skillsDir, 'ak-docs', 'SKILL.md'), 'utf8');

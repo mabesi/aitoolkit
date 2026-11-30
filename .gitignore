@@ -49,3 +49,6 @@ review-design-fix/
 
 # Local engineering matrix logs.
 review-engineering-matrix/
+
+# Local hard-task matrix logs.
+review-engineering-hard/

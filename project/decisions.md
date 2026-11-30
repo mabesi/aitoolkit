@@ -527,3 +527,24 @@ on the upload task. The record's `skillReads` shows it read `ak-task`,
 skill tool. Activation happened; the metric must count reads. Also, the feature
 cell alone is 749k of the kit's 1.45M total input (52%) at 12.2× baseline for an
 equivalent artifact. That is the cost defect to fix, not security activation.
+
+## D-035 — 2026-11-30 — Cheap Direct path; baseline still acceptable
+
+**Decision:** route one-file changes with clear criteria through Direct: no
+`ak-task`, no mini-spec, no `ak-review`; cap Direct at 2 files / 8 tool calls and
+Planned at 20; review the diff, not the tree, for small changes. `ak-task` may
+state assumptions and proceed when the runtime cannot answer.
+
+**Rationale:** the feature cell cost 12.2× baseline for an equivalent artifact.
+The change removes the pure overhead without touching the escalation floor for
+auth, data, contracts, and migrations.
+
+**Evidence:** hard-task pilot (3 hidden-requirement tasks, baseline vs kit,
+`project/engineering-hard-results-2026-11-30.md`): 6/6 pass. Baseline inferred
+every hidden requirement. Kit cost 2.5× input, 2× tools, 2.5× time. Kit's real
+wins were fail-closed authz and two regression tests. No quality-superiority
+claim follows.
+
+**Status:** Direct/budget adopted. Next: Planned-light for one-file sensitive
+changes, then a multi-file/session/guardrail matrix. Baseline remains the
+comparator to beat.

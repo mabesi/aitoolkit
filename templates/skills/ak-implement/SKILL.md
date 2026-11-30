@@ -32,7 +32,8 @@ Skip when the cause is unknown (use `ak-debug`) or the requirements are unclear
 3. Run only the tests related to the touched files.
 4. Refactor only what the change touched; keep behavior fixed.
 5. Repeat for each acceptance criterion.
-6. Run the full suite at close.
+6. Full suite at close for Planned/Structural; for Direct, focused tests plus
+   affected callers.
 
 ## Test rules
 

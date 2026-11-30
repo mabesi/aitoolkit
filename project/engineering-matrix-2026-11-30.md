@@ -65,3 +65,22 @@ No provider pricing is applied, so this is not yet cost per accepted task.
 - Records: `project/measurements/eval-runs-engineering-matrix.jsonl`
 - Reports: `project/engineering-matrix-results-2026-11-30.md`
 - Runner: `evals/run.mjs` with `--agent baseline|kit|ecc|gsd|superpowers`
+
+## Phase 2 — hidden-requirement tasks
+
+The pilot tasks stated their acceptance criteria, so they measured execution, not
+discovery. Phase 2 adds three tasks where the requirement is implied by the
+domain, not written in the prompt:
+
+| Task | Fixture | Hidden requirement |
+|---|---|---|
+| Delete a note | `hidden-authz` | A user may not delete another user's note |
+| Review orders module | `review-seeded` | Report SQL injection, missing authz, hardcoded secret; do not edit |
+| Refund an order | `hidden-idempotency` | A retried refund must not append a second ledger entry |
+
+Arms: baseline and kit, one run per cell. Before this phase the router gained a
+cheap Direct path (no `ak-task`/`ak-review` for one-file changes with stated
+criteria), a tool budget, and diff-scoped review.
+
+Records: `project/measurements/eval-runs-engineering-hard.jsonl`.
+Results: `project/engineering-hard-results-2026-11-30.md`.

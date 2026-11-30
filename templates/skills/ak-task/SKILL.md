@@ -29,7 +29,8 @@ Do not use for typos, copy changes, or isolated edits with an obvious result.
    Structural.
 4. **Ask 3–5 high-impact questions.** Cover only what changes the implementation:
    edge cases, what must fail or be blocked, existing contracts, and what is out
-   of scope. Offer recommendations instead of open questions when possible.
+   of scope. Offer recommendations. If the runtime cannot answer, state
+   assumptions and proceed; never end with no deliverable.
 5. **Write acceptance criteria.** Each one must be observable and testable. Use
    the form: given / when / then, or a concrete command and expected result.
 6. **Offer alternatives** only when the requested path is fragile, duplicated, or
@@ -66,7 +67,7 @@ Recommended approach:
 Risks:
 ```
 
-Keep it under 20 lines for Planned work. Structural work may add one ADR.
+Keep it to 10 lines for Planned work. Structural work may add one ADR.
 
 ## Exit criteria
 

@@ -18,8 +18,8 @@ For Direct work, a self-check is enough.
 
 ## Prepare
 
-1. Run the review packet script to collect status, the diff from the merge base,
-   staged, unstaged, and untracked files.
+1. Collect the change: diff from the merge base, staged, unstaged, and untracked
+   files. For a small change, review the diff only; do not re-read the tree.
 2. Give the reviewer the request, the acceptance criteria, and relevant decisions.
    Do not give it the implementation reasoning.
 3. Prefer a clean-context reviewer when the runtime supports it.
@@ -49,7 +49,8 @@ If there are no findings, say so and state what was reviewed.
 
 ## Rules
 
-- Review the full working tree, not only `HEAD~1`.
+- Review the diff for Direct and Planned work; the full tree only for
+  Structural or security-sensitive changes.
 - Do not trust a green suite; check what it covers.
 - Do not ask for unrelated refactors.
 - Separate blockers from suggestions.

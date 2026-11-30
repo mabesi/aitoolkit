@@ -43,3 +43,6 @@ review-model-split/
 
 # Local final design matrix.
 review-design-matrix/
+
+# Local design fix comparisons.
+review-design-fix/

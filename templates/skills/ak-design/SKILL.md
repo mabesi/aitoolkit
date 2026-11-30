@@ -65,7 +65,7 @@ task names another set, use it and add nothing.
   state why in one line. Do not name a preset.
 - **Refinement:** preserve identity, behavior, and copy; change only the scope.
 
-A direction covers type, color, spacing, surfaces, motion.
+A direction: type, color, spacing, surfaces, motion.
 
 ## 5. Implement in order
 
@@ -100,8 +100,8 @@ A direction covers type, color, spacing, surfaces, motion.
 
 ## 7. Validate
 
-- **Static:** contrast, hierarchy, spacing, states, consistency with `DESIGN.md`,
-  with `file:line` findings.
+- **Static:** contrast, hierarchy (primary before secondary/copy; overlays keep
+  context), spacing, states, consistency with `DESIGN.md`, `file:line`.
 - **Horizontal scroll:** every scroller has a visible cue at 320; wrap it or add
   a mask/arrow.
 - **Functional:** forms submit, buttons act, validation and error paths work,

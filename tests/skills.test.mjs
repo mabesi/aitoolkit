@@ -50,6 +50,7 @@ test('ak-design requires a minimal brief on every path', () => {
   assert.match(text, /20 styles/i);
   assert.match(text, /seven layers/i);
   assert.match(text, /Horizontal scroll:/i);
+  assert.match(text, /primary before secondary\/copy/i);
   assert.match(text, /references\/app-models\.md/);
   assert.match(text, /references\/visual-directions\.md/);
   assert.doesNotMatch(text, /skip product discovery/i);

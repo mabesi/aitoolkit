@@ -169,6 +169,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   radiology, and jazz. The two-step compressor produced a dropzone-first page
   with no header, hero, history, or plans (65.6k input, 15.9k output, 13 tools,
   9 min; 320/390 pass). One-shot had failed the same default.
+- Design fix after review: classifieds kit rerun now uses a bottom sheet over the
+  full-screen map, preserves map context, passes 320/390, and costs 168.7k input /
+  44.5k output / 12 tools / 19 min. Bank rerun is shorter but still hero-first and
+  fails on “Filiais por cidade”; it needs an explicit brief. D-031.
 - Design matrix blind review: kit-full 3/5, UIPRO 1/5, Impeccable 1/5. Kit won
 gas, crypto, and luxury; UIPRO won bank; Impeccable won classifieds. Defects:
 kit bank put secondary actions before the primary task; kit classifieds covered

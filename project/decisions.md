@@ -455,3 +455,22 @@ better”.
 
 **Status:** settled. Results:
 `project/design-matrix-results-2026-11-30.md`. Single reviewer, one run per cell.
+
+## D-031 — 2026-11-30 — Primary before secondary; overlays preserve context
+
+**Decision:** the primary task comes before secondary functions and explanatory
+copy. A panel over a map or editor must preserve enough context when that context
+matters. It can be a smaller movable card, a partial sheet, or a deliberate
+full-screen flow chosen in the brief. Do not cover a map when seeing the map is
+important, and do not impose one map layout across apps.
+
+**Rationale:** in the final matrix, kit bank put secondary functions before the
+main simulator, and kit classifieds covered the map with the new-group panel on
+mobile. The maintainer noted that the kit's full-screen map was better than the
+small map alternative; only the card should have been smaller and movable. The
+rule is context preservation, not a fixed map layout.
+
+**Status:** settled. `ak-design` validation and `references/app-models.md` state
+it. Classifieds rerun passes and uses a bottom sheet over the full-screen map.
+Bank rerun still shows hero copy before the simulator and fails on “Filiais por
+cidade”; bank needs an explicit brief, not another global rule.

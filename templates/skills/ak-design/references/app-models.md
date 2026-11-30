@@ -193,7 +193,10 @@ tables, and simultaneous panels. Responsive is re-architecture, not stretching.
 - Several equally strong CTAs.
 - Promotional banner occupying the most frequent task.
 - Dashboard metrics without unit, period, legend, or priority.
-- Map without list alternative, filters, or textual location.
+- Map/editor panel that covers the context it is meant to support. Keep the map
+  visible or make the panel smaller/movable when visibility matters; a full-screen
+  map can be correct. Do not impose one map layout across apps.
+- Primary task hidden below secondary functions or explanatory copy.
 - Long form without grouping, progress, validation, or data preservation.
 - Dark/neon because it looks technical, without context.
 - Glassmorphism or neumorphism with insufficient contrast or boundaries.

@@ -142,7 +142,9 @@ Prefer real content over lorem ipsum, including long text.
 
 ## Validation
 
-- **Static:** `file:line` findings against `DESIGN.md`.
+- **Static:** `file:line` findings against `DESIGN.md`; the primary action must
+  precede secondary functions and copy; overlays over a map or editor must keep
+  enough context visible.
 - **Functional:** forms submit, validation works, error paths work, keyboard works.
 - **Rendered:** capture at shipping sizes. Without a capture tool, mark visual
   validation `UNVERIFIED`.

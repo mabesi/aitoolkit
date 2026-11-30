@@ -17,7 +17,7 @@ const entries = readdirSync(skillsDir, { withFileTypes: true })
   .sort();
 
 test('the core skill set is present', () => {
-  for (const id of ['ak-task', 'ak-implement', 'ak-debug', 'ak-verify', 'ak-review', 'ak-secure', 'ak-design', 'ak-api', 'ak-docs']) {
+  for (const id of ['ak-task', 'ak-implement', 'ak-debug', 'ak-verify', 'ak-review', 'ak-secure', 'ak-design', 'ak-api', 'ak-docs', 'ak-data', 'ak-backend']) {
     assert.ok(entries.includes(id), `missing ${id}`);
   }
 });
@@ -46,6 +46,19 @@ test('api and docs skills codify their boundaries', () => {
   assert.match(docs, /Diátaxis/);
   assert.match(docs, /project's language/);
   assert.match(docs, /references\/doc-patterns\.md/);
+});
+
+test('data and backend skills codify their boundaries', () => {
+  const data = readFileSync(path.join(skillsDir, 'ak-data', 'SKILL.md'), 'utf8');
+  const backend = readFileSync(path.join(skillsDir, 'ak-backend', 'SKILL.md'), 'utf8');
+  assert.match(data, /EXPLAIN/);
+  assert.match(data, /expand-contract/i);
+  assert.match(data, /references\/data-migrations\.md/);
+  assert.match(backend, /modular monolith/i);
+  assert.match(backend, /ak-data/);
+  assert.match(backend, /ak-api/);
+  assert.match(backend, /ak-secure/);
+  assert.match(backend, /references\/architecture-ops\.md/);
 });
 
 test('ak-design requires a minimal brief on every path', () => {

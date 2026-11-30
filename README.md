@@ -34,7 +34,7 @@ loading hundreds of instructions — which makes the context problem worse.
 agent-kit takes the opposite approach: a small, opinionated set of engineering
 skills that changes *how* the agent works, not how much it reads.
 
-- **Small always-on cost** — one router loaded every turn; nine skills loaded
+- **Small always-on cost** — one router loaded every turn; eleven skills loaded
   only when the task needs them.
 - **Risk-aware ceremony** — trivial edits stay fast; auth, data, contracts, and
   migrations get real analysis.
@@ -140,6 +140,8 @@ decisions and next step remain.
 | `ak-secure` | Auth, secrets, data, inputs, config | Surface-triggered security checklist |
 | `ak-api` | API design or change | Contract, errors, pagination, auth, versioning, tests |
 | `ak-docs` | Documentation work | README, quickstart, guides, reference, ADR, runbook, changelog |
+| `ak-data` | Data model or schema change | Store, schema, migration, backfill, index, backup |
+| `ak-backend` | New backend or module | Architecture, data/API, auth, jobs, observability, runbook |
 | `ak-design` | UI creation or refactor | Product understanding, visual direction, tokens, rendered validation |
 
 Skill IDs are prefixed with `ak-` so they never shadow bundled or user skills.
@@ -253,7 +255,7 @@ product documentation:
 
 | | Large skill packs | agent-kit (design target) |
 |---|---|---|
-| Always-on surface | Hundreds of skills; bodies often inlined | One router ≤900 tokens + nine descriptions |
+| Always-on surface | Hundreds of skills; bodies often inlined | One router ≤900 tokens + eleven descriptions |
 | Ceremony | Same flow for every task | Direct / Planned / Structural |
 | Requirements | Often skipped | Acceptance criteria before non-trivial work |
 | Completion | "Tests pass" | Acceptance criteria mapped to evidence |

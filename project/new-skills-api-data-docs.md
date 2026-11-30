@@ -1,7 +1,7 @@
 # New skills and references — API, data, docs, backend
 
-**Status:** phase 1 implemented: `ak-api` and `ak-docs`. `ak-data` and
-`ak-backend` remain planned.
+**Status:** phase 1 and phase 2 implemented: `ak-api`, `ak-docs`, `ak-data`,
+and `ak-backend`.
 **Source:** `specs/api_data_doc_research/` (8 files, ~2,346 lines; moved from
 `project/` to the unversioned reference area).
 **Scope constraint:** solo developers and small teams, small-to-medium projects.
@@ -152,7 +152,8 @@ roughly 150–250 tokens. Must be measured; the current router is 896 and
 
 1. OpenAPI is required only for public/consumed APIs.
 2. `ak-backend` will be a thin skill, not a reference.
-3. Phase 1 is `ak-docs` + `ak-api`; `ak-data` and `ak-backend` follow.
+3. Phase 1 is `ak-docs` + `ak-api`; phase 2 is `ak-data` + `ak-backend`
+   (implemented).
 4. Research moved to `specs/api_data_doc_research/`; only the distilled plan is
    versioned.
 5. Generated docs use the project language; package artifacts stay English.

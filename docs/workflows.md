@@ -13,6 +13,8 @@ than one goal; keep the order.
 | Security | `ak-secure` | `ak-verify`; findings before fixes |
 | API | `ak-api` | contract, errors, versioning, tests |
 | Docs | `ak-docs` | type, audience, examples, docs-as-code |
+| Data | `ak-data` | model, migration, backfill, backup |
+| Backend | `ak-backend` | architecture, data/API, auth, ops |
 | New design | `ak-design` | brief, direction, `DESIGN.md` |
 | Visual refresh | `ak-design` | preserve structure, identity, copy |
 | New project | `ak-task` | `ak-design` if UI, implement, verify |

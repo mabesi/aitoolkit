@@ -489,3 +489,19 @@ and rejects API guilds/portals, microservices by default, and docs portals.
 
 **Status:** settled. Nine skills; router 894 tokens; always-on 1,353 tokens;
 `ak-api` 1,033 body / 1,423 lazy reference; `ak-docs` 975 / 1,433.
+
+## D-033 — 2026-11-30 — Add data and backend skills
+
+**Decision:** add `ak-data` and `ak-backend` as thin skills. `ak-data` owns data
+modeling, migrations, backfill, indexes, backup, and retention. `ak-backend` owns
+service boundaries, runtime, auth, jobs, observability, and runbook; it delegates
+data to `ak-data`, API to `ak-api`, and security to `ak-secure`. Modular monolith
+is the default; microservices/CQRS/event sourcing are not.
+
+**Rationale:** the research made data and backend the remaining improvised
+surfaces. Both are high-risk and reusable. Keeping them thin and delegating avoids
+duplicating API/security/design content.
+
+**Status:** settled. Eleven skills; router 897 tokens; always-on 1,460 tokens;
+`ak-data` 963 body / 1,423 lazy reference; `ak-backend` 904 / 1,269. Clean
+install: doctor 0 errors/0 warnings; tests 71/71.

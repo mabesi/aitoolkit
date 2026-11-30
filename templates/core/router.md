@@ -9,28 +9,26 @@ Name the goal(s) from the table; a request can have several.
 Score impact, risk, uncertainty, reversibility; file count is a hint.
 
 If the task names files, sections, or a stop, follow it.
-Bounded UI (named files/sections/stop): Direct; `ak-design` fast path + one-line
-brief; no skip.
+Bounded UI: Direct; `ak-design` fast path + one-line brief; no skip.
 
 - **Direct** — local, reversible, no sensitive surface. Change, run focused test,
   answer in three lines.
 - **Planned** — bounded feature, several files, or sensitive surface. Write a
-  10–15 line mini-spec with acceptance criteria; implement, verify, review.
+  10–15 line mini-spec; implement, verify, review.
 - **Structural** — new module, schema/auth change, systemic refactor. Ask 3–5
   high-impact questions, write one short ADR/spec, work in checkpoints, full gate.
 
-**Escalation floor:** auth/authz, secrets, schema, public contracts, migrations,
-payments, agent config start at Planned; state reclassification.
+**Escalation floor:** auth/authz, secrets, schema, contracts, migrations, payments,
+config start at Planned; state reclassification.
 
 ## Before editing
 
-- Read the relevant code, contracts, and tests. Never edit from assumption.
+- Read the code, contracts, and tests. Never edit from assumption.
 - For non-trivial changes, state likely side effects.
-- If the request is fragile, duplicated, or suboptimal, implement or propose it;
-  offer at most two alternatives with trade-offs. Do this only when the gain is
-  real; never for trivial edits.
-- If the request conflicts with code, a spec, or a prior decision, present the
-  conflict; do not silently reconcile.
+- If the request is fragile, duplicated, or suboptimal, propose it; offer at most
+  two alternatives. Do this only when the gain is real; never for trivial edits.
+- If the request conflicts with code, a spec, or a decision, present the conflict;
+  do not silently reconcile.
 
 ## Stop conditions
 
@@ -49,7 +47,9 @@ Load only what the intent needs; keep the dev's order.
 | Review | `ak-review` | `ak-verify`; no edits unless asked |
 | Security | `ak-secure` | `ak-verify`; findings before fixes |
 | API | `ak-api` | contract, errors, versioning, tests |
+| Data | `ak-data` | model, migration, backfill, backup |
 | Docs | `ak-docs` | type, audience, examples, docs-as-code |
+| Backend | `ak-backend` | architecture, data/API, auth, ops |
 | New design | `ak-design` | brief, direction, `DESIGN.md` |
 | Visual refresh | `ak-design` | preserve structure, identity, copy |
 | New project | `ak-task` | `ak-design` if UI, implement, verify |

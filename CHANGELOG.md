@@ -169,6 +169,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   radiology, and jazz. The two-step compressor produced a dropzone-first page
   with no header, hero, history, or plans (65.6k input, 15.9k output, 13 tools,
   9 min; 320/390 pass). One-shot had failed the same default.
+- Added `ak-data` and `ak-backend`. Data covers store/model choice, safe
+  migrations, expand-contract, backfill, indexes, backup, retention, and tests.
+  Backend covers modular monolith boundaries, data/API/security delegation, jobs,
+  observability, local environment, and runbook. Eleven skills; router 897;
+  always-on 1,460; tests 71. D-033.
 - Added `ak-api` and `ak-docs`. API covers contract scope, RFC 9457 errors,
   pagination, idempotency, auth, versioning, tests, and generated docs. Docs
   covers README, quickstart, Diátaxis guides, reference, ADR, runbook, changelog,

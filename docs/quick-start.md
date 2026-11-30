@@ -14,7 +14,7 @@ After the first npm release:
 npx agent-kit init
 ```
 
-`init` installs the router, memory templates, scripts, and nine skills into
+`init` installs the router, memory templates, scripts, and eleven skills into
 `.agents/skills/`, and adds a short block to `AGENTS.md`.
 
 For Claude Code as well:

@@ -17,6 +17,8 @@ own the model, the runtime, or the network.
 | `ak-design` | Product understanding, direction, contract, validation | On demand |
 | `ak-api` | API contract, errors, pagination, auth, versioning | On demand |
 | `ak-docs` | README, guides, reference, ADR, runbook, changelog | On demand |
+| `ak-data` | Data model, migration, backfill, index, backup | On demand |
+| `ak-backend` | Service boundaries, auth, jobs, observability, runbook | On demand |
 | `shrink-output.mjs` | Filters noisy tool output before it enters context | Script |
 | `review-packet.mjs` | Bounded review packet with risk surfaces | Script |
 

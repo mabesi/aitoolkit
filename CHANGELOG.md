@@ -169,6 +169,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   radiology, and jazz. The two-step compressor produced a dropzone-first page
   with no header, hero, history, or plans (65.6k input, 15.9k output, 13 tools,
   9 min; 320/390 pass). One-shot had failed the same default.
+- Planned-light: a one-file sensitive change loads only `ak-implement` +
+  `ak-secure`, ≤10 tool calls, one regression test, no verify/review. Feature
+  cell 749k → 118k input, 42 → 14 tools, still passing; authz 172k → 138k;
+  idempotency 131k → 93k. Kit is now 1.4–1.9× baseline. Router 899; tests 72.
+  D-036.
 - Cheap Direct path: one-file changes with clear criteria skip `ak-task` and
   `ak-review`; Direct is capped at 2 files / 8 tool calls and Planned at 20;
   small reviews use the diff. `ak-task` may proceed on stated assumptions.

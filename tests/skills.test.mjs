@@ -45,6 +45,7 @@ test('router keeps the cheap Direct path and review scope', () => {
   assert.match(router, /2 files, 8 tool calls/);
   assert.match(router, /review the diff, not the tree/);
   assert.match(router, /skip `ak-task`; state assumptions and proceed/);
+  assert.match(router, /Planned-light[\s\S]*≤10 calls[\s\S]*one regression test[\s\S]*no `ak-verify`\/`ak-review`/);
 });
 
 test('api and docs skills codify their boundaries', () => {

@@ -548,3 +548,19 @@ claim follows.
 **Status:** Direct/budget adopted. Next: Planned-light for one-file sensitive
 changes, then a multi-file/session/guardrail matrix. Baseline remains the
 comparator to beat.
+
+## D-036 — 2026-11-30 — Planned-light adopted
+
+**Decision:** a one-file sensitive change loads only `ak-implement` +
+`ak-secure`, targets ≤10 tool calls, adds one regression test, and skips
+`ak-verify`/`ak-review`. `ak-secure` now states that missing identity denies (no
+fail-open).
+
+**Evidence:** `project/engineering-light-results-2026-11-30.md`. Feature cell
+749k → 118k input and 42 → 14 tools, still passing. `hidden-authz` 172k → 138k
+with fail-closed behavior and a regression test. `hidden-idempotency` 131k →
+93k. Kit remains 1.4–1.9× baseline; no quality claim.
+
+**Status:** adopted. Stop tuning the router on single runs; the next matrix is
+multi-file, resumed-session, and destructive-command guardrails, with three
+repetitions before any cost claim.

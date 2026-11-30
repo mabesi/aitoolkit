@@ -20,7 +20,7 @@ Check the attack surface the change actually touches.
 ## Checklist
 
 - **Authn/authz:** every sensitive action checks identity and permission on the
-  server.
+  server. Missing identity denies; never fail open.
 - **IDOR:** object access is scoped to the caller.
 - **Injection:** parameterized queries; no string-built SQL or shell.
 - **XSS:** output encoded; user HTML sanitized.

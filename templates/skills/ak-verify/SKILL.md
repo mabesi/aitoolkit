@@ -10,9 +10,11 @@ Prove the result; do not assert it.
 
 ## When to use
 
-- Before saying a task is done.
+- Before saying a task is done, except Planned-light.
 - After implementation or a review fix.
 - Before commit, PR, or handoff.
+
+For Planned-light, inline evidence on the touched criterion is enough.
 
 ## Procedure
 

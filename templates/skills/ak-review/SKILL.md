@@ -14,7 +14,7 @@ Review the change, not the author.
 - Before commit, PR, or handoff.
 - After a large fix or refactor.
 
-For Direct work, a self-check is enough.
+For Direct and Planned-light work, a self-check is enough.
 
 ## Prepare
 

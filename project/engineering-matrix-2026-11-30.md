@@ -84,3 +84,12 @@ criteria), a tool budget, and diff-scoped review.
 
 Records: `project/measurements/eval-runs-engineering-hard.jsonl`.
 Results: `project/engineering-hard-results-2026-11-30.md`.
+
+## Phase 2b — Planned-light validation
+
+After the hard-task results, a one-file sensitive change was capped at 10 tool
+calls and two skills (`ak-implement` + `ak-secure`), with no `ak-verify` or
+`ak-review`. Re-ran `hidden-authz` (authz) and `hidden-idempotency` (payments),
+kit arm only, against the phase 2 baseline numbers.
+
+Records: `project/measurements/eval-runs-engineering-light.jsonl`.

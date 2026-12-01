@@ -1022,7 +1022,7 @@ Flow steps are `fill`, `click`, `expectText`, `expectUrl`, and `wait`.
 
 **Evidence:** `tests/browser-qa.test.mjs` covers a clean served page, console
 errors, a form flow (fill, click, expect text), a failed expectation, and low
-contrast. 113 tests.
+contrast. 111 tests.
 
 **Limits:** contrast skips image/gradient and semi-transparent backgrounds; flows
 do not cover hover, real keyboard traversal, file upload, multi-tab, or visual diff.

@@ -819,3 +819,23 @@ developer globally, and fade prevents permanent scaffolding.
 
 **Status:** design approved; include the profile and explain levels 0–1 in
 milestone 1. The learning claim requires a small human study; no claim before it.
+
+## D-050 — 2026-12-01 — Milestone 1, slice 1: learner profile and project scan
+
+**Decision:** ship the learner profile and the deterministic project scan before
+the enforcement adapter and the micro-skill pruning. The kernel now reads
+`.agent-kit/project.json`, `PROJECT.md`, and `profile.json`, adapts explanation
+per domain, and caps skill loading at 1–3 per task.
+
+**What shipped:** `.agent-kit/profile.json` with per-domain levels and explain
+levels (concise/brief/walkthrough/auto); `agent-kit profile show|set|explain|
+language`; `agent-kit scan` writing `.agent-kit/project.json` and a short
+`PROJECT.md` with stack, commands, paths, and a non-inferable-rules section;
+installer and tests.
+
+**What is deferred:** the OpenCode adapter (hooks/permissions), the pruning of the
+11 skills to 6–8, adaptive verification by level, and the learning fade
+validation with real beginners. These are the next slices.
+
+**Status:** slice 1 implemented; 87 tests. Router 895 tokens. No claim of learning
+gain or cost advantage.

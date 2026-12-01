@@ -13,6 +13,17 @@ import {
 import { applyPermissions, auditProjectPermissions } from '../lib/permissions.mjs';
 import { hookStatus, installHook, removeHook } from '../lib/hook.mjs';
 import { runVerify } from '../templates/scripts/verify.mjs';
+import { scanProject, writeProjectProfile } from '../lib/project-scan.mjs';
+import {
+  DOMAINS,
+  EXPLAIN_LEVELS,
+  LEVELS,
+  loadProfile,
+  renderProfile,
+  setExplain,
+  setExperience,
+  setLanguage,
+} from '../lib/profile.mjs';
 
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const templatesDir = path.join(packageRoot, 'templates');
@@ -36,6 +47,8 @@ function usage() {
     '  uninstall  Remove installed files and instruction blocks',
     '  verify     Run .agent-kit/verify.json and write evidence',
     '  hook       Install or remove the pre-commit gate (install|remove|status)',
+    '  profile    Show or edit the learner profile (show|set|explain|language)',
+    '  scan       Detect the project stack, commands, and paths',
     '',
     'Options:',
     `  --target <${SUPPORTED_TARGETS.join('|')}|all>  Target runtime (repeatable; default: opencode)`,
@@ -50,7 +63,7 @@ function usage() {
 }
 
 function parseArgs(argv) {
-  const options = { targets: [], dryRun: false, force: false, purgeState: false, json: false, applyPermissions: false, hook: null };
+  const options = { targets: [], dryRun: false, force: false, purgeState: false, json: false, applyPermissions: false, hook: null, args: [] };
   let command = null;
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -71,6 +84,8 @@ function parseArgs(argv) {
       command = arg;
     } else if (command === 'hook' && !options.hook) {
       options.hook = arg;
+    } else if (command === 'profile') {
+      options.args.push(arg);
     } else {
       throw new Error(`unexpected argument: ${arg}`);
     }
@@ -134,6 +149,7 @@ async function main(argv) {
         printPlan(result);
         if (!options.dryRun) {
           process.stdout.write(`Manifest: .agent-kit/manifest.json\n`);
+          process.stdout.write('Next: agent-kit scan; agent-kit profile\n');
         }
       }
       if (options.applyPermissions) {
@@ -219,6 +235,60 @@ async function main(argv) {
         return result.installed ? 0 : 1;
       }
       throw new Error(`unknown hook command: ${sub}`);
+    }
+
+    if (command === 'scan') {
+      const project = await scanProject(root);
+      const result = await writeProjectProfile(root, project);
+      if (options.json) {
+        process.stdout.write(`${JSON.stringify(project, null, 2)}\n`);
+      } else {
+        process.stdout.write(`Project profile: ${project.packageManager}, ${project.language}`);
+        process.stdout.write(project.framework ? `, ${project.framework}\n` : '\n');
+        for (const [name, command] of Object.entries(project.commands)) {
+          process.stdout.write(`  ${name}: ${command}\n`);
+        }
+        if (result.docSkipped) process.stdout.write(`  ${result.reason}\n`);
+      }
+      return 0;
+    }
+
+    if (command === 'profile') {
+      const action = options.args[0] ?? 'show';
+      const profile = await loadProfile(root);
+      if (action === 'show') {
+        process.stdout.write(
+          options.json ? `${JSON.stringify(profile, null, 2)}\n` : renderProfile(profile),
+        );
+        return 0;
+      }
+      if (action === 'set') {
+        const domain = options.args[1];
+        const level = options.args[2];
+        if (!domain || !level) {
+          throw new Error(`usage: agent-kit profile set <${DOMAINS.join('|')}> <${LEVELS.join('|')}>`);
+        }
+        const next = await setExperience(root, domain, level);
+        process.stdout.write(`profile: ${domain} = ${level}\n`);
+        return 0;
+      }
+      if (action === 'explain') {
+        const level = options.args[1];
+        if (!level) {
+          throw new Error(`usage: agent-kit profile explain <${EXPLAIN_LEVELS.join('|')}>`);
+        }
+        await setExplain(root, level);
+        process.stdout.write(`profile: explain = ${level}\n`);
+        return 0;
+      }
+      if (action === 'language') {
+        const language = options.args[1];
+        if (!language) throw new Error('usage: agent-kit profile language <code>');
+        await setLanguage(root, language);
+        process.stdout.write(`profile: language = ${language}\n`);
+        return 0;
+      }
+      throw new Error(`unknown profile command: ${action}`);
     }
 
     if (command === 'doctor') {

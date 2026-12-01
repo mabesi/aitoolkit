@@ -49,6 +49,8 @@ test('router keeps the cheap Direct path and review scope', () => {
   assert.match(router, /Skills \(opt-in\)/);
   assert.match(router, /Load a skill only when it changes the outcome/);
   assert.match(router, /missing identity denies/);
+  assert.match(router, /profile\.json/);
+  assert.match(router, /1–3 skills/);
   assert.match(router, /allowlist/);
   assert.match(router, /idempotent retries/);
 });

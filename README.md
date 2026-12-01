@@ -152,6 +152,14 @@ Two usages:
 - **Guided** — ask for “the agent-kit workflow”. The agent follows the modes and
   loads the named skills. More process, more overhead.
 
+### Project and learner profile
+
+`agent-kit scan` writes `.agent-kit/project.json` and a short `PROJECT.md` with the
+stack, commands, and paths. `agent-kit profile` records experience per domain
+(requirements, design, architecture, implementation, testing, security, data, API,
+review, delivery) and the explanation level: `concise`, `brief`, or `walkthrough`.
+Beginners get a short why and one pitfall; experts get findings and evidence.
+
 | Skill | Loaded when | Responsibility |
 |---|---|---|
 | `ak-task` | Any non-trivial request | Requirements, acceptance criteria, risk and impact classification |

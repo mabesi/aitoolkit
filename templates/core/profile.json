@@ -1,0 +1,17 @@
+{
+  "default": "auto",
+  "experience": {
+    "requirements": "auto",
+    "design": "auto",
+    "architecture": "auto",
+    "implementation": "auto",
+    "testing": "auto",
+    "security": "auto",
+    "data": "auto",
+    "api": "auto",
+    "review": "auto",
+    "delivery": "auto"
+  },
+  "explain": "auto",
+  "language": "en"
+}

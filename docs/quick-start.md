@@ -34,6 +34,22 @@ Two usages:
 - **Guided:** ask for “the agent-kit workflow”. The agent follows the modes and
   loads the named skills, producing more process artifacts at higher overhead.
 
+## Project and learner profile
+
+After `init`, generate the project profile and set the explanation level:
+
+```bash
+node bin/cli.mjs scan
+node bin/cli.mjs profile set testing beginner
+node bin/cli.mjs profile explain auto
+```
+
+`scan` writes `.agent-kit/project.json` and a short `PROJECT.md` with the stack,
+commands, and paths. `profile` is per domain: a developer can be advanced in
+JavaScript and a beginner in testing or security. `explain` accepts `concise`,
+`brief`, `walkthrough`, or `auto`; with `auto`, the agent follows the domain level
+and fades explanations as concepts are repeated.
+
 ## A trivial change
 
 You ask for a null check in one file. The agent goes straight to the change, runs

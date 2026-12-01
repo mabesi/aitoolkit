@@ -43,6 +43,15 @@ design → `ak-design`; new project → `ak-task` + `ak-design`; verification �
 `ak-verify`; implementation → `ak-implement`.
 State any skipped skill.
 
+## Project and learner context
+
+- Read `.agent-kit/project.json` and `PROJECT.md` when present; code and tests
+  override them.
+- Read `.agent-kit/profile.json`; match explanation to the domain:
+  beginner → why + one pitfall; advanced → findings. Never block delivery for a
+  lesson; close with what changed and why.
+- Load at most 1–3 skills per task.
+
 ## Before editing
 
 - Read the code, contracts, and tests. Never edit from assumption.

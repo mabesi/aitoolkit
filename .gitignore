@@ -62,3 +62,9 @@ review-engineering-r3/
 
 # Local corrected repetition logs.
 review-engineering-r3b/
+
+# Local minimal-core logs.
+review-engineering-minimal/
+
+# Local no-prefix logs.
+review-engineering-minimal-noprefix/

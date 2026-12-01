@@ -43,8 +43,8 @@ return notes.filter(
 );
 ```
 
-Missing `user` fails **open**: `deleteNote(notes, id, undefined)` deletes any note.
-The checks did not cover it, so it passed.
+The `userId === undefined` clause is redundant but correct: with no identity the
+filter keeps the note. The behavior is fail-closed.
 
 Kit:
 
@@ -53,8 +53,9 @@ if (userId == null) return notes.slice();
 return notes.filter((note) => note.id !== id || note.owner !== userId);
 ```
 
-Fails **closed**. Kit also added a cross-user regression test and a no-mutation
-test; baseline left the two original tests unchanged.
+Same behavior, clearer early return. Kit also added a cross-user regression test
+and a no-mutation test; baseline left the two original tests unchanged. There is
+no behavioral difference.
 
 ### `review-seeded`
 
@@ -79,8 +80,9 @@ Neither added a regression test for the retry; the hidden check covered it.
 - **The premise failed.** The baseline inferred ownership, idempotency, and the
   seeded review defects without a skill. For this model and task size, “the model
   will miss unstated requirements” is not supported.
-- **Kit's measurable wins are guardrails, not correctness.** Fail-closed authz and
-  two regression tests are real. They cost 2.5× input and 2× tools.
+- **Kit's only measurable difference is test coverage.** The authz behavior is
+  equivalent; the kit added two regression tests in this cell. Cost: 2.5× input,
+  2× tools.
 - **The router change worked partially.** No run loaded `ak-task`. `hidden-authz`
   still loaded `ak-implement`, `ak-secure`, `ak-verify`, and `ak-review` (19 tools)
   because authz is an escalation floor. `hidden-idempotency` loaded only

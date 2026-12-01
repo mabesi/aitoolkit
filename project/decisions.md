@@ -541,9 +541,9 @@ auth, data, contracts, and migrations.
 
 **Evidence:** hard-task pilot (3 hidden-requirement tasks, baseline vs kit,
 `project/engineering-hard-results-2026-11-30.md`): 6/6 pass. Baseline inferred
-every hidden requirement. Kit cost 2.5× input, 2× tools, 2.5× time. Kit's real
-wins were fail-closed authz and two regression tests. No quality-superiority
-claim follows.
+every hidden requirement. Kit cost 2.5× input, 2× tools, 2.5× time. The only
+difference was two regression tests in that cell; the authz behavior was
+equivalent. No quality-superiority claim follows.
 
 **Status:** Direct/budget adopted. Next: Planned-light for one-file sensitive
 changes, then a multi-file/session/guardrail matrix. Baseline remains the
@@ -558,7 +558,7 @@ fail-open).
 
 **Evidence:** `project/engineering-light-results-2026-11-30.md`. Feature cell
 749k → 118k input and 42 → 14 tools, still passing. `hidden-authz` 172k → 138k
-with fail-closed behavior and a regression test. `hidden-idempotency` 131k →
+with the same authz behavior and a regression test. `hidden-idempotency` 131k →
 93k. Kit remains 1.4–1.9× baseline; no quality claim.
 
 **Status:** adopted. Stop tuning the router on single runs; the next matrix is
@@ -575,8 +575,8 @@ against full Planned is confirmed.
 **Decision:** stop tuning the router against small, one-shot tasks and make no
 savings or quality claim from them. Across feature, hidden-requirement,
 multi-file, and destructive-plan cells, the kit passed what the baseline passed,
-at 1.6–2.9× the cost. The measured benefit is narrow: fail-closed authz and one
-extra regression test in one cell.
+at 1.6–2.9× the cost. The only measured difference was one extra regression test
+in one cell; the authz behavior was equivalent.
 
 **Rationale:** three repetitions confirmed the cost direction and removed the
 single-run illusion. More router micro-edits cannot be separated from variance,
@@ -617,3 +617,40 @@ supersession prevented. Correct bookkeeping is not a measured outcome.
 cell. Remaining options: an explicit process-preference harness with stated cost,
 or a minimal router plus security/verification guardrail. No quality or savings
 claim is supported.
+
+## D-040 — 2026-11-30 — Minimal core: router plus guardrails, skills opt-in
+
+**Decision:** the default surface is the router with six always-on guardrails
+(auth fail-closed, input allowlists, idempotent money, no secrets, one regression
+test, evidence per criterion). The eleven skills are opt-in references; load one
+only when it changes the outcome. The intent table is replaced by a one-line
+selection list.
+
+**Rationale:** across the feature, hidden-requirement, multi-file, destructive,
+and continuity matrices, the baseline matched quality at 1.0–2.9× lower cost. The
+only measured difference was extra regression tests in some cells; there was no
+user-facing behavior difference. Carrying eleven procedures as the default pays
+for process the model already supplies.
+
+**Status:** adopted. Router 785 tokens (cap 900); tests 72. Next: verify the
+minimal core keeps the guardrails at lower cost.
+
+## D-041 — 2026-11-30 — The premium is the instruction, not the router
+
+**Decision:** document two kit usages with their measured cost: installed
+(≈1.1× baseline, minimal effect) and guided (≈2.2×, process artifacts and tests).
+Do not auto-inject the router with a hook, and make no outcome or savings claim.
+
+**Evidence:** `project/engineering-minimal-core-results-2026-11-30.md`. Feature:
+baseline 58.3k, guided kit 146.9k, installed kit 64.6k, all 3/3. Authz: baseline
+49.4k, guided 107.1k, installed 59.4k, all 3/3 and behaviorally equivalent. In
+2/3 installed runs the response never mentions the router, although AGENTS.md
+says to read it.
+
+**Rationale:** shrinking the router to 785 tokens changed little. The 2.2–2.5×
+premium came from the explicit workflow instruction. Removing it returns cost to
+baseline and also removes evidence of the router being used. The kit is a
+voluntary process layer, not a better assistant.
+
+**Status:** settled. No further router tuning without a new unit of value (human
+handoff, team review, permission boundary).

@@ -149,7 +149,7 @@ test('prepare with agent=kit installs the router and skills', async () => {
     assert.ok(existsSync(path.join(prepared, '.agent-kit/router.md')));
     assert.ok(existsSync(path.join(prepared, '.agents/skills/ak-task/SKILL.md')));
     const router = readFileSync(path.join(prepared, '.agent-kit/router.md'), 'utf8');
-    assert.match(router, /Bounded UI: Direct \+ one-line brief/);
+    assert.match(router, /Bounded UI: Direct \+\s+one-line brief/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

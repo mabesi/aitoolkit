@@ -69,7 +69,7 @@ test('the shipped router stays within its hard budget', () => {
   assert.ok(result.tokens <= LIMITS.routerTokens);
   assert.doesNotMatch(text, /skip `ak-design`/);
   assert.match(text, /one-line\s+brief/);
-  assert.match(text, /Intent and skills/);
-  assert.match(text, /Visual refresh/);
-  assert.match(text, /New project/);
+  assert.match(text, /Skills \(opt-in\)/);
+  assert.match(text, /new project → `ak-task`/);
+  assert.match(text, /missing identity denies/);
 });

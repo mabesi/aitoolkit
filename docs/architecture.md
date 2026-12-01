@@ -22,6 +22,9 @@ own the model, the runtime, or the network.
 | `shrink-output.mjs` | Filters noisy tool output before it enters context | Script |
 | `review-packet.mjs` | Bounded review packet with risk surfaces | Script |
 
+The router's guardrails (auth, inputs, money, secrets, tests, evidence) apply
+without loading a skill. A skill loads only when it changes the outcome.
+
 ## Layers
 
 1. **Core router:** always-on behavior.

@@ -28,6 +28,12 @@ node bin/cli.mjs init --target all
 The router is read every turn. Skills are advertised by name and description and
 loaded only when relevant. You can mention one explicitly, for example `ak-review`.
 
+Two usages:
+
+- **Installed:** the agent decides when a skill matters. Lowest overhead.
+- **Guided:** ask for “the agent-kit workflow”. The agent follows the modes and
+  loads the named skills, producing more process artifacts at higher overhead.
+
 ## A trivial change
 
 You ask for a null check in one file. The agent goes straight to the change, runs

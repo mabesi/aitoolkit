@@ -130,6 +130,15 @@ decisions and next step remain.
                      evidence      two passes    risk surface
 ```
 
+Skills are opt-in: the router's guardrails apply without loading one.
+
+Two usages:
+
+- **Installed** — the router and skills are available; the agent loads a skill
+  only when it decides it matters. Lowest overhead.
+- **Guided** — ask for “the agent-kit workflow”. The agent follows the modes and
+  loads the named skills. More process, more overhead.
+
 | Skill | Loaded when | Responsibility |
 |---|---|---|
 | `ak-task` | Any non-trivial request | Requirements, acceptance criteria, risk and impact classification |

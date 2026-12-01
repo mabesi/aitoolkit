@@ -45,7 +45,7 @@ credible; the exact percentage is not.
 - **The feature cell was the real defect and it is fixed.** 749k → 118k with 42 →
   14 tools, same acceptance result. This is too large to be run noise.
 - **Planned-light is a modest win on sensitive cells** (19–29%) and keeps the
-  fail-closed property when the rule is explicit.
+  authz behavior, which was already fail-closed; the kit adds a regression test.
 - **The kit still costs more than baseline** and does not produce better acceptance
   results. The remaining case for it is guardrails and consistency, not per-task
   correctness.

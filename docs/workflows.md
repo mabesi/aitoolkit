@@ -7,6 +7,8 @@ Ceremony should match risk and intent, not file count.
 Name what the developer wants before choosing a path. A request can have more
 than one goal; keep the order.
 
+Skills are optional references; load one only when it changes the outcome.
+
 | Intent | Lead | Then |
 |---|---|---|
 | Review | `ak-review` | `ak-verify`; no edits unless asked |

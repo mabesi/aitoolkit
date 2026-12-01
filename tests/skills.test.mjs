@@ -41,11 +41,16 @@ test('router keeps the cheap Direct path and review scope', () => {
     path.resolve(path.dirname(skillsDir), 'core/router.md'),
     'utf8',
   );
-  assert.match(router, /no `ak-task`, no mini-spec, no `ak-review`/);
+  assert.match(router, /No `ak-task`[\s\S]*no `ak-review`/);
   assert.match(router, /2 files, 8 tool calls/);
-  assert.match(router, /review the diff, not the tree/);
+  assert.match(router, /review the diff/);
   assert.match(router, /skip `ak-task`; state assumptions and proceed/);
-  assert.match(router, /Planned-light[\s\S]*≤10 calls[\s\S]*one regression test[\s\S]*no `ak-verify`\/`ak-review`/);
+  assert.match(router, /Planned-light[\s\S]*one regression test/);
+  assert.match(router, /Skills \(opt-in\)/);
+  assert.match(router, /Load a skill only when it changes the outcome/);
+  assert.match(router, /missing identity denies/);
+  assert.match(router, /allowlist/);
+  assert.match(router, /idempotent retries/);
 });
 
 test('api and docs skills codify their boundaries', () => {

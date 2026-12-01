@@ -39,6 +39,7 @@ Two usages:
 After `init`, generate the project profile and set the explanation level:
 
 ```bash
+node .agent-kit/scripts/verify.mjs --level 1
 node bin/cli.mjs scan
 node bin/cli.mjs profile set testing beginner
 node bin/cli.mjs profile explain auto

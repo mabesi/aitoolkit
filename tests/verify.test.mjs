@@ -73,6 +73,40 @@ test('verify fails closed and records the exit code', async () => {
   }
 });
 
+test('verify respects levels and the configured hook level', async () => {
+  const dir = workspace({
+    hookLevel: 1,
+    checks: {
+      fast: { command: 'node -e "process.exit(0)"', level: 1 },
+      full: { command: 'node -e "process.exit(0)"', level: 3 },
+    },
+  });
+  try {
+    const defaultRun = await runVerify(dir);
+    assert.equal(defaultRun.level, 1);
+    assert.equal(defaultRun.summary.total, 1);
+    assert.equal(defaultRun.summary.skipped, 1);
+    assert.equal(defaultRun.skipped[0].name, 'full');
+
+    const full = await runVerify(dir, { level: 3 });
+    assert.equal(full.summary.total, 2);
+    assert.equal(full.summary.skipped, 0);
+
+    const zero = await runVerify(dir, { level: 0 });
+    assert.equal(zero.summary.total, 0);
+    assert.equal(zero.ok, true);
+
+    const cliRun = spawnSync(process.execPath, [cli, 'verify', '--level', '3'], {
+      cwd: dir,
+      encoding: 'utf8',
+    });
+    assert.equal(cliRun.status, 0);
+    assert.match(cliRun.stdout, /at level 3/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('verify rejects missing or empty configuration', async () => {
   const missing = workspace(null);
   const empty = workspace({ checks: {} });

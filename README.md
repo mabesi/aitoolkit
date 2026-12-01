@@ -141,9 +141,18 @@ Skills are opt-in: the router's guardrails apply without loading one.
 `.agent-kit/verification.json`, and exits non-zero on failure. `agent-kit hook
 install` adds a pre-commit gate. Evidence stores digests, not command output.
 
+Checks declare a level from 1 to 3. `verify --level N` runs checks up to N;
+`hookLevel` sets the pre-commit level (default 2). Level 0 skips checks for a
+query or explanation.
+
 ```json
 {
-  "checks": { "test": "npm test", "acceptance": "node scripts/acceptance.mjs" },
+  "checks": {
+    "test": "npm test",
+    "typecheck": { "command": "npx tsc --noEmit", "level": 2 },
+    "acceptance": { "command": "node scripts/acceptance.mjs", "level": 3 }
+  },
+  "hookLevel": 2,
   "timeoutMs": 120000
 }
 ```

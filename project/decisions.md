@@ -880,3 +880,17 @@ and kernel guardrails already cover the retired `ak-verify` procedure.
 
 **Status:** implemented; 98 tests. Router 879 tokens; 8 skills; always-on 1,299
 (was 1,458). No content claim beyond the existing evidence.
+
+## D-053 — 2026-12-01 — Adaptive verification by level
+
+**Decision:** verification checks carry a level from 1 to 3. `agent-kit verify
+--level N` runs checks up to N; `hookLevel` sets the pre-commit level (default 2);
+level 0 runs nothing for a query. Evidence records the requested level and skipped
+checks.
+
+**Rationale:** a one-line change should not run the full security/acceptance
+manifest, and a critical change should not stop at the focused test. The kernel
+now maps the level to risk: 0 query, 1 small, 2 normal, 3 critical.
+
+**Status:** implemented; 99 tests. Router 900 tokens (at the cap). No claim of
+outcome improvement; the levels reduce ceremony, not guarantee quality.

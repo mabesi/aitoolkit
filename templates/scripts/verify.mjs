@@ -11,6 +11,7 @@ export const CONFIG_PATH = '.agent-kit/verify.json';
 export const EVIDENCE_PATH = '.agent-kit/verification.json';
 export const REPORT_PATH = '.agent-kit/state/VERIFICATION.md';
 const DEFAULT_TIMEOUT_MS = 120_000;
+const DEFAULT_LEVEL = 2;
 
 function normalizeConfig(raw) {
   if (!raw || typeof raw !== 'object') {
@@ -18,6 +19,10 @@ function normalizeConfig(raw) {
   }
   const timeoutMs =
     Number.isInteger(raw.timeoutMs) && raw.timeoutMs > 0 ? raw.timeoutMs : DEFAULT_TIMEOUT_MS;
+  const hookLevel =
+    Number.isInteger(raw.hookLevel) && raw.hookLevel >= 0 && raw.hookLevel <= 3
+      ? raw.hookLevel
+      : DEFAULT_LEVEL;
   const entries = [];
   if (Array.isArray(raw.checks)) {
     for (const item of raw.checks) {
@@ -28,6 +33,7 @@ function normalizeConfig(raw) {
         name: item.name,
         command: item.command,
         timeoutMs: item.timeoutMs ?? timeoutMs,
+        level: item.level ?? DEFAULT_LEVEL,
       });
     }
   } else if (raw.checks && typeof raw.checks === 'object') {
@@ -36,6 +42,7 @@ function normalizeConfig(raw) {
         name,
         command: typeof value === 'string' ? value : value?.command,
         timeoutMs: typeof value === 'object' ? value?.timeoutMs ?? timeoutMs : timeoutMs,
+        level: typeof value === 'object' ? value?.level ?? DEFAULT_LEVEL : DEFAULT_LEVEL,
       });
     }
   } else {
@@ -51,13 +58,16 @@ function normalizeConfig(raw) {
     if (!Number.isInteger(entry.timeoutMs) || entry.timeoutMs <= 0) {
       throw new Error(`check "${name}" has an invalid timeoutMs`);
     }
-    return { name, command, timeoutMs: entry.timeoutMs };
+    if (!Number.isInteger(entry.level) || entry.level < 1 || entry.level > 3) {
+      throw new Error(`check "${name}" has an invalid level`);
+    }
+    return { name, command, timeoutMs: entry.timeoutMs, level: entry.level };
   });
 
   if (checks.length === 0) {
     throw new Error('no checks configured');
   }
-  return { timeoutMs, checks };
+  return { timeoutMs, hookLevel, checks };
 }
 
 export async function loadConfig(root = process.cwd()) {
@@ -126,21 +136,40 @@ function renderReport(evidence) {
       `| ${check.name} | ${check.ok ? 'PASS' : 'FAIL'} | ${check.durationMs} ms | \`${check.digest.slice(0, 12)}\` |`,
     );
   }
+  if (evidence.skipped.length > 0) {
+    lines.push('');
+    lines.push(
+      `Skipped by level: ${evidence.skipped.map((item) => `${item.name} (${item.level})`).join(', ')}`,
+    );
+  }
   lines.push('');
   lines.push('Evidence is a digest only; command output is not stored.');
   return `${lines.join('\n')}\n`;
 }
 
-export async function runVerify(root = process.cwd(), { config } = {}) {
+export async function runVerify(root = process.cwd(), { config, level } = {}) {
   const resolved = config ?? (await loadConfig(root));
-  const checks = resolved.checks.map((check) => runCheck(check, root));
+  const requested =
+    Number.isInteger(level) && level >= 0 && level <= 3 ? level : resolved.hookLevel ?? DEFAULT_LEVEL;
+  const selected = resolved.checks.filter((check) => check.level <= requested);
+  const skipped = resolved.checks
+    .filter((check) => check.level > requested)
+    .map((check) => ({ name: check.name, level: check.level }));
+  const checks = selected.map((check) => runCheck(check, root));
   const passed = checks.filter((check) => check.ok).length;
   const evidence = {
     schema: VERIFICATION_SCHEMA,
     generatedAt: new Date().toISOString(),
+    level: requested,
     ok: passed === checks.length,
     checks,
-    summary: { total: checks.length, passed, failed: checks.length - passed },
+    skipped,
+    summary: {
+      total: checks.length,
+      passed,
+      failed: checks.length - passed,
+      skipped: skipped.length,
+    },
   };
   await mkdir(path.join(root, '.agent-kit/state'), { recursive: true });
   await writeFile(
@@ -155,9 +184,11 @@ export async function runVerify(root = process.cwd(), { config } = {}) {
 async function main(argv) {
   const json = argv.includes('--json');
   const quiet = argv.includes('--quiet');
+  const levelIndex = argv.indexOf('--level');
+  const level = levelIndex >= 0 ? Number.parseInt(argv[levelIndex + 1], 10) : undefined;
   let evidence;
   try {
-    evidence = await runVerify(process.cwd());
+    evidence = await runVerify(process.cwd(), { level });
   } catch (error) {
     process.stderr.write(`agent-kit verify: ${error.message}\n`);
     return 2;
@@ -172,7 +203,9 @@ async function main(argv) {
     }
     process.stdout.write(
       `${evidence.ok ? 'PASS' : 'FAIL'} verification: ` +
-        `${evidence.summary.passed}/${evidence.summary.total}\n`,
+        `${evidence.summary.passed}/${evidence.summary.total}` +
+        (evidence.summary.skipped > 0 ? ` (${evidence.summary.skipped} skipped)` : '') +
+        ` at level ${evidence.level}\n`,
     );
   }
   return evidence.ok ? 0 : 1;

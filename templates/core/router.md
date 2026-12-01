@@ -24,6 +24,7 @@ config start at Planned.
 - Planned-light (one file or ≤20 lines, sensitive): `ak-build` +
   `ak-secure`, ≤10 calls, one regression test.
 - Criteria already stated: skip `ak-plan`; state assumptions and proceed.
+- Verification: level 0 query, 1 small, 2 normal, 3 critical; `verify --level N`.
 
 ## Guardrails
 

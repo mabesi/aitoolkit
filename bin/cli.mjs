@@ -65,14 +65,15 @@ function usage() {
     '  --force                         Remove or overwrite modified files',
     '  --purge-state                   Remove state and memory on uninstall',
     '  --apply-permissions             Write the OpenCode least-privilege profile (opt-in)',
-    '  --json                          Machine-readable doctor output',
+    '  --json                          Machine-readable output',
+    '  --level <0|1|2|3>               Verification level for verify',
     '  --version                       Print the version',
     '  --help                          Print this help',
   ].join('\n');
 }
 
 function parseArgs(argv) {
-  const options = { targets: [], dryRun: false, force: false, purgeState: false, json: false, applyPermissions: false, hook: null, args: [] };
+  const options = { targets: [], dryRun: false, force: false, purgeState: false, json: false, applyPermissions: false, hook: null, args: [], level: undefined };
   let command = null;
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -83,6 +84,13 @@ function parseArgs(argv) {
     else if (arg === '--purge-state') options.purgeState = true;
     else if (arg === '--apply-permissions') options.applyPermissions = true;
     else if (arg === '--json') options.json = true;
+    else if (arg === '--level') {
+      const value = Number.parseInt(argv[++i], 10);
+      if (!Number.isInteger(value) || value < 0 || value > 3) {
+        throw new Error('--level must be 0, 1, 2, or 3');
+      }
+      options.level = value;
+    }
     else if (arg === '--target') {
       const value = argv[++i];
       if (!value) throw new Error('--target requires a value');
@@ -200,7 +208,7 @@ async function main(argv) {
     if (command === 'verify') {
       let evidence;
       try {
-        evidence = await runVerify(root);
+        evidence = await runVerify(root, { level: options.level });
       } catch (error) {
         process.stderr.write(`agent-kit verify: ${error.message}\n`);
         return 2;
@@ -215,7 +223,9 @@ async function main(argv) {
         }
         process.stdout.write(
           `${evidence.ok ? 'PASS' : 'FAIL'} verification: ` +
-            `${evidence.summary.passed}/${evidence.summary.total}\n`,
+            `${evidence.summary.passed}/${evidence.summary.total}` +
+            (evidence.summary.skipped > 0 ? ` (${evidence.summary.skipped} skipped)` : '') +
+            ` at level ${evidence.level}\n`,
         );
       }
       return evidence.ok ? 0 : 1;

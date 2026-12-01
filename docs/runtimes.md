@@ -2,7 +2,8 @@
 
 agent-kit installs one canonical tree into `.agents/skills/`. OpenCode, Codex,
 Cursor, and Antigravity are verified end to end. Gemini CLI discovers the tree,
-but its individual client is retired server-side. Claude Code uses a shim.
+but its individual client is retired server-side. Claude Code uses a shim; its
+probe is blocked by plan entitlement.
 
 ## Discovery matrix
 
@@ -11,7 +12,7 @@ Documented behavior as of 2026-11-25:
 | Runtime | Reads `.agents/skills/` | Native root | Status |
 |---|---|---|---|
 | OpenCode | Yes | `.opencode/skills/` | **Verified 2.4.0** |
-| Claude Code | No | `.claude/skills/` | Shim installed; discovery unverified |
+| Claude Code | No | `.claude/skills/` | Shim installed; probe blocked by plan entitlement |
 | Codex CLI / IDE | Yes | `.agents/skills/` | **Verified 0.172.0** (prompt and invocation) |
 | Cursor | Yes | `.cursor/skills/` | **Verified 2026.12.01-2cce722** (login required) |
 | Antigravity | Yes | `.agents/skills/` | **Verified 1.5.21** (CLI, read-only) |
@@ -117,6 +118,22 @@ The event stream recorded `read_file` for `.agent-kit/router.md`,
 `SKILL=ak-plan HEADING=# ak-plan` in 7.7 s (14,937 input / 1,031 output). This is
 the verified Gemini-family runtime.
 
+## Claude Code probe
+
+Claude Code 2.1.334 was installed on 2026-12-01. Two fixtures were prepared:
+`--target claude` (canonical tree plus `.claude/skills` symlinks) and
+`--target opencode` (canonical tree only). The shim was correct:
+`.claude/skills/ak-plan -> ../../.agents/skills/ak-plan`.
+
+The probe could not run: `claude auth login` reached the account plan screen,
+which does not include Claude Code on the Free plan, and `claude auth status`
+stayed `loggedIn: false`. A Pro/Max plan or Console/API billing is required.
+Claude Code stays unverified until an entitled account runs the probe.
+
+Static inspection of the 2.1.334 binary found `.agents/skills` only in a
+Cursor-import path that copies into `.claude/skills`; that supports keeping the
+shim but is not proof.
+
 ## Claude Code shim
 
 Claude Code does not read `.agents/skills/`. With `--target claude`, the installer
@@ -156,4 +173,5 @@ reach the model. The installer deduplicates the shared AGENTS.md block.
 
 Gemini CLI is **not** claimed as an invocation target: its individual client is
 retired server-side. Use Antigravity for the Gemini family. Claude Code runs
-through the symlink shim and is tracked separately.
+through the symlink shim and is not claimed as verified until an entitled account
+runs the probe.

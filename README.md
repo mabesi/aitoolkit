@@ -152,6 +152,19 @@ Two usages:
 - **Guided** — ask for “the agent-kit workflow”. The agent follows the modes and
   loads the named skills. More process, more overhead.
 
+### Policy plugin (OpenCode)
+
+`agent-kit policy install` writes `.opencode/plugins/agent-kit-policy.js` and
+merges the recommended permission rules into `opencode.json` (with a backup).
+The plugin denies `.env` reads and edits, secret reads through the shell,
+force pushes, hard resets, destructive cleans, and recursive deletes outside the
+workspace. It applies even with `--auto`, because `--auto` only approves `ask`
+rules, not plugin denies.
+
+`agent-kit policy audit` reports gaps; `agent-kit policy remove` removes the
+plugin. The native permission rules remain as defense in depth. This is not an OS
+sandbox: a different tool route or a process outside OpenCode can still bypass it.
+
 ### Project and learner profile
 
 `agent-kit scan` writes `.agent-kit/project.json` and a short `PROJECT.md` with the

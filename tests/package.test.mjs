@@ -38,6 +38,7 @@ test('the packed tarball contains only package files', () => {
   assert.ok(paths.includes('templates/core/router.md'));
   assert.ok(paths.includes('templates/scripts/verify.mjs'));
   assert.ok(paths.includes('templates/core/profile.json'));
+  assert.ok(paths.includes('templates/opencode/policy-plugin.js'));
   assert.ok(paths.includes('templates/skills/ak-design/SKILL.md'));
   assert.ok(paths.includes('templates/skills/ak-design/references/design-contract.md'));
   assert.ok(paths.includes('templates/skills/ak-design/references/app-models.md'));

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { copyFile, mkdir, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -10,7 +11,13 @@ import {
   uninstallProject,
   updateProject,
 } from '../lib/installer.mjs';
-import { applyPermissions, auditProjectPermissions } from '../lib/permissions.mjs';
+import {
+  applyPermissions,
+  auditPermissions,
+  auditProjectPermissions,
+  readProjectConfig,
+  recommendedRules,
+} from '../lib/permissions.mjs';
 import { hookStatus, installHook, removeHook } from '../lib/hook.mjs';
 import { runVerify } from '../templates/scripts/verify.mjs';
 import { scanProject, writeProjectProfile } from '../lib/project-scan.mjs';
@@ -27,6 +34,7 @@ import {
 
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const templatesDir = path.join(packageRoot, 'templates');
+const POLICY_PLUGIN_TARGET = '.opencode/plugins/agent-kit-policy.js';
 
 function readVersion() {
   try {
@@ -49,6 +57,7 @@ function usage() {
     '  hook       Install or remove the pre-commit gate (install|remove|status)',
     '  profile    Show or edit the learner profile (show|set|explain|language)',
     '  scan       Detect the project stack, commands, and paths',
+    '  policy     Show, merge, or audit OpenCode permission rules (show|apply|audit)',
     '',
     'Options:',
     `  --target <${SUPPORTED_TARGETS.join('|')}|all>  Target runtime (repeatable; default: opencode)`,
@@ -84,7 +93,7 @@ function parseArgs(argv) {
       command = arg;
     } else if (command === 'hook' && !options.hook) {
       options.hook = arg;
-    } else if (command === 'profile') {
+    } else if (command === 'profile' || command === 'policy') {
       options.args.push(arg);
     } else {
       throw new Error(`unexpected argument: ${arg}`);
@@ -235,6 +244,75 @@ async function main(argv) {
         return result.installed ? 0 : 1;
       }
       throw new Error(`unknown hook command: ${sub}`);
+    }
+
+    if (command === 'policy') {
+      const action = options.args[0] ?? 'show';
+      if (action === 'show') {
+        process.stdout.write(`${JSON.stringify(recommendedRules(), null, 2)}\n`);
+        return 0;
+      }
+      if (action === 'install') {
+        const target = path.join(root, POLICY_PLUGIN_TARGET);
+        await mkdir(path.dirname(target), { recursive: true });
+        await copyFile(path.join(templatesDir, 'opencode/policy-plugin.js'), target);
+        const result = await applyPermissions(root, { merge: true });
+        process.stdout.write(`Plugin: ${POLICY_PLUGIN_TARGET}\n`);
+        if (result.status === 'conflict') {
+          process.stdout.write(`Permissions: skipped (${result.file} is JSONC or invalid)\n`);
+        } else {
+          process.stdout.write(`Permissions: merged ${result.file}\n`);
+        }
+        return 0;
+      }
+      if (action === 'remove') {
+        const target = path.join(root, POLICY_PLUGIN_TARGET);
+        if (existsSync(target)) {
+          await unlink(target);
+          process.stdout.write(`Plugin removed: ${POLICY_PLUGIN_TARGET}\n`);
+        } else {
+          process.stdout.write(`No plugin at ${POLICY_PLUGIN_TARGET}\n`);
+        }
+        return 0;
+      }
+      if (action === 'apply') {
+        const result = await applyPermissions(root, { dryRun: options.dryRun, merge: true });
+        if (result.status === 'conflict') {
+          process.stderr.write(`policy: ${result.file} is JSONC or invalid; merge manually\n`);
+          return 2;
+        }
+        process.stdout.write(
+          `${options.dryRun ? 'Would merge' : 'Merged'} ${result.file}: ` +
+            `${result.config.permissions.length} rules\n`,
+        );
+        if (result.backup) process.stdout.write(`Backup: ${result.backup}\n`);
+        return 0;
+      }
+      if (action === 'audit') {
+        const existing = await readProjectConfig(root);
+        if (!existing) {
+          process.stdout.write('policy: no project permission profile\n');
+          return 1;
+        }
+        let config;
+        try {
+          config = JSON.parse(existing.text);
+        } catch (error) {
+          process.stderr.write(`policy: ${existing.file}: ${error.message}\n`);
+          return 2;
+        }
+        const audit = auditPermissions(config);
+        if (!existsSync(path.join(root, POLICY_PLUGIN_TARGET))) {
+          audit.warnings.push('no policy plugin; global allow rules can override project denies');
+        }
+        for (const warning of audit.warnings) process.stdout.write(`! ${warning}\n`);
+        for (const error of audit.errors) process.stdout.write(`✖ ${error}\n`);
+        process.stdout.write(
+          `policy: ${audit.errors.length} errors, ${audit.warnings.length} warnings\n`,
+        );
+        return audit.errors.length > 0 ? 3 : 0;
+      }
+      throw new Error(`unknown policy command: ${action}`);
     }
 
     if (command === 'scan') {

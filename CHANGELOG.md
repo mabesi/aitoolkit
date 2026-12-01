@@ -169,6 +169,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   radiology, and jazz. The two-step compressor produced a dropzone-first page
   with no header, hero, history, or plans (65.6k input, 15.9k output, 13 tools,
   9 min; 320/390 pass). One-shot had failed the same default.
+- OpenCode policy adapter: `policy install` writes the policy plugin and merges
+  permission rules; the plugin denies `.env`, shell secret reads, force pushes,
+  hard resets, destructive cleans, and recursive deletes outside the workspace.
+  Verified with `--auto`: a `.env` read is blocked at the tool boundary. 96 tests.
+  D-051.
 - Milestone 1, slice 1: per-domain learner profile (`agent-kit profile`), explain
   levels, and deterministic project scan (`agent-kit scan`) writing project.json
   and a short PROJECT.md. Kernel reads both and caps skills at 1–3. 87 tests.

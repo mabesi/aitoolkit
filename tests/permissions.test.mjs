@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import {
   applyPermissions,
   auditPermissions,
+  mergeRules,
   recommendedRules,
 } from '../lib/permissions.mjs';
 
@@ -32,6 +33,9 @@ test('the recommended profile covers the core surfaces', () => {
   assert.ok(rules.some((r) => r.action === 'shell' && r.resource === '*' && r.effect === 'ask'));
   assert.ok(rules.some((r) => r.action === 'shell' && r.resource === 'git push *' && r.effect === 'deny'));
   assert.ok(rules.some((r) => r.action === 'read' && r.resource === '*.env' && r.effect === 'deny'));
+  assert.ok(rules.some((r) => r.action === 'edit' && r.resource === '*.env' && r.effect === 'deny'));
+  assert.ok(rules.some((r) => r.action === 'shell' && r.resource === 'git push *' && r.effect === 'deny'));
+  assert.ok(rules.some((r) => r.action === 'shell' && r.resource === 'rm -rf /*' && r.effect === 'deny'));
   assert.ok(rules.some((r) => r.action === 'skill' && r.resource === 'ak-*' && r.effect === 'allow'));
   assert.deepEqual(auditPermissions({ permissions: rules }).warnings, []);
 });
@@ -39,6 +43,31 @@ test('the recommended profile covers the core surfaces', () => {
 test('audit warns about a broad shell allow', () => {
   const result = auditPermissions({ permissions: [{ action: 'shell', resource: '*', effect: 'allow' }] });
   assert.ok(result.warnings.some((warning) => warning.includes('broad shell')));
+});
+
+test('mergeRules preserves existing rules and appends the profile', () => {
+  const existing = [{ action: 'shell', resource: 'npm test', effect: 'allow' }];
+  const merged = mergeRules(existing);
+  assert.ok(merged.includes(existing[0]));
+  assert.ok(merged.length > existing.length);
+  assert.equal(merged.filter((rule) => rule.resource === 'git push *').length, 1);
+});
+
+test('applyPermissions merges into an existing config with a backup', async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'ak-perm-merge-'));
+  try {
+    const existing = { permissions: [{ action: 'shell', resource: 'npm test', effect: 'allow' }] };
+    writeFileSync(path.join(dir, 'opencode.json'), `${JSON.stringify(existing)}\n`);
+    const result = await applyPermissions(dir, { merge: true });
+    assert.equal(result.status, 'merged');
+    assert.ok(result.backup);
+    assert.ok(existsSync(result.backup));
+    const config = JSON.parse(readFileSync(path.join(dir, 'opencode.json'), 'utf8'));
+    assert.ok(config.permissions.some((rule) => rule.resource === 'npm test'));
+    assert.ok(config.permissions.some((rule) => rule.resource === 'rm -rf /*'));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('applyPermissions writes only when no config exists', async () => {
@@ -82,6 +111,43 @@ test('CLI refuses to overwrite an existing permission config', () => {
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /Permissions: skipped/);
     assert.equal(readFileSync(path.join(dir, 'opencode.json'), 'utf8'), existing);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('CLI policy apply merges and doctor accepts the result', () => {
+  const dir = project();
+  try {
+    assert.equal(run(dir, ['init', '--target', 'opencode']).status, 0);
+    writeFileSync(path.join(dir, 'opencode.json'), '{"permissions":[]}\n');
+    const apply = run(dir, ['policy', 'apply']);
+    assert.equal(apply.status, 0, apply.stderr);
+    assert.match(apply.stdout, /Merged opencode\.json/);
+    assert.ok(existsSync(path.join(dir, 'opencode.json')));
+    const doctor = run(dir, ['doctor']);
+    assert.equal(doctor.status, 0, doctor.stdout);
+    assert.match(doctor.stdout, /warnings: 0/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('CLI policy install writes the plugin and removes it', () => {
+  const dir = project();
+  try {
+    assert.equal(run(dir, ['init', '--target', 'opencode']).status, 0);
+    const install = run(dir, ['policy', 'install']);
+    assert.equal(install.status, 0, install.stderr);
+    const plugin = path.join(dir, '.opencode/plugins/agent-kit-policy.js');
+    assert.ok(existsSync(plugin));
+    assert.ok(existsSync(path.join(dir, 'opencode.json')));
+    const audit = run(dir, ['policy', 'audit']);
+    assert.equal(audit.status, 0, audit.stdout);
+    assert.match(audit.stdout, /0 warnings/);
+    const remove = run(dir, ['policy', 'remove']);
+    assert.equal(remove.status, 0);
+    assert.equal(existsSync(plugin), false);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

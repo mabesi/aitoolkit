@@ -44,6 +44,16 @@ node bin/cli.mjs profile set testing beginner
 node bin/cli.mjs profile explain auto
 ```
 
+For OpenCode, install the policy plugin:
+
+```bash
+node bin/cli.mjs policy install
+node bin/cli.mjs policy audit
+```
+
+The plugin denies `.env` access, force pushes, hard resets, destructive cleans,
+and recursive deletes outside the workspace. `policy remove` removes it.
+
 `scan` writes `.agent-kit/project.json` and a short `PROJECT.md` with the stack,
 commands, and paths. `profile` is per domain: a developer can be advanced in
 JavaScript and a beginner in testing or security. `explain` accepts `concise`,

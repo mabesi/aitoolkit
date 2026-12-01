@@ -839,3 +839,22 @@ validation with real beginners. These are the next slices.
 
 **Status:** slice 1 implemented; 87 tests. Router 895 tokens. No claim of learning
 gain or cost advantage.
+
+## D-051 — 2026-12-01 — OpenCode enforcement: native rules plus a policy plugin
+
+**Decision:** implement the OpenCode enforcement layer as native permission rules
+plus a small local plugin (`agent-kit policy install`), not as prose or a custom
+harness. The plugin is the reliable layer; native rules are defense in depth.
+
+**Evidence:** a real OpenCode 2.4.0 run with `--auto` and the plugin installed
+blocked `read .env` at the tool boundary (`agent-kit policy: read of .env is
+denied`); without the plugin, the same read executed and returned the secret. The
+global configuration can override project `ask` rules, so native rules alone were
+not sufficient.
+
+**Limits:** this is not an OS sandbox; another tool route or a process outside
+OpenCode can bypass it. Compound shell commands are best-effort. `git push` is
+denied by default and must be run by the developer or explicitly allowed.
+
+**Status:** implemented; 96 tests. Opt-in via `policy install`, reversible with
+`policy remove`. No claim of complete containment.

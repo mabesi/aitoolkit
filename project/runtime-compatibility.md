@@ -17,8 +17,8 @@ probe where noted.
 | Runtime | Reads project `.agents/skills/` | Reads user `~/.agents/skills/` | Native skill root | Notes |
 |---|---|---|---|---|
 | **OpenCode** | **Yes** — documented "Project compatibility" source; **verified 2.4.0 on 2026-11-25** | **Yes** | `.opencode/skills/` | Precedence is lower than `.opencode/skills`. Skills are advertised by ID + name + description only; body loads on demand. |
-| **Codex CLI / IDE** | **Yes** — canonical | **Yes** | `.agents/skills/` | Scans from CWD to repo root, then user, admin (`/etc/codex/skills`), system. Initial skill list capped at ~2% of context (8,000 chars if unknown), so descriptions may be shortened. |
-| **Cursor** | **Yes** — native, listed alongside `.cursor/skills/` | **Yes** | `.cursor/skills/` | Also loads `.claude/skills/` and `.codex/skills/` for compatibility. `name` is required and must match the folder. |
+| **Codex CLI / IDE** | **Yes** — canonical | **Yes** | `.agents/skills/` | Scans from CWD to repo root, then user, admin (`/etc/codex/skills`), system. Initial skill list capped at ~2% of context (8,000 chars if unknown), so descriptions may be shortened. **Prompt-construction probe passed on 0.172.0, 2026-12-01.** |
+| **Cursor** | **Yes** — native, listed alongside `.cursor/skills/` | **Yes** | `.cursor/skills/` | Also loads `.claude/skills/` and `.codex/skills/` for compatibility. `name` is required and must match the folder. CLI probe on `2026.12.01-2cce722` blocked on authentication, 2026-12-01. |
 | **Gemini CLI** | **Yes** — documented alias, and it **wins** over `.gemini/skills/` in the same scope | **Yes** | `.gemini/skills/` | Product is being replaced by Antigravity CLI for unpaid/Google One tiers since 2026-06-18. |
 | **Antigravity** | **Yes** — default location | n/a (uses `~/.gemini/config/skills/`) | `.agents/skills/` | Backward compatible with `.agent/skills`. App, CLI, and IDE surfaces. |
 | **Claude Code** | **No** — not documented and not observed | **No** | `.claude/skills/` | Live probe on v2.1.300 (2026-10-15): `.agents/skills` fixtures were not discovered; moving them to `.claude/skills` made them appear. Feature request #66352 covers user-level support. |
@@ -112,7 +112,7 @@ two-line insertion, not a format translation.
 4. **Windows symlinks.** Directory symlinks may require Developer Mode or
    elevation. Copy fallback must be hash-tracked separately from symlinks.
 5. **Codex context cap.** With many skills, Codex shortens descriptions first and
-   may omit skills with a warning. Seven skills is well below the risk zone, but
+   may omit skills with a warning. Eight skills is well below the risk zone, but
    descriptions must front-load the trigger.
 6. **Gemini CLI product transition.** Targeting "Gemini CLI" may be targeting a
    retired client for part of the audience. Antigravity reads the same
@@ -151,13 +151,59 @@ Result:
 Tokens reported by the run (observation, not a controlled benchmark): first step
 75,085 input / 39 output; second step 588 input / 79 output with 77,056 cached.
 
+### Codex CLI 0.172.0 — 2026-12-01 — PASS (prompt construction)
+
+Setup: throwaway project `/tmp/opencode/ak-probe-codex` with
+`agent-kit init --target codex`.
+
+Command (local; no login, no model call):
+
+```bash
+codex debug prompt-input "probe"
+```
+
+Result:
+
+- Skill roots in the rendered prompt: `r0` = `~/.codex/skills/.system`,
+  `r1` = `/tmp/opencode/ak-probe-codex/.agents/skills`.
+- All eight `ak-*` skills were listed: `ak-plan`, `ak-build`, `ak-review`,
+  `ak-secure`, `ak-api`, `ak-data`, `ak-design`, `ak-deliver`.
+- The `AGENTS.md` `agent-kit` router block appeared in the user message.
+- The skills section was 3,524 characters with no truncation warning, below the
+  ~2% context cap.
+
+Limit: this proves prompt construction, not invocation. No model loaded a skill;
+`codex exec` was not run because the CLI was not authenticated. `debug
+prompt-input` is a debug surface and may change between versions.
+
+### Cursor Agent CLI 2026.12.01-2cce722 — 2026-12-01 — BLOCKED (auth)
+
+Setup: throwaway project `/tmp/opencode/ak-probe-cursor` with
+`agent-kit init --target cursor`.
+
+Command:
+
+```bash
+cursor-agent -p --trust --mode ask "list ak- skills"
+```
+
+Result: `Error: Authentication required. Please run 'agent login' first, or set
+CURSOR_API_KEY`. No model call and no discovery result.
+
+Supplementary static inspection: the installed bundle
+`~/.local/share/cursor-agent/versions/2026.12.01-2cce722/7000.index.js` lists
+`.agents/skills/` among recognized skill roots (`.cursor/skills/`,
+`.claude/skills/`, `.codex/skills/`, `.grok/skills/`, `.agents/skills/`). This
+supports the documented layout but is **not** a probe. Cursor stays `UNVERIFIED`.
+
 ## Verification plan
 
 Per `AGENTS.md`, file placement is not proof of discovery. Remaining runtimes:
 
 1. Claude Code: `/skills` after `/reload-skills`.
-2. Codex: `$` / `/skills` mention.
-3. Cursor: Customize → Skills.
+2. Codex: authenticated `codex exec` that loads an `ak-*` skill and reports its
+   base directory (prompt construction already passed on 0.172.0).
+3. Cursor: authenticated `cursor-agent -p --trust` run, or Customize → Skills.
 4. Antigravity: `/skills`.
 5. Record runtime version, date, and result in this file.
 6. Treat any runtime not probed as `UNVERIFIED`, never as "supported".

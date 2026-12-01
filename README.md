@@ -249,8 +249,8 @@ agent-kit installs one canonical skill tree into `.agents/skills/`. On
 | Runtime | Reads `.agents/skills/` | Notes |
 |---|---|---|
 | OpenCode | Yes (documented compatibility source) | Primary target; verified 2.4.0 |
-| Codex CLI / IDE | Yes (canonical location) | `init --target codex` writes AGENTS.md; discovery unverified |
-| Cursor | Yes (native, alongside `.cursor/skills/`) | `init --target cursor` writes AGENTS.md; discovery unverified |
+| Codex CLI / IDE | Yes (canonical location) | `init --target codex` writes AGENTS.md; verified 0.172.0 at prompt construction, invocation unverified |
+| Cursor | Yes (native, alongside `.cursor/skills/`) | `init --target cursor` writes AGENTS.md; probe blocked on authentication |
 | Antigravity | Yes (default location) | Succeeded Gemini CLI for many users |
 | Gemini CLI | Yes (alias, wins over `.gemini/skills/`) | Legacy client |
 | Claude Code | **No** | Uses `.claude/skills/`; gets a per-skill symlink shim |

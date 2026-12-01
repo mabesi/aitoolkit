@@ -31,8 +31,8 @@ agent-kit init --target all
 ```
 
 `opencode` is the default. `all` installs the canonical tree, the Claude Code
-shim, and AGENTS.md instructions for OpenCode, Codex, and Cursor. Codex and Cursor
-adapters are install paths only; discovery is not probed.
+shim, and AGENTS.md instructions for OpenCode, Codex, and Cursor. Codex discovery
+passed at prompt construction on 0.172.0; Cursor awaits an authenticated probe.
 
 ## What is created
 

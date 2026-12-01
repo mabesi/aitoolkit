@@ -169,6 +169,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   radiology, and jazz. The two-step compressor produced a dropzone-first page
   with no header, hero, history, or plans (65.6k input, 15.9k output, 13 tools,
   9 min; 320/390 pass). One-shot had failed the same default.
+- M1 end-to-end validation: clean init/scan/profile/policy/verify worked; level 3
+  acceptance failed before the task and passed after; agent chose Direct and
+  explained the why. Fixed doctor warnings on preserved profile files and made
+  scan generate a starter verify.json. 100 tests. D-054.
 - Adaptive verification: checks declare level 1–3, `verify --level N` runs up to
   N, `hookLevel` sets the pre-commit level, and evidence records skipped checks.
   99 tests. D-053.

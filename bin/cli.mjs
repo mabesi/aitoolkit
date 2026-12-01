@@ -336,6 +336,7 @@ async function main(argv) {
         for (const [name, command] of Object.entries(project.commands)) {
           process.stdout.write(`  ${name}: ${command}\n`);
         }
+        if (result.verifyCreated) process.stdout.write('  verify: wrote .agent-kit/verify.json\n');
         if (result.docSkipped) process.stdout.write(`  ${result.reason}\n`);
       }
       return 0;

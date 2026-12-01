@@ -120,6 +120,19 @@ test('init --dry-run writes nothing', () => {
   }
 });
 
+test('doctor ignores preserved user files', () => {
+  const dir = makeProject();
+  try {
+    assert.equal(run(dir, ['init', '--target', 'opencode']).status, 0);
+    writeFileSync(path.join(dir, '.agent-kit/profile.json'), '{"default":"auto"}\n');
+    const doctor = run(dir, ['doctor']);
+    assert.equal(doctor.status, 0, doctor.stdout);
+    assert.doesNotMatch(doctor.stdout, /modified: \.agent-kit\/profile\.json/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('doctor passes on a clean install and fails on a missing file', () => {
   const dir = makeProject();
   try {

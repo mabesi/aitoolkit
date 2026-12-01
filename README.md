@@ -179,8 +179,10 @@ sandbox: a different tool route or a process outside OpenCode can still bypass i
 
 ### Project and learner profile
 
-`agent-kit scan` writes `.agent-kit/project.json` and a short `PROJECT.md` with the
-stack, commands, and paths. `agent-kit profile` records experience per domain
+`agent-kit scan` writes `.agent-kit/project.json`, a short `PROJECT.md` with the
+stack, commands, and paths, and a starter `.agent-kit/verify.json` from the
+detected commands (test at level 1; build/lint/typecheck at level 2). It never
+overwrites an existing verify config. `agent-kit profile` records experience per domain
 (requirements, design, architecture, implementation, testing, security, data, API,
 review, delivery) and the explanation level: `concise`, `brief`, or `walkthrough`.
 Beginners get a short why and one pitfall; experts get findings and evidence.

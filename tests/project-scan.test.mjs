@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 
 import {
   PROJECT_DOC_PATH,
+  VERIFY_CONFIG_PATH,
   PROJECT_MARKER,
   PROJECT_PROFILE_PATH,
   renderProjectProfile,
@@ -61,10 +62,15 @@ test('scan handles a repository without package.json', async () => {
 test('writeProjectProfile writes JSON and a short markdown contract', async () => {
   const dir = workspace();
   try {
+    writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ scripts: { test: 'node --test' } }));
     const project = await scanProject(dir);
     const result = await writeProjectProfile(dir, project);
     assert.equal(result.docSkipped, false);
     assert.ok(existsSync(path.join(dir, PROJECT_PROFILE_PATH)));
+    assert.equal(result.verifyCreated, true);
+    const verify = JSON.parse(readFileSync(path.join(dir, VERIFY_CONFIG_PATH), 'utf8'));
+    assert.equal(verify.checks.test.level, 1);
+    assert.equal(verify.hookLevel, 2);
     const doc = readFileSync(path.join(dir, PROJECT_DOC_PATH), 'utf8');
     assert.match(doc, new RegExp(PROJECT_MARKER));
     assert.match(doc, /## Commands/);

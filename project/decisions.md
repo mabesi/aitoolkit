@@ -894,3 +894,17 @@ now maps the level to risk: 0 query, 1 small, 2 normal, 3 critical.
 
 **Status:** implemented; 99 tests. Router 900 tokens (at the cap). No claim of
 outcome improvement; the levels reduce ceremony, not guarantee quality.
+
+## D-054 — 2026-12-01 — M1 end-to-end validation passed with two UX fixes
+
+**Decision:** treat the M1 path as working end to end. Fix the two defects found:
+`doctor` must not warn on preserved user files, and `scan` must generate a starter
+`verify.json` from detected commands.
+
+**Evidence:** `project/m1-e2e-validation-2026-12-01.md`. Clean install, scan,
+learner profile, policy plugin, adaptive verify levels, and a small agent task all
+worked. The level-3 acceptance failed before the task and passed after; the agent
+chose Direct and explained the why plus one pitfall.
+
+**Status:** implemented; 100 tests. No learning or cost claim; the human
+beginner/expert pair is still pending.

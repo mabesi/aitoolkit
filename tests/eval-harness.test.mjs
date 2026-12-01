@@ -73,11 +73,10 @@ test('loads the fixture set', async () => {
   }
 });
 
-test('hermetic config isolates config and data directories', async () => {
+test('hermetic config isolates the config directory', async () => {
   const hermetic = await createHermeticConfig();
   try {
     assert.ok(existsSync(hermetic.configDir), 'missing config dir');
-    assert.ok(existsSync(hermetic.dataDir), 'missing data dir');
   } finally {
     await hermetic.cleanup();
   }

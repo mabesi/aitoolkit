@@ -32,11 +32,13 @@ the graph as the source of truth.
 
 `ui-audit` is a local Chrome/Chromium check for a static HTML file or served URL:
 horizontal overflow at 320/375/1280, accessible names, form labels, image alt text,
-`lang`, and title. `--console` captures console errors; `--screenshots` saves a PNG
-per width. `browser-qa <url>` is the served-app alias with console errors enabled.
+`lang`, and title. `--console` captures console errors; `--contrast` checks text
+contrast; `--screenshots` saves a PNG per width; `--flow` runs a small JSON flow
+(`fill`, `click`, `expectText`, `expectUrl`, `wait`). `browser-qa <url>` is the
+served-app alias with console errors and contrast enabled.
 
-It does not check contrast, real keyboard traversal, or multi-step form flows.
-Those remain planned for `browser-qa`.
+It does not cover hover, real keyboard traversal, file upload, multi-tab, or visual
+diff. Contrast is skipped for image/gradient backgrounds.
 
 ### `deep-sec`
 

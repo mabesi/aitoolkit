@@ -273,6 +273,7 @@ async function main(argv) {
       if (!existsSync(script)) throw new Error('ui-audit script is not installed; run agent-kit init');
       const args = [...options.args];
       if (command === 'browser-qa' && !args.includes('--console')) args.push('--console');
+      if (command === 'browser-qa' && !args.includes('--contrast')) args.push('--contrast');
       const run = spawnSync(process.execPath, [script, ...args], {
         cwd: root,
         stdio: 'inherit',

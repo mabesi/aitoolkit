@@ -201,8 +201,8 @@ original file. Its absence must never block implementation.
   gate, eight micro-skills.
 - **M2 — Reliability (in progress):** human pilot; pricing and the final
   three-repetition matrix are recorded in `project/final-matrix-2026-12-01.md`.
-- **M3 — Differentiation:** design pipeline, `ui-audit`/`browser-qa` (shipped for
-  static and served checks), form/flow browser QA, additional runtimes, graph
-  client.
+- **M3 — Differentiation:** design pipeline, `ui-audit`/`browser-qa` (static,
+  served, contrast, simple form flows), visual diff and keyboard flows, additional
+  runtimes, graph client.
 
 Details: `project/implementation-plan.md` and `docs/roadmap.md`.

@@ -184,9 +184,12 @@ sandbox: a different tool route or a process outside OpenCode can still bypass i
 `agent-kit ui-audit <file|url> --widths 320,375,1280` renders a local HTML file or
 a served URL in the installed Chrome/Chromium and reports horizontal overflow,
 missing accessible names, form labels, image alt text, `lang`, and title.
-`--console` captures console errors; `--screenshots <dir>` saves a PNG per width.
-`agent-kit browser-qa <url>` is the served-app alias with console errors enabled.
-It does not check contrast, keyboard traversal, or multi-step flows.
+`--console` captures console errors; `--contrast` checks text contrast with computed
+styles; `--screenshots <dir>` saves a PNG per width; `--flow <file>` runs a small
+JSON flow (`fill`, `click`, `expectText`, `expectUrl`, `wait`).
+`agent-kit browser-qa <url>` is the served-app alias with console errors and contrast
+enabled. It does not cover hover, keyboard traversal, file upload, multi-tab, or
+visual diff; contrast is skipped for image/gradient backgrounds.
 
 ### Project and learner profile
 

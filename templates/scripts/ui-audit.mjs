@@ -22,7 +22,7 @@ export function findBrowser() {
   return null;
 }
 
-function auditInPage() {
+function auditInPage(contrast) {
   const issues = [];
   const hasLabel = (el) => {
     if (el.getAttribute('aria-label') || el.getAttribute('aria-labelledby')) return true;
@@ -55,6 +55,72 @@ function auditInPage() {
   if (!document.documentElement.lang) issues.push({ rule: 'html-lang' });
   if (!document.title.trim()) issues.push({ rule: 'document-title' });
 
+  if (contrast) {
+    const parseColor = (value) => {
+      const match = String(value).match(/rgba?\(([^)]+)\)/);
+      if (!match) return null;
+      const parts = match[1].split(',').map((part) => Number.parseFloat(part));
+      return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
+    };
+    const luminance = ({ r, g, b }) => {
+      const channel = (value) => {
+        const v = value / 255;
+        return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+      };
+      return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+    };
+    const ratio = (a, b) => {
+      const l1 = luminance(a);
+      const l2 = luminance(b);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    };
+    const backgroundOf = (el) => {
+      let node = el;
+      while (node) {
+        const style = getComputedStyle(node);
+        if (style.backgroundImage && style.backgroundImage !== 'none') return null;
+        const color = parseColor(style.backgroundColor);
+        if (color) {
+          if (color.a >= 0.99) return color;
+          if (color.a > 0) return null;
+        }
+        node = node.parentElement;
+      }
+      return { r: 255, g: 255, b: 255, a: 1 };
+    };
+    const seen = new Set();
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    let reported = 0;
+    while ((node = walker.nextNode()) && reported < 10) {
+      if (!node.textContent.trim()) continue;
+      const el = node.parentElement;
+      if (!el || seen.has(el)) continue;
+      seen.add(el);
+      const style = getComputedStyle(el);
+      if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) continue;
+      const fg = parseColor(style.color);
+      const bg = backgroundOf(el);
+      if (!fg || fg.a < 0.99 || !bg) continue;
+      const size = Number.parseFloat(style.fontSize);
+      const bold = style.fontWeight === 'bold' || Number(style.fontWeight) >= 700;
+      const large = size >= 24 || (size >= 18.66 && bold);
+      const required = large ? 3 : 4.5;
+      const value = ratio(fg, bg);
+      if (value + 0.01 < required) {
+        issues.push({
+          rule: 'contrast',
+          ratio: Number(value.toFixed(2)),
+          required,
+          color: style.color,
+          background: `rgb(${bg.r}, ${bg.g}, ${bg.b})`,
+          html: el.outerHTML.slice(0, 160),
+        });
+        reported += 1;
+      }
+    }
+  }
+
   return {
     width: window.innerWidth,
     overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
@@ -64,7 +130,7 @@ function auditInPage() {
 }
 
 function parseArgs(argv) {
-  const options = { target: null, widths: [320, 375, 1280], json: false, consoleErrors: false, screenshots: null, wait: 600 };
+  const options = { target: null, widths: [320, 375, 1280], json: false, consoleErrors: false, contrast: false, screenshots: null, flow: null, flowTimeout: 5000, wait: 600 };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--file' || arg === '--url') options.target = argv[++i];
@@ -75,6 +141,9 @@ function parseArgs(argv) {
         .filter((value) => Number.isInteger(value) && value > 0);
     } else if (arg === '--json') options.json = true;
     else if (arg === '--console') options.consoleErrors = true;
+    else if (arg === '--contrast') options.contrast = true;
+    else if (arg === '--flow') options.flow = path.resolve(argv[++i]);
+    else if (arg === '--flow-timeout') options.flowTimeout = Number.parseInt(argv[++i], 10);
     else if (arg === '--screenshots') options.screenshots = path.resolve(argv[++i]);
     else if (arg === '--wait') options.wait = Number.parseInt(argv[++i], 10);
     else if (!arg.startsWith('-')) options.target = arg;
@@ -82,7 +151,7 @@ function parseArgs(argv) {
   }
   if (!options.target) {
     throw new Error(
-      'usage: ui-audit <file.html|url> [--widths 320,375,1280] [--console] [--screenshots dir] [--json]',
+      'usage: ui-audit <file.html|url> [--widths 320,375,1280] [--console] [--contrast] [--flow file] [--screenshots dir] [--json]',
     );
   }
   if (options.widths.length === 0) throw new Error('--widths must include at least one positive integer');
@@ -142,6 +211,68 @@ function connectCdp(url) {
   return { socket, ready, send, on };
 }
 
+async function evaluate(cdp, expression) {
+  const result = await cdp.send('Runtime.evaluate', {
+    expression,
+    returnByValue: true,
+    awaitPromise: true,
+  });
+  if (result.exceptionDetails) {
+    throw new Error(result.exceptionDetails.text ?? 'page evaluation failed');
+  }
+  return result.result.value;
+}
+
+async function waitFor(cdp, expression, timeoutMs) {
+  const started = Date.now();
+  while (Date.now() - started < timeoutMs) {
+    if (await evaluate(cdp, expression)) return true;
+    await new Promise((resolve) => setTimeout(resolve, 150));
+  }
+  return false;
+}
+
+async function runFlow(cdp, flow, timeoutMs) {
+  try {
+    for (const step of flow) {
+      if (step.fill !== undefined) {
+        const ok = await evaluate(
+          cdp,
+          `(() => { const el = document.querySelector(${JSON.stringify(step.fill)}); if (!el) return false; el.focus(); el.value = ${JSON.stringify(step.value ?? '')}; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`,
+        );
+        if (!ok) throw new Error(`fill: selector not found: ${step.fill}`);
+      } else if (step.click !== undefined) {
+        const ok = await evaluate(
+          cdp,
+          `(() => { const el = document.querySelector(${JSON.stringify(step.click)}); if (!el) return false; el.click(); return true; })()`,
+        );
+        if (!ok) throw new Error(`click: selector not found: ${step.click}`);
+      } else if (step.expectText !== undefined) {
+        const ok = await waitFor(
+          cdp,
+          `document.body.innerText.includes(${JSON.stringify(step.expectText)})`,
+          timeoutMs,
+        );
+        if (!ok) throw new Error(`expectText not found: ${step.expectText}`);
+      } else if (step.expectUrl !== undefined) {
+        const ok = await waitFor(
+          cdp,
+          `location.href.includes(${JSON.stringify(step.expectUrl)})`,
+          timeoutMs,
+        );
+        if (!ok) throw new Error(`expectUrl not found: ${step.expectUrl}`);
+      } else if (step.wait !== undefined) {
+        await new Promise((resolve) => setTimeout(resolve, Number(step.wait) || 0));
+      } else {
+        throw new Error(`unknown flow step: ${JSON.stringify(step)}`);
+      }
+    }
+    return { ok: true, steps: flow.length };
+  } catch (error) {
+    return { ok: false, error: error.message };
+  }
+}
+
 async function auditTarget(browser, target, widths, options = {}) {
   const profile = await mkdtemp(path.join(tmpdir(), 'agent-kit-ui-profile-'));
   const chrome = spawn(
@@ -182,6 +313,8 @@ async function auditTarget(browser, target, widths, options = {}) {
       const url = /^https?:\/\//.test(target) ? target : pathToFileURL(path.resolve(target)).href;
       await cdp.send('Page.navigate', { url });
       await new Promise((resolve) => setTimeout(resolve, options.wait ?? 600));
+      const flow = options.flow ? JSON.parse(readFileSync(options.flow, 'utf8')) : null;
+      if (flow && !Array.isArray(flow)) throw new Error('flow must be a JSON array');
       const results = [];
       for (const width of widths) {
         await cdp.send('Emulation.setDeviceMetricsOverride', {
@@ -195,7 +328,7 @@ async function auditTarget(browser, target, widths, options = {}) {
         await cdp.send('Page.reload');
         await new Promise((resolve) => setTimeout(resolve, options.wait ?? 300));
         const evaluation = await cdp.send('Runtime.evaluate', {
-          expression: `(${auditInPage.toString()})()`,
+          expression: `(${auditInPage.toString()})(${Boolean(options.contrast)})`,
           returnByValue: true,
         });
         if (evaluation.exceptionDetails) {
@@ -217,6 +350,10 @@ async function auditTarget(browser, target, widths, options = {}) {
           if (options.consoleErrors) result.consoleErrors = [...consoleErrors];
           results.push(result);
         }
+      }
+      if (flow) {
+        const flowResult = await runFlow(cdp, flow, options.flowTimeout ?? 5000);
+        if (results[0]) results[0].flow = flowResult;
       }
       return results;
     } finally {
@@ -246,6 +383,7 @@ async function main() {
         `${label} ${result.width}px: overflow=${result.overflow} ` +
           `interactive=${result.interactive} issues=${result.issues.length}` +
           (result.consoleErrors ? ` console=${result.consoleErrors.length}` : '') +
+          (result.flow ? ` flow=${result.flow.ok ? 'PASS' : 'FAIL'}` : '') +
           '\n',
       );
       for (const issue of result.issues) {
@@ -258,7 +396,8 @@ async function main() {
       result.error ||
       result.overflow ||
       result.issues.length > 0 ||
-      (options.consoleErrors && result.consoleErrors.length > 0),
+      (options.consoleErrors && result.consoleErrors.length > 0) ||
+      (result.flow && !result.flow.ok),
   );
   return failed ? 1 : 0;
 }

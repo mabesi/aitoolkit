@@ -42,7 +42,7 @@ Shipped:
 Pending:
 
 - human pilot protocol (ready, not run);
-- human pilot; form/flow browser QA is planned for M3.
+- human pilot.
 
 Gate: a security-triggering change cannot pass without the checklist; the final
 package must beat the minimal counterfactual on at least one accepted-task metric.
@@ -54,12 +54,13 @@ Shipped:
 - `ak-design` and the lazy design contract;
 - `ui-audit`: local Chrome/Chromium check for 320/375/1280 overflow, accessible
   names, labels, image alt, `lang`, and title on a static HTML file or served URL;
-- `browser-qa`: served-app alias with console-error capture and optional
-  screenshots.
+- `browser-qa`: served-app alias with console errors, contrast, optional
+  screenshots, and a small JSON form flow (`fill`, `click`, `expectText`,
+  `expectUrl`, `wait`).
 
 Planned:
 
-- form/flow interaction and contrast checks for served apps;
+- visual diff, hover/keyboard flows, file upload, and multi-tab;
 - runtime probes and adapters for Codex, Cursor, and other harnesses;
 - deeper security integration with external scanners.
 

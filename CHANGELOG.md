@@ -169,6 +169,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   radiology, and jazz. The two-step compressor produced a dropzone-first page
   with no header, hero, history, or plans (65.6k input, 15.9k output, 13 tools,
   9 min; 320/390 pass). One-shot had failed the same default.
+- Continuity session 3: `formatInvoice` on the same workspaces. Both arms 3/3,
+  identical `Intl.NumberFormat` implementations; the stale baseline ADR did not
+  mislead. Session 3 cost 1.0× baseline. Supersession is bookkeeping, not a
+  measured outcome. D-039. No quality or savings claim.
 - Continuity test: two sessions, 3 reps. Both arms detect the prior decision and
   implement USD/EUR. Kit supersedes the stale ADR 3/3; baseline 0/3. Kit costs
   2.7× total input, 1.8× tools, 1.7× time. First measured kit-specific benefit;

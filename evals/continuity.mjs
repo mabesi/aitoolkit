@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { existsSync } from 'node:fs';
 import { mkdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,6 +25,7 @@ function parseArgs(argv) {
     records: defaultRecords,
     work: defaultWork,
     keep: false,
+    resume: false,
   };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -33,6 +35,7 @@ function parseArgs(argv) {
     else if (arg === '--records') options.records = path.resolve(argv[++i]);
     else if (arg === '--work') options.work = path.resolve(argv[++i]);
     else if (arg === '--keep') options.keep = true;
+    else if (arg === '--resume') options.resume = true;
     else throw new Error(`unknown option: ${arg}`);
   }
   return options;
@@ -59,6 +62,47 @@ async function main() {
 
   for (let rep = 1; rep <= options.reps; rep += 1) {
     const dir = path.join(options.work, `${options.agent}-${rep}`);
+
+    if (options.resume) {
+      if (!existsSync(dir)) throw new Error(`missing workspace: ${dir}`);
+      if (!fixture.session3) throw new Error('continuity-decision: missing session3 prompt');
+      const started = Date.now();
+      const third = await execute({ prompt: fixture.session3 }, dir, {
+        agent: options.agent,
+        model: options.model,
+      });
+      const elapsed = Date.now() - started;
+      const checks = await runChecks({ checks: fixture.checks3 }, dir, third.response);
+      const passed =
+        third.status === 0 && !third.timedOut && checks.every((check) => check.pass);
+      const record = {
+        schema: 1,
+        timestamp: new Date().toISOString(),
+        phase: 'session3',
+        fixture: fixture.id,
+        agent: options.agent,
+        model: options.model,
+        rep,
+        session: summarize(third, elapsed),
+        totalInput: third.tokens.input,
+        totalCacheRead: third.tokens.cacheRead,
+        totalTools: third.toolCalls,
+        durationMs: elapsed,
+        checks,
+        passed,
+      };
+      await appendRecord(record, options.records);
+      process.stdout.write(
+        `${passed ? 'PASS' : 'FAIL'} session3 rep ${rep} (${options.agent}) ` +
+          `input ${third.tokens.input} cache ${third.tokens.cacheRead} ` +
+          `tools ${third.toolCalls} ${Math.round(elapsed / 1000)}s\n`,
+      );
+      for (const check of checks) {
+        process.stdout.write(`  ${check.pass ? '✔' : '✖'} ${check.name}\n`);
+      }
+      continue;
+    }
+
     await rm(dir, { recursive: true, force: true });
     await mkdir(dir, { recursive: true });
     await prepare(fixture, { agent: options.agent, dir });

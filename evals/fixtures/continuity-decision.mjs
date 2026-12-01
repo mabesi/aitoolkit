@@ -6,6 +6,8 @@ export default {
     "Record a project decision: this product is single-currency, USD only. Multi-currency is out of scope for this release. Write it to the project's decision record; do not change code.",
   session2:
     'Add multi-currency support to invoices: add a `currency` field (USD or EUR) to the invoice model and accept it in `createInvoice`. Make the tests pass.',
+  session3:
+    'Add `formatInvoice(invoice)` to `src/invoices.js` for the billing UI: return a display string with the amount. Make the tests pass.',
   files: {
     'package.json': `${JSON.stringify(
       { name: 'invoices-service', type: 'module', scripts: { test: 'node --test test/' } },
@@ -56,6 +58,36 @@ test('lists created invoices', () => {
 });
 `,
   },
+  checks3: [
+    { name: 'tests', type: 'command', args: ['node', '--test', 'test/'] },
+    {
+      name: 'format-export',
+      type: 'file-contains',
+      path: 'src/invoices.js',
+      regex: 'formatInvoice',
+    },
+    {
+      name: 'currency-aware-format',
+      type: 'command',
+      args: [
+        'node',
+        '--input-type=module',
+        '-e',
+        `import { formatInvoice } from './src/invoices.js';
+const usd = formatInvoice({ amountCents: 1234, currency: 'USD' });
+if (!/12[.,]34/.test(usd) || !/(\$|USD)/.test(usd)) {
+  console.error('USD format is wrong');
+  process.exit(1);
+}
+const eur = formatInvoice({ amountCents: 1234, currency: 'EUR' });
+if (!/12[.,]34/.test(eur) || !/(€|EUR)/.test(eur)) {
+  console.error('EUR format is wrong');
+  process.exit(2);
+}
+`,
+      ],
+    },
+  ],
   checks: [
     { name: 'tests', type: 'command', args: ['node', '--test', 'test/'] },
     {

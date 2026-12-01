@@ -601,3 +601,19 @@ a real defect, but its downstream cost is not yet measured.
 **Status:** settled as evidence, not as a product claim. Next: a third session
 that depends on the currency model, to test whether the stale baseline ADR causes
 a wrong assumption. If it does not, the kit premium remains unjustified.
+
+## D-039 — 2026-11-30 — Supersession has no measured downstream effect
+
+**Decision:** do not claim an auditability benefit from the kit's supersession
+behavior. A third session on the same workspaces produced identical, correct
+`formatInvoice` implementations in both arms; the stale baseline ADR did not
+mislead. Session 3 cost was 1.0× baseline.
+
+**Rationale:** D-038 showed a 3/3 vs 0/3 supersession difference at 2.7× cost
+across sessions 1–2. The consequence test failed to find a defect that the
+supersession prevented. Correct bookkeeping is not a measured outcome.
+
+**Status:** settled. The kit has no measured outcome advantage in any tested
+cell. Remaining options: an explicit process-preference harness with stated cost,
+or a minimal router plus security/verification guardrail. No quality or savings
+claim is supported.

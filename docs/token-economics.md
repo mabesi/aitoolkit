@@ -53,10 +53,12 @@ estimate, not a tokenizer.
 | `5e836a2` | 11 | 897 | 563 | 1,460 | 8,942 | 12,644 |
 | `3857b61` | 11 | 898 | 563 | 1,461 | 8,999 | 12,644 |
 | `34b660b` | 11 | 899 | 563 | 1,462 | 9,040 | 12,644 |
+| `5cb6b3b` | 11 | 785 | 563 | 1,348 | 9,040 | 12,644 |
 
-At `34b660b`, eleven skills cost 1,462 always-on; `ak-design` is still the
-largest body at 1,500 tokens. Direct, Planned-light, and review scoping changed
-skill bodies, not the always-on surface. The lazy references total 12,644.
+At `5cb6b3b`, the minimal core costs 1,348 always-on: router 785 plus 563 of
+skill descriptions. `ak-design` is still the largest body at 1,500 tokens. The
+lazy references total 12,644. The 114-token router cut is small next to tool
+round trips; it is not the main cost lever.
 
 The router is within its 900-token cap. The total always-on value includes the
 skill descriptions; the original 900 target applied to the router alone.

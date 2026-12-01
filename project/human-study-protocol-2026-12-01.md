@@ -142,3 +142,6 @@ Abandon or simplify if:
 - `evals/human-study/score-sheet.md`
 - `evals/human-study/data.schema.json`
 - `evals/human-study/analyze.mjs`
+- `evals/human-study/prepare-session.mjs`
+- `evals/human-study/hidden/t1.mjs`
+- `evals/human-study/RUNBOOK.md`

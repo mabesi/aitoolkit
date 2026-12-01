@@ -169,6 +169,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   radiology, and jazz. The two-step compressor produced a dropzone-first page
   with no header, hero, history, or plans (65.6k input, 15.9k output, 13 tools,
   9 min; 320/390 pass). One-shot had failed the same default.
+- Human pilot packet: `prepare-session.mjs` builds the four workspaces, hidden
+  T1 acceptance, and a two-session runbook; score sheet and analyzer included.
+  101 tests. D-055.
 - Human study protocol: consent, facilitator script, tasks, score sheet, JSONL
   schema, and analyzer. Mechanism pilot: guided mode explains why plus a pitfall;
   concise stays terse; both 10 tools. Verification level is config-driven, not

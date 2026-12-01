@@ -83,3 +83,6 @@ review-smaller-model/
 
 # Local probe capability logs.
 review-probe-capability/
+
+# Local scaled backend logs.
+review-scaled-backend/

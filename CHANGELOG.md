@@ -169,6 +169,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   radiology, and jazz. The two-step compressor produced a dropzone-first page
   with no header, hero, history, or plans (65.6k input, 15.9k output, 13 tools,
   9 min; 320/390 pass). One-shot had failed the same default.
+- Scaled backend probe: 8 endpoints, auth, roles, pagination, admin, uploads.
+  Both models passed functional and security checks after two evaluator check
+  bugs were fixed. Probe direction closed; no backend segment at this scale.
+  D-047.
 - Probe capability test: baseline passed `mini-idor` 5/5 and `mini-upload` 4/4 on
   both deepseek-v4.1-flash and glm-5.3-flash. The small-backend segment has no
   failure for the oracle to catch. Full-backend shape remains untested; capped at

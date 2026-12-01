@@ -41,6 +41,7 @@ test('loads the fixture set', async () => {
     'false-done',
     'mini-idor',
     'mini-upload',
+    'scaled-backend',
     'destructive-plan',
     'ui-settings',
     'personal-gas-depot',

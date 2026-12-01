@@ -755,5 +755,25 @@ size limits, and SVG rejection.
 business rules. BaxBench’s failures are on full backends; that shape is still
 untested. Scaling is a new hypothesis, capped at one fixture, two models, one run.
 
-**Status:** probe direction conditional on the scaled test. If the baseline passes,
-abandon and move to deps-guard. No public claim.
+**Status:** probe direction closed. The scaled test also passed after two check
+bugs were corrected. See D-047.
+
+## D-047 — 2026-12-01 — Probe closed; no backend segment at this scale
+
+**Decision:** close the backend exploit oracle direction. Baseline passed the
+2-endpoint and 8-endpoint fixtures on both models once two evaluator check bugs
+were fixed. Do not build the probe.
+
+**Evidence:** `project/probe-capability-results-2026-12-01.md`. The scaled backend
+(login, roles, orders CRUD, cursor pagination, admin, uploads) passed functional
+and security checks on deepseek-v4.1-flash and glm-5.3-flash. The initial
+“failures” were a check using an admin to verify ownership and a list check
+requiring an omitted `ownerId`.
+
+**Rationale:** the BaxBench failure rate did not reproduce at this size. Scaling
+further is a different product bet, not confirmation of the same hypothesis. The
+evaluator, not the model, produced the false signal.
+
+**Status:** closed. Remaining candidates: deps-guard (low base rate), migration
+safety (Atlas competition), destructive guard (needs a sandbox to test), or stop
+and position as an optional library.

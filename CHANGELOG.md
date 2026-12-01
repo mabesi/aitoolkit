@@ -169,6 +169,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   radiology, and jazz. The two-step compressor produced a dropzone-first page
   with no header, hero, history, or plans (65.6k input, 15.9k output, 13 tools,
   9 min; 320/390 pass). One-shot had failed the same default.
+- Competitor hard-task probe: ECC, GSD, SuperPowers all pass authz and review;
+  only GSD supersedes continuity, at 21× baseline. GSD is cheaper than the kit on
+  authz and review. The kit is not best at anything measured. Prompt-skill
+  program closed; pivot proposed to a deterministic verification gate with a git
+  hook. D-042.
 - Minimal-core comparison: feature baseline 58.3k, guided kit 146.9k, installed
   kit 64.6k; authz baseline 49.4k, guided 107.1k, installed 59.4k. All pass;
   behavior equivalent. The premium is the explicit “use the workflow” instruction,

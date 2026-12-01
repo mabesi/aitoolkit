@@ -72,7 +72,7 @@ const STACKS = {
   gsd: {
     config: path.join(root, 'competitors/gsd/config'),
     home: path.join(root, 'competitors/gsd/home'),
-    allow: GSD_SKILLS,
+    allow: ['gsd-'],
     promptPrefix: 'Use the installed GSD workflow for this task. ',
   },
   superpowers: {

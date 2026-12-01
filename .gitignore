@@ -68,3 +68,6 @@ review-engineering-minimal/
 
 # Local no-prefix logs.
 review-engineering-minimal-noprefix/
+
+# Local competitor hard-task logs.
+review-competitors-hard/

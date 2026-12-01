@@ -654,3 +654,24 @@ voluntary process layer, not a better assistant.
 
 **Status:** settled. No further router tuning without a new unit of value (human
 handoff, team review, permission boundary).
+
+## D-042 — 2026-11-30 — Pivot to a deterministic verification gate
+
+**Decision:** close the prompt-skill program and pivot to deterministic
+enforcement. The first candidate is `agent-kit verify`: a manifest of checks that
+writes evidence and fails closed, enforced by a git pre-commit hook. The
+destructive-action guard is second. No further skill or router tuning.
+
+**Evidence:** `project/engineering-competitors-hard-results-2026-11-30.md`. All
+arms pass authz and review; GSD is cheaper than the kit on both, and the only
+competitor that supersedes a stale ADR (at 21× baseline). The kit is not best at
+anything measured. Baseline is cheapest everywhere.
+
+**Rationale:** prompts are advisory and the model already supplies the behavior.
+A gate is deterministic, portable, auditable, and cannot be talked out of a
+failure. The measurable claim is zero false “done” claims at acceptable cost.
+
+**Status:** direction approved; module not built. First experiment: fixture where
+tests pass but a hidden acceptance check fails; baseline vs kit with the gate,
+3 repetitions. Proceed only if the gate catches 3/3 at ≤1.5× baseline with no
+false blocks.

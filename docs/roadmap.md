@@ -56,7 +56,9 @@ Shipped:
   names, labels, image alt, `lang`, and title on a static HTML file or served URL;
 - `browser-qa`: served-app alias with console errors, contrast, keyboard
   traversal, screenshots, baseline pixel diff, and a small JSON form flow (`fill`,
-  `click`, `expectText`, `expectUrl`, `wait`).
+  `click`, `expectText`, `expectUrl`, `wait`);
+- `graph`: local `graphify-out/graph.json` status, query, and explain with mtime
+  freshness and `rg`/`grep` fallback.
 
 Planned:
 

@@ -60,6 +60,7 @@ test('init installs core files, a skill, an instruction block, and a manifest', 
       '.agent-kit/scripts/review-packet.mjs',
       '.agent-kit/scripts/verify.mjs',
       '.agent-kit/scripts/ui-audit.mjs',
+      '.agent-kit/scripts/graph-client.mjs',
       '.agents/skills/ak-plan/SKILL.md',
       '.agent-kit/manifest.json',
     ]) {

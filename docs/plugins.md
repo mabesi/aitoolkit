@@ -22,11 +22,13 @@ Every plugin must declare:
 
 ## Planned plugins
 
-### `graph-client`
+### `graph-client` (shipped)
 
-Uses Graphify or another index as an auxiliary map. It must check content hashes
-before trusting the index, fall back to `grep` and direct reads, and never treat
-the graph as the source of truth.
+Uses a local `graphify-out/graph.json` as an auxiliary map. `graph status` reports
+counts and stale files from `manifest.json`; `graph query` finds nodes and
+neighbors; `graph explain` prints connections. It falls back to `rg`/`grep` when
+the graph is missing or has no match. It never treats the graph as the source of
+truth and does not call the network.
 
 ### `ui-audit` / `browser-qa` (shipped)
 

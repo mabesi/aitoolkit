@@ -171,6 +171,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   9 min; 320/390 pass). One-shot had failed the same default.
 - Solo runbook for one-person dogfooding: label records `solo/non-blind`, no
   learning claim; the two-participant protocol remains the evidence path. D-056.
+- Optional graph client: `graph status|query|explain` reads local
+  `graphify-out/graph.json`, checks manifest mtimes, and falls back to rg/grep.
+  No LLM, no network, no source-of-truth claim. 120 tests. D-065.
 - Codex and Cursor install paths: `init --target codex|cursor` writes AGENTS.md
   and the canonical `.agents/skills/` tree, with one deduplicated AGENTS block.
   Discovery unverified; not claimed supported. 114 tests. D-064.
@@ -190,25 +193,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   320/375/1280 overflow, accessible names, labels, image alt, lang, and title.
   Optional; local HTML only; no contrast or keyboard-traversal claim. 106 tests.
   D-060.
-- Codex and Cursor install paths: `init --target codex|cursor` writes AGENTS.md
-  and the canonical `.agents/skills/` tree, with one deduplicated AGENTS block.
-  Discovery unverified; not claimed supported. 114 tests. D-064.
-- Browser QA process cleanup: Chrome runs detached and is killed as a process
-  group, preventing orphan headless browsers after a failed run.
-- Browser QA keyboard and visual diff: `--keyboard` walks focusables with Tab;
-  `--baseline --max-diff` compares screenshots. `browser-qa` enables keyboard by
-  default. 113 tests. D-063.
-- Browser QA contrast and simple flows: `--contrast` computes text contrast from
-  computed styles; `--flow` runs fill/click/expectText/expectUrl/wait. `browser-qa`
-  enables console and contrast by default. 111 tests. D-062.
-- Browser QA for served apps: `ui-audit --url` with `--console` and
-  `--screenshots`; `browser-qa <url>` alias enables console errors. Catches
-  console errors, overflow, names, labels, and alt on a served page. 108 tests.
-  D-061.
-- Rendered UI audit: `agent-kit ui-audit <file>` uses local Chrome/Chromium via
-  CDP to check 320/375/1280 overflow, accessible names, labels, image alt, lang,
-  and title. Optional; local HTML only; no contrast/keyboard-traversal claim.
-  106 tests.
 - Final 36-run matrix with list pricing: functional acceptance 12/12 in every
   arm; kit-guided 2.23× and kit-installed 1.66× baseline cost per functional task.
   Baseline lacks only the evidence file on false-done. No outcome advantage. D-059.

@@ -1061,3 +1061,18 @@ Cursor-specific `.cursor/rules` files are not written because Cursor documents
 AGENTS.md support.
 
 **Status:** install paths shipped; discovery unverified.
+
+## D-065 — 2026-12-01 — Optional local graph client
+
+**Decision:** ship `agent-kit graph status|query|explain` as a local reader of
+`graphify-out/graph.json`. It checks `manifest.json` mtimes for staleness, finds
+nodes and neighbors, and falls back to `rg`/`grep` when the graph is missing or has
+no match. It never invokes an LLM and never treats the graph as source of truth.
+
+**Evidence:** `tests/graph-client.test.mjs` covers counts/freshness, query with
+neighbors, grep fallback, stale detection, explain, and the CLI dispatch. 120 tests.
+
+**Limits:** a graph must exist; freshness is mtime-based and can miss same-second
+edits; the fallback is textual. No network, no graph build.
+
+**Status:** shipped as an optional tool.

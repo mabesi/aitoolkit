@@ -61,6 +61,7 @@ function usage() {
     '  policy     Show, merge, or audit OpenCode permission rules (show|apply|audit)',
     '  ui-audit   Render a local HTML file and check overflow, names, labels, alt',
     '  browser-qa Audit a served URL with console errors and optional screenshots',
+    '  graph      Query the optional local Graphify index (status|query|explain)',
     '',
     'Options:',
     `  --target <${SUPPORTED_TARGETS.join('|')}|all>  Target runtime (repeatable; default: opencode)`,
@@ -80,7 +81,7 @@ function parseArgs(argv) {
   let command = null;
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
-    if (command === 'ui-audit' || command === 'browser-qa') {
+    if (command === 'ui-audit' || command === 'browser-qa' || command === 'graph') {
       options.args.push(arg);
       continue;
     }
@@ -266,6 +267,16 @@ async function main(argv) {
         return result.installed ? 0 : 1;
       }
       throw new Error(`unknown hook command: ${sub}`);
+    }
+
+    if (command === 'graph') {
+      const script = path.join(root, '.agent-kit/scripts/graph-client.mjs');
+      if (!existsSync(script)) throw new Error('graph client is not installed; run agent-kit init');
+      const run = spawnSync(process.execPath, [script, ...options.args], {
+        cwd: root,
+        stdio: 'inherit',
+      });
+      return run.status ?? 1;
     }
 
     if (command === 'ui-audit' || command === 'browser-qa') {

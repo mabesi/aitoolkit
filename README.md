@@ -179,6 +179,14 @@ rules, not plugin denies.
 plugin. The native permission rules remain as defense in depth. This is not an OS
 sandbox: a different tool route or a process outside OpenCode can still bypass it.
 
+### Graph client (optional)
+
+`agent-kit graph status|query|explain` reads a local `graphify-out/graph.json` and
+its `manifest.json`. `status` reports counts and stale files by mtime, `query`
+finds nodes and neighbors, and `explain` prints the connections. If the graph is
+missing or has no match, it falls back to `rg` or `grep`. The graph is a lead;
+confirm in the source before editing.
+
 ### Rendered UI audit (optional)
 
 `agent-kit ui-audit <file|url> --widths 320,375,1280` renders a local HTML file or

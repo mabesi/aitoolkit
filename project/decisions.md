@@ -951,3 +951,16 @@ strict without relying on the model to remember.
 
 **Status:** implemented; 104 tests. Outside a git repository the fallback is level
 2. No outcome claim.
+
+## D-058 — 2026-12-01 — M1 complete
+
+**Decision:** close M1. The package installs cleanly, the eight-skill catalog and
+adaptive verification work end to end, and the docs match the surface. M2 starts
+with the human pilot, pricing, final repetitions, and browser validation.
+
+**Evidence:** `project/m1-final-review-2026-12-01.md`: 104 tests, 39 files /
+228.8 kB, doctor 0/0, auto-level 0/1/3, no forbidden tarball paths, no old skill
+directories. Auto-level now ignores kit installation files.
+
+**Status:** M1 complete. Repository remains private; no npm publication. No
+outcome or savings claim.

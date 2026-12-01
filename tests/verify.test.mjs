@@ -115,6 +115,7 @@ test('detectLevel uses diff size and sensitive paths', () => {
   assert.equal(detectLevel({ files: 1, lines: 50, paths: ['src/a.js'] }), 2);
   assert.equal(detectLevel({ files: 1, lines: 5, paths: ['src/auth/login.js'] }), 3);
   assert.equal(detectLevel({ files: 1, lines: 5, paths: ['openapi.json'] }), 3);
+  assert.equal(detectLevel({ files: 1, lines: 5, paths: ['.agent-kit/router.md'] }), 1);
 });
 
 test('changedSummary reads a git working tree and returns null outside git', () => {

@@ -16,8 +16,9 @@ review, or human judgment.
 
 ## Current status
 
-- Phase: foundation (M1). No CLI and no npm release yet.
-- Repository visibility: **private until M1 is complete.**
+- Phase: **M1 complete** (2026-12-01); M2 in progress. The CLI exists; there is no
+  npm release yet.
+- Repository visibility: **private.** Publication requires explicit approval.
 - Language: **English only** for every versioned artifact. No Portuguese version.
 - Package identity: `agent-kit`. npm returned HTTP 404 on 2026-11-25; revalidate
   immediately before publication.
@@ -195,10 +196,11 @@ original file. Its absence must never block implementation.
 
 ## Next milestones
 
-- **M1 — Foundation:** router, risk triage, memory templates, installer, doctor,
-  OpenCode adapter, log and review scripts.
-- **M2 — Reliability:** implementation, debugging, verification, review, security,
-  opt-in permissions, evaluation harness.
+- **M1 — Foundation (complete):** kernel router, risk triage, memory templates,
+  learner profile, project scan, installer, doctor, OpenCode policy adapter, verify
+  gate, eight micro-skills.
+- **M2 — Reliability (in progress):** human pilot, provider pricing and cost per
+  accepted task, final three-repetition matrix, browser-rendered validation.
 - **M3 — Differentiation:** design pipeline, browser QA, additional runtimes,
   graph client.
 

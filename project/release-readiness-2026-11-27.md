@@ -3,14 +3,14 @@
 **Purpose:** verify the current package can be installed and audited from a clean
 directory. This is not a publication approval.
 
-**Updated:** 2026-11-30 — added `ak-api`, `ak-docs`, `ak-data`, `ak-backend`;
-updated logo.
+**Updated:** 2026-12-01 — M1 final review; eight-skill catalog, learner profile,
+project scan, policy plugin, adaptive verification.
 
 ## Package surface
 
 Command: `npm pack --dry-run`
 
-- 37 files, 352.8 kB packed (the larger logo accounts for most of the growth).
+- 39 files, 228.8 kB packed.
 - Includes `bin/`, `lib/`, `templates/`, README, license, and the design
   references (`app-models.md`, `visual-directions.md`).
 - Excludes `project/`, `tests/`, `evals/`, `specs/`, `review-*`, `examples/`, and
@@ -19,28 +19,28 @@ Command: `npm pack --dry-run`
 
 ## Clean install
 
-Directory: `/tmp/opencode/ak-install-check3` (outside the repository).
+Directory: `/tmp/opencode/m1-final2` (outside the repository).
 
 ```bash
-cd /tmp/opencode/ak-install-check2
+cd /tmp/opencode/m1-final2
 node /home/plinio/Projetos/AI/agent-kit/bin/cli.mjs init --target opencode
-node /home/plinio/Projetos/AI/agent-kit/bin/cli.mjs doctor
-node /home/plinio/Projetos/AI/agent-kit/bin/cli.mjs init --target opencode --apply-permissions
+node /home/plinio/Projetos/AI/agent-kit/bin/cli.mjs scan
+node /home/plinio/Projetos/AI/agent-kit/bin/cli.mjs policy install
 node /home/plinio/Projetos/AI/agent-kit/bin/cli.mjs doctor
 ```
 
 Results:
 
-- install wrote router, state, memory, scripts, eleven skills, and design/API/
-docs/data/backend references;
-- first doctor: 0 errors, 1 expected warning (no permission profile);
-- after `--apply-permissions`: doctor 0 errors, 0 warnings;
-- `opencode.json` was written with external-directory, env, and broad-shell
-  guards.
+- install wrote router, profile, state, memory, scripts, eight skills, and
+  design/API/data/deliver references;
+- `scan` wrote project.json, PROJECT.md, and a starter verify.json;
+- `policy install` wrote the OpenCode plugin and merged permissions;
+- `doctor`: 0 errors, 0 warnings;
+- auto-level: clean tree 0, one-line change 1, `src/auth/login.js` 3.
 
 ## Tests
 
-`npm test`: **71/71 passing**.
+`npm test`: **104/104 passing**.
 
 ## What is verified
 

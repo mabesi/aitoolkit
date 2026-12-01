@@ -1,7 +1,9 @@
 # Implementation plan
 
 Status: active. Companion to `project/specification.md`.
-Date: 2026-11-25.
+Date: 2026-11-25. **M1 complete 2026-12-01; M2 in progress.** Work-package tables
+are historical; current skill names and status are in `docs/roadmap.md` and
+`project/decisions.md`.
 
 ## 1. Planning synthesis — ECC practices
 
@@ -10,7 +12,7 @@ Date: 2026-11-25.
 | Plan artifact + explicit approval before coding | **Adopted** | Prevents premature implementation; cheap for medium/large work |
 | Risk classification and escalation | **Adopted, adapted** | Four dimensions and an escalation floor, collapsed into three user modes |
 | Compressed always-on rules per stack | **Adapted** | One small router; no per-language rule packs in the core |
-| Separate plan / build / review / verify phases | **Adopted** | Maps to `ak-task` → `ak-implement` → `ak-review` → `ak-verify` |
+| Separate plan / build / review / verify phases | **Adopted** | Maps to `ak-plan` → `ak-build` → `ak-review` → `verify` script |
 | Large skill catalog (328 skills) | **Rejected** | Contradicts the solo/small-team, low-context goal |
 | Full agent fleet (72 agents) | **Rejected** | One read-only `explorer` is enough; more agents add coordination cost |
 | Hook-heavy automation | **Deferred** | Runtime-specific and fragile; opt-in permissions first |
@@ -42,14 +44,14 @@ Nothing in M2 or M3 is a prerequisite for M1.
 | M1.9 Tests | unit + install/uninstall | Fresh install → uninstall is byte-identical except preserved state |
 
 Gate: dogfood on this repository; OpenCode discovery verified (2.4.0,
-2026-11-25: six IDs listed and `ak-verify` loaded from `.agents/skills`);
+2026-11-25: six IDs listed and the then-current verify skill loaded from `.agents/skills`);
 router within cap; install/uninstall idempotent.
 
 ## 4. M2 — Reliability
 
 | Work package | Deliverable | Acceptance |
 |---|---|---|
-| M2.1 Skills | `ak-task`, `ak-implement`, `ak-debug`, `ak-verify`, `ak-review`, `ak-secure` | Each has a trigger, procedure, exit criteria, under budget | Core set shipped |
+| M2.1 Skills | `ak-plan`, `ak-build`, `ak-review`, `ak-secure`, `ak-api`, `ak-data`, `ak-design`, `ak-deliver` | Each has a trigger, procedure, exit criteria, under budget | Shipped |
 | M2.2 Permissions | `init --apply-permissions` (opencode target) | Project-scoped, backed up, diff printed, no silent change | Shipped |
 | M2.3 Verification records | `STATE.md` verification section | Criterion → command → result, `UNVERIFIED` supported |
 | M2.4 Evaluation | `evals/` with 8 fixtures | All run and produce a record | Coverage 16/16 pass; kit input higher in 8/8; full 48 pending |

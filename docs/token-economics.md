@@ -57,10 +57,11 @@ estimate, not a tokenizer.
 | `b42402d` | 11 | 895 | 563 | 1,458 | 9,040 | 12,644 |
 | `2d1e267` | 8 | 879 | 420 | 1,299 | 7,533 | 11,375 |
 | `5fdd051` | 8 | 900 | 420 | 1,320 | 7,533 | 11,375 |
+| `ebdc651` | 8 | 900 | 420 | 1,320 | 7,533 | 11,375 |
 
-At `5fdd051`, the eight-skill catalog costs 1,320 always-on: router 900 (at the
+At `ebdc651`, the eight-skill catalog costs 1,320 always-on: router 900 (at the
 cap) plus 420 of skill descriptions. Adaptive verification added 21 router tokens
-for the four levels. The merge removed 138 always-on tokens and 1,507 body tokens
+for the four levels; auto-level changes runtime behavior, not the surface. The merge removed 138 always-on tokens and 1,507 body tokens
 compared with the eleven-skill set. `ak-design` remains the largest body at 1,500
 tokens. Lazy references total 11,375.
 

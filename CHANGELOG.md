@@ -171,6 +171,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   9 min; 320/390 pass). One-shot had failed the same default.
 - Solo runbook for one-person dogfooding: label records `solo/non-blind`, no
   learning claim; the two-participant protocol remains the evidence path. D-056.
+- M1 final review: 104 tests, 39 files / 228.8 kB, clean install doctor 0/0,
+  auto-level 0/1/3, no forbidden tarball paths, no old skill directories. Fixed
+  auto-level counting kit install files; refreshed release readiness and roadmap.
+  D-058.
 - Auto verification level: generated configs use `hookLevel: auto`; verify
   derives 0/1/2/3 from the git diff (sensitive paths → 3; one file/20 lines → 1;
   else 2; no changes → 0), with explicit `--level` override. 104 tests. D-057.

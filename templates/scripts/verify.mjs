@@ -14,6 +14,12 @@ const DEFAULT_TIMEOUT_MS = 120_000;
 const DEFAULT_LEVEL = 2;
 const NORMAL_LEVEL = 2;
 const SENSITIVE_PATH = /(^|\/)(auth|authz|security|payment|billing|migrations?|schema|openapi|secrets?|\.env)(\/|\.|$)/i;
+const IGNORED_PATH = /(^|\/)(\.agent-kit|\.agents|\.opencode|\.claude)\//;
+const IGNORED_FILE = /^(AGENTS\.md|CLAUDE\.md|opencode\.jsonc?)$/;
+
+function isIgnored(file) {
+  return IGNORED_PATH.test(file) || IGNORED_FILE.test(file);
+}
 
 function normalizeConfig(raw) {
   if (!raw || typeof raw !== 'object') {
@@ -87,7 +93,7 @@ export function changedSummary(root = process.cwd()) {
   if (numstat !== null) {
     for (const row of numstat.split('\n')) {
       const [added, removed, file] = row.split('\t');
-      if (!file) continue;
+      if (!file || isIgnored(file)) continue;
       files.add(file);
       lines += (Number(added) || 0) + (Number(removed) || 0);
     }
@@ -95,7 +101,7 @@ export function changedSummary(root = process.cwd()) {
   for (const row of status.split('\n')) {
     if (!row.startsWith('?? ')) continue;
     const file = row.slice(3).trim();
-    if (!file) continue;
+    if (!file || isIgnored(file)) continue;
     files.add(file);
     try {
       lines += readFileSync(path.join(root, file), 'utf8').split('\n').length;

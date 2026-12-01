@@ -1,41 +1,51 @@
 # Roadmap
 
-## M1 — Foundation
+## M1 — Foundation (complete, 2026-12-01)
 
 Shipped:
 
 - hash-aware installer with `init`, `update`, `doctor`, and `uninstall`;
 - canonical `.agents/skills/` tree and Claude Code symlink shim;
-- router and three memory templates;
-- `shrink-output.mjs` and `review-packet.mjs`;
-- OpenCode discovery verified on 2.4.0.
+- kernel router, three memory templates, per-domain learner profile, and project
+  scan (`project.json`, `PROJECT.md`, starter `verify.json`);
+- eight micro-skills: `ak-plan`, `ak-build`, `ak-review`, `ak-secure`, `ak-design`,
+  `ak-api`, `ak-data`, `ak-deliver`;
+- verification gate with a pre-commit hook and levels 0–3, derived from the diff
+  when `hookLevel` is `auto`;
+- OpenCode policy plugin and permission profile (`policy install|audit|remove`);
+- clean install and `doctor` at 0 errors / 0 warnings;
+- 104 tests.
 
-## M2 — Reliability
+Deferred:
+
+- human pilot with one beginner and one experienced participant;
+- publication.
+
+## M2 — Reliability (in progress)
 
 Shipped:
 
-- eight skills: `ak-plan`, `ak-build`, `ak-review`, `ak-secure`, `ak-design`,
-  `ak-api`, `ak-data`, `ak-deliver`;
-- opt-in OpenCode permission profile and `doctor` audit;
-- evaluation harness with eight fixtures, repeated-run support, JSONL records,
-  CSV reports, and a token chart;
-- first evaluation matrix: 16 runs, 13 completed, 3 timeouts;
-- router stop conditions after the matrix: Direct fast path, memory-first, 8-read
-  / 3-round budget, UI stop condition;
-- targeted matrix 2: 30 runs, Direct timeout fixed (3/3), UI timeouts remain,
-  two brittle checks fixed;
-- UI timeout experiment (matrix 3): 6 runs, 30-minute timeout, zero completed;
-  all sessions interrupted while polishing. Open-ended UI is a non-termination
-  problem, not a time-budget problem.
-- Bounded UI retest (matrix 4): 6/6 completed, zero timeouts, all checks passing.
-- Coverage matrix 5: 16/16 completed, zero timeouts, all checks passing. Kit input
-  was higher in 8/8 fixtures, so no savings claim is made.
+- evaluation harness with fixtures, repeated-run support, JSONL records, CSV
+  reports, and a token chart;
+- matrices 1–5: Direct fast path, bounded UI stop condition, coverage 16/16, no
+  timeouts in the bounded runs;
+- single-pack re-architecture: kernel, project profile, eight micro-skills,
+  enforcement, adaptive verification (D-048, D-051–D-053, D-057);
+- evidence: no outcome advantage on the strong model across engineering, hidden
+  requirement, continuity, and competitor matrices; the gate helps a weaker model
+  (0/3 → 3/3 at 2.05×);
+- policy plugin verified with `--auto`: a `.env` read is blocked at the tool
+  boundary.
 
 Pending:
 
-- cost investigation: session analysis done; cache-aware experiment and lite mode still pending;
-- full eight-fixture matrix with three repetitions and a cache-aware protocol;
-- browser-rendered validation.
+- human pilot protocol (ready, not run);
+- provider pricing and cost per accepted task;
+- three-repetition matrix with a cache-aware protocol on the final package;
+- browser-rendered validation for UI work.
+
+Gate: a security-triggering change cannot pass without the checklist; the final
+package must beat the minimal counterfactual on at least one accepted-task metric.
 
 ## M3 — Differentiation
 
@@ -46,8 +56,7 @@ Shipped:
 Planned:
 
 - `browser-qa` plugin for rendered and functional UI checks;
-- `graph-client` plugin with content-hash freshness;
-- runtime probes and adapters for Codex, Cursor, Antigravity, and Gemini CLI;
+- runtime probes and adapters for Codex, Cursor, and other harnesses;
 - deeper security integration with external scanners.
 
 ## Not planned for 1.0

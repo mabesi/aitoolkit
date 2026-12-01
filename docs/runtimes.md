@@ -1,8 +1,8 @@
 # Runtimes
 
 agent-kit installs one canonical tree into `.agents/skills/`. OpenCode, Claude
-Code, Codex, and Cursor have install paths; OpenCode is verified end to end and
-Codex is verified at prompt construction. Cursor awaits an authenticated probe.
+Code, Codex, and Cursor have install paths. OpenCode, Codex, and Cursor are
+verified end to end; Claude Code uses a shim and Antigravity remains unprobed.
 
 ## Discovery matrix
 
@@ -12,8 +12,8 @@ Documented behavior as of 2026-11-25:
 |---|---|---|---|
 | OpenCode | Yes | `.opencode/skills/` | **Verified 2.4.0** |
 | Claude Code | No | `.claude/skills/` | Shim installed; discovery unverified |
-| Codex CLI / IDE | Yes | `.agents/skills/` | **Verified 0.172.0** at prompt construction |
-| Cursor | Yes | `.cursor/skills/` | CLI installed; probe blocked on authentication |
+| Codex CLI / IDE | Yes | `.agents/skills/` | **Verified 0.172.0** (prompt and invocation) |
+| Cursor | Yes | `.cursor/skills/` | **Verified 2026.12.01-2cce722** (login required) |
 | Antigravity | Yes | `.agents/skills/` | Documented, not probed |
 | Gemini CLI | Yes, alias | `.gemini/skills/` | Documented; legacy client |
 
@@ -48,23 +48,38 @@ codex debug prompt-input "probe"
 - The skill section was 3,524 characters with no truncation warning, well under
   Codex's ~2% context cap.
 
-This proves Codex discovers the canonical tree when building the prompt. It does
-not prove a model invocation loads a skill; that remains unverified.
+An authenticated invocation then confirmed the path end to end:
+
+```bash
+codex exec --json --ephemeral --skip-git-repo-check -s read-only \
+  "From the skills listed in your instructions, which skill handles planning? \
+   Open its SKILL.md and reply: SKILL=<id> HEADING=<first heading>"
+```
+
+The run read `.agent-kit/router.md`, `.agent-kit/profile.json`, and
+`.agents/skills/ak-plan/SKILL.md`, then answered `SKILL=ak-plan HEADING=# ak-plan`.
+Sandbox was read-only; usage was 28,936 input (24,192 cached) and 123 output
+tokens.
 
 ## Cursor probe
 
-On 2026-12-01, Cursor Agent CLI `2026.12.01-2cce722` was installed and run in a
-temporary project installed with `agent-kit init --target cursor`:
+On 2026-12-01, Cursor Agent CLI `2026.12.01-2cce722` was installed in a temporary
+project installed with `agent-kit init --target cursor`. Sign-in is required even
+for the read-only CLI; before authentication the command failed with
+`Error: Authentication required`.
+
+After sign-in:
 
 ```bash
-cursor-agent -p --trust --mode ask "list ak- skills"
+cursor-agent -p --trust --mode ask --output-format stream-json \
+  "From the skills available to you, which one handles planning? \
+   Read its SKILL.md and reply: SKILL=<id> HEADING=<first heading>"
 ```
 
-The CLI stopped before any model call with
-`Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY`.
-The installed bundle does list `.agents/skills/` among its recognized skill roots,
-but that is static inspection, not a discovery probe. Cursor remains
-**unverified** until an authenticated run is recorded.
+The event stream recorded `readToolCall` for `.agent-kit/router.md` and
+`.agents/skills/ak-plan/SKILL.md` (with the file content returned), then answered
+`SKILL=ak-plan HEADING=# ak-plan` in 5.5 s with 15,675 input / 411 output tokens.
+The run used `--mode ask`, so it could not write.
 
 ## Claude Code shim
 
@@ -98,12 +113,10 @@ The router is referenced from a delimited block:
 | Codex | `AGENTS.md` |
 | Cursor | `AGENTS.md` |
 
-Codex and Cursor also read `AGENTS.md` according to their documentation. The Codex
-prompt probe observed the block; Cursor has no observed run yet. The installer
-deduplicates the shared AGENTS.md block.
+Codex and Cursor also read `AGENTS.md`. Both probes observed the router block
+reach the model. The installer deduplicates the shared AGENTS.md block.
 
 ## Not claimed
 
-Cursor, Antigravity, and Gemini CLI are **not** claimed as supported until a dated
-probe is recorded. Codex has a dated prompt-construction probe but no invocation
-probe, so it is not yet claimed as fully supported.
+Antigravity and Gemini CLI are **not** claimed as supported until a dated probe is
+recorded. Claude Code runs through the symlink shim and is tracked separately.

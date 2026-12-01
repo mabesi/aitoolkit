@@ -243,14 +243,14 @@ file count. The agent may escalate mid-task when new evidence raises the risk.
 
 ## Runtime support
 
-agent-kit installs one canonical skill tree into `.agents/skills/`. On
-2026-11-25 the documented discovery behavior was:
+agent-kit installs one canonical skill tree into `.agents/skills/`. Documented
+discovery behavior, with probe dates where verified:
 
 | Runtime | Reads `.agents/skills/` | Notes |
 |---|---|---|
 | OpenCode | Yes (documented compatibility source) | Primary target; verified 2.4.0 |
-| Codex CLI / IDE | Yes (canonical location) | `init --target codex` writes AGENTS.md; verified 0.172.0 at prompt construction, invocation unverified |
-| Cursor | Yes (native, alongside `.cursor/skills/`) | `init --target cursor` writes AGENTS.md; probe blocked on authentication |
+| Codex CLI / IDE | Yes (canonical location) | `init --target codex` writes AGENTS.md; verified 0.172.0 (prompt and invocation) |
+| Cursor | Yes (native, alongside `.cursor/skills/`) | `init --target cursor` writes AGENTS.md; verified 2026.12.01-2cce722, login required |
 | Antigravity | Yes (default location) | Succeeded Gemini CLI for many users |
 | Gemini CLI | Yes (alias, wins over `.gemini/skills/`) | Legacy client |
 | Claude Code | **No** | Uses `.claude/skills/`; gets a per-skill symlink shim |

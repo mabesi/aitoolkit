@@ -1062,6 +1062,12 @@ AGENTS.md support.
 
 **Status:** install paths shipped; discovery unverified.
 
+**Update 2026-12-01:** discovery verified for both. Codex CLI 0.172.0 listed the
+eight `ak-*` skills from `.agents/skills` in its model prompt and an authenticated
+`codex exec` read `ak-plan/SKILL.md`. Cursor Agent 2026.12.01-2cce722 recorded a
+`readToolCall` on the same file and returned its heading. Cursor requires a login
+even for `--mode ask`. Evidence in `project/runtime-compatibility.md`.
+
 ## D-065 — 2026-12-01 — Optional local graph client
 
 **Decision:** ship `agent-kit graph status|query|explain` as a local reader of

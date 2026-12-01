@@ -17,8 +17,8 @@ probe where noted.
 | Runtime | Reads project `.agents/skills/` | Reads user `~/.agents/skills/` | Native skill root | Notes |
 |---|---|---|---|---|
 | **OpenCode** | **Yes** — documented "Project compatibility" source; **verified 2.4.0 on 2026-11-25** | **Yes** | `.opencode/skills/` | Precedence is lower than `.opencode/skills`. Skills are advertised by ID + name + description only; body loads on demand. |
-| **Codex CLI / IDE** | **Yes** — canonical | **Yes** | `.agents/skills/` | Scans from CWD to repo root, then user, admin (`/etc/codex/skills`), system. Initial skill list capped at ~2% of context (8,000 chars if unknown), so descriptions may be shortened. **Prompt-construction probe passed on 0.172.0, 2026-12-01.** |
-| **Cursor** | **Yes** — native, listed alongside `.cursor/skills/` | **Yes** | `.cursor/skills/` | Also loads `.claude/skills/` and `.codex/skills/` for compatibility. `name` is required and must match the folder. CLI probe on `2026.12.01-2cce722` blocked on authentication, 2026-12-01. |
+| **Codex CLI / IDE** | **Yes** — canonical | **Yes** | `.agents/skills/` | Scans from CWD to repo root, then user, admin (`/etc/codex/skills`), system. Initial skill list capped at ~2% of context (8,000 chars if unknown), so descriptions may be shortened. **Prompt and invocation probes passed on 0.172.0, 2026-12-01.** |
+| **Cursor** | **Yes** — native, listed alongside `.cursor/skills/` | **Yes** | `.cursor/skills/` | Also loads `.claude/skills/` and `.codex/skills/` for compatibility. `name` is required and must match the folder. **Invocation probe passed on `2026.12.01-2cce722`, 2026-12-01; login required.** |
 | **Gemini CLI** | **Yes** — documented alias, and it **wins** over `.gemini/skills/` in the same scope | **Yes** | `.gemini/skills/` | Product is being replaced by Antigravity CLI for unpaid/Google One tiers since 2026-06-18. |
 | **Antigravity** | **Yes** — default location | n/a (uses `~/.gemini/config/skills/`) | `.agents/skills/` | Backward compatible with `.agent/skills`. App, CLI, and IDE surfaces. |
 | **Claude Code** | **No** — not documented and not observed | **No** | `.claude/skills/` | Live probe on v2.1.300 (2026-10-15): `.agents/skills` fixtures were not discovered; moving them to `.claude/skills` made them appear. Feature request #66352 covers user-level support. |
@@ -151,7 +151,7 @@ Result:
 Tokens reported by the run (observation, not a controlled benchmark): first step
 75,085 input / 39 output; second step 588 input / 79 output with 77,056 cached.
 
-### Codex CLI 0.172.0 — 2026-12-01 — PASS (prompt construction)
+### Codex CLI 0.172.0 — 2026-12-01 — PASS
 
 Setup: throwaway project `/tmp/opencode/ak-probe-codex` with
 `agent-kit init --target codex`.
@@ -172,41 +172,67 @@ Result:
 - The skills section was 3,524 characters with no truncation warning, below the
   ~2% context cap.
 
-Limit: this proves prompt construction, not invocation. No model loaded a skill;
-`codex exec` was not run because the CLI was not authenticated. `debug
-prompt-input` is a debug surface and may change between versions.
+Authenticated invocation (after `codex login --device-auth`):
 
-### Cursor Agent CLI 2026.12.01-2cce722 — 2026-12-01 — BLOCKED (auth)
+```bash
+codex exec --json --ephemeral --skip-git-repo-check -s read-only \
+  "From the skills listed in your instructions, which skill handles planning? \
+   Open its SKILL.md and reply: SKILL=<id> HEADING=<first heading>"
+```
+
+Result:
+
+- Event stream: one `command_execution` ran
+  `cat .agent-kit/router.md && cat .agent-kit/profile.json && cat /tmp/opencode/ak-probe-codex/.agents/skills/ak-plan/SKILL.md`.
+- Final message: `SKILL=ak-plan HEADING=# ak-plan`.
+- Usage: 28,936 input (24,192 cached), 123 output. Sandbox `read-only`,
+  `--ephemeral`; no files changed.
+
+Limits: one task, one skill, default model with low reasoning. `debug
+prompt-input` is a debug surface and may change between versions. The probe proves
+discovery and access, not behavior across every skill.
+
+### Cursor Agent CLI 2026.12.01-2cce722 — 2026-12-01 — PASS
 
 Setup: throwaway project `/tmp/opencode/ak-probe-cursor` with
 `agent-kit init --target cursor`.
 
-Command:
+Authentication: the CLI requires sign-in even for a read-only run. Before login
+it failed with `Error: Authentication required. Please run 'agent login' first, or
+set CURSOR_API_KEY`. After `cursor-agent login`:
 
 ```bash
-cursor-agent -p --trust --mode ask "list ak- skills"
+cursor-agent -p --trust --mode ask --output-format stream-json \
+  "From the skills available to you, which one handles planning? \
+   Read its SKILL.md and reply: SKILL=<id> HEADING=<first heading>"
 ```
 
-Result: `Error: Authentication required. Please run 'agent login' first, or set
-CURSOR_API_KEY`. No model call and no discovery result.
+Result:
+
+- The stream recorded `readToolCall` for
+  `/tmp/opencode/ak-probe-cursor/.agent-kit/router.md` and
+  `.agents/skills/ak-plan/SKILL.md` (limit 30), returning the file contents.
+- Final text: `SKILL=ak-plan HEADING=# ak-plan`.
+- 5.5 s, 15,675 input / 411 output, 7,168 cache-read tokens.
 
 Supplementary static inspection: the installed bundle
 `~/.local/share/cursor-agent/versions/2026.12.01-2cce722/7000.index.js` lists
 `.agents/skills/` among recognized skill roots (`.cursor/skills/`,
-`.claude/skills/`, `.codex/skills/`, `.grok/skills/`, `.agents/skills/`). This
-supports the documented layout but is **not** a probe. Cursor stays `UNVERIFIED`.
+`.claude/skills/`, `.codex/skills/`, `.grok/skills/`, `.agents/skills/`).
+
+Limits: `--mode ask` is read-only; write/shell behavior under Cursor was not
+probed. One task and one skill.
 
 ## Verification plan
 
 Per `AGENTS.md`, file placement is not proof of discovery. Remaining runtimes:
 
-1. Claude Code: `/skills` after `/reload-skills`.
-2. Codex: authenticated `codex exec` that loads an `ak-*` skill and reports its
-   base directory (prompt construction already passed on 0.172.0).
-3. Cursor: authenticated `cursor-agent -p --trust` run, or Customize → Skills.
-4. Antigravity: `/skills`.
-5. Record runtime version, date, and result in this file.
-6. Treat any runtime not probed as `UNVERIFIED`, never as "supported".
+1. Claude Code: `/skills` after `/reload-skills`; confirm the symlink shim.
+2. Antigravity: `/skills`.
+3. Record runtime version, date, and result in this file.
+4. Treat any runtime not probed as `UNVERIFIED`, never as "supported".
+
+Codex and Cursor are closed as of 2026-12-01 (above).
 
 ## Sources
 

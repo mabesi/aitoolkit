@@ -55,11 +55,12 @@ estimate, not a tokenizer.
 | `34b660b` | 11 | 899 | 563 | 1,462 | 9,040 | 12,644 |
 | `5cb6b3b` | 11 | 785 | 563 | 1,348 | 9,040 | 12,644 |
 | `b42402d` | 11 | 895 | 563 | 1,458 | 9,040 | 12,644 |
+| `2d1e267` | 8 | 879 | 420 | 1,299 | 7,533 | 11,375 |
 
-At `b42402d`, the learner profile and project scan are on-demand files, not
-always-on: 1,458 tokens total, router 895 plus 563 of skill descriptions.
-`ak-design` is still the largest body at 1,500 tokens. The lazy references total
-12,644.
+At `2d1e267`, the eight-skill catalog costs 1,299 always-on: router 879 plus 420
+of skill descriptions. The merge removed 159 always-on tokens and 1,507 body
+tokens compared with the eleven-skill set. `ak-design` remains the largest body
+at 1,500 tokens. Lazy references total 11,375.
 
 The router is within its 900-token cap. The total always-on value includes the
 skill descriptions; the original 900 target applied to the router alone.

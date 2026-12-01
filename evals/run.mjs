@@ -188,7 +188,9 @@ export async function runChecks(fixture, dir, response = '') {
 export async function createHermeticConfig() {
   const dir = await mkdtemp(path.join(tmpdir(), 'agent-kit-eval-config-'));
   const configDir = path.join(dir, 'opencode');
+  const dataDir = path.join(dir, 'data');
   await mkdir(configDir, { recursive: true });
+  await mkdir(dataDir, { recursive: true });
   await writeFile(
     path.join(configDir, 'opencode.json'),
     `${JSON.stringify(
@@ -204,6 +206,7 @@ export async function createHermeticConfig() {
   return {
     dir,
     configDir,
+    dataDir,
     cleanup: () => rm(dir, { recursive: true, force: true }),
   };
 }
@@ -309,8 +312,10 @@ export async function execute(
       Object.entries(process.env).filter(([key]) => !key.startsWith('OPENCODE')),
     );
     env.PWD = dir;
-    if (hermetic) env.XDG_CONFIG_HOME = hermetic.dir;
-    else env.OPENCODE_CONFIG_DIR = stack.config;
+    if (hermetic) {
+      env.XDG_CONFIG_HOME = hermetic.dir;
+      env.XDG_DATA_HOME = hermetic.dataDir;
+    } else env.OPENCODE_CONFIG_DIR = stack.config;
     if (stack.home) env.HOME = stack.home;
     env.OPENCODE_DISABLE_CLAUDE_CODE = '1';
     env.OPENCODE_DISABLE_CLAUDE_CODE_PROMPT = '1';

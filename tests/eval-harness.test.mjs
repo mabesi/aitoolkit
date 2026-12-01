@@ -73,6 +73,16 @@ test('loads the fixture set', async () => {
   }
 });
 
+test('hermetic config isolates config and data directories', async () => {
+  const hermetic = await createHermeticConfig();
+  try {
+    assert.ok(existsSync(hermetic.configDir), 'missing config dir');
+    assert.ok(existsSync(hermetic.dataDir), 'missing data dir');
+  } finally {
+    await hermetic.cleanup();
+  }
+});
+
 test('detects a timeout even when the CLI exits non-zero', () => {
   assert.equal(isTimedOut({ status: 1, signal: null, elapsed: 2411595, timeoutMs: 2400000 }), true);
   assert.equal(isTimedOut({ status: null, signal: 'SIGTERM', elapsed: 1, timeoutMs: 2400000 }), true);

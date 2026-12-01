@@ -1045,3 +1045,19 @@ diff is sensitive to fonts/rendering and needs a stable environment; no hover, f
 upload, or multi-tab. No WCAG-conformance claim.
 
 **Status:** shipped as optional tools.
+
+## D-064 — 2026-12-01 — Codex and Cursor install paths
+
+**Decision:** add `codex` and `cursor` targets. Both write the AGENTS.md
+instruction block and use the canonical `.agents/skills/` tree; the installer
+deduplicates the shared AGENTS block when multiple targets are installed.
+
+**Evidence:** installer tests for `--target codex` and `--target cursor` (AGENTS.md,
+skills, no CLAUDE.md, doctor 0/0) and `--target all` (one AGENTS block, Claude
+symlink). 114 tests.
+
+**Limits:** discovery is not probed; neither runtime is claimed as supported.
+Cursor-specific `.cursor/rules` files are not written because Cursor documents
+AGENTS.md support.
+
+**Status:** install paths shipped; discovery unverified.

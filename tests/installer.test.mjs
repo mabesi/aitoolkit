@@ -78,6 +78,24 @@ test('init installs core files, a skill, an instruction block, and a manifest', 
   }
 });
 
+test('codex and cursor targets write AGENTS.md and the canonical skills', () => {
+  for (const target of ['codex', 'cursor']) {
+    const dir = makeProject();
+    try {
+      const result = run(dir, ['init', '--target', target]);
+      assert.equal(result.status, 0, result.stderr);
+      assert.ok(existsSync(path.join(dir, 'AGENTS.md')));
+      assert.match(read(dir, 'AGENTS.md'), /agent-kit:start/);
+      assert.ok(existsSync(path.join(dir, '.agents/skills/ak-plan/SKILL.md')));
+      assert.equal(existsSync(path.join(dir, 'CLAUDE.md')), false);
+      const doctor = run(dir, ['doctor']);
+      assert.equal(doctor.status, 0, doctor.stdout);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+});
+
 test('init --target all creates the Claude Code symlink shim and block', () => {
   const dir = makeProject();
   try {
@@ -87,8 +105,10 @@ test('init --target all creates the Claude Code symlink shim and block', () => {
     assert.ok(lstatSync(link).isSymbolicLink());
     assert.equal(readlinkSync(link), '../../.agents/skills/ak-plan');
     assert.match(read(dir, 'CLAUDE.md'), /agent-kit:start/);
+    const agents = read(dir, 'AGENTS.md');
+    assert.equal((agents.match(/<!-- agent-kit:start -->/g) ?? []).length, 1);
     const manifest = JSON.parse(read(dir, '.agent-kit/manifest.json'));
-    assert.deepEqual(manifest.targets.sort(), ['claude', 'opencode']);
+    assert.deepEqual(manifest.targets.sort(), ['claude', 'codex', 'cursor', 'opencode']);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

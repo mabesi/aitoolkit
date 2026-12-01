@@ -171,6 +171,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   9 min; 320/390 pass). One-shot had failed the same default.
 - Solo runbook for one-person dogfooding: label records `solo/non-blind`, no
   learning claim; the two-participant protocol remains the evidence path. D-056.
+- Codex and Cursor install paths: `init --target codex|cursor` writes AGENTS.md
+  and the canonical `.agents/skills/` tree, with one deduplicated AGENTS block.
+  Discovery unverified; not claimed supported. 114 tests. D-064.
+- Browser QA process cleanup: Chrome runs detached and is killed as a process
+  group, preventing orphan headless browsers after a failed run.
 - Browser QA keyboard and visual diff: `--keyboard` walks focusables with Tab;
   `--baseline --max-diff` compares screenshots. `browser-qa` enables keyboard by
   default. 113 tests. D-063.
@@ -185,6 +190,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   320/375/1280 overflow, accessible names, labels, image alt, lang, and title.
   Optional; local HTML only; no contrast or keyboard-traversal claim. 106 tests.
   D-060.
+- Codex and Cursor install paths: `init --target codex|cursor` writes AGENTS.md
+  and the canonical `.agents/skills/` tree, with one deduplicated AGENTS block.
+  Discovery unverified; not claimed supported. 114 tests. D-064.
+- Browser QA process cleanup: Chrome runs detached and is killed as a process
+  group, preventing orphan headless browsers after a failed run.
 - Browser QA keyboard and visual diff: `--keyboard` walks focusables with Tab;
   `--baseline --max-diff` compares screenshots. `browser-qa` enables keyboard by
   default. 113 tests. D-063.

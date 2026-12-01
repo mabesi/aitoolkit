@@ -1,7 +1,7 @@
 # Runtimes
 
-agent-kit installs one canonical tree into `.agents/skills/`. Only OpenCode and
-Claude Code have a dedicated install path today.
+agent-kit installs one canonical tree into `.agents/skills/`. OpenCode, Claude
+Code, Codex, and Cursor have install paths; only OpenCode is discovery-verified.
 
 ## Discovery matrix
 
@@ -11,8 +11,8 @@ Documented behavior as of 2026-11-25:
 |---|---|---|---|
 | OpenCode | Yes | `.opencode/skills/` | **Verified 2.4.0** |
 | Claude Code | No | `.claude/skills/` | Shim installed; discovery unverified |
-| Codex CLI / IDE | Yes | `.agents/skills/` | Documented, not probed |
-| Cursor | Yes | `.cursor/skills/` | Documented, not probed |
+| Codex CLI / IDE | Yes | `.agents/skills/` | Install path added; discovery unverified |
+| Cursor | Yes | `.cursor/skills/` | Install path added; discovery unverified |
 | Antigravity | Yes | `.agents/skills/` | Documented, not probed |
 | Gemini CLI | Yes, alias | `.gemini/skills/` | Documented; legacy client |
 
@@ -59,11 +59,14 @@ The router is referenced from a delimited block:
 |---|---|
 | OpenCode | `AGENTS.md` |
 | Claude Code | `CLAUDE.md` |
+| Codex | `AGENTS.md` |
+| Cursor | `AGENTS.md` |
 
-Codex and Cursor also read `AGENTS.md` in common setups, but that has not been
-probed here.
+Codex and Cursor also read `AGENTS.md` according to their documentation, but that
+has not been probed here. The installer deduplicates the shared AGENTS.md block.
 
 ## Not claimed
 
 Codex, Cursor, Antigravity, and Gemini CLI are **not** claimed as supported until a
-dated probe is recorded.
+dated probe is recorded. Codex and Cursor have install paths, not verified
+discovery.

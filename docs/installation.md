@@ -25,12 +25,14 @@ node bin/cli.mjs init
 ```bash
 agent-kit init --target opencode
 agent-kit init --target claude
+agent-kit init --target codex
+agent-kit init --target cursor
 agent-kit init --target all
 ```
 
-`opencode` is the default. `all` installs the canonical tree plus the Claude Code
-shim. Other runtimes read `.agents/skills/` according to their own discovery
-rules; dedicated adapters are planned.
+`opencode` is the default. `all` installs the canonical tree, the Claude Code
+shim, and AGENTS.md instructions for OpenCode, Codex, and Cursor. Codex and Cursor
+adapters are install paths only; discovery is not probed.
 
 ## What is created
 

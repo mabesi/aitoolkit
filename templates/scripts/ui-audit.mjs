@@ -392,7 +392,7 @@ async function auditTarget(browser, target, widths, options = {}) {
       `--user-data-dir=${profile}`,
       'about:blank',
     ],
-    { stdio: 'ignore' },
+    { stdio: 'ignore', detached: true },
   );
   try {
     const port = await waitForPort(profile);
@@ -481,7 +481,11 @@ async function auditTarget(browser, target, widths, options = {}) {
       cdp.socket.close();
     }
   } finally {
-    chrome.kill('SIGKILL');
+    try {
+      process.kill(-chrome.pid, 'SIGKILL');
+    } catch {
+      chrome.kill('SIGKILL');
+    }
     await rm(profile, { recursive: true, force: true });
   }
 }

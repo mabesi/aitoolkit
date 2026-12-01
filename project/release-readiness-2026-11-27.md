@@ -10,7 +10,7 @@ project scan, policy plugin, adaptive verification.
 
 Command: `npm pack --dry-run`
 
-- 40 files, 234.1 kB packed.
+- 40 files, 235.7 kB packed.
 - Includes `bin/`, `lib/`, `templates/`, README, license, and the design
   references (`app-models.md`, `visual-directions.md`).
 - Excludes `project/`, `tests/`, `evals/`, `specs/`, `review-*`, `examples/`, and
@@ -40,7 +40,7 @@ Results:
 
 ## Tests
 
-`npm test`: **111/111 passing**.
+`npm test`: **113/113 passing**.
 
 ## What is verified
 

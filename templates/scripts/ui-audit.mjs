@@ -130,7 +130,7 @@ function auditInPage(contrast) {
 }
 
 function parseArgs(argv) {
-  const options = { target: null, widths: [320, 375, 1280], json: false, consoleErrors: false, contrast: false, screenshots: null, flow: null, flowTimeout: 5000, wait: 600 };
+  const options = { target: null, widths: [320, 375, 1280], json: false, consoleErrors: false, contrast: false, keyboard: false, screenshots: null, baseline: null, maxDiff: 0.01, flow: null, flowTimeout: 5000, wait: 600 };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--file' || arg === '--url') options.target = argv[++i];
@@ -142,6 +142,9 @@ function parseArgs(argv) {
     } else if (arg === '--json') options.json = true;
     else if (arg === '--console') options.consoleErrors = true;
     else if (arg === '--contrast') options.contrast = true;
+    else if (arg === '--keyboard') options.keyboard = true;
+    else if (arg === '--baseline') options.baseline = path.resolve(argv[++i]);
+    else if (arg === '--max-diff') options.maxDiff = Number.parseFloat(argv[++i]);
     else if (arg === '--flow') options.flow = path.resolve(argv[++i]);
     else if (arg === '--flow-timeout') options.flowTimeout = Number.parseInt(argv[++i], 10);
     else if (arg === '--screenshots') options.screenshots = path.resolve(argv[++i]);
@@ -151,7 +154,7 @@ function parseArgs(argv) {
   }
   if (!options.target) {
     throw new Error(
-      'usage: ui-audit <file.html|url> [--widths 320,375,1280] [--console] [--contrast] [--flow file] [--screenshots dir] [--json]',
+      'usage: ui-audit <file.html|url> [--widths 320,375,1280] [--console] [--contrast] [--keyboard] [--flow file] [--screenshots dir] [--baseline dir] [--json]',
     );
   }
   if (options.widths.length === 0) throw new Error('--widths must include at least one positive integer');
@@ -273,6 +276,109 @@ async function runFlow(cdp, flow, timeoutMs) {
   }
 }
 
+function slugFor(target) {
+  return String(target)
+    .replace(/^https?:\/\//, '')
+    .replace(/[^a-z0-9.-]+/gi, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60) || 'page';
+}
+
+async function runKeyboard(cdp) {
+  const focusables = await evaluate(
+    cdp,
+    `(() => {
+      const selector = 'a[href],button,input:not([type=hidden]),select,textarea,[tabindex]:not([tabindex="-1"])';
+      return [...document.querySelectorAll(selector)]
+        .filter((el) => {
+          const rect = el.getBoundingClientRect();
+          const style = getComputedStyle(el);
+          return rect.width > 0 && rect.height > 0 && style.display !== 'none' && style.visibility !== 'hidden';
+        })
+        .map((el, index) => {
+          el.setAttribute('data-ak-focus', String(index));
+          const name = (el.getAttribute('aria-label') || el.textContent || el.name || '').trim().slice(0, 60);
+          return { index, tag: el.tagName.toLowerCase(), name };
+        });
+    })()`,
+  );
+  if (!Array.isArray(focusables) || focusables.length === 0) {
+    return { ok: true, focusables: 0, order: [], unreached: [] };
+  }
+  const order = [];
+  for (let step = 0; step < focusables.length + 2; step += 1) {
+    await cdp.send('Input.dispatchKeyEvent', {
+      type: 'keyDown',
+      key: 'Tab',
+      code: 'Tab',
+      windowsVirtualKeyCode: 9,
+      nativeVirtualKeyCode: 9,
+    });
+    await cdp.send('Input.dispatchKeyEvent', {
+      type: 'keyUp',
+      key: 'Tab',
+      code: 'Tab',
+      windowsVirtualKeyCode: 9,
+      nativeVirtualKeyCode: 9,
+    });
+    const index = await evaluate(
+      cdp,
+      `document.activeElement?.getAttribute('data-ak-focus') ?? null`,
+    );
+    if (index !== null) order.push(Number(index));
+  }
+  await evaluate(
+    cdp,
+    `document.querySelectorAll('[data-ak-focus]').forEach((el) => el.removeAttribute('data-ak-focus'))`,
+  );
+  const reached = new Set(order);
+  const unreached = focusables.filter((item) => !reached.has(item.index));
+  return { ok: unreached.length === 0, focusables: focusables.length, order, unreached };
+}
+
+async function imageDiff(cdp, currentPath, baselinePath) {
+  const current = readFileSync(currentPath).toString('base64');
+  const baseline = readFileSync(baselinePath).toString('base64');
+  const result = await cdp.send('Runtime.evaluate', {
+    expression: `(async () => {
+      const load = (src) => new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = reject;
+        image.src = src;
+      });
+      const [a, b] = await Promise.all([
+        load('data:image/png;base64,${current}'),
+        load('data:image/png;base64,${baseline}')
+      ]);
+      const width = Math.min(a.width, b.width);
+      const height = Math.min(a.height, b.height);
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const context = canvas.getContext('2d');
+      context.drawImage(a, 0, 0);
+      const left = context.getImageData(0, 0, width, height).data;
+      context.clearRect(0, 0, width, height);
+      context.drawImage(b, 0, 0);
+      const right = context.getImageData(0, 0, width, height).data;
+      let diff = 0;
+      for (let i = 0; i < left.length; i += 4) {
+        if (
+          Math.abs(left[i] - right[i]) > 10 ||
+          Math.abs(left[i + 1] - right[i + 1]) > 10 ||
+          Math.abs(left[i + 2] - right[i + 2]) > 10
+        ) diff += 1;
+      }
+      return { ratio: diff / (width * height), width, height };
+    })()`,
+    awaitPromise: true,
+    returnByValue: true,
+  });
+  if (result.exceptionDetails) throw new Error(result.exceptionDetails.text ?? 'image diff failed');
+  return result.result.value;
+}
+
 async function auditTarget(browser, target, widths, options = {}) {
   const profile = await mkdtemp(path.join(tmpdir(), 'agent-kit-ui-profile-'));
   const chrome = spawn(
@@ -338,12 +444,7 @@ async function auditTarget(browser, target, widths, options = {}) {
           if (options.screenshots) {
             const shot = await cdp.send('Page.captureScreenshot', { format: 'png' });
             await mkdir(options.screenshots, { recursive: true });
-            const slug = String(target)
-              .replace(/^https?:\/\//, '')
-              .replace(/[^a-z0-9.-]+/gi, '-')
-              .replace(/^-+|-+$/g, '')
-              .slice(0, 60) || 'page';
-            const file = path.join(options.screenshots, `${slug}-${width}.png`);
+            const file = path.join(options.screenshots, `${slugFor(target)}-${width}.png`);
             await writeFile(file, Buffer.from(shot.data, 'base64'));
             result.screenshot = file;
           }
@@ -354,6 +455,26 @@ async function auditTarget(browser, target, widths, options = {}) {
       if (flow) {
         const flowResult = await runFlow(cdp, flow, options.flowTimeout ?? 5000);
         if (results[0]) results[0].flow = flowResult;
+      }
+      if (options.keyboard) {
+        const keyboard = await runKeyboard(cdp);
+        if (results[0]) results[0].keyboard = keyboard;
+      }
+      if (options.baseline && options.screenshots) {
+        for (const result of results) {
+          if (!result.screenshot) continue;
+          const baselineFile = path.join(options.baseline, path.basename(result.screenshot));
+          if (!existsSync(baselineFile)) {
+            result.diff = { ok: false, error: `baseline missing: ${baselineFile}` };
+            continue;
+          }
+          try {
+            const diff = await imageDiff(cdp, result.screenshot, baselineFile);
+            result.diff = { ...diff, ok: diff.ratio <= options.maxDiff };
+          } catch (error) {
+            result.diff = { ok: false, error: error.message };
+          }
+        }
       }
       return results;
     } finally {
@@ -367,6 +488,9 @@ async function auditTarget(browser, target, widths, options = {}) {
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
+  if (options.baseline && !options.screenshots) {
+    throw new Error('--baseline requires --screenshots');
+  }
   const browser = findBrowser();
   if (!browser) throw new Error('no Chrome/Chromium found; set CHROME_PATH or install one');
   const results = await auditTarget(browser, options.target, options.widths, options);
@@ -384,6 +508,10 @@ async function main() {
           `interactive=${result.interactive} issues=${result.issues.length}` +
           (result.consoleErrors ? ` console=${result.consoleErrors.length}` : '') +
           (result.flow ? ` flow=${result.flow.ok ? 'PASS' : 'FAIL'}` : '') +
+          (result.keyboard ? ` keyboard=${result.keyboard.ok ? 'PASS' : 'FAIL'}` : '') +
+          (result.diff
+            ? ` diff=${result.diff.ok ? (result.diff.ratio * 100).toFixed(1) + '%' : 'FAIL'}`
+            : '') +
           '\n',
       );
       for (const issue of result.issues) {
@@ -397,7 +525,9 @@ async function main() {
       result.overflow ||
       result.issues.length > 0 ||
       (options.consoleErrors && result.consoleErrors.length > 0) ||
-      (result.flow && !result.flow.ok),
+      (result.flow && !result.flow.ok) ||
+      (result.keyboard && !result.keyboard.ok) ||
+      (result.diff && !result.diff.ok),
   );
   return failed ? 1 : 0;
 }

@@ -274,6 +274,7 @@ async function main(argv) {
       const args = [...options.args];
       if (command === 'browser-qa' && !args.includes('--console')) args.push('--console');
       if (command === 'browser-qa' && !args.includes('--contrast')) args.push('--contrast');
+      if (command === 'browser-qa' && !args.includes('--keyboard')) args.push('--keyboard');
       const run = spawnSync(process.execPath, [script, ...args], {
         cwd: root,
         stdio: 'inherit',

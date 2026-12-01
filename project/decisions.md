@@ -1029,3 +1029,19 @@ do not cover hover, real keyboard traversal, file upload, multi-tab, or visual d
 No WCAG-conformance claim.
 
 **Status:** shipped as optional tools.
+
+## D-063 — 2026-12-01 — Keyboard traversal and baseline pixel diff
+
+**Decision:** add Tab traversal and baseline screenshot diff to browser QA.
+`browser-qa` enables console, contrast, and keyboard by default; `--baseline` plus
+`--max-diff` compares current screenshots to a previous run.
+
+**Evidence:** `tests/browser-qa.test.mjs` verifies Tab reaches all focusables, a
+baseline diff catches a changed page above the threshold, and the prior console,
+contrast, flow, screenshot, and overflow checks still pass. 113 tests.
+
+**Limits:** keyboard checks reachability, not focus-indicator styling; the pixel
+diff is sensitive to fonts/rendering and needs a stable environment; no hover, file
+upload, or multi-tab. No WCAG-conformance claim.
+
+**Status:** shipped as optional tools.

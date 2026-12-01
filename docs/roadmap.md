@@ -54,13 +54,13 @@ Shipped:
 - `ak-design` and the lazy design contract;
 - `ui-audit`: local Chrome/Chromium check for 320/375/1280 overflow, accessible
   names, labels, image alt, `lang`, and title on a static HTML file or served URL;
-- `browser-qa`: served-app alias with console errors, contrast, optional
-  screenshots, and a small JSON form flow (`fill`, `click`, `expectText`,
-  `expectUrl`, `wait`).
+- `browser-qa`: served-app alias with console errors, contrast, keyboard
+  traversal, screenshots, baseline pixel diff, and a small JSON form flow (`fill`,
+  `click`, `expectText`, `expectUrl`, `wait`).
 
 Planned:
 
-- visual diff, hover/keyboard flows, file upload, and multi-tab;
+- hover/file upload/multi-tab flows and focus-indicator styling;
 - runtime probes and adapters for Codex, Cursor, and other harnesses;
 - deeper security integration with external scanners.
 

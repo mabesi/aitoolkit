@@ -51,14 +51,18 @@ const BAD = `<!doctype html>
 </body></html>`;
 
 async function serve() {
+  let current = GOOD;
   const server = createServer((req, res) => {
     res.writeHead(200, { 'content-type': 'text/html' });
     const pages = { '/bad': BAD, '/form': FORM, '/contrast': CONTRAST };
-    res.end(pages[req.url] ?? GOOD);
+    res.end(pages[req.url] ?? current);
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   return {
     url: `http://127.0.0.1:${server.address().port}`,
+    setPage: (html) => {
+      current = html;
+    },
     close: () => new Promise((resolve) => server.close(resolve)),
   };
 }
@@ -191,5 +195,67 @@ test('browser-qa finds low contrast', { skip: !browser }, async () => {
     assert.ok(result[0].issues.some((issue) => issue.rule === 'contrast'));
   } finally {
     await app.close();
+  }
+});
+
+test('browser-qa walks focusables with Tab', { skip: !browser }, async () => {
+  const app = await serve();
+  try {
+    const { stdout } = await execFileAsync(
+      process.execPath,
+      [script, '--url', app.url, '--keyboard', '--widths', '320', '--json'],
+      { encoding: 'utf8', timeout: 60000 },
+    );
+    const result = JSON.parse(stdout);
+    assert.equal(result[0].keyboard.ok, true);
+    assert.ok(result[0].keyboard.focusables >= 2);
+    assert.deepEqual(result[0].keyboard.unreached, []);
+  } finally {
+    await app.close();
+  }
+});
+
+test('browser-qa diffs screenshots against a baseline', { skip: !browser }, async () => {
+  const app = await serve();
+  const dir = mkdtempSync(path.join(tmpdir(), 'ak-visual-diff-'));
+  try {
+    const base = path.join(dir, 'base');
+    const current = path.join(dir, 'current');
+    await execFileAsync(
+      process.execPath,
+      [script, '--url', app.url, '--widths', '320', '--screenshots', base, '--json'],
+      { encoding: 'utf8', timeout: 60000 },
+    );
+    app.setPage(BAD);
+    let failure;
+    try {
+      await execFileAsync(
+        process.execPath,
+        [
+          script,
+          '--url',
+          app.url,
+          '--widths',
+          '320',
+          '--screenshots',
+          current,
+          '--baseline',
+          base,
+          '--max-diff',
+          '0.001',
+          '--json',
+        ],
+        { encoding: 'utf8', timeout: 60000 },
+      );
+    } catch (error) {
+      failure = error;
+    }
+    assert.ok(failure, 'expected a visual difference');
+    const result = JSON.parse(failure.stdout);
+    assert.equal(result[0].diff.ok, false);
+    assert.ok(result[0].diff.ratio > 0.001);
+  } finally {
+    await app.close();
+    rmSync(dir, { recursive: true, force: true });
   }
 });

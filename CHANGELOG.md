@@ -169,6 +169,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   radiology, and jazz. The two-step compressor produced a dropzone-first page
   with no header, hero, history, or plans (65.6k input, 15.9k output, 13 tools,
   9 min; 320/390 pass). One-shot had failed the same default.
+- Human study protocol: consent, facilitator script, tasks, score sheet, JSONL
+  schema, and analyzer. Mechanism pilot: guided mode explains why plus a pitfall;
+  concise stays terse; both 10 tools. Verification level is config-driven, not
+  model-chosen. 101 tests. D-055.
 - M1 end-to-end validation: clean init/scan/profile/policy/verify worked; level 3
   acceptance failed before the task and passed after; agent chose Direct and
   explained the why. Fixed doctor warnings on preserved profile files and made

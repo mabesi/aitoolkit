@@ -908,3 +908,18 @@ chose Direct and explained the why plus one pitfall.
 
 **Status:** implemented; 100 tests. No learning or cost claim; the human
 beginner/expert pair is still pending.
+
+## D-055 — 2026-12-01 — Human protocol ready; mechanism pilot confirms adaptation
+
+**Decision:** proceed to the human pilot using the prepared protocol. The learner
+profile changes explanation as intended; the verification level is currently
+config-driven, not model-chosen.
+
+**Evidence:** `project/human-study-protocol-2026-12-01.md` and
+`project/learner-mechanism-pilot-2026-12-01.md`. Guided mode produced a why plus a
+pitfall; concise mode stayed terse. Both used 10 tools; concise had lower cache
+read and output. No human learning claim.
+
+**Status:** protocol and materials ready (consent, facilitator script, tasks, score
+sheet, schema, analyzer). Next: one beginner and one experienced participant,
+counterbalanced; then decide whether the level should be derived from diff size.

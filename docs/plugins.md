@@ -28,15 +28,15 @@ Uses Graphify or another index as an auxiliary map. It must check content hashes
 before trusting the index, fall back to `grep` and direct reads, and never treat
 the graph as the source of truth.
 
-### `ui-audit` (shipped) / `browser-qa` (planned)
+### `ui-audit` / `browser-qa` (shipped)
 
-`ui-audit` is a local Chrome/Chromium check for a static HTML file: horizontal
-overflow at 320/375/1280, accessible names, form labels, image alt text, `lang`,
-and title. It is optional because it requires a browser runtime. It does not check
-contrast or real keyboard traversal.
+`ui-audit` is a local Chrome/Chromium check for a static HTML file or served URL:
+horizontal overflow at 320/375/1280, accessible names, form labels, image alt text,
+`lang`, and title. `--console` captures console errors; `--screenshots` saves a PNG
+per width. `browser-qa <url>` is the served-app alias with console errors enabled.
 
-`browser-qa` remains planned: screenshots, form and flow interaction, and a
-rendered accessibility audit for served apps.
+It does not check contrast, real keyboard traversal, or multi-step form flows.
+Those remain planned for `browser-qa`.
 
 ### `deep-sec`
 

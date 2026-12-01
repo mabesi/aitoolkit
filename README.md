@@ -181,10 +181,12 @@ sandbox: a different tool route or a process outside OpenCode can still bypass i
 
 ### Rendered UI audit (optional)
 
-`agent-kit ui-audit page.html --widths 320,375,1280` renders a local HTML file in
-the installed Chrome/Chromium and reports horizontal overflow, missing accessible
-names, form labels, image alt text, `lang`, and title. It does not check contrast
-or real keyboard traversal, and it is limited to local HTML files for now.
+`agent-kit ui-audit <file|url> --widths 320,375,1280` renders a local HTML file or
+a served URL in the installed Chrome/Chromium and reports horizontal overflow,
+missing accessible names, form labels, image alt text, `lang`, and title.
+`--console` captures console errors; `--screenshots <dir>` saves a PNG per width.
+`agent-kit browser-qa <url>` is the served-app alias with console errors enabled.
+It does not check contrast, keyboard traversal, or multi-step flows.
 
 ### Project and learner profile
 

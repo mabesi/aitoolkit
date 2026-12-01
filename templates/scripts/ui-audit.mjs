@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -64,7 +64,7 @@ function auditInPage() {
 }
 
 function parseArgs(argv) {
-  const options = { target: null, widths: [320, 375, 1280], json: false };
+  const options = { target: null, widths: [320, 375, 1280], json: false, consoleErrors: false, screenshots: null, wait: 600 };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--file' || arg === '--url') options.target = argv[++i];
@@ -74,10 +74,17 @@ function parseArgs(argv) {
         .map((value) => Number.parseInt(value, 10))
         .filter((value) => Number.isInteger(value) && value > 0);
     } else if (arg === '--json') options.json = true;
+    else if (arg === '--console') options.consoleErrors = true;
+    else if (arg === '--screenshots') options.screenshots = path.resolve(argv[++i]);
+    else if (arg === '--wait') options.wait = Number.parseInt(argv[++i], 10);
     else if (!arg.startsWith('-')) options.target = arg;
     else throw new Error(`unknown option: ${arg}`);
   }
-  if (!options.target) throw new Error('usage: ui-audit <file.html|url> [--widths 320,375,1280] [--json]');
+  if (!options.target) {
+    throw new Error(
+      'usage: ui-audit <file.html|url> [--widths 320,375,1280] [--console] [--screenshots dir] [--json]',
+    );
+  }
   if (options.widths.length === 0) throw new Error('--widths must include at least one positive integer');
   return options;
 }
@@ -99,6 +106,7 @@ function connectCdp(url) {
   const socket = new WebSocket(url);
   let nextId = 0;
   const pending = new Map();
+  const listeners = new Map();
   const ready = new Promise((resolve, reject) => {
     socket.addEventListener('open', resolve, { once: true });
     socket.addEventListener('error', reject, { once: true });
@@ -108,6 +116,10 @@ function connectCdp(url) {
     try {
       message = JSON.parse(event.data);
     } catch {
+      return;
+    }
+    if (message.method) {
+      for (const listener of listeners.get(message.method) ?? []) listener(message.params);
       return;
     }
     if (!message.id || !pending.has(message.id)) return;
@@ -122,10 +134,15 @@ function connectCdp(url) {
       pending.set(id, { resolve, reject });
       socket.send(JSON.stringify({ id, method, params }));
     });
-  return { socket, ready, send };
+  const on = (method, listener) => {
+    const list = listeners.get(method) ?? [];
+    list.push(listener);
+    listeners.set(method, list);
+  };
+  return { socket, ready, send, on };
 }
 
-async function auditTarget(browser, target, widths) {
+async function auditTarget(browser, target, widths, options = {}) {
   const profile = await mkdtemp(path.join(tmpdir(), 'agent-kit-ui-profile-'));
   const chrome = spawn(
     browser,
@@ -150,9 +167,21 @@ async function auditTarget(browser, target, widths) {
     try {
       await cdp.send('Page.enable');
       await cdp.send('Runtime.enable');
+      const consoleErrors = new Set();
+      cdp.on('Runtime.consoleAPICalled', (params) => {
+        if (params.type !== 'error') return;
+        const text = (params.args ?? [])
+          .map((arg) => arg.value ?? arg.description ?? '')
+          .filter(Boolean)
+          .join(' ');
+        consoleErrors.add(text || 'console.error');
+      });
+      cdp.on('Runtime.exceptionThrown', (params) => {
+        consoleErrors.add(params.exceptionDetails?.text ?? 'uncaught exception');
+      });
       const url = /^https?:\/\//.test(target) ? target : pathToFileURL(path.resolve(target)).href;
       await cdp.send('Page.navigate', { url });
-      await new Promise((resolve) => setTimeout(resolve, 600));
+      await new Promise((resolve) => setTimeout(resolve, options.wait ?? 600));
       const results = [];
       for (const width of widths) {
         await cdp.send('Emulation.setDeviceMetricsOverride', {
@@ -164,7 +193,7 @@ async function auditTarget(browser, target, widths) {
           mobile: false,
         });
         await cdp.send('Page.reload');
-        await new Promise((resolve) => setTimeout(resolve, 300));
+        await new Promise((resolve) => setTimeout(resolve, options.wait ?? 300));
         const evaluation = await cdp.send('Runtime.evaluate', {
           expression: `(${auditInPage.toString()})()`,
           returnByValue: true,
@@ -172,7 +201,21 @@ async function auditTarget(browser, target, widths) {
         if (evaluation.exceptionDetails) {
           results.push({ width, error: evaluation.exceptionDetails.text ?? 'page evaluation failed' });
         } else {
-          results.push(evaluation.result.value);
+          const result = evaluation.result.value;
+          if (options.screenshots) {
+            const shot = await cdp.send('Page.captureScreenshot', { format: 'png' });
+            await mkdir(options.screenshots, { recursive: true });
+            const slug = String(target)
+              .replace(/^https?:\/\//, '')
+              .replace(/[^a-z0-9.-]+/gi, '-')
+              .replace(/^-+|-+$/g, '')
+              .slice(0, 60) || 'page';
+            const file = path.join(options.screenshots, `${slug}-${width}.png`);
+            await writeFile(file, Buffer.from(shot.data, 'base64'));
+            result.screenshot = file;
+          }
+          if (options.consoleErrors) result.consoleErrors = [...consoleErrors];
+          results.push(result);
         }
       }
       return results;
@@ -189,7 +232,7 @@ async function main() {
   const options = parseArgs(process.argv.slice(2));
   const browser = findBrowser();
   if (!browser) throw new Error('no Chrome/Chromium found; set CHROME_PATH or install one');
-  const results = await auditTarget(browser, options.target, options.widths);
+  const results = await auditTarget(browser, options.target, options.widths, options);
   if (options.json) {
     process.stdout.write(`${JSON.stringify(results, null, 2)}\n`);
   } else {
@@ -201,14 +244,22 @@ async function main() {
       const label = result.overflow || result.issues.length > 0 ? 'FAIL' : 'PASS';
       process.stdout.write(
         `${label} ${result.width}px: overflow=${result.overflow} ` +
-          `interactive=${result.interactive} issues=${result.issues.length}\n`,
+          `interactive=${result.interactive} issues=${result.issues.length}` +
+          (result.consoleErrors ? ` console=${result.consoleErrors.length}` : '') +
+          '\n',
       );
       for (const issue of result.issues) {
         process.stdout.write(`  - ${issue.rule}${issue.tag ? ` (${issue.tag})` : ''}\n`);
       }
     }
   }
-  const failed = results.some((result) => result.error || result.overflow || result.issues.length > 0);
+  const failed = results.some(
+    (result) =>
+      result.error ||
+      result.overflow ||
+      result.issues.length > 0 ||
+      (options.consoleErrors && result.consoleErrors.length > 0),
+  );
   return failed ? 1 : 0;
 }
 

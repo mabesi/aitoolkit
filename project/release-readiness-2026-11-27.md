@@ -40,7 +40,7 @@ Results:
 
 ## Tests
 
-`npm test`: **106/106 passing**.
+`npm test`: **108/108 passing**.
 
 ## What is verified
 

@@ -171,10 +171,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   9 min; 320/390 pass). One-shot had failed the same default.
 - Solo runbook for one-person dogfooding: label records `solo/non-blind`, no
   learning claim; the two-participant protocol remains the evidence path. D-056.
+- Browser QA for served apps: `ui-audit --url` with `--console` and
+  `--screenshots`; `browser-qa <url>` alias enables console errors. Catches
+  console errors, overflow, names, labels, and alt on a served page. 108 tests.
+  D-061.
 - Rendered UI audit: `agent-kit ui-audit <file>` uses local Chrome via CDP to check
   320/375/1280 overflow, accessible names, labels, image alt, lang, and title.
   Optional; local HTML only; no contrast or keyboard-traversal claim. 106 tests.
   D-060.
+- Browser QA for served apps: `ui-audit --url` with `--console` and
+  `--screenshots`; `browser-qa <url>` alias enables console errors. Catches
+  console errors, overflow, names, labels, and alt on a served page. 108 tests.
+  D-061.
 - Rendered UI audit: `agent-kit ui-audit <file>` uses local Chrome/Chromium via
   CDP to check 320/375/1280 overflow, accessible names, labels, image alt, lang,
   and title. Optional; local HTML only; no contrast/keyboard-traversal claim.

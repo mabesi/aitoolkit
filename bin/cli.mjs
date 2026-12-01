@@ -60,6 +60,7 @@ function usage() {
     '  scan       Detect the project stack, commands, and paths',
     '  policy     Show, merge, or audit OpenCode permission rules (show|apply|audit)',
     '  ui-audit   Render a local HTML file and check overflow, names, labels, alt',
+    '  browser-qa Audit a served URL with console errors and optional screenshots',
     '',
     'Options:',
     `  --target <${SUPPORTED_TARGETS.join('|')}|all>  Target runtime (repeatable; default: opencode)`,
@@ -79,7 +80,7 @@ function parseArgs(argv) {
   let command = null;
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
-    if (command === 'ui-audit') {
+    if (command === 'ui-audit' || command === 'browser-qa') {
       options.args.push(arg);
       continue;
     }
@@ -112,7 +113,7 @@ function parseArgs(argv) {
       command = arg;
     } else if (command === 'hook' && !options.hook) {
       options.hook = arg;
-    } else if (command === 'profile' || command === 'policy' || command === 'ui-audit') {
+    } else if (command === 'profile' || command === 'policy' || command === 'ui-audit' || command === 'browser-qa') {
       options.args.push(arg);
     } else {
       throw new Error(`unexpected argument: ${arg}`);
@@ -267,10 +268,12 @@ async function main(argv) {
       throw new Error(`unknown hook command: ${sub}`);
     }
 
-    if (command === 'ui-audit') {
+    if (command === 'ui-audit' || command === 'browser-qa') {
       const script = path.join(root, '.agent-kit/scripts/ui-audit.mjs');
       if (!existsSync(script)) throw new Error('ui-audit script is not installed; run agent-kit init');
-      const run = spawnSync(process.execPath, [script, ...options.args], {
+      const args = [...options.args];
+      if (command === 'browser-qa' && !args.includes('--console')) args.push('--console');
+      const run = spawnSync(process.execPath, [script, ...args], {
         cwd: root,
         stdio: 'inherit',
       });

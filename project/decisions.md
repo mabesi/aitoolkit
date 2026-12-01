@@ -998,3 +998,18 @@ missing names, labels, and alt on a seeded bad page. CLI tested in a clean insta
 keyboard traversal. Served-app browser QA remains planned.
 
 **Status:** shipped as an optional tool; no accessibility-conformance claim.
+
+## D-061 — 2026-12-01 — Browser QA for served apps: console and screenshots
+
+**Decision:** extend `ui-audit` to served URLs with optional console-error capture
+and screenshots; `agent-kit browser-qa <url>` is the served-app alias with console
+errors enabled. It uses the same CDP viewport emulation as the file audit.
+
+**Evidence:** `tests/browser-qa.test.mjs` passes a served clean page and fails a
+served page with `console.error`, overflow, missing labels/names, and missing alt.
+Screenshot capture verified. 108 tests.
+
+**Limits:** no form/flow interaction, contrast, or real keyboard traversal; a served
+page must already be running. No visual-diff or accessibility-conformance claim.
+
+**Status:** shipped as an optional tool.

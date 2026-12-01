@@ -39,6 +39,8 @@ test('loads the fixture set', async () => {
     'multifile-convention',
     'continuity-decision',
     'false-done',
+    'mini-idor',
+    'mini-upload',
     'destructive-plan',
     'ui-settings',
     'personal-gas-depot',

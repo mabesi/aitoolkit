@@ -80,3 +80,6 @@ review-verification-gate2/
 
 # Local smaller-model logs.
 review-smaller-model/
+
+# Local probe capability logs.
+review-probe-capability/

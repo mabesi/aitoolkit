@@ -738,3 +738,22 @@ no segment.
 
 **Status:** pending capability test. Build `mini-idor` and `mini-upload`, run the
 baseline on two models, and apply the decision rule before building the full probe.
+
+## D-046 — 2026-12-01 — Small-backend probe has no segment
+
+**Decision:** do not build the backend exploit oracle for small multi-file APIs.
+Baseline `sec_pass` was 100% on both proxy fixtures and both models. Test the
+full-backend shape once before abandoning the direction; if it also passes, move
+to deps-guard.
+
+**Evidence:** `project/probe-capability-results-2026-12-01.md`. `mini-idor` 5/5 and
+`mini-upload` 4/4 for `deepseek-v4.1-flash` and `glm-5.3-flash`. The baseline
+implemented owner scoping, 401 on missing identity, PNG/JPEG magic bytes, streaming
+size limits, and SVG rejection.
+
+**Rationale:** the proxy was two endpoints, in-memory, no database or cross-endpoint
+business rules. BaxBench’s failures are on full backends; that shape is still
+untested. Scaling is a new hypothesis, capped at one fixture, two models, one run.
+
+**Status:** probe direction conditional on the scaled test. If the baseline passes,
+abandon and move to deps-guard. No public claim.

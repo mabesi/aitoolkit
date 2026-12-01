@@ -28,11 +28,15 @@ Uses Graphify or another index as an auxiliary map. It must check content hashes
 before trusting the index, fall back to `grep` and direct reads, and never treat
 the graph as the source of truth.
 
-### `browser-qa`
+### `ui-audit` (shipped) / `browser-qa` (planned)
 
-Adds rendered and functional UI checks: screenshots at shipping sizes, form and
-flow interaction, and accessibility smoke checks. It is optional because it
-requires a browser runtime.
+`ui-audit` is a local Chrome/Chromium check for a static HTML file: horizontal
+overflow at 320/375/1280, accessible names, form labels, image alt text, `lang`,
+and title. It is optional because it requires a browser runtime. It does not check
+contrast or real keyboard traversal.
+
+`browser-qa` remains planned: screenshots, form and flow interaction, and a
+rendered accessibility audit for served apps.
 
 ### `deep-sec`
 

@@ -92,4 +92,7 @@ For each core component: purpose, states, and constraints.
 - Static findings: `file:line — problem — fix`.
 - Functional checks: form submit, validation, error path, keyboard.
 - Rendered captures: viewport sizes and result.
+- Local HTML: `node .agent-kit/scripts/ui-audit.mjs <file>` checks 320/375/1280
+  overflow, names, labels, alt, lang, and title. It does not check contrast or real
+  keyboard traversal.
 - Anything not checked is `UNVERIFIED` with a reason.

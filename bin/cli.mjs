@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { copyFile, mkdir, unlink } from 'node:fs/promises';
 import path from 'node:path';
@@ -58,6 +59,7 @@ function usage() {
     '  profile    Show or edit the learner profile (show|set|explain|language)',
     '  scan       Detect the project stack, commands, and paths',
     '  policy     Show, merge, or audit OpenCode permission rules (show|apply|audit)',
+    '  ui-audit   Render a local HTML file and check overflow, names, labels, alt',
     '',
     'Options:',
     `  --target <${SUPPORTED_TARGETS.join('|')}|all>  Target runtime (repeatable; default: opencode)`,
@@ -77,6 +79,10 @@ function parseArgs(argv) {
   let command = null;
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
+    if (command === 'ui-audit') {
+      options.args.push(arg);
+      continue;
+    }
     if (arg === '--help' || arg === '-h') options.help = true;
     else if (arg === '--version') options.version = true;
     else if (arg === '--dry-run') options.dryRun = true;
@@ -106,7 +112,7 @@ function parseArgs(argv) {
       command = arg;
     } else if (command === 'hook' && !options.hook) {
       options.hook = arg;
-    } else if (command === 'profile' || command === 'policy') {
+    } else if (command === 'profile' || command === 'policy' || command === 'ui-audit') {
       options.args.push(arg);
     } else {
       throw new Error(`unexpected argument: ${arg}`);
@@ -259,6 +265,16 @@ async function main(argv) {
         return result.installed ? 0 : 1;
       }
       throw new Error(`unknown hook command: ${sub}`);
+    }
+
+    if (command === 'ui-audit') {
+      const script = path.join(root, '.agent-kit/scripts/ui-audit.mjs');
+      if (!existsSync(script)) throw new Error('ui-audit script is not installed; run agent-kit init');
+      const run = spawnSync(process.execPath, [script, ...options.args], {
+        cwd: root,
+        stdio: 'inherit',
+      });
+      return run.status ?? 1;
     }
 
     if (command === 'policy') {

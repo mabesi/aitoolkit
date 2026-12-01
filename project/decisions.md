@@ -982,3 +982,19 @@ isolation removed provider credentials; it was reverted and the matrix rerun.
 
 **Status:** M2 evidence complete for pricing and repetitions. Pending: human pilot
 and browser-rendered validation. No publication or savings claim.
+
+## D-060 — 2026-12-01 — Rendered UI audit, local HTML first slice
+
+**Decision:** ship `agent-kit ui-audit` as an optional local Chrome/Chromium check
+for static HTML: horizontal overflow at 320/375/1280, accessible names, form labels,
+image alt, `lang`, and title. It uses CDP with real viewport emulation. It is not a
+full browser QA suite.
+
+**Evidence:** `tests/ui-audit.test.mjs` passes a clean page and catches overflow,
+missing names, labels, and alt on a seeded bad page. CLI tested in a clean install.
+106 tests.
+
+**Limits:** local HTML only; no served-app flows, screenshots, contrast, or real
+keyboard traversal. Served-app browser QA remains planned.
+
+**Status:** shipped as an optional tool; no accessibility-conformance claim.

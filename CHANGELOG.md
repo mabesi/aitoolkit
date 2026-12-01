@@ -171,6 +171,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   9 min; 320/390 pass). One-shot had failed the same default.
 - Solo runbook for one-person dogfooding: label records `solo/non-blind`, no
   learning claim; the two-participant protocol remains the evidence path. D-056.
+- Rendered UI audit: `agent-kit ui-audit <file>` uses local Chrome via CDP to check
+  320/375/1280 overflow, accessible names, labels, image alt, lang, and title.
+  Optional; local HTML only; no contrast or keyboard-traversal claim. 106 tests.
+  D-060.
+- Rendered UI audit: `agent-kit ui-audit <file>` uses local Chrome/Chromium via
+  CDP to check 320/375/1280 overflow, accessible names, labels, image alt, lang,
+  and title. Optional; local HTML only; no contrast/keyboard-traversal claim.
+  106 tests.
 - Final 36-run matrix with list pricing: functional acceptance 12/12 in every
   arm; kit-guided 2.23× and kit-installed 1.66× baseline cost per functional task.
   Baseline lacks only the evidence file on false-done. No outcome advantage. D-059.

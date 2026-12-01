@@ -179,6 +179,13 @@ rules, not plugin denies.
 plugin. The native permission rules remain as defense in depth. This is not an OS
 sandbox: a different tool route or a process outside OpenCode can still bypass it.
 
+### Rendered UI audit (optional)
+
+`agent-kit ui-audit page.html --widths 320,375,1280` renders a local HTML file in
+the installed Chrome/Chromium and reports horizontal overflow, missing accessible
+names, form labels, image alt text, `lang`, and title. It does not check contrast
+or real keyboard traversal, and it is limited to local HTML files for now.
+
 ### Project and learner profile
 
 `agent-kit scan` writes `.agent-kit/project.json`, a short `PROJECT.md` with the

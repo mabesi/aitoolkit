@@ -42,7 +42,8 @@ Shipped:
 Pending:
 
 - human pilot protocol (ready, not run);
-- browser-rendered validation for UI work.
+- browser-rendered validation for served apps (local static HTML is covered by
+  `ui-audit`).
 
 Gate: a security-triggering change cannot pass without the checklist; the final
 package must beat the minimal counterfactual on at least one accepted-task metric.
@@ -51,11 +52,13 @@ package must beat the minimal counterfactual on at least one accepted-task metri
 
 Shipped:
 
-- `ak-design` and the lazy design contract.
+- `ak-design` and the lazy design contract;
+- `ui-audit`: local Chrome/Chromium check for 320/375/1280 overflow, accessible
+  names, labels, image alt, `lang`, and title on a static HTML file.
 
 Planned:
 
-- `browser-qa` plugin for rendered and functional UI checks;
+- `browser-qa` for served apps, screenshots, and form/flow interaction;
 - runtime probes and adapters for Codex, Cursor, and other harnesses;
 - deeper security integration with external scanners.
 

@@ -10,7 +10,7 @@ project scan, policy plugin, adaptive verification.
 
 Command: `npm pack --dry-run`
 
-- 39 files, 228.8 kB packed.
+- 40 files, 231.2 kB packed.
 - Includes `bin/`, `lib/`, `templates/`, README, license, and the design
   references (`app-models.md`, `visual-directions.md`).
 - Excludes `project/`, `tests/`, `evals/`, `specs/`, `review-*`, `examples/`, and
@@ -31,8 +31,8 @@ node /home/plinio/Projetos/AI/agent-kit/bin/cli.mjs doctor
 
 Results:
 
-- install wrote router, profile, state, memory, scripts, eight skills, and
-  design/API/data/deliver references;
+- install wrote router, profile, state, memory, scripts (including `ui-audit`),
+  eight skills, and design/API/data/deliver references;
 - `scan` wrote project.json, PROJECT.md, and a starter verify.json;
 - `policy install` wrote the OpenCode plugin and merged permissions;
 - `doctor`: 0 errors, 0 warnings;
@@ -40,7 +40,7 @@ Results:
 
 ## Tests
 
-`npm test`: **104/104 passing**.
+`npm test`: **106/106 passing**.
 
 ## What is verified
 

@@ -169,6 +169,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   radiology, and jazz. The two-step compressor produced a dropzone-first page
   with no header, hero, history, or plans (65.6k input, 15.9k output, 13 tools,
   9 min; 320/390 pass). One-shot had failed the same default.
+- Adaptive learner layer: one package serves beginners and experts via a
+  per-domain profile, a kernel teaching policy (concise/brief/walkthrough),
+  stronger beginner guardrails, and LEARNING.md fade. No upfront curriculum; no
+  new mandatory skill. D-049.
 - Single-pack analysis: research and proposals converge on a kernel + project
   profile + 6–8 micro-skills + deterministic enforcement/verification, not an
   11-skill catalog. Re-architect, do not rewrite. First milestone defined against

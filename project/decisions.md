@@ -803,3 +803,19 @@ profile, verify gate, OpenCode hook, `ak-build` and `ak-secure`; compare against
 the minimal counterfactual on 6 medium tasks, 3 repetitions. Gate: beat the
 counterfactual on false-done or cost per accepted task at ≤1.5× cost, no false
 blocks. Otherwise stop and keep the package as an optional library.
+
+## D-049 — 2026-12-01 — Adaptive learner layer for beginners and experts
+
+**Decision:** one package, two adaptive modes. Add a per-domain learner profile, a
+kernel teaching policy (concise / brief why / walkthrough), stronger mechanical
+guardrails for beginners, and a `LEARNING.md` that fades explanations as concepts
+are demonstrated. Teaching stays task-bound and short; no upfront curriculum and
+no new mandatory skill.
+
+**Rationale:** the package must serve beginners without taxing experts. The
+research supports onboarding and checklist value, but warns that long upfront
+context reduces success and raises cost. Per-domain levels avoid labeling a
+developer globally, and fade prevents permanent scaffolding.
+
+**Status:** design approved; include the profile and explain levels 0–1 in
+milestone 1. The learning claim requires a small human study; no claim before it.

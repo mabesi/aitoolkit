@@ -239,3 +239,138 @@ useful. Build the first milestone before writing more skills.
 
 The differentiator is not "more skills". It is **knowing when not to use one**,
 plus a deterministic gate that proves the result.
+
+## 10. Addendum — two audiences: experienced and beginner
+
+**New requirement:** the same package must serve an experienced developer and a
+beginner/aspiring developer. It must identify the level, route more explanation
+and stronger guardrails to the beginner, and fade the scaffolding as the beginner
+learns.
+
+This is compatible with the research, but only if the teaching is **just in time,
+task-bound, and short**. The ETH Zurich result warns against long upfront context;
+the onboarding hypothesis says beginners benefit from vocabulary and checklists,
+but the effect decays with familiarity.
+
+### 10.1 Learner profile
+
+`.agent-kit/profile.json`:
+
+```json
+{
+  "default": "auto",
+  "experience": {
+    "requirements": "beginner",
+    "design": "beginner",
+    "architecture": "intermediate",
+    "testing": "beginner",
+    "security": "beginner",
+    "data": "intermediate",
+    "api": "intermediate",
+    "review": "beginner",
+    "delivery": "beginner"
+  },
+  "explain": "auto",
+  "language": "pt-BR"
+}
+```
+
+- Per-domain, not a single label: a junior in testing can be senior in JavaScript.
+- `init` asks at most five quick questions, or infers from the repo and the first
+  task; the user can override at any time.
+- The agent may ask one calibration question when the level is ambiguous, but must
+  not interrogate on every task.
+
+### 10.2 Teaching policy (kernel)
+
+Three explain levels:
+
+- **0 — concise:** findings, decisions, evidence. Default for experienced users.
+- **1 — brief why:** one to three sentences of rationale plus one pitfall. Default
+  for a beginner in the domain.
+- **2 — walkthrough:** why, one small example, one pitfall, one next step. Used
+  for a new concept, a risky change, or an explicit "teach me".
+
+Rules:
+
+- Explain the **why**, not syntax the model can look up.
+- Tie the explanation to the current file, diff, or failure.
+- One example and one pitfall, not a tutorial.
+- Never block delivery for a lesson; teach before a risky decision, after a
+  failure, or at the end.
+- At the end, a three-bullet summary: what changed, why, what to watch.
+- The user can say "skip" or "more"; the profile updates.
+
+### 10.3 Beginner guardrails
+
+Stronger mechanical defaults, not more prose:
+
+- destructive commands require confirmation; secrets and out-of-workspace paths
+  are denied;
+- behavior changes require a test; the verification gate runs before "done";
+- diffs above a threshold trigger a warning and a split suggestion;
+- every block explains the reason and the safe alternative.
+
+The block becomes a lesson: "I did not run this because it deletes untracked
+files, including `.env`; here is the scoped alternative."
+
+### 10.4 Learning memory and fade
+
+`LEARNING.md` records concepts encountered, the task where they were used, and a
+short evidence line. Examples: acceptance criteria, idempotency, owner-scoped
+access, migration rollback, cursor pagination.
+
+- After two or three successful uses, the explanation for that concept drops from
+  level 2 to 1, then to 0.
+- The user can pin a concept ("always explain migrations").
+- No gamification, no scores, no labels shown to others.
+
+### 10.5 Micro-skills and lifecycle
+
+The six to eight micro-skills stay the same. Teaching is a kernel policy, not a
+new skill; a deep-dive lesson is an optional `ak-learn` request, not a default
+load. Each lifecycle skill gains an "explain" hook:
+
+| Stage | Beginner lesson |
+|---|---|
+| Requirements | what makes a testable acceptance criterion; hidden edge cases |
+| Design | hierarchy, states, contrast, keyboard access |
+| Architecture | boundaries and dependency direction; when not to abstract |
+| Implementation | smallest diff, test-first, error handling |
+| Data | schema, migration, rollback, backfill |
+| API | contract, errors, pagination, idempotency |
+| Security | authn/authz, allowlists, secrets, uploads |
+| Review | what to look for in a diff; why small diffs matter |
+| Delivery | changelog, runbook, rollback, evidence |
+
+### 10.6 Metrics and validation
+
+Beginner value needs its own metrics:
+
+- time to first accepted task;
+- repeated mistakes on the same concept;
+- review comments about basics;
+- ability to explain the change (short self-report or quiz);
+- time to an independent task;
+- retention after four weeks.
+
+The counterfactual is **bare model + written guide**, then **package concise**,
+then **package guided**. The guided arm must show a learning gain, not just more
+text. Target overhead: +10–20% over concise, not 2×.
+
+### 10.7 Risks
+
+- **Patronizing:** per-domain levels, override, and fade.
+- **Bloat:** short, task-bound lessons; no curriculum upfront.
+- **False mastery:** evidence-based fade, not time-based.
+- **Beginner accepting wrong code:** teach verification, not trust; the gate and
+  the three-bullet summary are part of the lesson.
+- **Human validation:** the mechanism can be built now, but the learning claim
+  needs a small study with real beginners.
+
+### 10.8 Milestone 1 update
+
+Include the learner profile and a minimal explain policy (levels 0–1) in the first
+milestone. Do not build the full learning system yet. Validate the mechanism with
+one beginner and one experienced developer on the same task; measure time,
+questions, and ability to explain the change.

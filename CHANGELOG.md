@@ -171,9 +171,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   9 min; 320/390 pass). One-shot had failed the same default.
 - Solo runbook for one-person dogfooding: label records `solo/non-blind`, no
   learning claim; the two-participant protocol remains the evidence path. D-056.
-- Runtime verification: Codex CLI 0.172.0 and Cursor Agent 2026.12.01 discovered
-  `.agents/skills/` and read `ak-plan/SKILL.md` from the canonical tree. Cursor
-  requires a login even for read-only runs. D-064.
+- Runtime verification: Codex CLI 0.172.0, Cursor Agent 2026.12.01, and
+  Antigravity CLI 1.5.21 discovered `.agents/skills/` and read `ak-plan/SKILL.md`
+  from the canonical tree. Gemini CLI 0.71.1 discovers the tree but its individual
+  client is retired server-side; Antigravity is the supported Gemini-family
+  runtime. Cursor requires a login even for read-only runs. D-064, D-066.
 - Optional graph client: `graph status|query|explain` reads local
   `graphify-out/graph.json`, checks manifest mtimes, and falls back to rg/grep.
   No LLM, no network, no source-of-truth claim. 120 tests. D-065.

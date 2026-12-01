@@ -1,8 +1,8 @@
 # Runtimes
 
-agent-kit installs one canonical tree into `.agents/skills/`. OpenCode, Claude
-Code, Codex, and Cursor have install paths. OpenCode, Codex, and Cursor are
-verified end to end; Claude Code uses a shim and Antigravity remains unprobed.
+agent-kit installs one canonical tree into `.agents/skills/`. OpenCode, Codex,
+Cursor, and Antigravity are verified end to end. Gemini CLI discovers the tree,
+but its individual client is retired server-side. Claude Code uses a shim.
 
 ## Discovery matrix
 
@@ -14,8 +14,8 @@ Documented behavior as of 2026-11-25:
 | Claude Code | No | `.claude/skills/` | Shim installed; discovery unverified |
 | Codex CLI / IDE | Yes | `.agents/skills/` | **Verified 0.172.0** (prompt and invocation) |
 | Cursor | Yes | `.cursor/skills/` | **Verified 2026.12.01-2cce722** (login required) |
-| Antigravity | Yes | `.agents/skills/` | Documented, not probed |
-| Gemini CLI | Yes, alias | `.gemini/skills/` | Documented; legacy client |
+| Antigravity | Yes | `.agents/skills/` | **Verified 1.5.21** (CLI, read-only) |
+| Gemini CLI | Yes, alias | `.gemini/skills/` | **Discovery verified 0.71.1**; invocation retired |
 
 Documentation is not proof. A runtime is called supported only after a recorded
 discovery probe.
@@ -81,6 +81,42 @@ The event stream recorded `readToolCall` for `.agent-kit/router.md` and
 `SKILL=ak-plan HEADING=# ak-plan` in 5.5 s with 15,675 input / 411 output tokens.
 The run used `--mode ask`, so it could not write.
 
+## Gemini CLI probe
+
+On 2026-12-01, Gemini CLI 0.71.1 was installed and run in a temporary project
+installed with `agent-kit init --target opencode`. The temp folder must be trusted
+or project skills are skipped.
+
+```bash
+gemini skills list
+```
+
+All eight `ak-*` skills were listed as enabled, each pointing to
+`.agents/skills/<id>/SKILL.md`. Discovery works.
+
+Invocation does not: after a successful personal Google sign-in,
+`gemini -p ... --approval-mode plan` exited before any model call with:
+
+> This client is no longer supported for Gemini Code Assist for individuals. To
+> continue using Gemini, please migrate to the Antigravity suite of products.
+
+Gemini CLI is therefore discovery-only, not a supported invocation target.
+
+## Antigravity probe
+
+Antigravity CLI 1.5.21, already installed and authenticated, ran the same task in
+the same project with `--mode plan` (read-only):
+
+```bash
+agy -p="...which skill handles planning? Read SKILL.md..." \
+  --mode plan --output-format stream-json
+```
+
+The event stream recorded `read_file` for `.agent-kit/router.md`,
+`.agent-kit/profile.json`, and `.agents/skills/ak-plan/SKILL.md`; the answer was
+`SKILL=ak-plan HEADING=# ak-plan` in 7.7 s (14,937 input / 1,031 output). This is
+the verified Gemini-family runtime.
+
 ## Claude Code shim
 
 Claude Code does not read `.agents/skills/`. With `--target claude`, the installer
@@ -118,5 +154,6 @@ reach the model. The installer deduplicates the shared AGENTS.md block.
 
 ## Not claimed
 
-Antigravity and Gemini CLI are **not** claimed as supported until a dated probe is
-recorded. Claude Code runs through the symlink shim and is tracked separately.
+Gemini CLI is **not** claimed as an invocation target: its individual client is
+retired server-side. Use Antigravity for the Gemini family. Claude Code runs
+through the symlink shim and is tracked separately.

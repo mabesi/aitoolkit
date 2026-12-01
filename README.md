@@ -251,8 +251,8 @@ discovery behavior, with probe dates where verified:
 | OpenCode | Yes (documented compatibility source) | Primary target; verified 2.4.0 |
 | Codex CLI / IDE | Yes (canonical location) | `init --target codex` writes AGENTS.md; verified 0.172.0 (prompt and invocation) |
 | Cursor | Yes (native, alongside `.cursor/skills/`) | `init --target cursor` writes AGENTS.md; verified 2026.12.01-2cce722, login required |
-| Antigravity | Yes (default location) | Succeeded Gemini CLI for many users |
-| Gemini CLI | Yes (alias, wins over `.gemini/skills/`) | Legacy client |
+| Antigravity | Yes (default location) | Verified CLI 1.5.21 (read-only); the supported Gemini-family runtime |
+| Gemini CLI | Yes (alias, wins over `.gemini/skills/`) | Discovery verified 0.71.1; individual invocation retired by the vendor |
 | Claude Code | **No** | Uses `.claude/skills/`; gets a per-skill symlink shim |
 
 Documented behavior is not proof of discovery. Each runtime is marked

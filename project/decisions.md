@@ -1082,3 +1082,20 @@ neighbors, grep fallback, stale detection, explain, and the CLI dispatch. 120 te
 edits; the fallback is textual. No network, no graph build.
 
 **Status:** shipped as an optional tool.
+
+## D-066 — 2026-12-01 — Gemini family: Antigravity is the supported runtime
+
+**Decision:** treat Antigravity CLI as the supported Gemini-family runtime. Keep
+Gemini CLI as discovery-only and do not claim it as an invocation target.
+
+**Evidence:** Gemini CLI 0.71.1 listed all eight `ak-*` skills from
+`.agents/skills/`, then refused every model call with "This client is no longer
+supported for Gemini Code Assist for individuals". Antigravity CLI 1.5.21 ran the
+same read-only probe, read `.agents/skills/ak-plan/SKILL.md`, and answered
+correctly. Recorded in `project/runtime-compatibility.md`.
+
+**Limits:** both probes used one task and one skill; Antigravity was run in
+`--mode plan`. Gemini CLI may still serve paid or enterprise accounts, but that is
+not claimed or tested.
+
+**Status:** Antigravity verified; Gemini CLI discovery-only.

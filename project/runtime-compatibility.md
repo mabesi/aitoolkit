@@ -19,8 +19,8 @@ probe where noted.
 | **OpenCode** | **Yes** — documented "Project compatibility" source; **verified 2.4.0 on 2026-11-25** | **Yes** | `.opencode/skills/` | Precedence is lower than `.opencode/skills`. Skills are advertised by ID + name + description only; body loads on demand. |
 | **Codex CLI / IDE** | **Yes** — canonical | **Yes** | `.agents/skills/` | Scans from CWD to repo root, then user, admin (`/etc/codex/skills`), system. Initial skill list capped at ~2% of context (8,000 chars if unknown), so descriptions may be shortened. **Prompt and invocation probes passed on 0.172.0, 2026-12-01.** |
 | **Cursor** | **Yes** — native, listed alongside `.cursor/skills/` | **Yes** | `.cursor/skills/` | Also loads `.claude/skills/` and `.codex/skills/` for compatibility. `name` is required and must match the folder. **Invocation probe passed on `2026.12.01-2cce722`, 2026-12-01; login required.** |
-| **Gemini CLI** | **Yes** — documented alias, and it **wins** over `.gemini/skills/` in the same scope | **Yes** | `.gemini/skills/` | Product is being replaced by Antigravity CLI for unpaid/Google One tiers since 2026-06-18. |
-| **Antigravity** | **Yes** — default location | n/a (uses `~/.gemini/config/skills/`) | `.agents/skills/` | Backward compatible with `.agent/skills`. App, CLI, and IDE surfaces. |
+| **Gemini CLI** | **Yes** — documented alias, and it **wins** over `.gemini/skills/` in the same scope | **Yes** | `.gemini/skills/` | Product is being replaced by Antigravity CLI for unpaid/Google One tiers since 2026-06-18. **Discovery probe passed on 0.71.1; invocation refused for individuals, 2026-12-01.** |
+| **Antigravity** | **Yes** — default location | n/a (uses `~/.gemini/config/skills/`) | `.agents/skills/` | Backward compatible with `.agent/skills`. App, CLI, and IDE surfaces. **Invocation probe passed on CLI 1.5.21, 2026-12-01.** |
 | **Claude Code** | **No** — not documented and not observed | **No** | `.claude/skills/` | Live probe on v2.1.300 (2026-10-15): `.agents/skills` fixtures were not discovered; moving them to `.claude/skills` made them appear. Feature request #66352 covers user-level support. |
 
 ### What the standard actually says
@@ -223,16 +223,72 @@ Supplementary static inspection: the installed bundle
 Limits: `--mode ask` is read-only; write/shell behavior under Cursor was not
 probed. One task and one skill.
 
+### Gemini CLI 0.71.1 — 2026-12-01 — DISCOVERY PASS, INVOCATION BLOCKED
+
+Setup: throwaway project `/tmp/opencode/ak-probe-gemini` with
+`agent-kit init --target opencode` (canonical `.agents/skills/` tree).
+
+Discovery, after marking the temp folder trusted:
+
+```bash
+gemini skills list
+```
+
+All eight `ak-*` skills were listed as enabled, each with a `Location` under
+`/tmp/opencode/ak-probe-gemini/.agents/skills/<id>/SKILL.md`. The command needed
+the folder trusted; in an untrusted folder it skips project agents.
+
+Invocation, after a successful Google sign-in as a personal account:
+
+```bash
+gemini -p "From the skills available to you, which one handles planning? ..." \
+  --approval-mode plan --output-format stream-json
+```
+
+Result: exit 1 before any model call:
+
+> This client is no longer supported for Gemini Code Assist for individuals. To
+> continue using Gemini, please migrate to the Antigravity suite of products:
+> https://antigravity.google
+
+So discovery works, but the individual Gemini CLI client is retired server-side.
+It is not claimed as a supported invocation target.
+
+### Antigravity CLI 1.5.21 — 2026-12-01 — PASS
+
+Setup: same throwaway project and canonical tree. The CLI was already installed
+at `~/.gemini/bin/agy` and authenticated.
+
+Command:
+
+```bash
+agy -p="From the skills available to you, which one handles planning? \
+  Read its SKILL.md and reply: SKILL=<id> HEADING=<first heading>" \
+  --mode plan --output-format stream-json
+```
+
+Result:
+
+- Event stream: `read_file` on `.agent-kit/router.md`,
+  `.agent-kit/profile.json`, and `.agents/skills/ak-plan/SKILL.md`.
+- Final response: `SKILL=ak-plan HEADING=# ak-plan`.
+- 7.7 s, 1 turn, 14,937 input / 1,031 output (906 thinking, 11,821 cache-read).
+- `--mode plan` is read-only.
+
+Limits: one task and one skill. The Antigravity CLI shares the Gemini-family
+config root but has its own binary and auth; the retired Gemini CLI is separate.
+
 ## Verification plan
 
 Per `AGENTS.md`, file placement is not proof of discovery. Remaining runtimes:
 
 1. Claude Code: `/skills` after `/reload-skills`; confirm the symlink shim.
-2. Antigravity: `/skills`.
-3. Record runtime version, date, and result in this file.
-4. Treat any runtime not probed as `UNVERIFIED`, never as "supported".
+2. Record runtime version, date, and result in this file.
+3. Treat any runtime not probed as `UNVERIFIED`, never as "supported".
 
-Codex and Cursor are closed as of 2026-12-01 (above).
+Codex, Cursor, and Antigravity are closed as of 2026-12-01. Gemini CLI is closed
+for discovery and blocked for invocation by the vendor's individual-tier
+retirement.
 
 ## Sources
 

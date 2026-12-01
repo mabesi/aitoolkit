@@ -199,8 +199,9 @@ original file. Its absence must never block implementation.
 - **M1 — Foundation (complete):** kernel router, risk triage, memory templates,
   learner profile, project scan, installer, doctor, OpenCode policy adapter, verify
   gate, eight micro-skills.
-- **M2 — Reliability (in progress):** human pilot, provider pricing and cost per
-  accepted task, final three-repetition matrix, browser-rendered validation.
+- **M2 — Reliability (in progress):** human pilot, browser-rendered validation;
+  pricing and the final three-repetition matrix are recorded in
+  `project/final-matrix-2026-12-01.md`.
 - **M3 — Differentiation:** design pipeline, browser QA, additional runtimes,
   graph client.
 

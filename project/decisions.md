@@ -964,3 +964,21 @@ directories. Auto-level now ignores kit installation files.
 
 **Status:** M1 complete. Repository remains private; no npm publication. No
 outcome or savings claim.
+
+## D-059 — 2026-12-01 — Final matrix: no outcome advantage, 1.66–2.23× cost
+
+**Decision:** keep the package as an optional process/audit layer. On the strong
+model it does not beat the baseline on functional outcomes, and it costs 1.66×
+(installed) to 2.23× (guided) per functionally accepted task. The weaker-model gate
+remains the only measured win.
+
+**Evidence:** `project/final-matrix-2026-12-01.md`. 36 runs, 4 tasks, 3 arms,
+3 repetitions, list pricing from models.dev. Functional acceptance 12/12 in every
+arm. The only all-checks difference is the evidence file on `false-done` (kit 3/3,
+baseline 0/3).
+
+**Method note:** the first run failed in all cells because `XDG_DATA_HOME`
+isolation removed provider credentials; it was reverted and the matrix rerun.
+
+**Status:** M2 evidence complete for pricing and repetitions. Pending: human pilot
+and browser-rendered validation. No publication or savings claim.

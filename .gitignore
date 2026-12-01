@@ -86,3 +86,6 @@ review-probe-capability/
 
 # Local scaled backend logs.
 review-scaled-backend/
+
+# Local final matrix logs.
+review-final-matrix/

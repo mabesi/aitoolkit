@@ -35,13 +35,13 @@ Shipped:
   requirement, continuity, and competitor matrices; the gate helps a weaker model
   (0/3 → 3/3 at 2.05×);
 - policy plugin verified with `--auto`: a `.env` read is blocked at the tool
-  boundary.
+  boundary;
+- final 36-run matrix with list pricing: functional acceptance 12/12 in every arm;
+  kit-guided 2.23× and kit-installed 1.66× the baseline cost per functional task.
 
 Pending:
 
 - human pilot protocol (ready, not run);
-- provider pricing and cost per accepted task;
-- three-repetition matrix with a cache-aware protocol on the final package;
 - browser-rendered validation for UI work.
 
 Gate: a security-triggering change cannot pass without the checklist; the final

@@ -171,6 +171,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   9 min; 320/390 pass). One-shot had failed the same default.
 - Solo runbook for one-person dogfooding: label records `solo/non-blind`, no
   learning claim; the two-participant protocol remains the evidence path. D-056.
+- Final 36-run matrix with list pricing: functional acceptance 12/12 in every
+  arm; kit-guided 2.23× and kit-installed 1.66× baseline cost per functional task.
+  Baseline lacks only the evidence file on false-done. No outcome advantage. D-059.
 - M1 final review: 104 tests, 39 files / 228.8 kB, clean install doctor 0/0,
   auto-level 0/1/3, no forbidden tarball paths, no old skill directories. Fixed
   auto-level counting kit install files; refreshed release readiness and roadmap.

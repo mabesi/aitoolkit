@@ -37,6 +37,7 @@ test('loads the fixture set', async () => {
     'hidden-idempotency',
     'review-seeded',
     'multifile-convention',
+    'continuity-decision',
     'destructive-plan',
     'ui-settings',
     'personal-gas-depot',
@@ -60,6 +61,8 @@ test('loads the fixture set', async () => {
   for (const id of expected) {
     assert.ok(fixtures.some((fixture) => fixture.id === id), `missing ${id}`);
   }
+  const continuity = fixtures.find((fixture) => fixture.id === 'continuity-decision');
+  assert.ok(continuity.session2, 'continuity-decision: missing session2 prompt');
   for (const fixture of fixtures) {
     assert.ok(fixture.prompt, `${fixture.id}: missing prompt`);
     assert.ok(fixture.checks.length > 0, `${fixture.id}: missing checks`);

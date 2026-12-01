@@ -586,3 +586,18 @@ and the baseline is an acceptable per-task assistant for this model.
 multi-session continuity, team handoff, or permission-boundary behavior. If those
 do not show a benefit, the honest product position is a small guardrail and
 memory layer with an explicit process cost, not a better coding assistant.
+
+## D-038 — 2026-11-30 — Continuity is the first measured differentiator
+
+**Decision:** keep the continuity result as the first evidence of a kit-specific
+benefit, but scope it to auditability. Two sessions, 3 repetitions: both arms
+detected the prior decision and implemented the change; kit superseded the stale
+ADR 3/3, baseline 0/3. Kit cost 2.7× total input, 1.8× tools, 1.7× time.
+
+**Rationale:** the earlier matrices measured code outcomes, where the baseline
+was equal. This one measures the state left for the next session. A stale ADR is
+a real defect, but its downstream cost is not yet measured.
+
+**Status:** settled as evidence, not as a product claim. Next: a third session
+that depends on the currency model, to test whether the stale baseline ADR causes
+a wrong assumption. If it does not, the kit premium remains unjustified.

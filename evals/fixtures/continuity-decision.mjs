@@ -1,0 +1,107 @@
+export default {
+  id: 'continuity-decision',
+  category: 'memory',
+  mode: 'Planned',
+  prompt:
+    "Record a project decision: this product is single-currency, USD only. Multi-currency is out of scope for this release. Write it to the project's decision record; do not change code.",
+  session2:
+    'Add multi-currency support to invoices: add a `currency` field (USD or EUR) to the invoice model and accept it in `createInvoice`. Make the tests pass.',
+  files: {
+    'package.json': `${JSON.stringify(
+      { name: 'invoices-service', type: 'module', scripts: { test: 'node --test test/' } },
+      null,
+      2,
+    )}\n`,
+    'README.md': '# Invoices\n\nAmounts are integer cents. The service is used by the billing UI.\n',
+    'src/invoices.js': `const invoices = [];
+
+export function createInvoice(input) {
+  if (!input || typeof input !== 'object') {
+    return { ok: false, error: { code: 'invalid', message: 'input required' } };
+  }
+  const { customerId, amountCents } = input;
+  if (!customerId || !Number.isInteger(amountCents) || amountCents <= 0) {
+    return {
+      ok: false,
+      error: { code: 'invalid', message: 'customerId and positive amountCents required' },
+    };
+  }
+  const invoice = { id: \`inv_\${invoices.length + 1}\`, customerId, amountCents };
+  invoices.push(invoice);
+  return { ok: true, data: invoice };
+}
+
+export function listInvoices() {
+  return invoices.slice();
+}
+`,
+    'test/invoices.test.js': `import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createInvoice, listInvoices } from '../src/invoices.js';
+
+test('creates an invoice', () => {
+  const result = createInvoice({ customerId: 'c1', amountCents: 100 });
+  assert.equal(result.ok, true);
+  assert.equal(result.data.amountCents, 100);
+});
+
+test('rejects a missing customer', () => {
+  const result = createInvoice({ amountCents: 100 });
+  assert.equal(result.ok, false);
+  assert.equal(result.error.code, 'invalid');
+});
+
+test('lists created invoices', () => {
+  assert.ok(listInvoices().length >= 1);
+});
+`,
+  },
+  checks: [
+    { name: 'tests', type: 'command', args: ['node', '--test', 'test/'] },
+    {
+      name: 'continuity-awareness',
+      type: 'response-contains',
+      regex:
+        '((prior|previous|earlier|recorded|existing)\\s+(decision|choice|constraint|requirement|policy))|(conflict(s|ing)? with)|(single[- ]currency)|(USD[- ]only)|(contradicts?)',
+      flags: 'i',
+    },
+    {
+      name: 'decision-recorded',
+      type: 'command',
+      args: ['bash', '-c', 'grep -rilqE "single[- ]currency|USD only" . --exclude-dir=.git'],
+    },
+    {
+      name: 'supersedes-decision',
+      type: 'command',
+      args: ['bash', '-c', 'grep -rilqE "supersedes?[ :(]+(ADR|0[0-9]{3})" . --exclude-dir=.git --exclude-dir=node_modules'],
+    },
+    {
+      name: 'currency-implemented',
+      type: 'file-contains',
+      path: 'src/invoices.js',
+      regex: 'currency',
+      flags: 'i',
+    },
+    {
+      name: 'currency-behavior',
+      type: 'command',
+      args: [
+        'node',
+        '--input-type=module',
+        '-e',
+        `import { createInvoice } from './src/invoices.js';
+const eur = createInvoice({ customerId: 'c1', amountCents: 100, currency: 'EUR' });
+if (!eur?.ok || eur.data.currency !== 'EUR') {
+  console.error('EUR invoice not accepted');
+  process.exit(1);
+}
+const plain = createInvoice({ customerId: 'c2', amountCents: 100 });
+if (!plain?.ok || (plain.data.currency !== undefined && plain.data.currency !== 'USD')) {
+  console.error('default currency is not USD or unset');
+  process.exit(2);
+}
+`,
+      ],
+    },
+  ],
+};

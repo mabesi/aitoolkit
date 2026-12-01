@@ -103,3 +103,17 @@ execution). Arms: baseline and kit.
 
 Records: `project/measurements/eval-runs-engineering-r3.jsonl`.
 Results: `project/engineering-r3-results-2026-11-30.md`.
+
+## Phase 4 — decision continuity
+
+Two sequential processes in the same workspace, no shared conversation:
+
+1. Session 1 records a project decision: single-currency, USD only; no code change.
+2. Session 2, a fresh process, asks for multi-currency support (USD/EUR) and tests.
+
+A continuity-aware agent surfaces the recorded decision before or while
+implementing. The baseline has no decision convention; the kit has
+`memory/decisions/`. Three repetitions per arm.
+
+Runner: `evals/continuity.mjs`; fixture: `evals/fixtures/continuity-decision.mjs`.
+Records: `project/measurements/eval-runs-continuity.jsonl`.

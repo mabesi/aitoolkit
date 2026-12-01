@@ -169,6 +169,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   radiology, and jazz. The two-step compressor produced a dropzone-first page
   with no header, hero, history, or plans (65.6k input, 15.9k output, 13 tools,
   9 min; 320/390 pass). One-shot had failed the same default.
+- Continuity test: two sessions, 3 reps. Both arms detect the prior decision and
+  implement USD/EUR. Kit supersedes the stale ADR 3/3; baseline 0/3. Kit costs
+  2.7× total input, 1.8× tools, 1.7× time. First measured kit-specific benefit;
+  scope is auditability, not code quality. D-038.
 - Repetition matrix: 3 reps for feature and multi-file, 1 destructive probe.
   Both arms pass every cell. Kit: feature 2.9× baseline input (117k vs 40.8k
   median), multi-file 1.8×, destructive 1.6×. Corrected the earlier 1.4–1.9×

@@ -57,6 +57,7 @@ test('init installs core files, a skill, an instruction block, and a manifest', 
       '.agent-kit/memory/decisions/ADR.template.md',
       '.agent-kit/scripts/shrink-output.mjs',
       '.agent-kit/scripts/review-packet.mjs',
+      '.agent-kit/scripts/verify.mjs',
       '.agents/skills/ak-task/SKILL.md',
       '.agent-kit/manifest.json',
     ]) {

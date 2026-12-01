@@ -71,3 +71,9 @@ review-engineering-minimal-noprefix/
 
 # Local competitor hard-task logs.
 review-competitors-hard/
+
+# Local verification-gate logs.
+review-verification-gate/
+
+# Local gate iteration 2 logs.
+review-verification-gate2/

@@ -132,6 +132,19 @@ decisions and next step remain.
 
 Skills are opt-in: the router's guardrails apply without loading one.
 
+### Verification gate (optional)
+
+`agent-kit verify` runs the checks in `.agent-kit/verify.json`, writes
+`.agent-kit/verification.json`, and exits non-zero on failure. `agent-kit hook
+install` adds a pre-commit gate. Evidence stores digests, not command output.
+
+```json
+{
+  "checks": { "test": "npm test", "acceptance": "node scripts/acceptance.mjs" },
+  "timeoutMs": 120000
+}
+```
+
 Two usages:
 
 - **Installed** — the router and skills are available; the agent loads a skill

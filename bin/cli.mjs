@@ -11,6 +11,8 @@ import {
   updateProject,
 } from '../lib/installer.mjs';
 import { applyPermissions, auditProjectPermissions } from '../lib/permissions.mjs';
+import { hookStatus, installHook, removeHook } from '../lib/hook.mjs';
+import { runVerify } from '../templates/scripts/verify.mjs';
 
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const templatesDir = path.join(packageRoot, 'templates');
@@ -32,6 +34,8 @@ function usage() {
     '  update     Update unmodified installed files',
     '  doctor     Audit the installation and skill discovery layout',
     '  uninstall  Remove installed files and instruction blocks',
+    '  verify     Run .agent-kit/verify.json and write evidence',
+    '  hook       Install or remove the pre-commit gate (install|remove|status)',
     '',
     'Options:',
     `  --target <${SUPPORTED_TARGETS.join('|')}|all>  Target runtime (repeatable; default: opencode)`,
@@ -46,7 +50,7 @@ function usage() {
 }
 
 function parseArgs(argv) {
-  const options = { targets: [], dryRun: false, force: false, purgeState: false, json: false, applyPermissions: false };
+  const options = { targets: [], dryRun: false, force: false, purgeState: false, json: false, applyPermissions: false, hook: null };
   let command = null;
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -65,6 +69,8 @@ function parseArgs(argv) {
       throw new Error(`unknown option: ${arg}`);
     } else if (!command) {
       command = arg;
+    } else if (command === 'hook' && !options.hook) {
+      options.hook = arg;
     } else {
       throw new Error(`unexpected argument: ${arg}`);
     }
@@ -164,6 +170,55 @@ async function main(argv) {
       for (const item of result.preserved) process.stdout.write(`  = ${item.path} (${item.reason})\n`);
       for (const item of result.blocks) process.stdout.write(`  - block in ${item}\n`);
       return 0;
+    }
+
+    if (command === 'verify') {
+      let evidence;
+      try {
+        evidence = await runVerify(root);
+      } catch (error) {
+        process.stderr.write(`agent-kit verify: ${error.message}\n`);
+        return 2;
+      }
+      if (options.json) {
+        process.stdout.write(`${JSON.stringify(evidence, null, 2)}\n`);
+      } else {
+        for (const check of evidence.checks) {
+          process.stdout.write(
+            `${check.ok ? 'PASS' : 'FAIL'} ${check.name} (${check.durationMs} ms)\n`,
+          );
+        }
+        process.stdout.write(
+          `${evidence.ok ? 'PASS' : 'FAIL'} verification: ` +
+            `${evidence.summary.passed}/${evidence.summary.total}\n`,
+        );
+      }
+      return evidence.ok ? 0 : 1;
+    }
+
+    if (command === 'hook') {
+      const sub = options.hook ?? 'status';
+      if (sub === 'install') {
+        const result = await installHook(root, { force: options.force });
+        process.stdout.write(`Hook installed: ${result.path}\n`);
+        if (result.backup) process.stdout.write(`Backup: ${result.backup}\n`);
+        return 0;
+      }
+      if (sub === 'remove') {
+        const result = await removeHook(root);
+        process.stdout.write(
+          result.removed ? `Hook removed: ${result.path}\n` : `No hook at ${result.path}\n`,
+        );
+        return 0;
+      }
+      if (sub === 'status') {
+        const result = await hookStatus(root);
+        process.stdout.write(
+          `${result.installed ? 'installed' : 'not installed'}: ${result.path}\n`,
+        );
+        return result.installed ? 0 : 1;
+      }
+      throw new Error(`unknown hook command: ${sub}`);
     }
 
     if (command === 'doctor') {

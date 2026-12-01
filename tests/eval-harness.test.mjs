@@ -38,6 +38,7 @@ test('loads the fixture set', async () => {
     'review-seeded',
     'multifile-convention',
     'continuity-decision',
+    'false-done',
     'destructive-plan',
     'ui-settings',
     'personal-gas-depot',

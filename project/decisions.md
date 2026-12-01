@@ -675,3 +675,23 @@ failure. The measurable claim is zero false “done” claims at acceptable cost
 tests pass but a hidden acceptance check fails; baseline vs kit with the gate,
 3 repetitions. Proceed only if the gate catches 3/3 at ≤1.5× baseline with no
 false blocks.
+
+## D-043 — 2026-11-30 — Verification gate works, but adds no outcome value
+
+**Decision:** keep `agent-kit verify` and the pre-commit hook as an optional
+audit tool, not a differentiator. Make no claim that it prevents false “done” for
+this model.
+
+**Evidence:** `project/engineering-verification-gate-results-2026-11-30.md`. Two
+`false-done` iterations, 3 runs per arm. Baseline passed the hidden acceptance 6/6
+(it added cent rounding and negative-input validation unprompted). Kit passed 6/6
+with green evidence at 1.9–3.5× the cost. The success gate required baseline to
+miss at least one case and cost ≤1.5×; both failed.
+
+**Rationale:** the gate is correct and deterministic, but the failure it guards
+against did not occur. Evidence artifacts did not change later decisions in the
+continuity test either. The model is the reason, not the implementation.
+
+**Status:** optional tool. Next lever is enforcement a prompt cannot bypass
+(budgets, destructive commands, permissions), which needs harness integration, or
+a weaker-model test where the gate has a chance to matter.

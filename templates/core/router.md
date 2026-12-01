@@ -58,7 +58,8 @@ State any skipped skill.
 ## Completion
 
 Done only with evidence per criterion. Otherwise mark `UNVERIFIED` with the
-reason. Never claim done because files were edited.
+reason. Never claim done because files were edited. Run
+`.agent-kit/scripts/verify.mjs`; a red result is not done.
 
 Focused tests; full suite at close for Planned/Structural. Filter noise with
 `shrink-output`.

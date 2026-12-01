@@ -169,6 +169,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   radiology, and jazz. The two-step compressor produced a dropzone-first page
   with no header, hero, history, or plans (65.6k input, 15.9k output, 13 tools,
   9 min; 320/390 pass). One-shot had failed the same default.
+- Verification gate MVP: `agent-kit verify` runs `.agent-kit/verify.json`,
+  writes digest-only evidence, and fails closed; `agent-kit hook install` adds a
+  pre-commit gate. Two false-done experiments: baseline passed the hidden
+  acceptance 6/6, so the gate added no outcome value at 1.9–3.5× cost. Kept as an
+  optional audit tool; no claim. D-043.
 - Competitor hard-task probe: ECC, GSD, SuperPowers all pass authz and review;
   only GSD supersedes continuity, at 21× baseline. GSD is cheaper than the kit on
   authz and review. The kit is not best at anything measured. Prompt-skill

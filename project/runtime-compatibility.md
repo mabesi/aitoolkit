@@ -21,7 +21,7 @@ probe where noted.
 | **Cursor** | **Yes** — native, listed alongside `.cursor/skills/` | **Yes** | `.cursor/skills/` | Also loads `.claude/skills/` and `.codex/skills/` for compatibility. `name` is required and must match the folder. **Invocation probe passed on `2026.12.01-2cce722`, 2026-12-01; login required.** |
 | **Gemini CLI** | **Yes** — documented alias, and it **wins** over `.gemini/skills/` in the same scope | **Yes** | `.gemini/skills/` | Product is being replaced by Antigravity CLI for unpaid/Google One tiers since 2026-06-18. **Discovery probe passed on 0.71.1; invocation refused for individuals, 2026-12-01.** |
 | **Antigravity** | **Yes** — default location | n/a (uses `~/.gemini/config/skills/`) | `.agents/skills/` | Backward compatible with `.agent/skills`. App, CLI, and IDE surfaces. **Invocation probe passed on CLI 1.5.21, 2026-12-01.** |
-| **Claude Code** | **No** — not documented and not observed | **No** | `.claude/skills/` | Live probe on v2.1.300 (2026-10-15): `.agents/skills` fixtures were not discovered; moving them to `.claude/skills` made them appear. Feature request #66352 covers user-level support. **v2.1.334 probe blocked on 2026-12-01: the account's Free plan does not include Claude Code.** |
+| **Claude Code** | **No** — not documented and not observed | **No** | `.claude/skills/` | Live probe on v2.1.300 (2026-10-15): `.agents/skills` fixtures were not discovered; moving them to `.claude/skills` made them appear. Feature request #66352 covers user-level support. **v2.1.334 probe blocked on 2026-12-01: the Free plan does not include Claude Code; no trial or alternate account.** |
 
 ### What the standard actually says
 
@@ -291,7 +291,9 @@ The install and shim are correct:
 `claude auth login` reached the account plan screen, which offers no Claude Code
 access on the Free plan. `claude auth status` stayed `loggedIn: false`, so no
 model call or discovery probe could run. A Console/API-billing account or a
-Pro/Max plan is required.
+Pro/Max plan is required. No trial is offered and no alternate account is
+available (user-confirmed 2026-12-01), so the probe cannot run in this
+environment.
 
 Supplementary static inspection of the 2.1.334 binary: `.claude/skills` appears
 62 times; `.agents/skills` appears 4 times, all in a Cursor-import path that
@@ -303,8 +305,8 @@ native discovery root, but it is **not** a probe. The shim stays.
 
 Per `AGENTS.md`, file placement is not proof of discovery. Remaining runtimes:
 
-1. Claude Code: rerun with a Pro/Max plan or Console API billing, then `/skills`
-   after `/reload-skills`; confirm whether the symlink shim is used.
+1. Claude Code: no action available. There is no entitlement, no trial, and no
+   alternate account; revisit only if an entitled account appears.
 2. Record runtime version, date, and result in this file.
 3. Treat any runtime not probed as `UNVERIFIED`, never as "supported".
 

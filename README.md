@@ -253,7 +253,7 @@ discovery behavior, with probe dates where verified:
 | Cursor | Yes (native, alongside `.cursor/skills/`) | `init --target cursor` writes AGENTS.md; verified 2026.12.01-2cce722, login required |
 | Antigravity | Yes (default location) | Verified CLI 1.5.21 (read-only); the supported Gemini-family runtime |
 | Gemini CLI | Yes (alias, wins over `.gemini/skills/`) | Discovery verified 0.71.1; individual invocation retired by the vendor |
-| Claude Code | **No** | Uses `.claude/skills/`; gets a per-skill symlink shim; probe blocked by plan entitlement (2026-12-01) |
+| Claude Code | **No** | Uses `.claude/skills/`; gets a per-skill symlink shim; unverified: no entitlement or trial (2026-12-01) |
 
 Documented behavior is not proof of discovery. Each runtime is marked
 **verified** only after a real install probe; everything else stays

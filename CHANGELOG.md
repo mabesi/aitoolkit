@@ -172,8 +172,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Solo runbook for one-person dogfooding: label records `solo/non-blind`, no
   learning claim; the two-participant protocol remains the evidence path. D-056.
 - Claude Code 2.1.334: install and shim verified in two fixtures; the discovery
-  probe was blocked because the account's Free plan does not include Claude Code.
-  No support claim.
+  probe cannot run because the Free plan does not include Claude Code and no trial
+  or alternate account is available. No support claim.
 - Runtime verification: Codex CLI 0.172.0, Cursor Agent 2026.12.01, and
   Antigravity CLI 1.5.21 discovered `.agents/skills/` and read `ak-plan/SKILL.md`
   from the canonical tree. Gemini CLI 0.71.1 discovers the tree but its individual

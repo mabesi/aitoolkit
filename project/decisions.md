@@ -716,3 +716,25 @@ yet.
 **Status:** direction promoted from “optional tool” to “leading hypothesis”.
 Next: 2–3 weaker models, 3–5 repetitions, a clean-task false-block test, and
 provider pricing. No public claim until then.
+
+## D-045 — 2026-12-01 — Research consensus: probe first, capability test before build
+
+**Decision:** pursue a deterministic backend exploit oracle (`agent-kit probe`) as
+the first new direction, but only after a two-fixture capability test shows the
+baseline fails on small multi-file backends. The destructive/policy guard is the
+conditional second; deps-guard third; migration and attestation later.
+
+**Evidence:** `project/research-analysis-2026-12-01.md`, based on four independent
+research reports in `specs/new_direction_research/`. All four converge on
+deterministic oracles/enforcement; Gemini’s BaxBench evidence is the strongest
+(BaxBench: 62% of the best model’s backend solutions incorrect or insecure; verified
+on the project site). The reports disagree on ordering; migration, API contracts,
+and accessibility are crowded by mature tools.
+
+**Rationale:** the probe has the cleanest binary oracle (`sec_pass`), the strongest
+failure evidence, and no skill pack ships dynamic exploit probes. The capability
+test is a cheap falsification: if the baseline passes small backends, the probe has
+no segment.
+
+**Status:** pending capability test. Build `mini-idor` and `mini-upload`, run the
+baseline on two models, and apply the decision rule before building the full probe.

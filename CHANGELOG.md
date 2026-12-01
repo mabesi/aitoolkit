@@ -169,6 +169,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   radiology, and jazz. The two-step compressor produced a dropzone-first page
   with no header, hero, history, or plans (65.6k input, 15.9k output, 13 tools,
   9 min; 320/390 pass). One-shot had failed the same default.
+- Research analysis: four independent reports converge on deterministic
+  oracles/enforcement. Recommended first direction: backend exploit oracle
+  (`agent-kit probe`), gated by a two-fixture capability test; guard second,
+  deps-guard third, migration/attestation later. D-045.
 - Smaller-model result: on `glm-5.3-flash`, baseline passed the hidden acceptance
   0/3, kit 3/3 with green evidence. The gate caught a real money-rounding false
   “done” at 2.05× input. First measured differentiator; promoted to leading

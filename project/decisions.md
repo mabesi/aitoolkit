@@ -695,3 +695,24 @@ continuity test either. The model is the reason, not the implementation.
 **Status:** optional tool. Next lever is enforcement a prompt cannot bypass
 (budgets, destructive commands, permissions), which needs harness integration, or
 a weaker-model test where the gate has a chance to matter.
+
+## D-044 — 2026-11-30 — The gate differentiates on weaker models
+
+**Decision:** treat “verification-first coding on cheaper models” as the leading
+product direction. The gate is not useful for the strong model we used in prior
+matrices, but it is decisive on a weaker one.
+
+**Evidence:** `project/engineering-smaller-model-results-2026-11-30.md`. On
+`opencode-go/glm-5.3-flash`, the baseline passed the hidden acceptance 0/3 and the
+kit 3/3, with green evidence in every kit run. Kit cost 2.05× input, 1.5× tools,
+2.1× time. The false “done” was a real money-rounding error (`90.945` vs `90.95`)
+that the visible tests did not cover.
+
+**Rationale:** the strong model already supplies the behavior; a weaker model does
+not. The gate turns a correctness failure into a caught failure. The value claim
+is conditional on model tier and on price per accepted task, which is not measured
+yet.
+
+**Status:** direction promoted from “optional tool” to “leading hypothesis”.
+Next: 2–3 weaker models, 3–5 repetitions, a clean-task false-block test, and
+provider pricing. No public claim until then.

@@ -77,3 +77,6 @@ review-verification-gate/
 
 # Local gate iteration 2 logs.
 review-verification-gate2/
+
+# Local smaller-model logs.
+review-smaller-model/

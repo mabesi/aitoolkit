@@ -126,6 +126,24 @@ Abandon or simplify if:
 - the guided overhead exceeds 20% without a learning gain;
 - experts must disable the layer to work.
 
+## Solo run (one person, both roles)
+
+If the same person facilitates, participates, and scores, the pilot is
+**dogfooding**, not a human study. It can test the setup, the explanation style,
+the gate, and the cost; it cannot test learning, a beginner’s experience, or blind
+facilitation.
+
+Rules:
+
+- use the solo participant ID and label every record `solo/non-blind`;
+- randomize the order and wash out between conditions;
+- score explanations later from anonymized transcripts;
+- do not look at the hidden check before the session;
+- do not change the task or acceptance between conditions;
+- report exact values and the bias list, never an effect.
+
+Runbook: `evals/human-study/SOLO-RUNBOOK.md`.
+
 ## Ethics and data
 
 - Pseudonymous participant IDs; no names, emails, or employer data.
@@ -145,3 +163,4 @@ Abandon or simplify if:
 - `evals/human-study/prepare-session.mjs`
 - `evals/human-study/hidden/t1.mjs`
 - `evals/human-study/RUNBOOK.md`
+- `evals/human-study/SOLO-RUNBOOK.md`

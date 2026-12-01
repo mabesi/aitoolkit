@@ -923,3 +923,16 @@ read and output. No human learning claim.
 **Status:** protocol and materials ready (consent, facilitator script, tasks, score
 sheet, schema, analyzer). Next: one beginner and one experienced participant,
 counterbalanced; then decide whether the level should be derived from diff size.
+
+## D-056 — 2026-12-01 — One-person runs are dogfooding, not a study
+
+**Decision:** when the same person facilitates and participates, use the solo
+runbook and label every record `solo/non-blind`. Do not claim a learning effect, a
+beginner experience, or independent facilitation.
+
+**Rationale:** knowing the hypothesis and the hidden check biases behavior, and one
+person cannot be a true beginner. The solo run still validates setup, explanation
+style, gate behavior, and cost.
+
+**Status:** protocol updated; no solo session run yet. The two-participant protocol
+remains the only path to a learning claim.

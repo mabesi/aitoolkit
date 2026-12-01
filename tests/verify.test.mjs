@@ -15,6 +15,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
+  changedSummary,
+  detectLevel,
   EVIDENCE_PATH,
   REPORT_PATH,
   loadConfig,
@@ -102,6 +104,64 @@ test('verify respects levels and the configured hook level', async () => {
     });
     assert.equal(cliRun.status, 0);
     assert.match(cliRun.stdout, /at level 3/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('detectLevel uses diff size and sensitive paths', () => {
+  assert.equal(detectLevel({ files: 0, lines: 0, paths: [] }), 0);
+  assert.equal(detectLevel({ files: 1, lines: 5, paths: ['src/a.js'] }), 1);
+  assert.equal(detectLevel({ files: 1, lines: 50, paths: ['src/a.js'] }), 2);
+  assert.equal(detectLevel({ files: 1, lines: 5, paths: ['src/auth/login.js'] }), 3);
+  assert.equal(detectLevel({ files: 1, lines: 5, paths: ['openapi.json'] }), 3);
+});
+
+test('changedSummary reads a git working tree and returns null outside git', () => {
+  const dir = workspace(null);
+  try {
+    assert.equal(changedSummary(dir), null);
+    execFileSync('git', ['init', '-q'], { cwd: dir });
+    execFileSync('git', ['config', 'user.email', 'test@example.com'], { cwd: dir });
+    execFileSync('git', ['config', 'user.name', 'Test'], { cwd: dir });
+    writeFileSync(path.join(dir, 'a.js'), 'const a = 1;\n');
+    execFileSync('git', ['add', '-A'], { cwd: dir });
+    execFileSync('git', ['commit', '-q', '-m', 'seed'], { cwd: dir });
+    writeFileSync(path.join(dir, 'a.js'), 'const a = 2;\n');
+    const summary = changedSummary(dir);
+    assert.equal(summary.files, 1);
+    assert.ok(summary.lines >= 1);
+    assert.equal(detectLevel(summary), 1);
+    writeFileSync(path.join(dir, 'auth.js'), 'export const auth = true;\n');
+    const sensitive = changedSummary(dir);
+    assert.ok(sensitive.paths.some((file) => file.includes('auth')));
+    assert.equal(detectLevel(sensitive), 3);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('runVerify with hookLevel auto picks the diff level', async () => {
+  const dir = workspace({
+    hookLevel: 'auto',
+    checks: {
+      fast: { command: 'node -e "process.exit(0)"', level: 1 },
+      full: { command: 'node -e "process.exit(0)"', level: 3 },
+    },
+  });
+  try {
+    execFileSync('git', ['init', '-q'], { cwd: dir });
+    execFileSync('git', ['config', 'user.email', 'test@example.com'], { cwd: dir });
+    execFileSync('git', ['config', 'user.name', 'Test'], { cwd: dir });
+    writeFileSync(path.join(dir, 'a.js'), 'const a = 1;\n');
+    execFileSync('git', ['add', '-A'], { cwd: dir });
+    execFileSync('git', ['commit', '-q', '-m', 'seed'], { cwd: dir });
+    writeFileSync(path.join(dir, 'a.js'), 'const a = 2;\n');
+    const evidence = await runVerify(dir);
+    assert.equal(evidence.level, 1);
+    assert.equal(evidence.levelSource, 'auto');
+    assert.equal(evidence.summary.total, 1);
+    assert.equal(evidence.summary.skipped, 1);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

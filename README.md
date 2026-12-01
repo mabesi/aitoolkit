@@ -142,8 +142,10 @@ Skills are opt-in: the router's guardrails apply without loading one.
 install` adds a pre-commit gate. Evidence stores digests, not command output.
 
 Checks declare a level from 1 to 3. `verify --level N` runs checks up to N;
-`hookLevel` sets the pre-commit level (default 2). Level 0 skips checks for a
-query or explanation.
+`hookLevel` sets the pre-commit level and can be `auto` (default in generated
+configs) or 0–3. In auto, verify inspects the git diff: no changes → 0; auth,
+payments, migrations, schema, OpenAPI, or secret paths → 3; one file and at most
+20 lines → 1; otherwise 2. The evidence records the level and whether it was auto.
 
 ```json
 {

@@ -171,6 +171,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   9 min; 320/390 pass). One-shot had failed the same default.
 - Solo runbook for one-person dogfooding: label records `solo/non-blind`, no
   learning claim; the two-participant protocol remains the evidence path. D-056.
+- Auto verification level: generated configs use `hookLevel: auto`; verify
+  derives 0/1/2/3 from the git diff (sensitive paths → 3; one file/20 lines → 1;
+  else 2; no changes → 0), with explicit `--level` override. 104 tests. D-057.
 - Human pilot packet: `prepare-session.mjs` builds the four workspaces, hidden
   T1 acceptance, and a two-session runbook; score sheet and analyzer included.
   101 tests. D-055.

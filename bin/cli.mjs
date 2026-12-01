@@ -85,11 +85,16 @@ function parseArgs(argv) {
     else if (arg === '--apply-permissions') options.applyPermissions = true;
     else if (arg === '--json') options.json = true;
     else if (arg === '--level') {
-      const value = Number.parseInt(argv[++i], 10);
-      if (!Number.isInteger(value) || value < 0 || value > 3) {
-        throw new Error('--level must be 0, 1, 2, or 3');
+      const raw = argv[++i];
+      if (raw === 'auto') {
+        options.level = 'auto';
+      } else {
+        const value = Number.parseInt(raw, 10);
+        if (!Number.isInteger(value) || value < 0 || value > 3) {
+          throw new Error('--level must be auto, 0, 1, 2, or 3');
+        }
+        options.level = value;
       }
-      options.level = value;
     }
     else if (arg === '--target') {
       const value = argv[++i];

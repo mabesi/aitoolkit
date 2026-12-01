@@ -70,7 +70,7 @@ test('writeProjectProfile writes JSON and a short markdown contract', async () =
     assert.equal(result.verifyCreated, true);
     const verify = JSON.parse(readFileSync(path.join(dir, VERIFY_CONFIG_PATH), 'utf8'));
     assert.equal(verify.checks.test.level, 1);
-    assert.equal(verify.hookLevel, 2);
+    assert.equal(verify.hookLevel, 'auto');
     const doc = readFileSync(path.join(dir, PROJECT_DOC_PATH), 'utf8');
     assert.match(doc, new RegExp(PROJECT_MARKER));
     assert.match(doc, /## Commands/);

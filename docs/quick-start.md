@@ -57,7 +57,8 @@ and recursive deletes outside the workspace. `policy remove` removes it.
 
 `scan` writes `.agent-kit/project.json`, a short `PROJECT.md` with the stack,
 commands, and paths, and a starter `.agent-kit/verify.json` from the detected
-commands. It never overwrites an existing verify config. `profile` is per domain: a developer can be advanced in
+commands. `hookLevel` is `auto`, so the gate scales with the diff. It never
+overwrites an existing verify config. `profile` is per domain: a developer can be advanced in
 JavaScript and a beginner in testing or security. `explain` accepts `concise`,
 `brief`, `walkthrough`, or `auto`; with `auto`, the agent follows the domain level
 and fades explanations as concepts are repeated.

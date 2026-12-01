@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,6 +12,8 @@ export const EVIDENCE_PATH = '.agent-kit/verification.json';
 export const REPORT_PATH = '.agent-kit/state/VERIFICATION.md';
 const DEFAULT_TIMEOUT_MS = 120_000;
 const DEFAULT_LEVEL = 2;
+const NORMAL_LEVEL = 2;
+const SENSITIVE_PATH = /(^|\/)(auth|authz|security|payment|billing|migrations?|schema|openapi|secrets?|\.env)(\/|\.|$)/i;
 
 function normalizeConfig(raw) {
   if (!raw || typeof raw !== 'object') {
@@ -20,7 +22,8 @@ function normalizeConfig(raw) {
   const timeoutMs =
     Number.isInteger(raw.timeoutMs) && raw.timeoutMs > 0 ? raw.timeoutMs : DEFAULT_TIMEOUT_MS;
   const hookLevel =
-    Number.isInteger(raw.hookLevel) && raw.hookLevel >= 0 && raw.hookLevel <= 3
+    raw.hookLevel === 'auto' ||
+    (Number.isInteger(raw.hookLevel) && raw.hookLevel >= 0 && raw.hookLevel <= 3)
       ? raw.hookLevel
       : DEFAULT_LEVEL;
   const entries = [];
@@ -68,6 +71,46 @@ function normalizeConfig(raw) {
     throw new Error('no checks configured');
   }
   return { timeoutMs, hookLevel, checks };
+}
+
+function gitOutput(root, args) {
+  const run = spawnSync('git', args, { cwd: root, encoding: 'utf8' });
+  return run.status === 0 ? run.stdout : null;
+}
+
+export function changedSummary(root = process.cwd()) {
+  const status = gitOutput(root, ['status', '--porcelain']);
+  if (status === null) return null;
+  const files = new Set();
+  let lines = 0;
+  const numstat = gitOutput(root, ['diff', '--numstat', 'HEAD']);
+  if (numstat !== null) {
+    for (const row of numstat.split('\n')) {
+      const [added, removed, file] = row.split('\t');
+      if (!file) continue;
+      files.add(file);
+      lines += (Number(added) || 0) + (Number(removed) || 0);
+    }
+  }
+  for (const row of status.split('\n')) {
+    if (!row.startsWith('?? ')) continue;
+    const file = row.slice(3).trim();
+    if (!file) continue;
+    files.add(file);
+    try {
+      lines += readFileSync(path.join(root, file), 'utf8').split('\n').length;
+    } catch {
+      lines += 1;
+    }
+  }
+  return { files: files.size, lines, paths: [...files] };
+}
+
+export function detectLevel(summary) {
+  if (!summary || summary.files === 0) return 0;
+  if (summary.paths.some((file) => SENSITIVE_PATH.test(file))) return 3;
+  if (summary.files <= 1 && summary.lines <= 20) return 1;
+  return NORMAL_LEVEL;
 }
 
 export async function loadConfig(root = process.cwd()) {
@@ -126,6 +169,7 @@ function renderReport(evidence) {
     '# Verification',
     '',
     `Generated: ${evidence.generatedAt}`,
+    `Level: ${evidence.level} (${evidence.levelSource})`,
     `Result: ${evidence.ok ? 'PASS' : 'FAIL'}`,
     '',
     '| Check | Result | Duration | Digest |',
@@ -149,8 +193,22 @@ function renderReport(evidence) {
 
 export async function runVerify(root = process.cwd(), { config, level } = {}) {
   const resolved = config ?? (await loadConfig(root));
-  const requested =
-    Number.isInteger(level) && level >= 0 && level <= 3 ? level : resolved.hookLevel ?? DEFAULT_LEVEL;
+  let requested;
+  let levelSource = 'explicit';
+  if (level === 'auto' || (level === undefined && resolved.hookLevel === 'auto')) {
+    const summary = changedSummary(root);
+    requested = detectLevel(summary);
+    levelSource = 'auto';
+    if (summary === null) {
+      requested = resolved.hookLevel === 'auto' ? DEFAULT_LEVEL : resolved.hookLevel;
+      levelSource = 'fallback';
+    }
+  } else if (Number.isInteger(level) && level >= 0 && level <= 3) {
+    requested = level;
+  } else {
+    requested = resolved.hookLevel ?? DEFAULT_LEVEL;
+    levelSource = 'config';
+  }
   const selected = resolved.checks.filter((check) => check.level <= requested);
   const skipped = resolved.checks
     .filter((check) => check.level > requested)
@@ -161,6 +219,7 @@ export async function runVerify(root = process.cwd(), { config, level } = {}) {
     schema: VERIFICATION_SCHEMA,
     generatedAt: new Date().toISOString(),
     level: requested,
+    levelSource,
     ok: passed === checks.length,
     checks,
     skipped,
@@ -185,7 +244,13 @@ async function main(argv) {
   const json = argv.includes('--json');
   const quiet = argv.includes('--quiet');
   const levelIndex = argv.indexOf('--level');
-  const level = levelIndex >= 0 ? Number.parseInt(argv[levelIndex + 1], 10) : undefined;
+  const levelValue = levelIndex >= 0 ? argv[levelIndex + 1] : undefined;
+  const level =
+    levelValue === 'auto'
+      ? 'auto'
+      : levelValue === undefined
+        ? undefined
+        : Number.parseInt(levelValue, 10);
   let evidence;
   try {
     evidence = await runVerify(process.cwd(), { level });

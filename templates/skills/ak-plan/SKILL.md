@@ -1,10 +1,10 @@
 ---
-name: ak-task
+name: ak-plan
 description: "Clarify requirements, acceptance criteria, risk, and alternatives before non-trivial work. Use when a request is ambiguous, spans several files, touches auth/data/contracts, or starts a new module. Skip for trivial local edits."
 license: MIT
 ---
 
-# ak-task
+# ak-plan
 
 Turn a request into a small, verifiable contract before implementation.
 

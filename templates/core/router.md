@@ -7,7 +7,7 @@ Bounded UI: Direct + one-line brief.
 ## Mode
 
 - **Direct** — local, reversible, no sensitive surface. Read the target and its
-  test, edit, run the focused test, answer in three lines. No `ak-task`, no
+  test, edit, run the focused test, answer in three lines. No `ak-plan`, no
   mini-spec, no `ak-review`.
 - **Planned** — bounded feature, several files, or sensitive surface. A ≤10-line
   spec if the criteria are unclear; implement; verify; review the diff.
@@ -21,9 +21,9 @@ config start at Planned.
 
 - Direct: 2 files, 8 tool calls, one focused test; no repo map, no full suite.
 - Planned: 20 tool calls.
-- Planned-light (one file or ≤20 lines, sensitive): `ak-implement` +
+- Planned-light (one file or ≤20 lines, sensitive): `ak-build` +
   `ak-secure`, ≤10 calls, one regression test.
-- Criteria already stated: skip `ak-task`; state assumptions and proceed.
+- Criteria already stated: skip `ak-plan`; state assumptions and proceed.
 
 ## Guardrails
 
@@ -36,11 +36,10 @@ config start at Planned.
 
 ## Skills (opt-in)
 
-Load a skill only when it changes the outcome: unclear requirements → `ak-task`;
-unknown cause → `ak-debug`; review → `ak-review`; security → `ak-secure`;
-API → `ak-api`; data → `ak-data`; backend → `ak-backend`; docs → `ak-docs`;
-design → `ak-design`; new project → `ak-task` + `ak-design`; verification →
-`ak-verify`; implementation → `ak-implement`.
+Load a skill only when it changes the outcome: unclear requirements → `ak-plan`;
+implementation or debugging → `ak-build`; review → `ak-review`; security →
+`ak-secure`; API → `ak-api`; data → `ak-data`; docs/delivery → `ak-deliver`;
+design → `ak-design`; new project → `ak-plan` + `ak-design`.
 State any skipped skill.
 
 ## Project and learner context

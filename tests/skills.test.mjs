@@ -17,7 +17,7 @@ const entries = readdirSync(skillsDir, { withFileTypes: true })
   .sort();
 
 test('the core skill set is present', () => {
-  for (const id of ['ak-task', 'ak-implement', 'ak-debug', 'ak-verify', 'ak-review', 'ak-secure', 'ak-design', 'ak-api', 'ak-docs', 'ak-data', 'ak-backend']) {
+  for (const id of ['ak-plan', 'ak-build', 'ak-review', 'ak-secure', 'ak-design', 'ak-api', 'ak-data', 'ak-deliver']) {
     assert.ok(entries.includes(id), `missing ${id}`);
   }
 });
@@ -41,10 +41,10 @@ test('router keeps the cheap Direct path and review scope', () => {
     path.resolve(path.dirname(skillsDir), 'core/router.md'),
     'utf8',
   );
-  assert.match(router, /No `ak-task`[\s\S]*no `ak-review`/);
+  assert.match(router, /No `ak-plan`[\s\S]*no `ak-review`/);
   assert.match(router, /2 files, 8 tool calls/);
   assert.match(router, /review the diff/);
-  assert.match(router, /skip `ak-task`; state assumptions and proceed/);
+  assert.match(router, /skip `ak-plan`; state assumptions and proceed/);
   assert.match(router, /Planned-light[\s\S]*one regression test/);
   assert.match(router, /Skills \(opt-in\)/);
   assert.match(router, /Load a skill only when it changes the outcome/);
@@ -55,29 +55,39 @@ test('router keeps the cheap Direct path and review scope', () => {
   assert.match(router, /idempotent retries/);
 });
 
-test('api and docs skills codify their boundaries', () => {
+test('api and delivery skills codify their boundaries', () => {
   const api = readFileSync(path.join(skillsDir, 'ak-api', 'SKILL.md'), 'utf8');
-  const docs = readFileSync(path.join(skillsDir, 'ak-docs', 'SKILL.md'), 'utf8');
+  const deliver = readFileSync(path.join(skillsDir, 'ak-deliver', 'SKILL.md'), 'utf8');
   assert.match(api, /OpenAPI 3\.1/);
   assert.match(api, /RFC 9457/);
   assert.match(api, /consumed/);
   assert.match(api, /references\/api-contract\.md/);
-  assert.match(docs, /Diátaxis/);
-  assert.match(docs, /project's language/);
-  assert.match(docs, /references\/doc-patterns\.md/);
+  assert.match(deliver, /Diátaxis/);
+  assert.match(deliver, /project's language/);
+  assert.match(deliver, /references\/doc-patterns\.md/);
+  assert.match(deliver, /## Delivery/);
 });
 
-test('data and backend skills codify their boundaries', () => {
+test('data skill codifies its boundaries', () => {
   const data = readFileSync(path.join(skillsDir, 'ak-data', 'SKILL.md'), 'utf8');
-  const backend = readFileSync(path.join(skillsDir, 'ak-backend', 'SKILL.md'), 'utf8');
   assert.match(data, /EXPLAIN/);
   assert.match(data, /expand-contract/i);
   assert.match(data, /references\/data-migrations\.md/);
-  assert.match(backend, /modular monolith/i);
-  assert.match(backend, /ak-data/);
-  assert.match(backend, /ak-api/);
-  assert.match(backend, /ak-secure/);
-  assert.match(backend, /references\/architecture-ops\.md/);
+});
+
+test('build skill covers implementation and debugging', () => {
+  const build = readFileSync(path.join(skillsDir, 'ak-build', 'SKILL.md'), 'utf8');
+  assert.match(build, /## Debugging/);
+  assert.match(build, /root cause/);
+  assert.match(build, /regression test/);
+  assert.match(build, /smallest change/);
+});
+
+test('review skill requires evidence per criterion', () => {
+  const review = readFileSync(path.join(skillsDir, 'ak-review', 'SKILL.md'), 'utf8');
+  assert.match(review, /## Evidence/);
+  assert.match(review, /PASS.*FAIL.*UNVERIFIED/s);
+  assert.match(review, /verify\.mjs/);
 });
 
 test('ak-design requires a minimal brief on every path', () => {

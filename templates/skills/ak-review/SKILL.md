@@ -1,6 +1,6 @@
 ---
 name: ak-review
-description: "Review a change in two passes: does it satisfy the request, and is it safe and well built? Use before commit or PR for Planned and Structural work."
+description: "Review a change and its evidence: does it satisfy the request, is it safe and well built, and does every criterion have proof? Use before commit or PR."
 license: MIT
 ---
 
@@ -37,6 +37,14 @@ For Direct and Planned-light work, a self-check is enough.
 - Security surface: input handling, auth, secrets, data access.
 - Tests: do they prove behavior, or only the implementation?
 - Migration and rollback risk.
+
+## Evidence
+
+- Map each acceptance criterion to a command, test, or observation.
+- Run `node .agent-kit/scripts/verify.mjs` when present; record the result.
+- Mark each criterion `PASS`, `FAIL`, or `UNVERIFIED`; never infer `PASS` from a
+  green suite alone.
+- State what was not run and why.
 
 ## Report
 

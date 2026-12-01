@@ -161,7 +161,7 @@ test('prepare with agent=kit installs the router and skills', async () => {
   try {
     const prepared = await prepare(fixture, { agent: 'kit', dir });
     assert.ok(existsSync(path.join(prepared, '.agent-kit/router.md')));
-    assert.ok(existsSync(path.join(prepared, '.agents/skills/ak-task/SKILL.md')));
+    assert.ok(existsSync(path.join(prepared, '.agents/skills/ak-plan/SKILL.md')));
     const router = readFileSync(path.join(prepared, '.agent-kit/router.md'), 'utf8');
     assert.match(router, /Bounded UI: Direct \+\s+one-line brief/);
   } finally {
@@ -260,12 +260,12 @@ test('hermetic eval config excludes host skills', async () => {
 });
 
 test('skill boundary allows only ak-* skills', () => {
-  assert.deepEqual(validateSkillBoundary(['ak-task', 'ak-review']), {
+  assert.deepEqual(validateSkillBoundary(['ak-plan', 'ak-review']), {
     ok: true,
     unexpected: [],
     thirdParty: [],
   });
-  assert.deepEqual(validateSkillBoundary(['ak-task', 'impeccable']), {
+  assert.deepEqual(validateSkillBoundary(['ak-plan', 'impeccable']), {
     ok: false,
     unexpected: ['impeccable'],
     thirdParty: ['impeccable'],
@@ -277,14 +277,14 @@ test('competitor stacks allow only their own skills', () => {
   assert.equal(validateSkillBoundary(['impeccable'], ['impeccable']).ok, true);
   assert.equal(validateSkillBoundary(['ui-ux-pro-max'], ['ui-ux-pro-max']).ok, true);
   assert.equal(validateSkillBoundary(['gsd-help'], ['gsd-']).ok, true);
-  assert.equal(validateSkillBoundary(['ak-task'], ['impeccable']).ok, false);
+  assert.equal(validateSkillBoundary(['ak-plan'], ['impeccable']).ok, false);
 });
 
 test('parseOpencode extracts skill calls and direct skill reads', () => {
   const stdout = [
     JSON.stringify({
       type: 'tool_use',
-      part: { tool: 'skill', state: { input: { id: 'ak-task' } } },
+      part: { tool: 'skill', state: { input: { id: 'ak-plan' } } },
     }),
     JSON.stringify({
       type: 'tool_use',
@@ -303,6 +303,6 @@ test('parseOpencode extracts skill calls and direct skill reads', () => {
   ].join('\n');
 
   const parsed = parseOpencode(stdout);
-  assert.deepEqual(parsed.skillCalls, ['ak-task']);
+  assert.deepEqual(parsed.skillCalls, ['ak-plan']);
   assert.deepEqual(parsed.skillReads, ['impeccable', 'ak-review']);
 });

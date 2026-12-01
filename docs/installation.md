@@ -46,10 +46,10 @@ project/
 │   ├── memory/decisions/ADR.template.md
 │   └── manifest.json
 ├── .agents/skills/
-│   ├── ak-task/SKILL.md
-│   ├── ak-implement/SKILL.md
-│   ├── ak-debug/SKILL.md
-│   ├── ak-verify/SKILL.md
+│   ├── ak-plan/SKILL.md
+│   ├── ak-build/SKILL.md
+│   ├── ak-review/SKILL.md
+│   ├── ak-secure/SKILL.md
 │   ├── ak-review/SKILL.md
 │   ├── ak-secure/SKILL.md
 │   └── ak-design/SKILL.md

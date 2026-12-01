@@ -11,17 +11,16 @@ Skills are optional references; load one only when it changes the outcome.
 
 | Intent | Lead | Then |
 |---|---|---|
-| Review | `ak-review` | `ak-verify`; no edits unless asked |
-| Security | `ak-secure` | `ak-verify`; findings before fixes |
+| Review | `ak-review` | evidence per criterion; no edits unless asked |
+| Security | `ak-secure` | findings before fixes |
 | API | `ak-api` | contract, errors, versioning, tests |
-| Docs | `ak-docs` | type, audience, examples, docs-as-code |
 | Data | `ak-data` | model, migration, backfill, backup |
-| Backend | `ak-backend` | architecture, data/API, auth, ops |
+| Docs/delivery | `ak-deliver` | type, audience, examples, release, rollback |
 | New design | `ak-design` | brief, direction, `DESIGN.md` |
 | Visual refresh | `ak-design` | preserve structure, identity, copy |
-| New project | `ak-task` | `ak-design` if UI, implement, verify |
-| New feature | `ak-task` | implement, verify, review |
-| Bug | `ak-debug` | verify, regression test |
+| New project | `ak-plan` | `ak-design` if UI, build, review |
+| New feature | `ak-plan` | build, review |
+| Bug | `ak-build` | debug, regression test |
 
 A review request is not permission to redesign. A security request is not
 permission to refactor. A visual refresh preserves behavior and structure; a new

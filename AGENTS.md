@@ -77,10 +77,10 @@ These are the current design targets. Changing one requires a recorded decision 
 
 - One canonical `.agents/skills/` tree; Claude Code gets a per-skill symlink shim.
 - Skill IDs prefixed `ak-`.
-- Core: one router plus eleven opt-in skills — `ak-task`, `ak-implement`,
-  `ak-debug`, `ak-verify`, `ak-review`, `ak-secure`, `ak-design`, `ak-api`,
-  `ak-docs`, `ak-data`, `ak-backend`. The router carries the always-on
-  guardrails; a skill loads only when it changes the outcome.
+- Core: one router plus eight opt-in skills — `ak-plan`, `ak-build`,
+  `ak-review`, `ak-secure`, `ak-api`, `ak-data`, `ak-design`, `ak-deliver`.
+  The router carries the always-on guardrails; a skill loads only when it changes
+  the outcome.
 - Three modes — Direct / Planned / Structural — scored by impact, risk,
   uncertainty, and reversibility. File count is a hint, never the trigger.
 - Memory: `state/STATE.md`, `memory/PROJECT.md`, `memory/decisions/ADR-*.md`.

@@ -70,6 +70,6 @@ test('the shipped router stays within its hard budget', () => {
   assert.doesNotMatch(text, /skip `ak-design`/);
   assert.match(text, /one-line\s+brief/);
   assert.match(text, /Skills \(opt-in\)/);
-  assert.match(text, /new project → `ak-task`/);
+  assert.match(text, /new project → `ak-plan`/);
   assert.match(text, /missing identity denies/);
 });

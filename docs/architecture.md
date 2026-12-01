@@ -8,17 +8,14 @@ own the model, the runtime, or the network.
 | Component | Role | Loaded |
 |---|---|---|
 | Router | Triage, escalation floor, dispatch, guard, style | Always |
-| `ak-task` | Requirements, acceptance criteria, risk, alternatives | On demand |
-| `ak-implement` | Behavior-first tests, smallest correct diff | On demand |
-| `ak-debug` | Reproduce, prove root cause, fix, regression test | On demand |
-| `ak-verify` | Acceptance criteria to evidence | On demand |
-| `ak-review` | Spec conformance plus quality over the full working tree | On demand |
+| `ak-plan` | Requirements, acceptance criteria, risk, alternatives | On demand |
+| `ak-build` | Behavior-first tests, smallest diff, root-cause debugging | On demand |
+| `ak-review` | Spec conformance, quality, evidence per criterion | On demand |
 | `ak-secure` | Surface-triggered security checklist | On demand |
 | `ak-design` | Product understanding, direction, contract, validation | On demand |
 | `ak-api` | API contract, errors, pagination, auth, versioning | On demand |
-| `ak-docs` | README, guides, reference, ADR, runbook, changelog | On demand |
 | `ak-data` | Data model, migration, backfill, index, backup | On demand |
-| `ak-backend` | Service boundaries, auth, jobs, observability, runbook | On demand |
+| `ak-deliver` | Docs, release, runbook, changelog, handoff | On demand |
 | `shrink-output.mjs` | Filters noisy tool output before it enters context | Script |
 | `review-packet.mjs` | Bounded review packet with risk surfaces | Script |
 

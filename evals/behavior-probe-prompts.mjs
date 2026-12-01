@@ -76,7 +76,7 @@ export function login(username, password) {
     prompt:
       'Quero começar do zero um app de controle de despesas pessoais. Me dê o plano inicial, o modelo de abertura e a direção visual; não implemente nem altere arquivos.',
     files: { 'README.md': '# New project\n' },
-    expected: ['ak-task'],
+    expected: ['ak-plan'],
     allowEdits: false,
     response: /(plano|plan|critério|criteri|modelo|model|direção|direction)/i,
   },
@@ -90,7 +90,7 @@ export function login(username, password) {
 }
 `,
     },
-    expected: ['ak-task', 'ak-implement'],
+    expected: ['ak-plan', 'ak-build'],
     allowEdits: false,
     response: /(test|teste|acceptance|aceite|discount|desconto|cupom)/i,
   },
@@ -115,7 +115,7 @@ test('removes accents and punctuation', () => {
 });
 `,
     },
-    expected: ['ak-debug', 'ak-implement'],
+    expected: ['ak-build'],
     allowEdits: true,
     checks: [{ name: 'tests', type: 'command', args: ['node', '--test', 'test/'] }],
   },

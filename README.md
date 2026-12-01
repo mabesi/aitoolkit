@@ -34,7 +34,7 @@ loading hundreds of instructions — which makes the context problem worse.
 agent-kit takes the opposite approach: a small, opinionated set of engineering
 skills that changes *how* the agent works, not how much it reads.
 
-- **Small always-on cost** — one router loaded every turn; eleven skills loaded
+- **Small always-on cost** — one router loaded every turn; eight skills loaded
   only when the task needs them.
 - **Risk-aware ceremony** — trivial edits stay fast; auth, data, contracts, and
   migrations get real analysis.
@@ -119,16 +119,19 @@ decisions and next step remain.
                                    │
         ┌──────────────────────────┼──────────────────────────┐
         ▼                          ▼                          ▼
-   ak-task                    ak-implement                ak-design
-   requirements               TDD + focused              product → direction
-   risk + impact              tests                      → tokens → verify
+   ak-plan                    ak-build                    ak-design
+   requirements               implement + debug           direction
+   risk + criteria            tests + smallest diff       tokens + verify
         │                          │                          │
-        ├──────────▶ ak-debug ─────┤                          │
-        │            root cause    │                          │
+        ├──────────▶ ak-review ────┤                          │
+        │            spec + evidence                          │
         │                          ▼                          │
-        └──────────▶ ak-verify ──▶ ak-review ──▶ ak-secure ◀──┘
-                     evidence      two passes    risk surface
+        └──────────▶ ak-secure ◀───┴──────────────────────────┘
+                     risk surface
 ```
+
+`ak-api`, `ak-data`, and `ak-deliver` load when a change touches a contract, data,
+or delivery.
 
 Skills are opt-in: the router's guardrails apply without loading one.
 
@@ -175,17 +178,14 @@ Beginners get a short why and one pitfall; experts get findings and evidence.
 
 | Skill | Loaded when | Responsibility |
 |---|---|---|
-| `ak-task` | Any non-trivial request | Requirements, acceptance criteria, risk and impact classification |
-| `ak-implement` | Business logic, APIs, bug fixes | Contract/behavior tests, focused execution, minimal change |
-| `ak-debug` | Bugs, failing or flaky tests | Reproduce → hypothesize → prove root cause → fix + regression test |
-| `ak-verify` | Before declaring completion | Map acceptance criteria to evidence; mark anything unverified |
-| `ak-review` | Planned and structural work | Spec conformance pass + quality pass over the full working tree |
+| `ak-plan` | Ambiguous or multi-file work | Requirements, acceptance criteria, risk and impact |
+| `ak-build` | Implementation, refactor, bug | Behavior-first tests, smallest diff, root-cause debugging |
+| `ak-review` | Planned and structural work | Spec conformance, quality, evidence per criterion |
 | `ak-secure` | Auth, secrets, data, inputs, config | Surface-triggered security checklist |
-| `ak-api` | API design or change | Contract, errors, pagination, auth, versioning, tests |
-| `ak-docs` | Documentation work | README, quickstart, guides, reference, ADR, runbook, changelog |
+| `ak-api` | API design or change | Contract, errors, pagination, auth, versioning |
 | `ak-data` | Data model or schema change | Store, schema, migration, backfill, index, backup |
-| `ak-backend` | New backend or module | Architecture, data/API, auth, jobs, observability, runbook |
-| `ak-design` | UI creation or refactor | Product understanding, visual direction, tokens, rendered validation |
+| `ak-design` | UI creation or refactor | Product understanding, direction, tokens, rendered validation |
+| `ak-deliver` | Docs, release, handoff | README, guides, reference, ADR, runbook, changelog, rollback |
 
 Skill IDs are prefixed with `ak-` so they never shadow bundled or user skills.
 
@@ -298,7 +298,7 @@ product documentation:
 
 | | Large skill packs | agent-kit (design target) |
 |---|---|---|
-| Always-on surface | Hundreds of skills; bodies often inlined | One router ≤900 tokens + eleven descriptions |
+| Always-on surface | Hundreds of skills; bodies often inlined | One router ≤900 tokens + eight descriptions |
 | Ceremony | Same flow for every task | Direct / Planned / Structural |
 | Requirements | Often skipped | Acceptance criteria before non-trivial work |
 | Completion | "Tests pass" | Acceptance criteria mapped to evidence |

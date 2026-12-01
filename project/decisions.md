@@ -858,3 +858,25 @@ denied by default and must be run by the developer or explicitly allowed.
 
 **Status:** implemented; 96 tests. Opt-in via `policy install`, reversible with
 `policy remove`. No claim of complete containment.
+
+## D-052 — 2026-12-01 — Prune the catalog to eight micro-skills
+
+**Decision:** ship eight skills: `ak-plan`, `ak-build`, `ak-review`, `ak-secure`,
+`ak-api`, `ak-data`, `ak-design`, `ak-deliver`.
+
+Mappings:
+
+- `ak-task` → `ak-plan`
+- `ak-implement` + `ak-debug` → `ak-build`
+- `ak-verify` → `ak-review` (evidence section) plus the `verify` script
+- `ak-docs` → `ak-deliver` (adds release/runbook/rollback/evidence)
+- `ak-backend` → absorbed by `ak-plan`, `ak-build`, `ak-build` debugging,
+  `ak-api`, `ak-data`, and `ak-secure`; its architecture reference is removed.
+
+**Rationale:** the research supports 1–3 compact skills per task and shows that
+long catalogs add context without outcomes. The merged set keeps full lifecycle
+coverage while reducing always-on metadata and body size. The verification gate
+and kernel guardrails already cover the retired `ak-verify` procedure.
+
+**Status:** implemented; 98 tests. Router 879 tokens; 8 skills; always-on 1,299
+(was 1,458). No content claim beyond the existing evidence.

@@ -1,10 +1,10 @@
 ---
-name: ak-docs
-description: "Write or update project documentation: README, quickstart, user guide, technical guide, reference, ADR, runbook, changelog, or migration guide. Use when docs are missing, stale, unclear, or part of a change."
+name: ak-deliver
+description: "Write documentation or ship a change: README, quickstart, guides, reference, ADR, runbook, changelog, migration guide, release, rollback, and handoff. Use when docs are missing or a change is ready to deliver."
 license: MIT
 ---
 
-# ak-docs
+# ak-deliver
 
 Write for the reader's task, not for the author's memory. Docs ship with the
 change that makes them true.
@@ -16,6 +16,8 @@ change that makes them true.
 - A change that alters setup, behavior, commands, screenshots, contracts, or
   operation.
 - Documentation that is missing, stale, too long, or hard to follow.
+- A change that is ready to release or hand off, including changelog, runbook,
+  rollback, and evidence.
 
 Skip for a code comment that belongs beside the code.
 
@@ -61,6 +63,19 @@ Skip for a code comment that belongs beside the code.
 - API reference generated from the contract when one exists.
 - One changelog; one ADR per hard-to-reverse choice.
 - No docs portal, CMS, or metrics program until the docs exist.
+
+## Delivery
+
+At close, ship the smallest evidence-backed handoff:
+
+- changelog entry for behavior, contract, or operation changes;
+- runbook step for new setup, migration, backup/restore, or rollback;
+- one short ADR only for a hard-to-reverse choice;
+- verification evidence: checks run, results, and anything `UNVERIFIED`;
+- known limitations and the next action.
+
+Do not automate deployment unless asked. Do not claim a release is ready without
+the evidence.
 
 ## Output
 

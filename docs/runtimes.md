@@ -25,9 +25,9 @@ On 2026-11-25, OpenCode 2.4.0 was run in a temporary project installed with
 `agent-kit init --target all`.
 
 - It listed all six skills present at the time.
-- The `skill` tool loaded `ak-verify`.
+- The `skill` tool loaded `ak-verify` (absorbed into `ak-review` since).
 - The base directory reported by the tool was
-  `.agents/skills/ak-verify`, proving OpenCode chose the canonical tree over the
+  `.agents/skills/ak-verify` (the skill at the time), proving OpenCode chose the canonical tree over the
   `.claude` shim.
 
 ## Claude Code shim

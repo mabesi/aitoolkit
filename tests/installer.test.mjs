@@ -59,7 +59,7 @@ test('init installs core files, a skill, an instruction block, and a manifest', 
       '.agent-kit/scripts/shrink-output.mjs',
       '.agent-kit/scripts/review-packet.mjs',
       '.agent-kit/scripts/verify.mjs',
-      '.agents/skills/ak-task/SKILL.md',
+      '.agents/skills/ak-plan/SKILL.md',
       '.agent-kit/manifest.json',
     ]) {
       assert.ok(existsSync(path.join(dir, rel)), `missing ${rel}`);
@@ -82,9 +82,9 @@ test('init --target all creates the Claude Code symlink shim and block', () => {
   try {
     const result = run(dir, ['init', '--target', 'all']);
     assert.equal(result.status, 0, result.stderr);
-    const link = path.join(dir, '.claude/skills/ak-task');
+    const link = path.join(dir, '.claude/skills/ak-plan');
     assert.ok(lstatSync(link).isSymbolicLink());
-    assert.equal(readlinkSync(link), '../../.agents/skills/ak-task');
+    assert.equal(readlinkSync(link), '../../.agents/skills/ak-plan');
     assert.match(read(dir, 'CLAUDE.md'), /agent-kit:start/);
     const manifest = JSON.parse(read(dir, '.agent-kit/manifest.json'));
     assert.deepEqual(manifest.targets.sort(), ['claude', 'opencode']);
@@ -165,7 +165,7 @@ test('uninstall --purge-state --force removes state and modified files', () => {
     assert.equal(result.status, 0, result.stderr);
     assert.ok(!existsSync(path.join(dir, '.agent-kit/state')));
     assert.ok(!existsSync(path.join(dir, '.agent-kit/router.md')));
-    assert.ok(!existsSync(path.join(dir, '.agents/skills/ak-task')));
+    assert.ok(!existsSync(path.join(dir, '.agents/skills/ak-plan')));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

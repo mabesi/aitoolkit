@@ -1,21 +1,21 @@
 ---
-name: ak-implement
-description: "Implement a planned change with behavior-first tests and the smallest correct diff. Use after requirements are clear, for business logic, APIs, refactors, and bug fixes with a known cause."
+name: ak-build
+description: "Implement or debug a change with behavior-first tests and the smallest correct diff. Use for business logic, APIs, refactors, and bugs; reproduce first when the cause is unknown."
 license: MIT
 ---
 
-# ak-implement
+# ak-build
 
 Implement the agreed change without widening its scope.
 
 ## When to use
 
 - Planned or Structural work with acceptance criteria.
-- A bug fix whose root cause is already proven.
+- A bug fix; prove the root cause first when it is not already established.
 - A refactor that must preserve behavior.
 
-Skip when the cause is unknown (use `ak-debug`) or the requirements are unclear
-(use `ak-task`).
+Skip for unclear requirements (use `ak-plan`). If the cause is unknown, reproduce
+and prove it before editing; see Debugging.
 
 ## Before editing
 
@@ -70,3 +70,23 @@ Skip when the cause is unknown (use `ak-debug`) or the requirements are unclear
 - Mocking away the behavior under test.
 - Fixing a symptom instead of the proven cause.
 - Hiding a failure by skipping or weakening a test.
+
+## Debugging
+
+Use this when the cause is unknown.
+
+1. Reproduce with the exact command, input, environment, and observed result. If
+   you cannot reproduce, say so and gather more evidence.
+2. Preserve the failing output; do not truncate the part that proves the failure.
+3. List hypotheses and rank them by evidence, not by convenience.
+4. Investigate one at a time; add temporary instrumentation and remove it.
+5. Prove the root cause: show why this input produces this result. Correlation is
+   not causation.
+6. Fix the cause, not the symptom.
+7. Add a regression test that fails without the fix.
+8. Rerun the reproducer, the focused tests, and the related suite.
+
+No shotgun debugging; no disabling, skipping, or loosening a test; no speculative
+dependency upgrades. If the evidence points outside the code (data, config,
+environment), verify there. If two causes remain possible, report that instead of
+guessing.

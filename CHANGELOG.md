@@ -169,6 +169,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   radiology, and jazz. The two-step compressor produced a dropzone-first page
   with no header, hero, history, or plans (65.6k input, 15.9k output, 13 tools,
   9 min; 320/390 pass). One-shot had failed the same default.
+- Pruned the catalog from 11 to 8 skills: `ak-plan`, `ak-build`, `ak-review`,
+  `ak-secure`, `ak-api`, `ak-data`, `ak-design`, `ak-deliver`. Debug merged into
+  build, verify into review, docs into deliver, backend absorbed; router 879,
+  always-on 1,299 (was 1,458). 98 tests. D-052.
 - OpenCode policy adapter: `policy install` writes the policy plugin and merges
   permission rules; the plugin denies `.env`, shell secret reads, force pushes,
   hard resets, destructive cleans, and recursive deletes outside the workspace.

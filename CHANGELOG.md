@@ -169,6 +169,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   radiology, and jazz. The two-step compressor produced a dropzone-first page
   with no header, hero, history, or plans (65.6k input, 15.9k output, 13 tools,
   9 min; 320/390 pass). One-shot had failed the same default.
+- Single-pack analysis: research and proposals converge on a kernel + project
+  profile + 6–8 micro-skills + deterministic enforcement/verification, not an
+  11-skill catalog. Re-architect, do not rewrite. First milestone defined against
+  the minimal counterfactual. D-048.
 - Scaled backend probe: 8 endpoints, auth, roles, pagination, admin, uploads.
   Both models passed functional and security checks after two evaluator check
   bugs were fixed. Probe direction closed; no backend segment at this scale.

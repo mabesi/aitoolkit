@@ -777,3 +777,29 @@ evaluator, not the model, produced the false signal.
 **Status:** closed. Remaining candidates: deps-guard (low base rate), migration
 safety (Atlas competition), destructive guard (needs a sandbox to test), or stop
 and position as an optional library.
+
+## D-048 — 2026-12-01 — Re-architect around a kernel, profile, enforcement, and micro-skills
+
+**Decision:** re-architect agent-kit as one package with five layers — kernel,
+project profile, 6–8 micro-skills, enforcement/verification, delivery — instead of
+an 11-skill catalog with a mandatory workflow. Do not rewrite the content; keep
+the useful references and retire or absorb the rest. Build the first milestone
+before adding more skills.
+
+**Evidence:** `project/single-pack-analysis-2026-12-01.md`. The research converges
+on: generalist prompts do not improve strong-model outcomes at 1.6–21× cost;
+compact domain skills, weak-model verification, deterministic enforcement, and a
+short non-inferable project file are the real values; memory/ADRs, universal
+design taste, and team-quality claims are unproven. Our gate raised a weaker model
+from 0/3 to 3/3 at 2.05×; it added nothing on the strong model.
+
+**Rationale:** the proposals’ kernel/oracle/micro-skills/enforcement split is
+right, but a full “development OS”, a code-graph oracle, and multi-harness
+adapters are too large for one maintainer. The correct counterfactual is bare
+model + short project file + native hooks + one-page checklist, not the bare model.
+
+**Status:** architecture approved; build not started. First milestone: kernel,
+profile, verify gate, OpenCode hook, `ak-build` and `ak-secure`; compare against
+the minimal counterfactual on 6 medium tasks, 3 repetitions. Gate: beat the
+counterfactual on false-done or cost per accepted task at ≤1.5× cost, no false
+blocks. Otherwise stop and keep the package as an optional library.

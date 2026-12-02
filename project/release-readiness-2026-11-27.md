@@ -16,7 +16,8 @@ Command: `npm pack --dry-run`
   references (`app-models.md`, `visual-directions.md`).
 - Excludes `project/`, `tests/`, `evals/`, `specs/`, `review-*`, `examples/`, and
   `graphify-out/`.
-- `0.1.0` published 2026-12-02; trusted publishing configured for `0.1.1`.
+- `0.1.0` published manually; `0.1.1` published via OIDC with provenance.
+- Trusted publishing validated on 2026-12-02.
 
 ## Clean install
 

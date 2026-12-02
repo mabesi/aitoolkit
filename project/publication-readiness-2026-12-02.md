@@ -12,8 +12,11 @@ configured; the first OIDC release is pending.
 - Trusted publisher: GitHub Actions, `publish.yml`, `mabesi/kitskill`, id
   `577b9b1b-8a68-4811-9177-4794f9310615`.
 - Provenance: absent on 0.1.0 (manual publish); expected on 0.1.1 via OIDC.
-- The trusted-publisher configuration must complete its first OIDC publish within
-  two days.
+- **`kitskill@0.1.1`** published via GitHub Actions OIDC on 2026-12-02; provenance
+  `https://slsa.dev/provenance/v1` attached. Integrity
+  `sha512-CU4OTUQGMSFTaZoPRCqCdUwWOWxmK6SSxt9tamnriQ/rFV4Y+RmJNChiONdvO3RAup+mFw7c8rdW9ZBuaC5tAw==`.
+- The registry returned the 0.1.1 metadata first and the tarball after a few
+  minutes; a retry succeeded. The trusted-publisher configuration is validated.
 
 ## Registry name
 

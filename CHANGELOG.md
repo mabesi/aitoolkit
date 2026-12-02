@@ -7,9 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.1.1] - 2026-12-02
 
-First trusted-publishing release. It validates the GitHub Actions OIDC flow and
-enables automatic provenance. No runtime changes; the quickstart and status now
-record 0.1.0 as published.
+Published 2026-12-02 via GitHub Actions OIDC, with SLSA provenance. No runtime
+changes; the quickstart and status record 0.1.0 as published.
 
 ## [0.1.0] - 2026-12-02
 

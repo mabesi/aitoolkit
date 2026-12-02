@@ -22,9 +22,9 @@ review, or human judgment.
   explicit approval.
 - Language: **English only** for every versioned artifact. No Portuguese version.
 - Package identity: `kitskill`, published `0.1.0` on 2026-12-02.
-- `0.1.0` published 2026-12-02. Trusted publishing is configured; the first OIDC
-  release (`0.1.1`) is pending. Renamed `agent-kit` → `aitoolkit` → `kitskill`
-  (D-069, D-070); repository `mabesi/kitskill`.
+- `0.1.0` published manually and `0.1.1` via GitHub Actions OIDC with provenance
+  on 2026-12-02. Trusted publishing is validated. Renamed `agent-kit` →
+  `aitoolkit` → `kitskill` (D-069, D-070); repository `mabesi/kitskill`.
 - License: MIT for project code. Third-party reference material stays under its
   own license and is never distributed.
 

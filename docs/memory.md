@@ -7,12 +7,12 @@ documentation project.
 
 | File | Scope | Content |
 |---|---|---|
-| `.aitoolkit/state/STATE.md` | Session | Objective, mode, acceptance criteria, ledger, next step |
-| `.aitoolkit/memory/PROJECT.md` | Durable | Product, architecture map, modules, conventions, commands, constraints |
-| `.aitoolkit/memory/decisions/ADR-NNN.md` | Durable | One record per hard-to-reverse decision |
+| `.kitskill/state/STATE.md` | Session | Objective, mode, acceptance criteria, ledger, next step |
+| `.kitskill/memory/PROJECT.md` | Durable | Product, architecture map, modules, conventions, commands, constraints |
+| `.kitskill/memory/decisions/ADR-NNN.md` | Durable | One record per hard-to-reverse decision |
 
 `PROJECT.md` uses fixed sections so the agent can load only the relevant one.
-The ADR template lives at `.aitoolkit/memory/decisions/ADR.template.md`.
+The ADR template lives at `.kitskill/memory/decisions/ADR.template.md`.
 
 ## Tags
 
@@ -53,5 +53,5 @@ code says another, the code wins until the discrepancy is explained.
 
 ## Uninstall
 
-`aitoolkit uninstall` preserves `state/` and `memory/` by default. Use
+`kitskill uninstall` preserves `state/` and `memory/` by default. Use
 `--purge-state` to remove them.

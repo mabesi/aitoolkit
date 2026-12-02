@@ -1,15 +1,15 @@
-# AI Toolkit documentation
+# Kit Skill documentation
 
 ## Start here
 
 | Page | What it covers |
 |---|---|
-| [Introduction](./introduction.md) | The problem, the approach, and what AI Toolkit is not |
+| [Introduction](./introduction.md) | The problem, the approach, and what Kit Skill is not |
 | [Installation](./installation.md) | `init`, `update`, `doctor`, `uninstall`, targets, manifest |
 | [Quick Start](./quick-start.md) | First session and the three working modes |
 | [Architecture](./architecture.md) | Router, skills, scripts, memory, and boundaries |
 
-## Working with aitoolkit
+## Working with kitskill
 
 | Page | What it covers |
 |---|---|

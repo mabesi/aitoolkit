@@ -1,4 +1,4 @@
-# Consent — aitoolkit learner pilot
+# Consent — kitskill learner pilot
 
 You are invited to a usability pilot for a coding-agent package. The pilot studies
 how the tool explains work to beginners and experts. It is not a test of you.

@@ -56,8 +56,8 @@ severity.
 Planned commands:
 
 ```bash
-aitoolkit plugin add <name>
-aitoolkit plugin remove <name>
+kitskill plugin add <name>
+kitskill plugin remove <name>
 ```
 
 No plugin is downloaded or executed without explicit consent. Removal must leave

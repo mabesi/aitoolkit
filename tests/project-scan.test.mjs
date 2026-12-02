@@ -15,7 +15,7 @@ import {
 } from '../lib/project-scan.mjs';
 
 function workspace() {
-  return mkdtempSync(path.join(tmpdir(), 'atk-scan-'));
+  return mkdtempSync(path.join(tmpdir(), 'ks-scan-'));
 }
 
 test('scan detects stack, commands, and paths', async () => {
@@ -83,7 +83,7 @@ test('writeProjectProfile writes JSON and a short markdown contract', async () =
 test('writeProjectProfile preserves a hand-written PROJECT.md', async () => {
   const dir = workspace();
   try {
-    mkdirSync(path.join(dir, '.aitoolkit'), { recursive: true });
+    mkdirSync(path.join(dir, '.kitskill'), { recursive: true });
     writeFileSync(path.join(dir, PROJECT_DOC_PATH), '# Team notes\n\nDo not overwrite.\n');
     const project = await scanProject(dir);
     const result = await writeProjectProfile(dir, project);

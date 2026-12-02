@@ -21,8 +21,8 @@ test('package metadata is ready for release with an explicit allowlist', () => {
 });
 
 test('the CLI runs when invoked through a symlink', () => {
-  const dir = mkdtempSync(path.join(tmpdir(), 'atk-bin-'));
-  const link = path.join(dir, 'aitoolkit');
+  const dir = mkdtempSync(path.join(tmpdir(), 'ks-bin-'));
+  const link = path.join(dir, 'kitskill');
   try {
     symlinkSync(path.join(root, 'bin/cli.mjs'), link);
     const result = spawnSync(process.execPath, [link, '--version'], { encoding: 'utf8' });
@@ -56,27 +56,27 @@ test('the packed tarball contains only package files', () => {
   assert.ok(paths.includes('templates/scripts/graph-client.mjs'));
   assert.ok(paths.includes('templates/core/profile.json'));
   assert.ok(paths.includes('templates/opencode/policy-plugin.js'));
-  assert.ok(paths.includes('templates/skills/atk-design/SKILL.md'));
-  assert.ok(paths.includes('templates/skills/atk-design/references/design-contract.md'));
-  assert.ok(paths.includes('templates/skills/atk-design/references/app-models.md'));
-  assert.ok(paths.includes('templates/skills/atk-design/references/visual-directions.md'));
-  assert.ok(paths.includes('templates/skills/atk-api/references/api-contract.md'));
-  assert.ok(paths.includes('templates/skills/atk-deliver/references/doc-patterns.md'));
-  assert.ok(paths.includes('templates/skills/atk-data/references/data-migrations.md'));
+  assert.ok(paths.includes('templates/skills/ks-design/SKILL.md'));
+  assert.ok(paths.includes('templates/skills/ks-design/references/design-contract.md'));
+  assert.ok(paths.includes('templates/skills/ks-design/references/app-models.md'));
+  assert.ok(paths.includes('templates/skills/ks-design/references/visual-directions.md'));
+  assert.ok(paths.includes('templates/skills/ks-api/references/api-contract.md'));
+  assert.ok(paths.includes('templates/skills/ks-deliver/references/doc-patterns.md'));
+  assert.ok(paths.includes('templates/skills/ks-data/references/data-migrations.md'));
 
   const skillFiles = paths.filter((file) => file.endsWith('/SKILL.md'));
   assert.ok(skillFiles.length > 0, 'expected at least one shipped skill');
   for (const file of skillFiles) {
     assert.match(
       file,
-      /^templates\/skills\/atk-[a-z0-9-]+\/SKILL\.md$/,
+      /^templates\/skills\/ks-[a-z0-9-]+\/SKILL\.md$/,
       `unexpected skill in tarball: ${file}`,
     );
   }
   for (const file of paths.filter((item) => item.startsWith('templates/skills/'))) {
     assert.match(
       file,
-      /^templates\/skills\/atk-[a-z0-9-]+\//,
+      /^templates\/skills\/ks-[a-z0-9-]+\//,
       `unexpected skill file in tarball: ${file}`,
     );
   }

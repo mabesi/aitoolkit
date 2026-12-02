@@ -67,7 +67,7 @@ export function filterOutput(text, { maxLines = DEFAULT_MAX_LINES } = {}) {
     omitted += kept.length - maxLines;
     kept = [
       ...kept.slice(0, head),
-      `[aitoolkit] ... ${omitted} line(s) omitted; full output kept by the wrapper ...`,
+      `[kitskill] ... ${omitted} line(s) omitted; full output kept by the wrapper ...`,
       ...kept.slice(-tail),
     ];
   }
@@ -81,7 +81,7 @@ export function filterOutput(text, { maxLines = DEFAULT_MAX_LINES } = {}) {
 }
 
 async function persistFull(text) {
-  const dir = path.join(process.cwd(), '.aitoolkit', 'artifacts');
+  const dir = path.join(process.cwd(), '.kitskill', 'artifacts');
   const file = path.join(dir, 'last-output.log');
   try {
     await mkdir(dir, { recursive: true });
@@ -142,7 +142,7 @@ async function main() {
     const result = filterOutput(combined, { maxLines });
     process.stdout.write(result.text.endsWith('\n') ? result.text : `${result.text}\n`);
     process.stderr.write(
-      `[aitoolkit] ${result.totalLines} lines -> ${result.keptLines} ` +
+      `[kitskill] ${result.totalLines} lines -> ${result.keptLines} ` +
         `(${result.omittedLines} omitted)` +
         `${fullLog ? `; full log: ${fullLog}` : ''}\n`,
     );

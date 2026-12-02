@@ -5,12 +5,12 @@
 With Node.js 22 or newer, from a checkout (pre-release):
 
 ```bash
-npm install -g /path/to/aitoolkit
-aitoolkit init
+npm install -g /path/to/kitskill
+kitskill init
 ```
 
 Inside the package checkout, `node bin/cli.mjs <command>` works the same way.
-After the first npm release, the command will be `npx aitoolkit init`.
+After the first npm release, the command will be `npx kitskill init`.
 
 `init` installs the router, memory templates, scripts, and eight skills into
 `.agents/skills/`, and adds a short block to `AGENTS.md`.
@@ -18,18 +18,18 @@ After the first npm release, the command will be `npx aitoolkit init`.
 For Claude Code, Codex, and Cursor as well:
 
 ```bash
-aitoolkit init --target all
+kitskill init --target all
 ```
 
 ## First session
 
 The router is read every turn. Skills are advertised by name and description and
-loaded only when relevant. You can mention one explicitly, for example `atk-review`.
+loaded only when relevant. You can mention one explicitly, for example `ks-review`.
 
 Two usages:
 
 - **Installed:** the agent decides when a skill matters. Lowest overhead.
-- **Guided:** ask for “the AI Toolkit workflow”. The agent follows the modes and
+- **Guided:** ask for “the Kit Skill workflow”. The agent follows the modes and
   loads the named skills, producing more process artifacts at higher overhead.
 
 ## Project and learner profile
@@ -37,14 +37,14 @@ Two usages:
 After `init`, detect the project commands, then check the install:
 
 ```bash
-aitoolkit scan
-node .aitoolkit/scripts/verify.mjs --level 1
-aitoolkit profile set testing beginner
-aitoolkit profile explain auto
+kitskill scan
+node .kitskill/scripts/verify.mjs --level 1
+kitskill profile set testing beginner
+kitskill profile explain auto
 ```
 
 `scan` writes `verify.json` only when it detects a test command. If it does not,
-create `.aitoolkit/verify.json` yourself:
+create `.kitskill/verify.json` yourself:
 
 ```json
 { "checks": { "test": "npm test" }, "hookLevel": "auto" }
@@ -56,15 +56,15 @@ checks.
 For OpenCode, install the policy plugin:
 
 ```bash
-aitoolkit policy install
-aitoolkit policy audit
+kitskill policy install
+kitskill policy audit
 ```
 
 The plugin denies `.env` access, force pushes, hard resets, destructive cleans,
 and recursive deletes outside the workspace. `policy remove` removes it.
 
-`scan` writes `.aitoolkit/project.json`, a short `PROJECT.md` with the stack,
-commands, and paths, and a starter `.aitoolkit/verify.json` from the detected
+`scan` writes `.kitskill/project.json`, a short `PROJECT.md` with the stack,
+commands, and paths, and a starter `.kitskill/verify.json` from the detected
 commands. `hookLevel` is `auto`, so the gate scales with the diff. It never
 overwrites an existing verify config. `profile` is per domain: a developer can be advanced in
 JavaScript and a beginner in testing or security. `explain` accepts `concise`,
@@ -91,13 +91,13 @@ code.
 
 ## A long session
 
-Ask the agent to update `.aitoolkit/state/STATE.md`, start a clean session, and
+Ask the agent to update `.kitskill/state/STATE.md`, start a clean session, and
 continue from it. The history is gone; the state, decisions, and next step remain.
 
 ## Check the install
 
 ```bash
-aitoolkit doctor
+kitskill doctor
 ```
 
 It checks files, hashes, instruction blocks, the router budget, skill frontmatter,
@@ -106,16 +106,16 @@ duplicate IDs, and the permission profile.
 ## Permissions (opt-in, OpenCode)
 
 ```bash
-aitoolkit init --target opencode --apply-permissions
+kitskill init --target opencode --apply-permissions
 ```
 
 If `opencode.json` already exists, `--apply-permissions` leaves it untouched and
-asks you to merge manually. `aitoolkit policy install` merges the profile instead.
+asks you to merge manually. `kitskill policy install` merges the profile instead.
 
 ## Remove
 
 ```bash
-aitoolkit uninstall
+kitskill uninstall
 ```
 
 Modified files and state are preserved by default.

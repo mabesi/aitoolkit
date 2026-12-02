@@ -22,7 +22,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cli = path.join(root, 'bin/cli.mjs');
 
 function workspace() {
-  return mkdtempSync(path.join(tmpdir(), 'atk-profile-'));
+  return mkdtempSync(path.join(tmpdir(), 'ks-profile-'));
 }
 
 test('default profile covers every domain and validates', () => {
@@ -80,7 +80,7 @@ test('the CLI shows and edits the profile', () => {
       encoding: 'utf8',
     });
     assert.equal(set.status, 0);
-    const file = path.join(dir, '.aitoolkit/profile.json');
+    const file = path.join(dir, '.kitskill/profile.json');
     assert.ok(existsSync(file));
     assert.equal(JSON.parse(readFileSync(file, 'utf8')).experience.security, 'beginner');
   } finally {

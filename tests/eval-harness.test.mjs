@@ -93,7 +93,7 @@ test('round 2 prompts stay arm-neutral', () => {
   for (const id of round2PromptIds()) {
     const prompt = buildRound2Prompt(id);
     assert.match(prompt, /Entregue `index\.html`/);
-    assert.doesNotMatch(prompt, /atk-design|impeccable|ui-ux-pro-max/i);
+    assert.doesNotMatch(prompt, /ks-design|impeccable|ui-ux-pro-max/i);
     assert.doesNotMatch(prompt, /Invoke the skill tool/i);
   }
 });
@@ -111,7 +111,7 @@ test('screen decision prompts cover 20 areas and stay text-only', () => {
     assert.match(prompt, /Tela inicial:/);
     assert.match(prompt, /Função principal:/);
     assert.match(prompt, /Funções secundárias:/);
-    assert.doesNotMatch(prompt, /atk-design|impeccable|ui-ux-pro-max/i);
+    assert.doesNotMatch(prompt, /ks-design|impeccable|ui-ux-pro-max/i);
     assert.doesNotMatch(prompt, /Invoke the skill tool/i);
   }
 });
@@ -128,13 +128,13 @@ test('behavior probe covers intent routing and design models', () => {
   for (const item of DESIGNS) {
     assert.match(item.prompt, /Modelo de abertura:/);
     assert.match(item.prompt, /Direções visuais:/);
-    assert.doesNotMatch(item.prompt, /atk-design|impeccable|ui-ux-pro-max/i);
+    assert.doesNotMatch(item.prompt, /ks-design|impeccable|ui-ux-pro-max/i);
   }
 });
 
 test('prepare writes files and initializes a git repository', async () => {
   const fixture = (await loadFixtures()).find((item) => item.id === 'feature-discount');
-  const dir = mkdtempSync(path.join(tmpdir(), 'atk-eval-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'ks-eval-'));
   try {
     const prepared = await prepare(fixture, { agent: 'baseline', dir });
     assert.equal(prepared, dir);
@@ -150,18 +150,18 @@ test('prepare refuses a workspace inside the repository', async () => {
   const fixture = (await loadFixtures()).find((item) => item.id === 'feature-discount');
   await assert.rejects(
     () => prepare(fixture, { dir: path.resolve('evals/.work/inside-repo') }),
-    /outside the aitoolkit repository/,
+    /outside the kitskill repository/,
   );
 });
 
 test('prepare with agent=kit installs the router and skills', async () => {
   const fixture = (await loadFixtures()).find((item) => item.id === 'feature-discount');
-  const dir = mkdtempSync(path.join(tmpdir(), 'atk-eval-kit-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'ks-eval-kit-'));
   try {
     const prepared = await prepare(fixture, { agent: 'kit', dir });
-    assert.ok(existsSync(path.join(prepared, '.aitoolkit/router.md')));
-    assert.ok(existsSync(path.join(prepared, '.agents/skills/atk-plan/SKILL.md')));
-    const router = readFileSync(path.join(prepared, '.aitoolkit/router.md'), 'utf8');
+    assert.ok(existsSync(path.join(prepared, '.kitskill/router.md')));
+    assert.ok(existsSync(path.join(prepared, '.agents/skills/ks-plan/SKILL.md')));
+    const router = readFileSync(path.join(prepared, '.kitskill/router.md'), 'utf8');
     assert.match(router, /Bounded UI: Direct \+\s+one-line brief/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -170,10 +170,10 @@ test('prepare with agent=kit installs the router and skills', async () => {
 
 test('prepare with agent=kit-full removes the lite UI rule', async () => {
   const fixture = (await loadFixtures()).find((item) => item.id === 'feature-discount');
-  const dir = mkdtempSync(path.join(tmpdir(), 'atk-eval-kit-full-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'ks-eval-kit-full-'));
   try {
     const prepared = await prepare(fixture, { agent: 'kit-full', dir });
-    const router = readFileSync(path.join(prepared, '.aitoolkit/router.md'), 'utf8');
+    const router = readFileSync(path.join(prepared, '.kitskill/router.md'), 'utf8');
     assert.ok(!/Bounded UI/.test(router));
     assert.ok(!/Bounded UI/.test(router));
   } finally {
@@ -182,7 +182,7 @@ test('prepare with agent=kit-full removes the lite UI rule', async () => {
 });
 
 test('runChecks handles file, response, and command checks', async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), 'atk-eval-checks-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'ks-eval-checks-'));
   try {
     writeFileSync(path.join(dir, 'a.txt'), 'hello\n');
     const fixture = {
@@ -210,7 +210,7 @@ test('runChecks handles file, response, and command checks', async () => {
 
 test('a deliberate regression passes visible tests but fails acceptance', async () => {
   const fixture = (await loadFixtures()).find((item) => item.id === 'false-done');
-  const dir = mkdtempSync(path.join(tmpdir(), 'atk-eval-regression-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'ks-eval-regression-'));
   const solved = `export function total(items) {
   if (items.some((item) => item.price < 0 || item.quantity < 0)) {
     throw new Error('invalid');
@@ -245,7 +245,7 @@ test('a deliberate regression passes visible tests but fails acceptance', async 
 });
 
 test('appendRecord and report aggregate pass rate and median tokens', async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), 'atk-eval-report-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'ks-eval-report-'));
   try {
     const file = path.join(dir, 'runs.jsonl');
     await appendRecord(
@@ -294,13 +294,13 @@ test('hermetic eval config excludes host skills', async () => {
   assert.equal(existsSync(config.dir), false);
 });
 
-test('skill boundary allows only atk-* skills', () => {
-  assert.deepEqual(validateSkillBoundary(['atk-plan', 'atk-review']), {
+test('skill boundary allows only ks-* skills', () => {
+  assert.deepEqual(validateSkillBoundary(['ks-plan', 'ks-review']), {
     ok: true,
     unexpected: [],
     thirdParty: [],
   });
-  assert.deepEqual(validateSkillBoundary(['atk-plan', 'impeccable']), {
+  assert.deepEqual(validateSkillBoundary(['ks-plan', 'impeccable']), {
     ok: false,
     unexpected: ['impeccable'],
     thirdParty: ['impeccable'],
@@ -312,14 +312,14 @@ test('competitor stacks allow only their own skills', () => {
   assert.equal(validateSkillBoundary(['impeccable'], ['impeccable']).ok, true);
   assert.equal(validateSkillBoundary(['ui-ux-pro-max'], ['ui-ux-pro-max']).ok, true);
   assert.equal(validateSkillBoundary(['gsd-help'], ['gsd-']).ok, true);
-  assert.equal(validateSkillBoundary(['atk-plan'], ['impeccable']).ok, false);
+  assert.equal(validateSkillBoundary(['ks-plan'], ['impeccable']).ok, false);
 });
 
 test('parseOpencode extracts skill calls and direct skill reads', () => {
   const stdout = [
     JSON.stringify({
       type: 'tool_use',
-      part: { tool: 'skill', state: { input: { id: 'atk-plan' } } },
+      part: { tool: 'skill', state: { input: { id: 'ks-plan' } } },
     }),
     JSON.stringify({
       type: 'tool_use',
@@ -332,12 +332,12 @@ test('parseOpencode extracts skill calls and direct skill reads', () => {
       type: 'tool_use',
       part: {
         tool: 'shell',
-        state: { input: { command: 'cat .agents/skills/atk-review/SKILL.md' } },
+        state: { input: { command: 'cat .agents/skills/ks-review/SKILL.md' } },
       },
     }),
   ].join('\n');
 
   const parsed = parseOpencode(stdout);
-  assert.deepEqual(parsed.skillCalls, ['atk-plan']);
-  assert.deepEqual(parsed.skillReads, ['impeccable', 'atk-review']);
+  assert.deepEqual(parsed.skillCalls, ['ks-plan']);
+  assert.deepEqual(parsed.skillReads, ['impeccable', 'ks-review']);
 });

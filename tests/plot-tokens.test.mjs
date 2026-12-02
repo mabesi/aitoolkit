@@ -18,7 +18,7 @@ const records = [
 test('renders a dependency-free SVG with one point per metric and record', () => {
   const svg = renderSvg(records);
   assert.match(svg, /^<svg/);
-  assert.match(svg, /aitoolkit token footprint/);
+  assert.match(svg, /kitskill token footprint/);
   assert.match(svg, />Router</);
   assert.match(svg, />Skill bodies</);
   assert.match(svg, /aaa1111/);
@@ -33,7 +33,7 @@ test('handles a single record without dividing by zero', () => {
 });
 
 test('writes an SVG from a JSONL history', () => {
-  const dir = mkdtempSync(path.join(tmpdir(), 'atk-plot-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'ks-plot-'));
   try {
     const history = path.join(dir, 'history.jsonl');
     const out = path.join(dir, 'chart.svg');

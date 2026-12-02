@@ -1,10 +1,10 @@
 ---
-name: atk-data
+name: ks-data
 description: "Design or change a data model, schema, migration, backfill, index, or retention policy. Use when persistence, query patterns, data safety, or zero-downtime changes matter."
 license: MIT
 ---
 
-# atk-data
+# ks-data
 
 Change the data layer without losing data, locking production, or guessing at
 query patterns.

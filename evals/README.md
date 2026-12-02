@@ -1,6 +1,6 @@
-# aitoolkit evaluation harness
+# kitskill evaluation harness
 
-Deterministic fixtures for comparing an agent with and without aitoolkit.
+Deterministic fixtures for comparing an agent with and without kitskill.
 
 ## Safety
 
@@ -8,7 +8,7 @@ Deterministic fixtures for comparing an agent with and without aitoolkit.
 - Execution is opt-in because it calls a model and costs tokens.
 - Default process timeout is 15 minutes; override with `--timeout <ms>`.
 - Workspaces are created **outside** the repository, under the system temp
-  directory, so the agent cannot see the aitoolkit repo or its fixtures.
+  directory, so the agent cannot see the kitskill repo or its fixtures.
 - Each run uses `--standalone` before the subcommand, so the runtime starts a
   private server scoped to the workspace instead of reusing the developer's
   project server.

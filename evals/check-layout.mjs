@@ -234,7 +234,7 @@ if (!chrome) {
 }
 
 const port = await freePort();
-const profile = await mkdtemp(path.join(tmpdir(), 'aitoolkit-layout-'));
+const profile = await mkdtemp(path.join(tmpdir(), 'kitskill-layout-'));
 const child = spawn(
   chrome,
   [

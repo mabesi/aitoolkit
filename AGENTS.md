@@ -1,4 +1,4 @@
-# AGENTS.md — AI Toolkit
+# AGENTS.md — Kit Skill
 
 Operating contract for agents working in this repository. Keep it short. The
 product lives in `README.md` and `docs/`; decisions and evidence live in
@@ -6,7 +6,7 @@ product lives in `README.md` and `docs/`; decisions and evidence live in
 
 ## What this project is
 
-AI Toolkit is a lightweight package of engineering skills, routing rules, memory
+Kit Skill is a lightweight package of engineering skills, routing rules, memory
 templates, and deterministic scripts that make AI coding agents plan, verify, and
 design better. **OpenCode is the first runtime.** Other runtimes are supported
 through one canonical skill tree plus thin compatibility shims.
@@ -21,11 +21,11 @@ review, or human judgment.
 - Repository visibility: **public** since 2026-12-02. Publication still requires
   explicit approval.
 - Language: **English only** for every versioned artifact. No Portuguese version.
-- Package identity: `aitoolkit`. npm returned HTTP 404 on 2026-12-02; revalidate
+- Package identity: `kitskill`. npm returned HTTP 404 on 2026-12-02; revalidate
   immediately before publication.
-- Release commit `0.1.0` prepared; not published. Renamed from `agent-kit` to
-  `aitoolkit` / AI Toolkit on 2026-12-02 (D-069); the repository is
-  `mabesi/aitoolkit`.
+- Release commit `0.1.0` prepared; not published. Renamed `agent-kit` →
+  `aitoolkit` → `kitskill` on 2026-12-02 (D-069, D-070); the repository is
+  `mabesi/kitskill`.
 - License: MIT for project code. Third-party reference material stays under its
   own license and is never distributed.
 
@@ -71,7 +71,7 @@ Do not re-litigate these without new evidence:
 - Only the package is versioned; `specs/`, `examples/`, `graphify-out/` are local.
 - Repository is public since 2026-12-02; publication still requires approval.
 - English-only artifacts.
-- Package name `aitoolkit`.
+- Package name `kitskill`.
 - No telemetry and no runtime network calls.
 - No publication (push, release, npm) without explicit approval at the time.
 
@@ -81,9 +81,9 @@ These are the current design targets. Changing one requires a recorded decision 
 `project/decisions.md`:
 
 - One canonical `.agents/skills/` tree; Claude Code gets a per-skill symlink shim.
-- Skill IDs prefixed `atk-`.
-- Core: one router plus eight opt-in skills — `atk-plan`, `atk-build`,
-  `atk-review`, `atk-secure`, `atk-api`, `atk-data`, `atk-design`, `atk-deliver`.
+- Skill IDs prefixed `ks-`.
+- Core: one router plus eight opt-in skills — `ks-plan`, `ks-build`,
+  `ks-review`, `ks-secure`, `ks-api`, `ks-data`, `ks-design`, `ks-deliver`.
   The router carries the always-on guardrails; a skill loads only when it changes
   the outcome.
 - Three modes — Direct / Planned / Structural — scored by impact, risk,
@@ -125,16 +125,16 @@ These are the current design targets. Changing one requires a recorded decision 
 
 ## Third-party skills are tools, not package content
 
-- The package ships only `atk-*` skills. Never copy, vendor, or depend on a
+- The package ships only `ks-*` skills. Never copy, vendor, or depend on a
   third-party skill in `templates/`, `lib/`, `bin/`, tests, fixtures, or docs.
 - Third-party skills may help plan, control, or execute work on this repository.
   They are development tools, never a runtime dependency or part of the product.
 - Tests and evals must be hermetic: run with an isolated OpenCode config and
-  assert that only `atk-*` skills can be invoked. The target environment has none
+  assert that only `ks-*` skills can be invoked. The target environment has none
   of the developer's global skills.
 - Competitor evaluation arms are not package tests: they run in isolated
-  profiles with an explicit per-arm allowlist. Package tests and aitoolkit arms
-  remain `atk-*` only.
+  profiles with an explicit per-arm allowlist. Package tests and kitskill arms
+  remain `ks-*` only.
 - A test that cannot pass without a third-party skill is a package defect.
 
 ## Definition of done

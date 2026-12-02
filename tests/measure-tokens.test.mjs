@@ -31,7 +31,7 @@ test('measures the shipped agent-facing surface', async () => {
   for (const skill of record.skills) {
     assert.ok(skill.tokens > 0);
     assert.ok(skill.tokens <= 1500, `${skill.id} over soft budget`);
-    assert.match(skill.id, /^atk-/);
+    assert.match(skill.id, /^ks-/);
   }
 });
 
@@ -44,7 +44,7 @@ test('csv export has a stable header and one row', async () => {
 });
 
 test('append writes one record and --if-changed avoids duplicates', () => {
-  const dir = mkdtempSync(path.join(tmpdir(), 'atk-tokens-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'ks-tokens-'));
   try {
     const history = path.join(dir, 'history.jsonl');
     const run = () =>

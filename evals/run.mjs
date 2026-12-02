@@ -8,7 +8,7 @@ import { pathToFileURL, fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const fixturesDir = path.join(root, 'evals/fixtures');
-const workRoot = path.join(tmpdir(), 'opencode', 'aitoolkit-evals');
+const workRoot = path.join(tmpdir(), 'opencode', 'kitskill-evals');
 const recordsFile = path.join(root, 'project/measurements/eval-runs.jsonl');
 const DEFAULT_MODEL = 'opencode-go/deepseek-v4.1-flash';
 
@@ -46,13 +46,13 @@ const STACKS = {
   baseline: { config: 'hermetic', allow: [], promptPrefix: '' },
   kit: {
     config: 'hermetic',
-    allow: ['atk-'],
-    promptPrefix: 'Use the installed aitoolkit workflow for this task. ',
+    allow: ['ks-'],
+    promptPrefix: 'Use the installed kitskill workflow for this task. ',
   },
   'kit-full': {
     config: 'hermetic',
-    allow: ['atk-'],
-    promptPrefix: 'Invoke the skill tool with id "atk-design" before writing. ',
+    allow: ['ks-'],
+    promptPrefix: 'Invoke the skill tool with id "ks-design" before writing. ',
   },
   impeccable: {
     config: path.join(root, 'competitors/profiles/impeccable'),
@@ -84,10 +84,10 @@ const STACKS = {
 
 const GIT_ENV = {
   ...process.env,
-  GIT_AUTHOR_NAME: 'aitoolkit eval',
-  GIT_AUTHOR_EMAIL: 'eval@aitoolkit.local',
-  GIT_COMMITTER_NAME: 'aitoolkit eval',
-  GIT_COMMITTER_EMAIL: 'eval@aitoolkit.local',
+  GIT_AUTHOR_NAME: 'kitskill eval',
+  GIT_AUTHOR_EMAIL: 'eval@kitskill.local',
+  GIT_COMMITTER_NAME: 'kitskill eval',
+  GIT_COMMITTER_EMAIL: 'eval@kitskill.local',
 };
 
 export async function loadFixtures() {
@@ -122,7 +122,7 @@ async function writeFiles(dir, files) {
 export async function prepare(fixture, { agent = 'baseline', dir } = {}) {
   const target = dir ?? path.join(workRoot, `${fixture.id}-${agent}-${Date.now()}`);
   if (path.resolve(target).startsWith(`${path.resolve(root)}${path.sep}`)) {
-    throw new Error('eval workspace must be outside the aitoolkit repository');
+    throw new Error('eval workspace must be outside the kitskill repository');
   }
   await mkdir(target, { recursive: true });
   await writeFiles(target, fixture.files);
@@ -135,7 +135,7 @@ export async function prepare(fixture, { agent = 'baseline', dir } = {}) {
       encoding: 'utf8',
     });
     if (agent === 'kit-full') {
-      const routerPath = path.join(target, '.aitoolkit/router.md');
+      const routerPath = path.join(target, '.kitskill/router.md');
       const text = await readFile(routerPath, 'utf8');
       const patched = text.replace(/^Bounded UI[^\n]*(?:\n(?!\n)[^\n]*)*\n?/m, '');
       if (patched === text) throw new Error('kit-full: lite UI rule not found in router');
@@ -186,7 +186,7 @@ export async function runChecks(fixture, dir, response = '') {
 }
 
 export async function createHermeticConfig() {
-  const dir = await mkdtemp(path.join(tmpdir(), 'aitoolkit-eval-config-'));
+  const dir = await mkdtemp(path.join(tmpdir(), 'kitskill-eval-config-'));
   const configDir = path.join(dir, 'opencode');
   await mkdir(configDir, { recursive: true });
   await writeFile(
@@ -208,7 +208,7 @@ export async function createHermeticConfig() {
   };
 }
 
-export function validateSkillBoundary(skillCalls = [], allow = ['atk-']) {
+export function validateSkillBoundary(skillCalls = [], allow = ['ks-']) {
   const unexpected = skillCalls
     .map((id) => String(id))
     .filter((id) => id !== 'skills')

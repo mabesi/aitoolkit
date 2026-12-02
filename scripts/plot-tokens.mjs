@@ -41,10 +41,10 @@ export function renderSvg(records) {
 
   const parts = [];
   parts.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc">`);
-  parts.push('<title id="title">aitoolkit token footprint</title>');
+  parts.push('<title id="title">kitskill token footprint</title>');
   parts.push('<desc id="desc">Line chart of router, always-on, skill body, and reference token estimates over recorded commits.</desc>');
   parts.push('<rect width="100%" height="100%" fill="#ffffff"/>');
-  parts.push(`<text x="${pad.left}" y="34" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#111827">aitoolkit token footprint</text>`);
+  parts.push(`<text x="${pad.left}" y="34" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#111827">kitskill token footprint</text>`);
   parts.push(`<text x="${pad.left}" y="54" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#6b7280">Estimated tokens (chars / 3.8); not a tokenizer or billing metric.</text>`);
 
   for (let step = 0; step <= 4; step += 1) {

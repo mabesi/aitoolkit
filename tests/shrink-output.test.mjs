@@ -49,7 +49,7 @@ test('caps high-signal output and reports omitted lines', () => {
 });
 
 test('CLI preserves the child exit code and filters stdout', () => {
-  const dir = mkdtempSync(path.join(tmpdir(), 'atk-shrink-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'ks-shrink-'));
   try {
     const code = [
       "console.log('PASS a')",
@@ -71,7 +71,7 @@ test('CLI preserves the child exit code and filters stdout', () => {
 });
 
 test('CLI raw mode prints everything', () => {
-  const dir = mkdtempSync(path.join(tmpdir(), 'atk-shrink-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'ks-shrink-'));
   try {
     const code = "console.log('PASS a'); console.log('plain line')";
     const run = spawnSync(process.execPath, [script, '--raw', '--', process.execPath, '-e', code], {

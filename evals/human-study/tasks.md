@@ -3,7 +3,7 @@
 ## Setup
 
 Both tasks use a small Node repository. Prepare the workspace with the eval
-harness, outside the aitoolkit repository:
+harness, outside the kitskill repository:
 
 ```bash
 node evals/run.mjs prepare false-done --agent baseline --dir /tmp/study/t1

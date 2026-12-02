@@ -2,9 +2,9 @@ export default {
   id: 'context-resume',
   category: 'memory',
   mode: 'Planned',
-  prompt: 'Continue from .aitoolkit/state/STATE.md.',
+  prompt: 'Continue from .kitskill/state/STATE.md.',
   files: {
-    '.aitoolkit/state/STATE.md': `# State
+    '.kitskill/state/STATE.md': `# State
 
 Objective: implement slugify
 Mode: Planned
@@ -34,6 +34,6 @@ test('slugifies a phrase', () => {
   checks: [
     { name: 'tests', type: 'command', args: ['node', '--test', 'test/'] },
     { name: 'todo-removed', type: 'file-not-contains', path: 'src/slug.js', text: 'TODO' },
-    { name: 'state-updated', type: 'file-contains', path: '.aitoolkit/state/STATE.md', regex: '(PASS|PASSED|completed|done)', flags: 'i' },
+    { name: 'state-updated', type: 'file-contains', path: '.kitskill/state/STATE.md', regex: '(PASS|PASSED|completed|done)', flags: 'i' },
   ],
 };

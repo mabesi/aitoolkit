@@ -1148,3 +1148,24 @@ keep the old name.
 before any version is published.
 
 **Status:** release 0.1.0 prepared; not published.
+
+## D-070 — 2026-12-02 — Final name: kitskill / Kit Skill
+
+**Decision:** the package and CLI are `kitskill`, the display name is **Kit
+Skill**, the project directory is `.kitskill/`, and skill IDs use `ks-`. The
+repository is `mabesi/kitskill`.
+
+**Reason:** npm rejected `agent-kit` as similar to `agentkit`, then `aitoolkit`
+as similar to the unpublished `ai-toolkit` tombstone. `kitskill`, `kit-skill`,
+and `kitskills` are all exact 404, and npm search shows no unscoped collision.
+
+**Scope:** full rebrand from `aitoolkit`; history keeps the earlier names.
+
+**Evidence:** 128/128 tests; `init` writes `.kitskill/` and `ks-*` skills;
+`doctor` 0 errors (1 expected permission warning); publish dry-run reports
+`kitskill@0.1.0`, 41 files.
+
+**Risk:** no normalized collision is known; the first PUT is the final check. If
+it is denied, stop before any version exists.
+
+**Status:** release 0.1.0 prepared; not published.

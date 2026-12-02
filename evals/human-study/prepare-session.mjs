@@ -65,10 +65,10 @@ async function main() {
   if (options.task === 'T1') {
     await rm(path.join(dir, 'scripts/acceptance.mjs'), { force: true });
     if (options.condition === 'minimal') {
-      await rm(path.join(dir, '.aitoolkit'), { recursive: true, force: true });
+      await rm(path.join(dir, '.kitskill'), { recursive: true, force: true });
     } else {
       await writeFile(
-        path.join(dir, '.aitoolkit/verify.json'),
+        path.join(dir, '.kitskill/verify.json'),
         `${JSON.stringify(
           { checks: { test: { command: 'node --test test/', level: 1 } }, hookLevel: 1, timeoutMs: 60000 },
           null,

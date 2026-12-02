@@ -1,4 +1,4 @@
-# Contributing to aitoolkit
+# Contributing to kitskill
 
 Thanks for your interest. The project is in its design phase, so the most useful
 contributions right now are specification review, compatibility probes, and
@@ -26,7 +26,7 @@ evaluation scenarios — not large code drops.
 
 ## Adding or changing a skill
 
-- Use a lowercase kebab-case ID prefixed with `atk-`.
+- Use a lowercase kebab-case ID prefixed with `ks-`.
 - The `name` field must match the directory name.
 - Frontmatter must be portable: `name`, `description`, and optionally `license`,
   `compatibility`, and `metadata`. Host-specific fields belong in an overlay, not
@@ -54,4 +54,4 @@ Types: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `ci`.
 
 By contributing, you agree that your contribution is licensed under the MIT
 license in [`LICENSE`](./LICENSE). Do not paste code from the reference
-snapshots in `examples/` into aitoolkit source.
+snapshots in `examples/` into kitskill source.

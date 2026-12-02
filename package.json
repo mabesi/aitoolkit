@@ -1,12 +1,12 @@
 {
-  "name": "aitoolkit",
+  "name": "kitskill",
   "version": "0.1.0",
-  "description": "AI Toolkit — lightweight engineering skills that make AI coding agents think before they type.",
+  "description": "Kit Skill — lightweight engineering skills that make AI coding agents think before they type.",
   "author": "Plinio Mabesi",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "aitoolkit": "bin/cli.mjs"
+    "kitskill": "bin/cli.mjs"
   },
   "files": [
     "bin/",
@@ -47,10 +47,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mabesi/aitoolkit.git"
+    "url": "git+https://github.com/mabesi/kitskill.git"
   },
   "bugs": {
-    "url": "https://github.com/mabesi/aitoolkit/issues"
+    "url": "https://github.com/mabesi/kitskill/issues"
   },
-  "homepage": "https://github.com/mabesi/aitoolkit#readme"
+  "homepage": "https://github.com/mabesi/kitskill#readme"
 }

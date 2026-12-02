@@ -1,10 +1,10 @@
 ---
-name: atk-plan
+name: ks-plan
 description: "Clarify requirements, acceptance criteria, risk, and alternatives before non-trivial work. Use when a request is ambiguous, spans several files, touches auth/data/contracts, or starts a new module. Skip for trivial local edits."
 license: MIT
 ---
 
-# atk-plan
+# ks-plan
 
 Turn a request into a small, verifiable contract before implementation.
 
@@ -38,8 +38,8 @@ Do not use for typos, copy changes, or isolated edits with an obvious result.
 7. **Run a short pre-mortem** for Planned and Structural work: "If this fails in
    three months, what is the most likely cause?" Add the answer to the criteria
    or the ADR.
-8. **Record the outcome.** Planned work goes into `.aitoolkit/state/STATE.md`.
-   Hard-to-reverse choices go into `.aitoolkit/memory/decisions/`.
+8. **Record the outcome.** Planned work goes into `.kitskill/state/STATE.md`.
+   Hard-to-reverse choices go into `.kitskill/memory/decisions/`.
 
 ## Comparison contract
 

@@ -8,8 +8,8 @@ Shipped:
 - canonical `.agents/skills/` tree and Claude Code symlink shim;
 - kernel router, three memory templates, per-domain learner profile, and project
   scan (`project.json`, `PROJECT.md`, starter `verify.json`);
-- eight micro-skills: `atk-plan`, `atk-build`, `atk-review`, `atk-secure`, `atk-design`,
-  `atk-api`, `atk-data`, `atk-deliver`;
+- eight micro-skills: `ks-plan`, `ks-build`, `ks-review`, `ks-secure`, `ks-design`,
+  `ks-api`, `ks-data`, `ks-deliver`;
 - verification gate with a pre-commit hook and levels 0–3, derived from the diff
   when `hookLevel` is `auto`;
 - OpenCode policy plugin and permission profile (`policy install|audit|remove`);
@@ -54,7 +54,7 @@ package must beat the minimal counterfactual on at least one accepted-task metri
 
 Shipped:
 
-- `atk-design` and the lazy design contract;
+- `ks-design` and the lazy design contract;
 - `ui-audit`: local Chrome/Chromium check for 320/375/1280 overflow, accessible
   names, labels, image alt, `lang`, and title on a static HTML file or served URL;
 - `browser-qa`: served-app alias with console errors, contrast, keyboard

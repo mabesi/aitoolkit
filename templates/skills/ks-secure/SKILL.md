@@ -1,10 +1,10 @@
 ---
-name: atk-secure
+name: ks-secure
 description: "Run a focused security review. Use when a change touches auth, secrets, data, external input, uploads, webhooks, payments, infrastructure, or agent configuration."
 license: MIT
 ---
 
-# atk-secure
+# ks-secure
 
 Check the attack surface the change actually touches.
 

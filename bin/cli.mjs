@@ -35,7 +35,7 @@ import {
 
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const templatesDir = path.join(packageRoot, 'templates');
-const POLICY_PLUGIN_TARGET = '.opencode/plugins/aitoolkit-policy.js';
+const POLICY_PLUGIN_TARGET = '.opencode/plugins/kitskill-policy.js';
 
 function readVersion() {
   try {
@@ -47,14 +47,14 @@ function readVersion() {
 
 function usage() {
   return [
-    'Usage: aitoolkit <command> [options]',
+    'Usage: kitskill <command> [options]',
     '',
     'Commands:',
-    '  init       Install aitoolkit into the current project',
+    '  init       Install kitskill into the current project',
     '  update     Update unmodified installed files',
     '  doctor     Audit the installation and skill discovery layout',
     '  uninstall  Remove installed files and instruction blocks',
-    '  verify     Run .aitoolkit/verify.json and write evidence',
+    '  verify     Run .kitskill/verify.json and write evidence',
     '  hook       Install or remove the pre-commit gate (install|remove|status)',
     '  profile    Show or edit the learner profile (show|set|explain|language)',
     '  scan       Detect the project stack, commands, and paths',
@@ -171,15 +171,15 @@ async function main(argv) {
         dryRun: options.dryRun,
       });
       if (result.status === 'already-installed') {
-        process.stdout.write('aitoolkit is already installed. Use `aitoolkit update` or `aitoolkit doctor`.\n');
+        process.stdout.write('kitskill is already installed. Use `kitskill update` or `kitskill doctor`.\n');
       } else {
         process.stdout.write(
           `${options.dryRun ? 'Plan' : 'Installed'} (${result.plan?.targets.join(', ') ?? result.manifest.targets.join(', ')})\n`,
         );
         printPlan(result);
         if (!options.dryRun) {
-          process.stdout.write(`Manifest: .aitoolkit/manifest.json\n`);
-          process.stdout.write('Next: aitoolkit scan; aitoolkit profile\n');
+          process.stdout.write(`Manifest: .kitskill/manifest.json\n`);
+          process.stdout.write('Next: kitskill scan; kitskill profile\n');
         }
       }
       if (options.applyPermissions) {
@@ -223,7 +223,7 @@ async function main(argv) {
       try {
         evidence = await runVerify(root, { level: options.level });
       } catch (error) {
-        process.stderr.write(`aitoolkit verify: ${error.message}\n`);
+        process.stderr.write(`kitskill verify: ${error.message}\n`);
         return 2;
       }
       if (options.json) {
@@ -270,8 +270,8 @@ async function main(argv) {
     }
 
     if (command === 'graph') {
-      const script = path.join(root, '.aitoolkit/scripts/graph-client.mjs');
-      if (!existsSync(script)) throw new Error('graph client is not installed; run aitoolkit init');
+      const script = path.join(root, '.kitskill/scripts/graph-client.mjs');
+      if (!existsSync(script)) throw new Error('graph client is not installed; run kitskill init');
       const run = spawnSync(process.execPath, [script, ...options.args], {
         cwd: root,
         stdio: 'inherit',
@@ -280,8 +280,8 @@ async function main(argv) {
     }
 
     if (command === 'ui-audit' || command === 'browser-qa') {
-      const script = path.join(root, '.aitoolkit/scripts/ui-audit.mjs');
-      if (!existsSync(script)) throw new Error('ui-audit script is not installed; run aitoolkit init');
+      const script = path.join(root, '.kitskill/scripts/ui-audit.mjs');
+      if (!existsSync(script)) throw new Error('ui-audit script is not installed; run kitskill init');
       const args = [...options.args];
       if (command === 'browser-qa' && !args.includes('--console')) args.push('--console');
       if (command === 'browser-qa' && !args.includes('--contrast')) args.push('--contrast');
@@ -373,7 +373,7 @@ async function main(argv) {
         for (const [name, command] of Object.entries(project.commands)) {
           process.stdout.write(`  ${name}: ${command}\n`);
         }
-        if (result.verifyCreated) process.stdout.write('  verify: wrote .aitoolkit/verify.json\n');
+        if (result.verifyCreated) process.stdout.write('  verify: wrote .kitskill/verify.json\n');
         if (result.docSkipped) process.stdout.write(`  ${result.reason}\n`);
       }
       return 0;
@@ -392,7 +392,7 @@ async function main(argv) {
         const domain = options.args[1];
         const level = options.args[2];
         if (!domain || !level) {
-          throw new Error(`usage: aitoolkit profile set <${DOMAINS.join('|')}> <${LEVELS.join('|')}>`);
+          throw new Error(`usage: kitskill profile set <${DOMAINS.join('|')}> <${LEVELS.join('|')}>`);
         }
         const next = await setExperience(root, domain, level);
         process.stdout.write(`profile: ${domain} = ${level}\n`);
@@ -401,7 +401,7 @@ async function main(argv) {
       if (action === 'explain') {
         const level = options.args[1];
         if (!level) {
-          throw new Error(`usage: aitoolkit profile explain <${EXPLAIN_LEVELS.join('|')}>`);
+          throw new Error(`usage: kitskill profile explain <${EXPLAIN_LEVELS.join('|')}>`);
         }
         await setExplain(root, level);
         process.stdout.write(`profile: explain = ${level}\n`);
@@ -409,7 +409,7 @@ async function main(argv) {
       }
       if (action === 'language') {
         const language = options.args[1];
-        if (!language) throw new Error('usage: aitoolkit profile language <code>');
+        if (!language) throw new Error('usage: kitskill profile language <code>');
         await setLanguage(root, language);
         process.stdout.write(`profile: language = ${language}\n`);
         return 0;
@@ -425,7 +425,7 @@ async function main(argv) {
       if (options.json) {
         process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
       } else {
-        process.stdout.write(`aitoolkit doctor\n`);
+        process.stdout.write(`kitskill doctor\n`);
         process.stdout.write(`  errors: ${result.errors.length}\n`);
         for (const item of result.errors) process.stdout.write(`  ✖ ${item}\n`);
         process.stdout.write(`  warnings: ${result.warnings.length}\n`);
@@ -434,7 +434,7 @@ async function main(argv) {
       return result.errors.length > 0 ? 3 : 0;
     }
   } catch (error) {
-    process.stderr.write(`aitoolkit: ${error.message}\n`);
+    process.stderr.write(`kitskill: ${error.message}\n`);
     return error.message.startsWith('unsupported target') || error.message.startsWith('--')
       ? 2
       : 1;

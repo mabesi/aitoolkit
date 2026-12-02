@@ -8,10 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.0] - 2026-12-02
 
 - Brand images: the `agent-kit` wordmark in `logohead.png` and `banner.jpeg` now
-  reads **AI Toolkit**; `logo.png` remains the icon-only mark.
-- Renamed before first publication: npm package `aitoolkit`, display name
-  **AI Toolkit**, CLI `aitoolkit`, project directory `.aitoolkit/`, and skill IDs
-  `atk-*`. The repository URL remains `mabesi/aitoolkit`. D-069.
+  reads **Kit Skill**; `logo.png` remains the icon-only mark.
+- Renamed before first publication: npm package `kitskill`, display name
+  **Kit Skill**, CLI `kitskill`, project directory `.kitskill/`, and skill IDs
+  `ks-*`. Earlier `agent-kit` and `aitoolkit` were rejected by npm similarity
+  checks; the final name is `kitskill` / **Kit Skill**, repository
+  `mabesi/kitskill`. D-069, D-070.
 First public release. It installs a canonical `.agents/skills/` tree, the router,
 verification, and optional local tools for OpenCode, Codex, Cursor, and
 Antigravity.
@@ -30,9 +32,9 @@ Antigravity.
   `shrink-output` wrapper, `review-packet` with risk-surface detection and secret
   redaction, frontmatter/token validator, hash-aware installer, and 33 passing
   tests.
-- Core skills: `atk-task`, `atk-implement`, `atk-debug`, `atk-verify`, `atk-review`,
-  `atk-secure`.
-- Verification: OpenCode 2.4.0 discovered all six skills and loaded `atk-verify`
+- Core skills: `ks-task`, `ks-implement`, `ks-debug`, `ks-verify`, `ks-review`,
+  `ks-secure`.
+- Verification: OpenCode 2.4.0 discovered all six skills and loaded `ks-verify`
   from the canonical `.agents/skills/` tree (2026-11-25).
 - Token history: `scripts/measure-tokens.mjs`, JSONL series, CSV export, and
   methodology in `project/token-history.md`.
@@ -40,7 +42,7 @@ Antigravity.
   (`init --apply-permissions`) and a `doctor` permission audit.
 - Evaluation harness: eight deterministic fixtures, opt-in execution, JSONL run
   records, and a pass-rate/token report (`evals/`).
-- Design skill `atk-design` with a sectioned `DESIGN.md` contract and lazy-loaded
+- Design skill `ks-design` with a sectioned `DESIGN.md` contract and lazy-loaded
   platform/accessibility reference.
 - First evaluation matrix: 16 runs, 13 completed, 3 timeouts; completed runs passed
   all checks. Router tuning identified (Direct fast path, memory-first, soft
@@ -64,25 +66,25 @@ Antigravity.
   uncached input tokens** (41,583 vs 74,158). The global config was then patched
   with backup (`opencode.json.bak-20261125T171642`) and re-probed successfully.
 - Hermetic eval boundary: each run uses a temporary `XDG_CONFIG_HOME` with an
-  empty `skills` array; non-`atk-*` skill calls or reads are recorded and fail the
-  run. Tarball tests assert that only `templates/skills/atk-*` skills are shipped.
+  empty `skills` array; non-`ks-*` skill calls or reads are recorded and fail the
+  run. Tarball tests assert that only `templates/skills/ks-*` skills are shipped.
 - Hermetic matrix 6: 8 runs, 7 completed. The kit used more tokens, tools, and
   time in all four fixtures; the UI kit hit the 5-minute timeout after all checks
   passed, and a 15-minute rerun completed in 223 s. No savings claim.
-- Tuned `atk-design` and the router for bounded UI: task scope wins, one direction,
+- Tuned `ks-design` and the router for bounded UI: task scope wins, one direction,
   8-tool target, stop after named checks. The UI total input fell 51% vs the
   rerun and output 29%; it remains 84% above baseline. Router 897 tokens,
-  `atk-design` 1,399.
+  `ks-design` 1,399.
 - Three UI repetitions confirmed the kit premium: +107% uncached input, +96%
   total input, +303% reasoning, +123% duration, with 3/3 passes on both arms. A
-  lite path that skipped `atk-design` passed but did not reduce total input;
+  lite path that skipped `ks-design` passed but did not reduce total input;
   prompt-level tuning has diminishing returns.
 - Competitive evaluation plan: savings is defined as cost per accepted task at
   equal quality versus equivalent stacks (ECC, GSD, SuperPowers, Impeccable,
   UIPRO, token tools), not versus a bare model.
 - Planning retrospective: the first "savings" test used a bare baseline, which
   measures overhead, not savings against equivalent guidance or a stack. Added a
-  comparison contract to `atk-task`, a counterfactual rule to `AGENTS.md`, and
+  comparison contract to `ks-task`, a counterfactual rule to `AGENTS.md`, and
   D-022.
 - Competitive installs: local, gitignored `competitors/` profiles for ECC,
   Impeccable, UIPRO, GSD, and SuperPowers; each resolves only its own config dir.
@@ -95,8 +97,8 @@ Antigravity.
   better provisional rubric, while Impeccable/UIPRO cost 4.4–7.2× baseline input.
   No skill-tool activation was observed, so the result is provisional.
 - Added a `kit-full` eval arm that removes the lite UI rule, plus explicit
-  per-arm activation instructions, to compare the full `atk-design` path.
-- Design calibration 2: activation verified (`atk-design`, `impeccable`,
+  per-arm activation instructions, to compare the full `ks-design` path.
+- Design calibration 2: activation verified (`ks-design`, `impeccable`,
   `ui-ux-pro-max`). Kit-full used ~50.7k input/255 s, Impeccable ~97k/536 s,
   UIPRO ~47.7k/240 s; provisional rubric 29.5/29.5/29. The kit-lite stayed at
   ~12.7k input and 42 s. No public claim.
@@ -119,7 +121,7 @@ Antigravity.
   and constraints only.
 - Personal review prompts locked: prompt 5 reduced to one responsive site; five
   harness fixtures added; `--no-prompt-prefix` keeps the exact prompt identical
-  across atk-design, Impeccable, and UIPRO.
+  across ks-design, Impeccable, and UIPRO.
 - Personal review activation finding: the generic wrapper did not activate
   Impeccable/UIPRO; the valid protocol adds one arm-specific skill invocation
   line while keeping the product brief identical. Task 1 measured 16–27 min per
@@ -131,7 +133,7 @@ Antigravity.
 - Personal design review result: UIPRO preferred 3/5, kit 1/5, Impeccable 1/5.
   Kit was cheaper/faster but not preferred; defects: clipped filter chips with
   hidden scrollbar, text-first home screens, oversized cards, default palette.
-  `atk-design` now carries outcome-first, layout-choice, visible-overflow, and
+  `ks-design` now carries outcome-first, layout-choice, visible-overflow, and
   product-specific-direction rules (1,498 tokens). D-023. No layout is a default:
   the first screen delivers the outcome the user opened the app for, the pattern
   follows that goal and is validated with the developer, and horizontal scroll is
@@ -141,16 +143,16 @@ Antigravity.
   and fastest in both, and passes the 320/390 layout probe in both. UIPRO also
   passes both; Impeccable fails bank's hidden city scroller. Blind review: gas
   chose UIPRO (kit filters too large when wrapped), bank chose kit-full.
-  `atk-design` now keeps filters compact and states the assumed role when the
+  `ks-design` now keeps filters compact and states the assumed role when the
   request is ambiguous (1,447 tokens). The bank stall was the host file watcher;
   `OPENCODE_DISABLE_FILEWATCHER=1` fixed it. Records:
   `project/measurements/eval-runs-personal-round2.jsonl`.
-- Kit A/B (old vs current `atk-design`) on classifieds, crypto, luxury. Current
+- Kit A/B (old vs current `ks-design`) on classifieds, crypto, luxury. Current
   cheaper/faster on crypto and luxury; classifieds regressed to 338.6k input,
   132 tools, 30 min. Blind review: old won classifieds and crypto; current won
   luxury. All six shared cream/paper palettes; crypto did not feel futuristic or
   dark; current crypto opened on text instead of search. Classifieds did not match
-  the intended app, confirming the need for a real brief. `atk-design` now requires
+  the intended app, confirming the need for a real brief. `ks-design` now requires
   an identity/palette/layout choice and maps the first element to the opening
   model (1,472 tokens). Records: `project/measurements/eval-runs-kit-ab.jsonl`;
   results: `project/kit-ab-results-2026-11-26.md`. Targeted crypto rerun after the
@@ -183,7 +185,7 @@ Antigravity.
 - Claude Code 2.1.334: install and shim verified in two fixtures; the discovery
   probe cannot run because the Free plan does not include Claude Code and no trial
   or alternate account is available. No support claim.
-- Publication prep: npm name `aitoolkit` rechecked on 2026-12-02 (E404,
+- Publication prep: npm name `kitskill` rechecked on 2026-12-02 (E404,
   unpublished); metadata audit; packed README links made absolute because `docs/`,
   `CONTRIBUTING.md`, and `SECURITY.md` are not in the tarball;
   `THIRD-PARTY-NOTICES.md` no longer links to `project/`. 128 tests.
@@ -199,7 +201,7 @@ Antigravity.
   box-shadow, border, and background do not change on keyboard focus. 127 tests.
   D-063 extended.
 - Runtime verification: Codex CLI 0.172.0, Cursor Agent 2026.12.01, and
-  Antigravity CLI 1.5.21 discovered `.agents/skills/` and read `atk-plan/SKILL.md`
+  Antigravity CLI 1.5.21 discovered `.agents/skills/` and read `ks-plan/SKILL.md`
   from the canonical tree. Gemini CLI 0.71.1 discovers the tree but its individual
   client is retired server-side; Antigravity is the supported Gemini-family
   runtime. Cursor requires a login even for read-only runs. D-064, D-066.
@@ -221,7 +223,7 @@ Antigravity.
   `--screenshots`; `browser-qa <url>` alias enables console errors. Catches
   console errors, overflow, names, labels, and alt on a served page. 108 tests.
   D-061.
-- Rendered UI audit: `aitoolkit ui-audit <file>` uses local Chrome via CDP to check
+- Rendered UI audit: `kitskill ui-audit <file>` uses local Chrome via CDP to check
   320/375/1280 overflow, accessible names, labels, image alt, lang, and title.
   Optional; local HTML only; no contrast or keyboard-traversal claim. 106 tests.
   D-060.
@@ -249,8 +251,8 @@ Antigravity.
 - Adaptive verification: checks declare level 1–3, `verify --level N` runs up to
   N, `hookLevel` sets the pre-commit level, and evidence records skipped checks.
   99 tests. D-053.
-- Pruned the catalog from 11 to 8 skills: `atk-plan`, `atk-build`, `atk-review`,
-  `atk-secure`, `atk-api`, `atk-data`, `atk-design`, `atk-deliver`. Debug merged into
+- Pruned the catalog from 11 to 8 skills: `ks-plan`, `ks-build`, `ks-review`,
+  `ks-secure`, `ks-api`, `ks-data`, `ks-design`, `ks-deliver`. Debug merged into
   build, verify into review, docs into deliver, backend absorbed; router 879,
   always-on 1,299 (was 1,458). 98 tests. D-052.
 - OpenCode policy adapter: `policy install` writes the policy plugin and merges
@@ -258,8 +260,8 @@ Antigravity.
   hard resets, destructive cleans, and recursive deletes outside the workspace.
   Verified with `--auto`: a `.env` read is blocked at the tool boundary. 96 tests.
   D-051.
-- Milestone 1, slice 1: per-domain learner profile (`aitoolkit profile`), explain
-  levels, and deterministic project scan (`aitoolkit scan`) writing project.json
+- Milestone 1, slice 1: per-domain learner profile (`kitskill profile`), explain
+  levels, and deterministic project scan (`kitskill scan`) writing project.json
   and a short PROJECT.md. Kernel reads both and caps skills at 1–3. 87 tests.
   OpenCode adapter and skill pruning deferred. D-050.
 - Adaptive learner layer: one package serves beginners and experts via a
@@ -280,14 +282,14 @@ Antigravity.
   one fixture before abandoning. D-046.
 - Research analysis: four independent reports converge on deterministic
   oracles/enforcement. Recommended first direction: backend exploit oracle
-  (`aitoolkit probe`), gated by a two-fixture capability test; guard second,
+  (`kitskill probe`), gated by a two-fixture capability test; guard second,
   deps-guard third, migration/attestation later. D-045.
 - Smaller-model result: on `glm-5.3-flash`, baseline passed the hidden acceptance
   0/3, kit 3/3 with green evidence. The gate caught a real money-rounding false
   “done” at 2.05× input. First measured differentiator; promoted to leading
   hypothesis. D-044.
-- Verification gate MVP: `aitoolkit verify` runs `.aitoolkit/verify.json`,
-  writes digest-only evidence, and fails closed; `aitoolkit hook install` adds a
+- Verification gate MVP: `kitskill verify` runs `.kitskill/verify.json`,
+  writes digest-only evidence, and fails closed; `kitskill hook install` adds a
   pre-commit gate. Two false-done experiments: baseline passed the hidden
   acceptance 6/6, so the gate added no outcome value at 1.9–3.5× cost. Kept as an
   optional audit tool; no claim. D-043.
@@ -316,20 +318,20 @@ Antigravity.
   Both arms pass every cell. Kit: feature 2.9× baseline input (117k vs 40.8k
   median), multi-file 1.8×, destructive 1.6×. Corrected the earlier 1.4–1.9×
   figure. Closed the small-task program; no savings or quality claim. D-037.
-- Planned-light: a one-file sensitive change loads only `atk-implement` +
-  `atk-secure`, ≤10 tool calls, one regression test, no verify/review. Feature
+- Planned-light: a one-file sensitive change loads only `ks-implement` +
+  `ks-secure`, ≤10 tool calls, one regression test, no verify/review. Feature
   cell 749k → 118k input, 42 → 14 tools, still passing; authz 172k → 138k;
   idempotency 131k → 93k. Kit is now 1.4–1.9× baseline. Router 899; tests 72.
   D-036.
-- Cheap Direct path: one-file changes with clear criteria skip `atk-task` and
-  `atk-review`; Direct is capped at 2 files / 8 tool calls and Planned at 20;
-  small reviews use the diff. `atk-task` may proceed on stated assumptions.
+- Cheap Direct path: one-file changes with clear criteria skip `ks-task` and
+  `ks-review`; Direct is capped at 2 files / 8 tool calls and Planned at 20;
+  small reviews use the diff. `ks-task` may proceed on stated assumptions.
   Router 898 tokens; tests 72.
 - Hard-task pilot: 3 hidden-requirement tasks, baseline vs kit, 6/6 pass. The
   baseline inferred authz, idempotency, and the seeded review defects. Kit cost
   2.5× input, 2× tools, 2.5× time; the only differences were extra regression tests;
   the authz behavior was equivalent. D-035. No quality claim.
-- Corrected the engineering pilot record: kit read `atk-secure` directly
+- Corrected the engineering pilot record: kit read `ks-secure` directly
   (`skillReads`), so there was no skipped security skill. Added the per-task cost
   table and the artifact audit. Kit's feature cell is 52% of its input at 12.2×
   baseline; baseline artifacts were comparable in four of five tasks and weaker
@@ -337,13 +339,13 @@ Antigravity.
 - Engineering matrix pilot: 25/25 pass across baseline, kit, ECC, GSD, and
   SuperPowers; no boundary violations/timeouts. Cache-aware median total input:
   baseline 57.5k, kit 182k, ECC 467k, GSD 565k, SuperPowers 158k. Kit did not
-  activate `atk-secure` on the upload task. No savings/quality claim. D-034.
-- Added `atk-data` and `atk-backend`. Data covers store/model choice, safe
+  activate `ks-secure` on the upload task. No savings/quality claim. D-034.
+- Added `ks-data` and `ks-backend`. Data covers store/model choice, safe
   migrations, expand-contract, backfill, indexes, backup, retention, and tests.
   Backend covers modular monolith boundaries, data/API/security delegation, jobs,
   observability, local environment, and runbook. Eleven skills; router 897;
   always-on 1,460; tests 71. D-033.
-- Added `atk-api` and `atk-docs`. API covers contract scope, RFC 9457 errors,
+- Added `ks-api` and `ks-docs`. API covers contract scope, RFC 9457 errors,
   pagination, idempotency, auth, versioning, tests, and generated docs. Docs
   covers README, quickstart, Diátaxis guides, reference, ADR, runbook, changelog,
   tested examples, and docs-as-code. Router 894 tokens; always-on 1,353; tests
@@ -366,7 +368,7 @@ superiority claim. D-030.
 - Consolidated design taxonomy adopted from `specs/app-design-options.md`:
   40 categories, 8 opening models, 10 extra home patterns, 7 navigation
   patterns, 26 layouts, 20 visual styles, and 12 palette families. The two prior
-  specs are archived under `specs/archive/`. `atk-design` is 1,491 tokens; 69 tests
+  specs are archived under `specs/archive/`. `ks-design` is 1,491 tokens; 69 tests
   pass.
 - Model split probe: compression, radiology, jazz. Radiology and jazz matched
 their models; the compressor still opened with topbar, hero, and plans even after
@@ -374,7 +376,7 @@ the tool-noun default. The one-shot prompt is the limiting factor; a two-turn
 brief is required. Records: `project/measurements/eval-runs-model-split.jsonl`.
 - Task models split: single-purpose utilities open directly on the action (camera,
   upload, scan) with no header; multi-function tasks keep the main action first
-  but allow a header with logo/name/menu/settings/help. D-029. `atk-design` is
+  but allow a header with logo/name/menu/settings/help. D-029. `ks-design` is
   1,491 tokens; 69 tests pass.
 - Classifieds brief v4: home starts directly on the “Meus Grupos” shortcut, no
   page head. 167.6k input, 43.9k output, 24 tools, 19 min; layout passes. It is
@@ -394,18 +396,18 @@ brief is required. Records: `project/measurements/eval-runs-model-split.jsonl`.
   `project/behavior-probe-results-2026-11-26.md`.
 - Design taxonomy extracted from `specs/categorias_app.md` and
   `specs/designs_app.md`. Added lazy visual library: 12 identities, 8 palette
-  structures, 9 layout compositions, five dimensions; `atk-design` rejects a
-  recolor as a new direction. D-027. `atk-design` 1,499 tokens; tests 68.
+  structures, 9 layout compositions, five dimensions; `ks-design` rejects a
+  recolor as a new direction. D-027. `ks-design` 1,499 tokens; tests 68.
 - Router routes by developer intent first: review, security, new design, visual
-  refresh, new project, new feature, bug; a request can have several. `atk-design`
+  refresh, new project, new feature, bug; a request can have several. `ks-design`
   chooses the opening model from the user's reason to open the app: dashboard,
   direct tool, workspace, catalog, feed, inbox, landing, or map. Segment and brand
   are context; models can combine. The category map and five questions live in a
-  lazy reference. D-026. Router 896 tokens; `atk-design` 1,463; 67 tests pass.
-- Design brief is mandatory on every design path, including bounded UI. `atk-design`
+  lazy reference. D-026. Router 896 tokens; `ks-design` 1,463; 67 tests pass.
+- Design brief is mandatory on every design path, including bounded UI. `ks-design`
   now opens with a 3–5 line brief (product, role, outcome, first screen,
   secondary actions, session, tone); the router fast path requires a one-line
-  brief and no longer offers `skip atk-design`. The skill is 1,447 tokens.
+  brief and no longer offers `skip ks-design`. The skill is 1,447 tokens.
   Tests enforce both. D-025.
 - Screen decision probe: 20 business-only prompts × 3 arms, 60/60 completed.
   Median kit-full 6,982 in/306 out/1 tool/8s; Impeccable 8,535/330/2/12s; UIPRO
@@ -419,7 +421,7 @@ brief is required. Records: `project/measurements/eval-runs-model-split.jsonl`.
 - The npm `bin` entry now resolves symlinks before deciding to run, so a global
   install from the tarball works; previously the CLI exited 0 with no output.
 - The installer refuses to write or delete through symlinks that leave the project
-  root (`.aitoolkit`, `.agents`, `AGENTS.md`/`CLAUDE.md`, and manifest paths).
+  root (`.kitskill`, `.agents`, `AGENTS.md`/`CLAUDE.md`, and manifest paths).
   A repository-supplied or accidental symlink could previously write outside the
   repository. D-067.
 - The pilot runbook and score sheet now say "first green verification" and give

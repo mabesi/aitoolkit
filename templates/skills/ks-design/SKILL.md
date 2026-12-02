@@ -1,10 +1,10 @@
 ---
-name: atk-design
+name: ks-design
 description: "Design or refactor a user interface with a deliberate visual direction. Use when creating a page, screen, dashboard, form, or component set, or when a UI looks generic or broken."
 license: MIT
 ---
 
-# atk-design
+# ks-design
 
 Design around the product and task, then prove it renders and works.
 

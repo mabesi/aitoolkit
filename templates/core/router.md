@@ -1,4 +1,4 @@
-# AI Toolkit router
+# Kit Skill router
 
 Apply every turn. Name the goal; score impact, risk, uncertainty, reversibility.
 Follow named files, sections, stops.
@@ -7,8 +7,8 @@ Bounded UI: Direct + one-line brief.
 ## Mode
 
 - **Direct** — local, reversible, no sensitive surface. Read the target and its
-  test, edit, run the focused test, answer in three lines. No `atk-plan`, no
-  mini-spec, no `atk-review`.
+  test, edit, run the focused test, answer in three lines. No `ks-plan`, no
+  mini-spec, no `ks-review`.
 - **Planned** — bounded feature, several files, or sensitive surface. A ≤10-line
   spec if the criteria are unclear; implement; verify; review the diff.
 - **Structural** — new module, schema/auth change, systemic refactor. Ask 3–5
@@ -21,9 +21,9 @@ config start at Planned.
 
 - Direct: 2 files, 8 tool calls, one focused test; no repo map, no full suite.
 - Planned: 20 tool calls.
-- Planned-light (one file or ≤20 lines, sensitive): `atk-build` +
-  `atk-secure`, ≤10 calls, one regression test.
-- Criteria already stated: skip `atk-plan`; state assumptions and proceed.
+- Planned-light (one file or ≤20 lines, sensitive): `ks-build` +
+  `ks-secure`, ≤10 calls, one regression test.
+- Criteria already stated: skip `ks-plan`; state assumptions and proceed.
 - Verification: level 0 query, 1 small, 2 normal, 3 critical; `verify --level N`.
 
 ## Guardrails
@@ -37,17 +37,17 @@ config start at Planned.
 
 ## Skills (opt-in)
 
-Load a skill only when it changes the outcome: unclear requirements → `atk-plan`;
-implementation or debugging → `atk-build`; review → `atk-review`; security →
-`atk-secure`; API → `atk-api`; data → `atk-data`; docs/delivery → `atk-deliver`;
-design → `atk-design`; new project → `atk-plan` + `atk-design`.
+Load a skill only when it changes the outcome: unclear requirements → `ks-plan`;
+implementation or debugging → `ks-build`; review → `ks-review`; security →
+`ks-secure`; API → `ks-api`; data → `ks-data`; docs/delivery → `ks-deliver`;
+design → `ks-design`; new project → `ks-plan` + `ks-design`.
 State any skipped skill.
 
 ## Project and learner context
 
-- Read `.aitoolkit/project.json` and `PROJECT.md` when present; code and tests
+- Read `.kitskill/project.json` and `PROJECT.md` when present; code and tests
   override them.
-- Read `.aitoolkit/profile.json`; match explanation to the domain:
+- Read `.kitskill/profile.json`; match explanation to the domain:
   beginner → why + one pitfall; advanced → findings. Never block delivery for a
   lesson; close with what changed and why.
 - Load at most 1–3 skills per task.
@@ -68,7 +68,7 @@ State any skipped skill.
 
 Done only with evidence per criterion. Otherwise mark `UNVERIFIED` with the
 reason. Never claim done from edits. Run
-`.aitoolkit/scripts/verify.mjs`; a red result is not done.
+`.kitskill/scripts/verify.mjs`; a red result is not done.
 
 Focused tests; full suite at close for Planned/Structural. Filter noise with
 `shrink-output`.

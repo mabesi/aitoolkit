@@ -20,9 +20,9 @@ test('estimateTokens is deterministic and non-zero', () => {
 });
 
 test('parseFrontmatter reads flat fields', () => {
-  const { data, error } = parseFrontmatter('---\nname: atk-test\ndescription: "x"\n---\nbody');
+  const { data, error } = parseFrontmatter('---\nname: ks-test\ndescription: "x"\n---\nbody');
   assert.equal(error, null);
-  assert.equal(data.name, 'atk-test');
+  assert.equal(data.name, 'ks-test');
   assert.equal(data.description, 'x');
 });
 
@@ -32,15 +32,15 @@ test('parseFrontmatter rejects missing and unterminated frontmatter', () => {
 });
 
 test('validateSkill accepts a minimal portable skill', () => {
-  const text = '---\nname: atk-test\ndescription: Does a thing.\n---\n\nBody.\n';
-  const result = validateSkill('atk-test', text);
+  const text = '---\nname: ks-test\ndescription: Does a thing.\n---\n\nBody.\n';
+  const result = validateSkill('ks-test', text);
   assert.deepEqual(result.errors, []);
   assert.deepEqual(result.warnings, []);
 });
 
 test('validateSkill rejects a name that does not match the directory', () => {
   const text = '---\nname: other\ndescription: x\n---\n';
-  const result = validateSkill('atk-test', text);
+  const result = validateSkill('ks-test', text);
   assert.ok(result.errors.some((error) => error.includes('does not match')));
 });
 
@@ -51,14 +51,14 @@ test('validateSkill rejects missing description and invalid id', () => {
 });
 
 test('validateSkill warns on non-portable frontmatter', () => {
-  const text = '---\nname: atk-test\ndescription: x\nallowed-tools: Bash\n---\n';
-  const result = validateSkill('atk-test', text);
+  const text = '---\nname: ks-test\ndescription: x\nallowed-tools: Bash\n---\n';
+  const result = validateSkill('ks-test', text);
   assert.ok(result.warnings.some((warning) => warning.includes('allowed-tools')));
 });
 
 test('validateSkill fails above the hard token limit', () => {
   const body = 'x'.repeat(LIMITS.skillHardTokens * 4);
-  const result = validateSkill('atk-test', `---\nname: atk-test\ndescription: x\n---\n${body}`);
+  const result = validateSkill('ks-test', `---\nname: ks-test\ndescription: x\n---\n${body}`);
   assert.ok(result.errors.some((error) => error.includes('hard token limit')));
 });
 
@@ -67,9 +67,9 @@ test('the shipped router stays within its hard budget', () => {
   const result = validateRouter(text);
   assert.deepEqual(result.errors, []);
   assert.ok(result.tokens <= LIMITS.routerTokens);
-  assert.doesNotMatch(text, /skip `atk-design`/);
+  assert.doesNotMatch(text, /skip `ks-design`/);
   assert.match(text, /one-line\s+brief/);
   assert.match(text, /Skills \(opt-in\)/);
-  assert.match(text, /new project → `atk-plan`/);
+  assert.match(text, /new project → `ks-plan`/);
   assert.match(text, /missing identity denies/);
 });

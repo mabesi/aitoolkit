@@ -23,14 +23,14 @@ import { resolveInside, writeFileSafe } from '../lib/fs-safe.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const bin = path.join(root, 'bin/cli.mjs');
-const BLOCK_START = '<!-- aitoolkit:start -->';
+const BLOCK_START = '<!-- kitskill:start -->';
 
 function run(cwd, args) {
   return spawnSync(process.execPath, [bin, ...args], { cwd, encoding: 'utf8' });
 }
 
 function makeProject() {
-  const dir = mkdtempSync(path.join(tmpdir(), 'atk-install-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'ks-install-'));
   writeFileSync(path.join(dir, 'AGENTS.md'), '# Project\n\nKeep me.\n');
   return dir;
 }
@@ -40,23 +40,23 @@ function read(dir, rel) {
 }
 
 test('upsertBlock is idempotent and preserves surrounding content', () => {
-  const first = upsertBlock('# Project\n', '<!-- aitoolkit:start -->\nX\n<!-- aitoolkit:end -->');
-  const second = upsertBlock(first, '<!-- aitoolkit:start -->\nY\n<!-- aitoolkit:end -->');
+  const first = upsertBlock('# Project\n', '<!-- kitskill:start -->\nX\n<!-- kitskill:end -->');
+  const second = upsertBlock(first, '<!-- kitskill:start -->\nY\n<!-- kitskill:end -->');
   assert.match(second, /# Project/);
   assert.match(second, /\nY\n/);
   assert.equal(second.split(BLOCK_START).length - 1, 1);
 });
 
 test('stripBlock removes only the managed block', () => {
-  const text = '# Project\n\n<!-- aitoolkit:start -->\nX\n<!-- aitoolkit:end -->\n\nTail\n';
+  const text = '# Project\n\n<!-- kitskill:start -->\nX\n<!-- kitskill:end -->\n\nTail\n';
   assert.equal(stripBlock(text), '# Project\n\nTail');
 });
 
 test('init refuses symlinks that escape the project root', () => {
-  const dir = mkdtempSync(path.join(tmpdir(), 'atk-symlink-'));
-  const outside = mkdtempSync(path.join(tmpdir(), 'atk-outside-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'ks-symlink-'));
+  const outside = mkdtempSync(path.join(tmpdir(), 'ks-outside-'));
   try {
-    symlinkSync(outside, path.join(dir, '.aitoolkit'));
+    symlinkSync(outside, path.join(dir, '.kitskill'));
     const result = run(dir, ['init']);
     assert.notEqual(result.status, 0);
     assert.match(result.stderr, /symlink/);
@@ -66,22 +66,22 @@ test('init refuses symlinks that escape the project root', () => {
     rmSync(outside, { recursive: true, force: true });
   }
 
-  const dir2 = mkdtempSync(path.join(tmpdir(), 'atk-symlink-'));
-  const outside2 = mkdtempSync(path.join(tmpdir(), 'atk-outside-'));
+  const dir2 = mkdtempSync(path.join(tmpdir(), 'ks-symlink-'));
+  const outside2 = mkdtempSync(path.join(tmpdir(), 'ks-outside-'));
   try {
     symlinkSync(outside2, path.join(dir2, '.agents'));
     const result = run(dir2, ['init']);
     assert.notEqual(result.status, 0);
     assert.match(result.stderr, /symlink/);
     assert.equal(readdirSync(outside2).length, 0);
-    assert.equal(existsSync(path.join(dir2, '.aitoolkit')), false);
+    assert.equal(existsSync(path.join(dir2, '.kitskill')), false);
   } finally {
     rmSync(dir2, { recursive: true, force: true });
     rmSync(outside2, { recursive: true, force: true });
   }
 
-  const dir3 = mkdtempSync(path.join(tmpdir(), 'atk-symlink-'));
-  const outsideDir = mkdtempSync(path.join(tmpdir(), 'atk-outside-'));
+  const dir3 = mkdtempSync(path.join(tmpdir(), 'ks-symlink-'));
+  const outsideDir = mkdtempSync(path.join(tmpdir(), 'ks-outside-'));
   const outsideFile = path.join(outsideDir, 'AGENTS.md');
   try {
     writeFileSync(outsideFile, 'outside rules\n');
@@ -97,15 +97,15 @@ test('init refuses symlinks that escape the project root', () => {
 });
 
 test('writeFileSafe refuses a backup directory that escapes the project', async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), 'atk-backup-'));
-  const outside = mkdtempSync(path.join(tmpdir(), 'atk-outside-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'ks-backup-'));
+  const outside = mkdtempSync(path.join(tmpdir(), 'ks-outside-'));
   try {
-    mkdirSync(path.join(dir, '.aitoolkit'), { recursive: true });
-    writeFileSync(path.join(dir, '.aitoolkit/router.md'), 'router\n');
-    symlinkSync(outside, path.join(dir, '.aitoolkit/backups'));
+    mkdirSync(path.join(dir, '.kitskill'), { recursive: true });
+    writeFileSync(path.join(dir, '.kitskill/router.md'), 'router\n');
+    symlinkSync(outside, path.join(dir, '.kitskill/backups'));
     await assert.rejects(
-      writeFileSafe(dir, '.aitoolkit/router.md', 'next\n', {
-        backupRoot: path.join(dir, '.aitoolkit/backups'),
+      writeFileSafe(dir, '.kitskill/router.md', 'next\n', {
+        backupRoot: path.join(dir, '.kitskill/backups'),
       }),
       /symlink/,
     );
@@ -122,7 +122,7 @@ test('uninstall refuses manifest paths outside the project', () => {
   try {
     assert.equal(run(dir, ['init']).status, 0);
     writeFileSync(outside, 'keep me\n');
-    const manifestPath = path.join(dir, '.aitoolkit/manifest.json');
+    const manifestPath = path.join(dir, '.kitskill/manifest.json');
     const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
     manifest.files[0].path = `../${path.basename(outside)}`;
     writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
@@ -146,22 +146,22 @@ test('init installs core files, a skill, an instruction block, and a manifest', 
     const result = run(dir, ['init', '--target', 'opencode']);
     assert.equal(result.status, 0, result.stderr);
     for (const rel of [
-      '.aitoolkit/router.md',
-      '.aitoolkit/state/STATE.md',
-      '.aitoolkit/memory/PROJECT.md',
-      '.aitoolkit/memory/decisions/ADR.template.md',
-      '.aitoolkit/profile.json',
-      '.aitoolkit/scripts/shrink-output.mjs',
-      '.aitoolkit/scripts/review-packet.mjs',
-      '.aitoolkit/scripts/verify.mjs',
-      '.aitoolkit/scripts/ui-audit.mjs',
-      '.aitoolkit/scripts/graph-client.mjs',
-      '.agents/skills/atk-plan/SKILL.md',
-      '.aitoolkit/manifest.json',
+      '.kitskill/router.md',
+      '.kitskill/state/STATE.md',
+      '.kitskill/memory/PROJECT.md',
+      '.kitskill/memory/decisions/ADR.template.md',
+      '.kitskill/profile.json',
+      '.kitskill/scripts/shrink-output.mjs',
+      '.kitskill/scripts/review-packet.mjs',
+      '.kitskill/scripts/verify.mjs',
+      '.kitskill/scripts/ui-audit.mjs',
+      '.kitskill/scripts/graph-client.mjs',
+      '.agents/skills/ks-plan/SKILL.md',
+      '.kitskill/manifest.json',
     ]) {
       assert.ok(existsSync(path.join(dir, rel)), `missing ${rel}`);
     }
-    const manifest = JSON.parse(read(dir, '.aitoolkit/manifest.json'));
+    const manifest = JSON.parse(read(dir, '.kitskill/manifest.json'));
     assert.equal(manifest.targets[0], 'opencode');
     assert.equal(manifest.blocks.length, 1);
     assert.ok(manifest.files.length >= 7);
@@ -181,8 +181,8 @@ test('codex and cursor targets write AGENTS.md and the canonical skills', () => 
       const result = run(dir, ['init', '--target', target]);
       assert.equal(result.status, 0, result.stderr);
       assert.ok(existsSync(path.join(dir, 'AGENTS.md')));
-      assert.match(read(dir, 'AGENTS.md'), /aitoolkit:start/);
-      assert.ok(existsSync(path.join(dir, '.agents/skills/atk-plan/SKILL.md')));
+      assert.match(read(dir, 'AGENTS.md'), /kitskill:start/);
+      assert.ok(existsSync(path.join(dir, '.agents/skills/ks-plan/SKILL.md')));
       assert.equal(existsSync(path.join(dir, 'CLAUDE.md')), false);
       const doctor = run(dir, ['doctor']);
       assert.equal(doctor.status, 0, doctor.stdout);
@@ -197,13 +197,13 @@ test('init --target all creates the Claude Code symlink shim and block', () => {
   try {
     const result = run(dir, ['init', '--target', 'all']);
     assert.equal(result.status, 0, result.stderr);
-    const link = path.join(dir, '.claude/skills/atk-plan');
+    const link = path.join(dir, '.claude/skills/ks-plan');
     assert.ok(lstatSync(link).isSymbolicLink());
-    assert.equal(readlinkSync(link), '../../.agents/skills/atk-plan');
-    assert.match(read(dir, 'CLAUDE.md'), /aitoolkit:start/);
+    assert.equal(readlinkSync(link), '../../.agents/skills/ks-plan');
+    assert.match(read(dir, 'CLAUDE.md'), /kitskill:start/);
     const agents = read(dir, 'AGENTS.md');
-    assert.equal((agents.match(/<!-- aitoolkit:start -->/g) ?? []).length, 1);
-    const manifest = JSON.parse(read(dir, '.aitoolkit/manifest.json'));
+    assert.equal((agents.match(/<!-- kitskill:start -->/g) ?? []).length, 1);
+    const manifest = JSON.parse(read(dir, '.kitskill/manifest.json'));
     assert.deepEqual(manifest.targets.sort(), ['claude', 'codex', 'cursor', 'opencode']);
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -230,7 +230,7 @@ test('init --dry-run writes nothing', () => {
     const before = read(dir, 'AGENTS.md');
     const result = run(dir, ['init', '--dry-run']);
     assert.equal(result.status, 0, result.stderr);
-    assert.ok(!existsSync(path.join(dir, '.aitoolkit')));
+    assert.ok(!existsSync(path.join(dir, '.kitskill')));
     assert.equal(read(dir, 'AGENTS.md'), before);
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -241,10 +241,10 @@ test('doctor ignores preserved user files', () => {
   const dir = makeProject();
   try {
     assert.equal(run(dir, ['init', '--target', 'opencode']).status, 0);
-    writeFileSync(path.join(dir, '.aitoolkit/profile.json'), '{"default":"auto"}\n');
+    writeFileSync(path.join(dir, '.kitskill/profile.json'), '{"default":"auto"}\n');
     const doctor = run(dir, ['doctor']);
     assert.equal(doctor.status, 0, doctor.stdout);
-    assert.doesNotMatch(doctor.stdout, /modified: \.aitoolkit\/profile\.json/);
+    assert.doesNotMatch(doctor.stdout, /modified: \.kitskill\/profile\.json/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -258,10 +258,10 @@ test('doctor passes on a clean install and fails on a missing file', () => {
     assert.equal(clean.status, 0, clean.stdout);
     assert.match(clean.stdout, /errors: 0/);
 
-    unlinkSync(path.join(dir, '.aitoolkit/router.md'));
+    unlinkSync(path.join(dir, '.kitskill/router.md'));
     const broken = run(dir, ['doctor']);
     assert.equal(broken.status, 3);
-    assert.match(broken.stdout, /missing: .aitoolkit\/router\.md/);
+    assert.match(broken.stdout, /missing: .kitskill\/router\.md/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -271,13 +271,13 @@ test('uninstall preserves modified files and state, and removes the block', () =
   const dir = makeProject();
   try {
     assert.equal(run(dir, ['init']).status, 0);
-    writeFileSync(path.join(dir, '.aitoolkit/router.md'), '# changed by user\n');
+    writeFileSync(path.join(dir, '.kitskill/router.md'), '# changed by user\n');
     const result = run(dir, ['uninstall']);
     assert.equal(result.status, 0, result.stderr);
-    assert.ok(existsSync(path.join(dir, '.aitoolkit/router.md')));
-    assert.ok(existsSync(path.join(dir, '.aitoolkit/state/STATE.md')));
-    assert.ok(!existsSync(path.join(dir, '.aitoolkit/scripts/shrink-output.mjs')));
-    assert.ok(!existsSync(path.join(dir, '.aitoolkit/manifest.json')));
+    assert.ok(existsSync(path.join(dir, '.kitskill/router.md')));
+    assert.ok(existsSync(path.join(dir, '.kitskill/state/STATE.md')));
+    assert.ok(!existsSync(path.join(dir, '.kitskill/scripts/shrink-output.mjs')));
+    assert.ok(!existsSync(path.join(dir, '.kitskill/manifest.json')));
     assert.ok(!read(dir, 'AGENTS.md').includes(BLOCK_START));
     assert.match(read(dir, 'AGENTS.md'), /# Project/);
     assert.match(result.stdout, /modified/);
@@ -290,12 +290,12 @@ test('uninstall --purge-state --force removes state and modified files', () => {
   const dir = makeProject();
   try {
     assert.equal(run(dir, ['init']).status, 0);
-    writeFileSync(path.join(dir, '.aitoolkit/router.md'), '# changed by user\n');
+    writeFileSync(path.join(dir, '.kitskill/router.md'), '# changed by user\n');
     const result = run(dir, ['uninstall', '--purge-state', '--force']);
     assert.equal(result.status, 0, result.stderr);
-    assert.ok(!existsSync(path.join(dir, '.aitoolkit/state')));
-    assert.ok(!existsSync(path.join(dir, '.aitoolkit/router.md')));
-    assert.ok(!existsSync(path.join(dir, '.agents/skills/atk-plan')));
+    assert.ok(!existsSync(path.join(dir, '.kitskill/state')));
+    assert.ok(!existsSync(path.join(dir, '.kitskill/router.md')));
+    assert.ok(!existsSync(path.join(dir, '.agents/skills/ks-plan')));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -309,11 +309,11 @@ test('update preserves a modified router and is a no-op when clean', () => {
     assert.equal(clean.status, 0, clean.stderr);
     assert.match(clean.stdout, /Updated: 0/);
 
-    writeFileSync(path.join(dir, '.aitoolkit/router.md'), '# changed by user\n');
+    writeFileSync(path.join(dir, '.kitskill/router.md'), '# changed by user\n');
     const modified = run(dir, ['update']);
     assert.equal(modified.status, 0, modified.stderr);
     assert.match(modified.stdout, /modified/);
-    assert.equal(read(dir, '.aitoolkit/router.md'), '# changed by user\n');
+    assert.equal(read(dir, '.kitskill/router.md'), '# changed by user\n');
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

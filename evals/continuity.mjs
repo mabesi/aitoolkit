@@ -15,7 +15,7 @@ import {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DEFAULT_MODEL = 'opencode-go/deepseek-v4.1-flash';
 const defaultRecords = path.join(root, 'project/measurements/eval-runs-continuity.jsonl');
-const defaultWork = path.join('/tmp/opencode', 'aitoolkit-continuity');
+const defaultWork = path.join('/tmp/opencode', 'kitskill-continuity');
 
 function parseArgs(argv) {
   const options = {

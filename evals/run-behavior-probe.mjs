@@ -50,10 +50,10 @@ function gitStatus(dir) {
 function gitCommitBaseline(dir) {
   const env = {
     ...process.env,
-    GIT_AUTHOR_NAME: 'aitoolkit probe',
-    GIT_AUTHOR_EMAIL: 'probe@aitoolkit.local',
-    GIT_COMMITTER_NAME: 'aitoolkit probe',
-    GIT_COMMITTER_EMAIL: 'probe@aitoolkit.local',
+    GIT_AUTHOR_NAME: 'kitskill probe',
+    GIT_AUTHOR_EMAIL: 'probe@kitskill.local',
+    GIT_COMMITTER_NAME: 'kitskill probe',
+    GIT_COMMITTER_EMAIL: 'probe@kitskill.local',
   };
   execFileSync('git', ['add', '-A'], { cwd: dir, env, encoding: 'utf8' });
   execFileSync('git', ['commit', '-q', '-m', 'tooling baseline'], { cwd: dir, env, encoding: 'utf8' });

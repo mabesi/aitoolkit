@@ -10,7 +10,7 @@ const RISK_SURFACES = [
   ['data/schema', /(^|\/)(migrations?|schema|models?|db|database|sql|repositories)(\/|\.|$)/i],
   ['payments', /(^|\/)(billing|payments?|stripe|checkout|invoices?)(\/|\.|$)/i],
   ['public-contract', /(^|\/)(api|routes?|controllers?|openapi|swagger|graphql|proto|handlers?)(\/|\.|$)/i],
-  ['agent-config', /(^|\/)(AGENTS\.md|CLAUDE\.md|GEMINI\.md|opencode\.jsonc?|\.mcp\.json|\.claude|\.opencode|\.agents|\.aitoolkit)(\/|$)/],
+  ['agent-config', /(^|\/)(AGENTS\.md|CLAUDE\.md|GEMINI\.md|opencode\.jsonc?|\.mcp\.json|\.claude|\.opencode|\.agents|\.kitskill)(\/|$)/],
   ['ci/infra', /(^|\/)(\.github\/workflows|Dockerfile|docker-compose|terraform|k8s|helm|infra)(\/|\.|$)/i],
 ];
 
@@ -109,7 +109,7 @@ export function renderPacket({
   const kept = diffLines.slice(0, maxLines);
   const omitted = diffLines.length - kept.length;
   lines.push('## Diff', '', '```diff', ...kept);
-  if (omitted > 0) lines.push(`[aitoolkit] ... ${omitted} diff line(s) omitted ...`);
+  if (omitted > 0) lines.push(`[kitskill] ... ${omitted} diff line(s) omitted ...`);
   lines.push('```', '');
 
   if (untracked.length > 0) {
@@ -125,7 +125,7 @@ export function renderPacket({
       );
       lines.push('```text', ...body);
       if (item.lines.length > body.length) {
-        lines.push(`[aitoolkit] ... ${item.lines.length - body.length} line(s) omitted ...`);
+        lines.push(`[kitskill] ... ${item.lines.length - body.length} line(s) omitted ...`);
       }
       lines.push('```', '');
     }

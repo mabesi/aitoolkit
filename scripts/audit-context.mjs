@@ -107,7 +107,7 @@ export async function auditContext({ configPath, projectRoot = root } = {}) {
   }
 
   const project = [];
-  for (const rel of ['AGENTS.md', 'CLAUDE.md', '.aitoolkit/router.md', '.aitoolkit/state/STATE.md', '.aitoolkit/memory/PROJECT.md']) {
+  for (const rel of ['AGENTS.md', 'CLAUDE.md', '.kitskill/router.md', '.kitskill/state/STATE.md', '.kitskill/memory/PROJECT.md']) {
     const info = await fileInfo(path.join(projectRoot, rel));
     if (info) project.push({ path: rel, chars: info.chars, tokens: info.tokens });
   }
@@ -131,7 +131,7 @@ export async function auditContext({ configPath, projectRoot = root } = {}) {
   const hostSkillMetaTokens = skills.reduce((sum, skill) => sum + skill.metaTokens, 0);
   const redundant = host.filter((item) => item.duplicate && item.kind === 'skill-body');
   const redundantTokens = redundant.reduce((sum, item) => sum + item.tokens, 0);
-  const projectRouter = project.find((item) => item.path === '.aitoolkit/router.md');
+  const projectRouter = project.find((item) => item.path === '.kitskill/router.md');
   const projectMeta = projectSkills.reduce((sum, item) => sum + item.metaTokens, 0);
 
   return {

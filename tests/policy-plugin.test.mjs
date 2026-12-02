@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import plugin, { classifyPermission } from '../templates/opencode/policy-plugin.js';
 
 test('the policy plugin exposes an id and setup', () => {
-  assert.equal(plugin.id, 'aitoolkit.policy');
+  assert.equal(plugin.id, 'kitskill.policy');
   assert.equal(typeof plugin.setup, 'function');
 });
 

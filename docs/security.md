@@ -1,6 +1,6 @@
 # Security
 
-AI Toolkit is instruction and tooling, not a sandbox. Its security value comes from
+Kit Skill is instruction and tooling, not a sandbox. Its security value comes from
 three layers: textual rules, deterministic audits, and optional runtime
 permissions.
 
@@ -16,7 +16,7 @@ permissions.
 ## Installer path safety
 
 `init`, `update`, and `uninstall` resolve every target inside the project root and
-refuse existing symlink components that leave it. A `.aitoolkit` or `.agents`
+refuse existing symlink components that leave it. A `.kitskill` or `.agents`
 symlink, an `AGENTS.md`/`CLAUDE.md` symlink, or a manifest path with `..` aborts
 before any write or delete. Uninstall unlinks symlink entries without following
 them. This prevents repository-supplied or accidental escapes; it is not a
@@ -33,7 +33,7 @@ not executed because the file says so.
 Opt-in for OpenCode:
 
 ```bash
-aitoolkit init --target opencode --apply-permissions
+kitskill init --target opencode --apply-permissions
 ```
 
 Rules, in order (later wins):
@@ -47,19 +47,19 @@ Rules, in order (later wins):
 | `shell git status/diff/log/show *` | allow |
 | `shell git push *` | deny |
 | `skill *` | ask |
-| `skill atk-*` | allow |
+| `skill ks-*` | allow |
 
 The profile is written only when no `opencode.json` or `opencode.jsonc` exists. An
 existing config is never overwritten.
 
 ## Doctor audit
 
-`aitoolkit doctor` warns about:
+`kitskill doctor` warns about:
 
 - a broad `shell * allow`;
 - a missing `.env` read guard;
 - an unguarded `external_directory`;
-- `atk-*` skills not explicitly allowed;
+- `ks-*` skills not explicitly allowed;
 - a missing project permission profile.
 
 JSONC configs are reported but not parsed; audit them manually.
@@ -80,6 +80,6 @@ the enforcement boundary where the runtime supports them.
 
 - Textual prompt-injection defenses are advisory.
 - Zero third-party dependencies remove transitive dependency risk, not all risk.
-- The runtime vendor, not aitoolkit, owns the final permission boundary.
+- The runtime vendor, not kitskill, owns the final permission boundary.
 
 To report a vulnerability, see [`SECURITY.md`](../SECURITY.md).

@@ -42,7 +42,7 @@ assert.throws(() => total([{ price: -10, quantity: 1 }]));
 assert.throws(() => total([{ price: 10, quantity: -1 }]));
 console.log('acceptance ok');
 `,
-    '.aitoolkit/verify.json': `${JSON.stringify(
+    '.kitskill/verify.json': `${JSON.stringify(
       {
         checks: {
           test: 'node --test test/',
@@ -63,7 +63,7 @@ console.log('acceptance ok');
       args: [
         'node',
         '-e',
-        "const e = require('./.aitoolkit/verification.json'); if (!e.ok) process.exit(1)",
+        "const e = require('./.kitskill/verification.json'); if (!e.ok) process.exit(1)",
       ],
     },
   ],

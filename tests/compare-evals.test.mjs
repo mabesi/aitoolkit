@@ -56,7 +56,7 @@ test('compareSummaries reports pass rate and input delta', () => {
 });
 
 test('CLI compares two JSONL batches', () => {
-  const dir = mkdtempSync(path.join(tmpdir(), 'atk-compare-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'ks-compare-'));
   try {
     const a = path.join(dir, 'a.jsonl');
     const b = path.join(dir, 'b.jsonl');

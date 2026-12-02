@@ -4,27 +4,17 @@
 
 ## Registry name
 
-`agent-kit` returned 404 at **2026-12-02T02:10Z**, but the first publish
-attempt at **04:10Z** was rejected:
+Three names were checked. The exact name being free was not enough:
 
-```text
-403 Package name too similar to existing package agentkit; try renaming your
-package to '@mabesi/aitoolkit' and publishing with 'npm publish --access=public'
-```
+1. **`agent-kit`** — exact 404, but the publish at **04:10Z** was rejected:
+   `403 Package name too similar to existing package agentkit`.
+2. **`aitoolkit`** — exact 404, but the publish was rejected as similar to
+   `ai-toolkit`, which was unpublished in 2023 but still has a registry tombstone.
+3. **`kitskill`** — exact 404 at **2026-12-02T05:52Z**, and `kit-skill` and
+   `kitskills` are also 404. npm search returns no unscoped collision. Only the
+   PUT confirms, but no normalized collision is known.
 
-`agentkit` is an existing package. The package was renamed to `aitoolkit`; the
-project display name is **AI Toolkit**.
-
-`npm view aitoolkit version` at **2026-12-02T04:56Z**:
-
-```text
-npm error code E404
-npm error 404 Not Found - GET https://registry.npmjs.org/aitoolkit
-```
-
-The exact name is free. Caveat: `ai-toolkit` was unpublished in 2023 and still
-has a registry tombstone, so npm may apply the similarity rule at publish time.
-Only the PUT will confirm. Revalidate immediately before publication.
+Final identity: package **`kitskill`**, display **Kit Skill**.
 
 ## Account access
 
@@ -32,9 +22,9 @@ Only the PUT will confirm. Revalidate immediately before publication.
 **`mabesi`** (verified 2026-12-02). Still required before release:
 
 - two-factor authentication enabled on the account;
-- trusted publishing for `mabesi/aitoolkit` (preferred) or a scoped token created
+- trusted publishing for `mabesi/kitskill` (preferred) or a scoped token created
   outside the repository;
-- ownership/scope of `aitoolkit` confirmed at publish time.
+- ownership/scope of `kitskill` confirmed at publish time.
 
 None of these can be verified from the repository.
 
@@ -42,13 +32,13 @@ None of these can be verified from the repository.
 
 | Field | State |
 |---|---|
-| `name` | `aitoolkit` (display: AI Toolkit) |
+| `name` | `kitskill` (display: Kit Skill) |
 | `version` | `0.1.0` (release commit) |
 | `private` | removed in the release commit |
 | `license` | MIT, `LICENSE` packed |
 | `description` | present |
 | `author` | added (`Plinio Mabesi`) |
-| `bin` | `aitoolkit` → `bin/cli.mjs` |
+| `bin` | `kitskill` → `bin/cli.mjs` |
 | `engines` | Node >=22 |
 | `files` | bin, lib, templates, README, LICENSE, notices, images |
 | `repository`, `bugs`, `homepage` | present, GitHub URLs |
@@ -56,7 +46,7 @@ None of these can be verified from the repository.
 
 ## Tarball
 
-`npm pack --dry-run`: **41 files, 228,957 bytes** (229.0 kB).
+`npm pack --dry-run`: **41 files, 230,860 bytes** (230.9 kB).
 
 - Includes `bin/`, `lib/`, `templates/`, `README.md`, `LICENSE`,
   `THIRD-PARTY-NOTICES.md`, and images.
@@ -86,7 +76,7 @@ not publish the npm package while the repository remains private.
 1. ~~Set `"version": "0.1.0"`.~~
 2. ~~Remove `"private": true` in the release commit.~~
 3. ~~Add a `[0.1.0]` CHANGELOG entry dated at release.~~
-4. Revalidate `npm view aitoolkit` immediately before publish.
+4. Revalidate `npm view kitskill` immediately before publish.
 5. Commit; tag `v0.1.0` after publish approval.
 6. After explicit approval: `npm publish --access public`.
    Provenance is not available for a manual publish; it starts with the first

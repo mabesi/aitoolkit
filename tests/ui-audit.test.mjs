@@ -29,7 +29,7 @@ const BAD = `<!doctype html>
 </body></html>`;
 
 test('ui-audit passes a clean page', { skip: !browser }, () => {
-  const dir = mkdtempSync(path.join(tmpdir(), 'atk-ui-good-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'ks-ui-good-'));
   try {
     const file = path.join(dir, 'good.html');
     writeFileSync(file, GOOD);
@@ -47,7 +47,7 @@ test('ui-audit passes a clean page', { skip: !browser }, () => {
 });
 
 test('ui-audit finds overflow, missing names, labels, and alt', { skip: !browser }, () => {
-  const dir = mkdtempSync(path.join(tmpdir(), 'atk-ui-bad-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'ks-ui-bad-'));
   try {
     const file = path.join(dir, 'bad.html');
     writeFileSync(file, BAD);

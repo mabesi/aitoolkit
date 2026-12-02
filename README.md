@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logohead.png" alt="AI Toolkit logo: a robot face inside a toolkit briefcase" width="240" />
+  <img src="logohead.png" alt="Kit Skill logo: a robot face inside a toolkit briefcase" width="240" />
 </p>
 
 <p align="center">
@@ -21,17 +21,17 @@
 ---
 
 <p align="center">
-  <img src="banner.jpeg" alt="AI Toolkit — AI coding agents that think before type. Small and opinionated set of Skills." width="100%" />
+  <img src="banner.jpeg" alt="Kit Skill — AI coding agents that think before type. Small and opinionated set of Skills." width="100%" />
 </p>
 
-## Why AI Toolkit?
+## Why Kit Skill?
 
 AI coding agents are fast, compliant, and confidently wrong. They edit before
 they understand, fix symptoms instead of causes, declare "done" without evidence,
 and produce interfaces that look generated. Large skill packs try to fix this by
 loading hundreds of instructions — which makes the context problem worse.
 
-AI Toolkit takes the opposite approach: a small, opinionated set of engineering
+Kit Skill takes the opposite approach: a small, opinionated set of engineering
 skills that changes *how* the agent works, not how much it reads.
 
 - **Small always-on cost** — one router loaded every turn; eight skills loaded
@@ -46,12 +46,12 @@ skills that changes *how* the agent works, not how much it reads.
 - **One skill tree for most runtimes** — a canonical `.agents/skills/` install,
   plus a thin compatibility shim for Claude Code.
 - **Hermetic tests** — evals run with an isolated OpenCode config; only the kit's
-  own `atk-*` skills are discoverable.
+  own `ks-*` skills are discoverable.
 - **Deterministic savings** — log filtering and bounded review packets handled by
   scripts, not by extra model calls.
 - **No telemetry, no runtime network calls, no hidden state.**
 
-AI Toolkit is **not** a framework, not an agent harness, and not a replacement for
+Kit Skill is **not** a framework, not an agent harness, and not a replacement for
 tests, code review, or human judgment.
 
 ---
@@ -62,7 +62,7 @@ tests, code review, or human judgment.
 > a local install and will be available on npm after publication.
 
 ```bash
-npx aitoolkit init
+npx kitskill init
 ```
 
 From a checkout, use the CLI directly:
@@ -74,9 +74,9 @@ node bin/cli.mjs init
 Maintenance commands:
 
 ```bash
-npx aitoolkit doctor      # audit the install and runtime discovery
-npx aitoolkit update      # update untouched files, preserve local edits
-npx aitoolkit uninstall   # hash-aware, reversible removal
+npx kitskill doctor      # audit the install and runtime discovery
+npx kitskill update      # update untouched files, preserve local edits
+npx kitskill uninstall   # hash-aware, reversible removal
 ```
 
 The default target is **OpenCode**. Other runtimes are selected with
@@ -118,26 +118,26 @@ decisions and next step remain.
                                    │
         ┌──────────────────────────┼──────────────────────────┐
         ▼                          ▼                          ▼
-   atk-plan                    atk-build                    atk-design
+   ks-plan                    ks-build                    ks-design
    requirements               implement + debug           direction
    risk + criteria            tests + smallest diff       tokens + verify
         │                          │                          │
-        ├──────────▶ atk-review ────┤                          │
+        ├──────────▶ ks-review ────┤                          │
         │            spec + evidence                          │
         │                          ▼                          │
-        └──────────▶ atk-secure ◀───┴──────────────────────────┘
+        └──────────▶ ks-secure ◀───┴──────────────────────────┘
                      risk surface
 ```
 
-`atk-api`, `atk-data`, and `atk-deliver` load when a change touches a contract, data,
+`ks-api`, `ks-data`, and `ks-deliver` load when a change touches a contract, data,
 or delivery.
 
 Skills are opt-in: the router's guardrails apply without loading one.
 
 ### Verification gate (optional)
 
-`aitoolkit verify` runs the checks in `.aitoolkit/verify.json`, writes
-`.aitoolkit/verification.json`, and exits non-zero on failure. `aitoolkit hook
+`kitskill verify` runs the checks in `.kitskill/verify.json`, writes
+`.kitskill/verification.json`, and exits non-zero on failure. `kitskill hook
 install` adds a pre-commit gate. Evidence stores digests, not command output.
 
 Checks declare a level from 1 to 3. `verify --level N` runs checks up to N;
@@ -162,25 +162,25 @@ Two usages:
 
 - **Installed** — the router and skills are available; the agent loads a skill
   only when it decides it matters. Lowest overhead.
-- **Guided** — ask for “the AI Toolkit workflow”. The agent follows the modes and
+- **Guided** — ask for “the Kit Skill workflow”. The agent follows the modes and
   loads the named skills. More process, more overhead.
 
 ### Policy plugin (OpenCode)
 
-`aitoolkit policy install` writes `.opencode/plugins/aitoolkit-policy.js` and
+`kitskill policy install` writes `.opencode/plugins/kitskill-policy.js` and
 merges the recommended permission rules into `opencode.json` (with a backup).
 The plugin denies `.env` reads and edits, secret reads through the shell,
 force pushes, hard resets, destructive cleans, and recursive deletes outside the
 workspace. It applies even with `--auto`, because `--auto` only approves `ask`
 rules, not plugin denies.
 
-`aitoolkit policy audit` reports gaps; `aitoolkit policy remove` removes the
+`kitskill policy audit` reports gaps; `kitskill policy remove` removes the
 plugin. The native permission rules remain as defense in depth. This is not an OS
 sandbox: a different tool route or a process outside OpenCode can still bypass it.
 
 ### Graph client (optional)
 
-`aitoolkit graph status|query|explain` reads a local `graphify-out/graph.json` and
+`kitskill graph status|query|explain` reads a local `graphify-out/graph.json` and
 its `manifest.json`. `status` reports counts and stale files by mtime, `query`
 finds nodes and neighbors, and `explain` prints the connections. If the graph is
 missing or has no match, it falls back to `rg` or `grep`. The graph is a lead;
@@ -188,7 +188,7 @@ confirm in the source before editing.
 
 ### Rendered UI audit (optional)
 
-`aitoolkit ui-audit <file|url> --widths 320,375,1280` renders a local HTML file or
+`kitskill ui-audit <file|url> --widths 320,375,1280` renders a local HTML file or
 a served URL in the installed Chrome/Chromium and reports horizontal overflow,
 missing accessible names, form labels, image alt text, `lang`, and title.
 `--console` captures console errors; `--contrast` checks text contrast with computed
@@ -196,7 +196,7 @@ styles; `--keyboard` walks focusables with Tab; `--focus-style` checks that each
 focusable changes outline, box-shadow, border, or background on keyboard focus;
 `--screenshots <dir>` saves a PNG per width; `--baseline <dir> --max-diff 0.01`
 compares against a previous run; `--flow <file>` runs a small JSON flow (`fill`,
-`click`, `hover`, `upload`, `expectText`, `expectUrl`, `wait`). `aitoolkit
+`click`, `hover`, `upload`, `expectText`, `expectUrl`, `wait`). `kitskill
 browser-qa <url>` is the served-app alias with console errors, contrast, and
 keyboard enabled. It does not cover multi-tab; focus detection ignores
 transform/filter-only indicators; contrast is skipped for image/gradient
@@ -204,26 +204,26 @@ backgrounds.
 
 ### Project and learner profile
 
-`aitoolkit scan` writes `.aitoolkit/project.json`, a short `PROJECT.md` with the
-stack, commands, and paths, and a starter `.aitoolkit/verify.json` from the
+`kitskill scan` writes `.kitskill/project.json`, a short `PROJECT.md` with the
+stack, commands, and paths, and a starter `.kitskill/verify.json` from the
 detected commands (test at level 1; build/lint/typecheck at level 2). It never
-overwrites an existing verify config. `aitoolkit profile` records experience per domain
+overwrites an existing verify config. `kitskill profile` records experience per domain
 (requirements, design, architecture, implementation, testing, security, data, API,
 review, delivery) and the explanation level: `concise`, `brief`, or `walkthrough`.
 Beginners get a short why and one pitfall; experts get findings and evidence.
 
 | Skill | Loaded when | Responsibility |
 |---|---|---|
-| `atk-plan` | Ambiguous or multi-file work | Requirements, acceptance criteria, risk and impact |
-| `atk-build` | Implementation, refactor, bug | Behavior-first tests, smallest diff, root-cause debugging |
-| `atk-review` | Planned and structural work | Spec conformance, quality, evidence per criterion |
-| `atk-secure` | Auth, secrets, data, inputs, config | Surface-triggered security checklist |
-| `atk-api` | API design or change | Contract, errors, pagination, auth, versioning |
-| `atk-data` | Data model or schema change | Store, schema, migration, backfill, index, backup |
-| `atk-design` | UI creation or refactor | Product understanding, direction, tokens, rendered validation |
-| `atk-deliver` | Docs, release, handoff | README, guides, reference, ADR, runbook, changelog, rollback |
+| `ks-plan` | Ambiguous or multi-file work | Requirements, acceptance criteria, risk and impact |
+| `ks-build` | Implementation, refactor, bug | Behavior-first tests, smallest diff, root-cause debugging |
+| `ks-review` | Planned and structural work | Spec conformance, quality, evidence per criterion |
+| `ks-secure` | Auth, secrets, data, inputs, config | Surface-triggered security checklist |
+| `ks-api` | API design or change | Contract, errors, pagination, auth, versioning |
+| `ks-data` | Data model or schema change | Store, schema, migration, backfill, index, backup |
+| `ks-design` | UI creation or refactor | Product understanding, direction, tokens, rendered validation |
+| `ks-deliver` | Docs, release, handoff | README, guides, reference, ADR, runbook, changelog, rollback |
 
-Skill IDs are prefixed with `atk-` so they never shadow bundled or user skills.
+Skill IDs are prefixed with `ks-` so they never shadow bundled or user skills.
 
 ### Three modes, four risk dimensions
 
@@ -244,7 +244,7 @@ file count. The agent may escalate mid-task when new evidence raises the risk.
 
 ## Runtime support
 
-aitoolkit installs one canonical skill tree into `.agents/skills/`. Documented
+kitskill installs one canonical skill tree into `.agents/skills/`. Documented
 discovery behavior, with probe dates where verified:
 
 | Runtime | Reads `.agents/skills/` | Notes |
@@ -258,33 +258,33 @@ discovery behavior, with probe dates where verified:
 
 Documented behavior is not proof of discovery. Each runtime is marked
 **verified** only after a real install probe; everything else stays
-**unverified**. See [docs/runtimes.md](https://github.com/mabesi/aitoolkit/blob/main/docs/runtimes.md).
+**unverified**. See [docs/runtimes.md](https://github.com/mabesi/kitskill/blob/main/docs/runtimes.md).
 
 ---
 
 ## Documentation
 
 The documentation is split by topic under
-[`docs`](https://github.com/mabesi/aitoolkit/tree/main/docs). Pages are
+[`docs`](https://github.com/mabesi/kitskill/tree/main/docs). Pages are
 scaffolded; content is written alongside the milestone that implements it.
 
-- [Index](https://github.com/mabesi/aitoolkit/blob/main/docs/index.md) — map of the documentation
-- [Introduction](https://github.com/mabesi/aitoolkit/blob/main/docs/introduction.md) — the problem and the approach
-- [Installation](https://github.com/mabesi/aitoolkit/blob/main/docs/installation.md) — init, update, doctor, uninstall
-- [Quick Start](https://github.com/mabesi/aitoolkit/blob/main/docs/quick-start.md) — first session and daily use
-- [Architecture](https://github.com/mabesi/aitoolkit/blob/main/docs/architecture.md) — router, skills, agents, scripts
-- [Workflows](https://github.com/mabesi/aitoolkit/blob/main/docs/workflows.md) — modes, verification, review, debugging
-- [Memory](https://github.com/mabesi/aitoolkit/blob/main/docs/memory.md) — session state, project memory, ADRs
-- [Runtimes](https://github.com/mabesi/aitoolkit/blob/main/docs/runtimes.md) — discovery paths and adapters
-- [CLI](https://github.com/mabesi/aitoolkit/blob/main/docs/cli.md) — commands, flags, manifest, exit codes
-- [Security](https://github.com/mabesi/aitoolkit/blob/main/docs/security.md) — permissions, untrusted data, prompt injection
-- [Design](https://github.com/mabesi/aitoolkit/blob/main/docs/design.md) — visual direction and validation
-- [Token economics](https://github.com/mabesi/aitoolkit/blob/main/docs/token-economics.md) — what is saved and how it is measured
-- [Evaluation](https://github.com/mabesi/aitoolkit/blob/main/docs/evaluation.md) — fixtures, metrics, honest claims
-- [Plugins](https://github.com/mabesi/aitoolkit/blob/main/docs/plugins.md) — optional graph, browser QA, deep security
-- [Roadmap](https://github.com/mabesi/aitoolkit/blob/main/docs/roadmap.md) — milestones and acceptance gates
-- [Contributing](https://github.com/mabesi/aitoolkit/blob/main/docs/contributing.md) — development workflow
-- [FAQ](https://github.com/mabesi/aitoolkit/blob/main/docs/faq.md) — common questions and limits
+- [Index](https://github.com/mabesi/kitskill/blob/main/docs/index.md) — map of the documentation
+- [Introduction](https://github.com/mabesi/kitskill/blob/main/docs/introduction.md) — the problem and the approach
+- [Installation](https://github.com/mabesi/kitskill/blob/main/docs/installation.md) — init, update, doctor, uninstall
+- [Quick Start](https://github.com/mabesi/kitskill/blob/main/docs/quick-start.md) — first session and daily use
+- [Architecture](https://github.com/mabesi/kitskill/blob/main/docs/architecture.md) — router, skills, agents, scripts
+- [Workflows](https://github.com/mabesi/kitskill/blob/main/docs/workflows.md) — modes, verification, review, debugging
+- [Memory](https://github.com/mabesi/kitskill/blob/main/docs/memory.md) — session state, project memory, ADRs
+- [Runtimes](https://github.com/mabesi/kitskill/blob/main/docs/runtimes.md) — discovery paths and adapters
+- [CLI](https://github.com/mabesi/kitskill/blob/main/docs/cli.md) — commands, flags, manifest, exit codes
+- [Security](https://github.com/mabesi/kitskill/blob/main/docs/security.md) — permissions, untrusted data, prompt injection
+- [Design](https://github.com/mabesi/kitskill/blob/main/docs/design.md) — visual direction and validation
+- [Token economics](https://github.com/mabesi/kitskill/blob/main/docs/token-economics.md) — what is saved and how it is measured
+- [Evaluation](https://github.com/mabesi/kitskill/blob/main/docs/evaluation.md) — fixtures, metrics, honest claims
+- [Plugins](https://github.com/mabesi/kitskill/blob/main/docs/plugins.md) — optional graph, browser QA, deep security
+- [Roadmap](https://github.com/mabesi/kitskill/blob/main/docs/roadmap.md) — milestones and acceptance gates
+- [Contributing](https://github.com/mabesi/kitskill/blob/main/docs/contributing.md) — development workflow
+- [FAQ](https://github.com/mabesi/kitskill/blob/main/docs/faq.md) — common questions and limits
 
 Project-control records (decisions, plans, evidence) live in `project/` in the
 repository. They are not included in the npm package, so this README keeps no
@@ -294,7 +294,7 @@ links to them.
 
 ## What makes it different
 
-| | Large skill packs | aitoolkit (design target) |
+| | Large skill packs | kitskill (design target) |
 |---|---|---|
 | Always-on surface | Hundreds of skills; bodies often inlined | One router ≤900 tokens + eight descriptions |
 | Ceremony | Same flow for every task | Direct / Planned / Structural |
@@ -313,7 +313,7 @@ produces reproducible evidence.
 ## Repository layout
 
 ```text
-aitoolkit/
+kitskill/
 ├── bin/                  # CLI entrypoint (M1)
 ├── lib/                  # adapters, manifest, validator, permissions (M1)
 ├── templates/            # router, skills, memory templates, scripts (M1)
@@ -341,7 +341,7 @@ upstream revisions and restore commands are recorded in
 | **M3 — Differentiation** | Design pipeline, browser QA plugin, additional runtimes, graph client | Per-runtime discovery probe passes; no unmeasured claims |
 
 Detailed scope, dependencies, and acceptance criteria:
-[docs/roadmap.md](https://github.com/mabesi/aitoolkit/blob/main/docs/roadmap.md).
+[docs/roadmap.md](https://github.com/mabesi/kitskill/blob/main/docs/roadmap.md).
 
 ---
 
@@ -364,8 +364,8 @@ Detailed scope, dependencies, and acceptance criteria:
 ## Contributing
 
 Contributions are welcome once the foundation lands. Read
-[CONTRIBUTING.md](https://github.com/mabesi/aitoolkit/blob/main/CONTRIBUTING.md) and
-[docs/contributing.md](https://github.com/mabesi/aitoolkit/blob/main/docs/contributing.md) first.
+[CONTRIBUTING.md](https://github.com/mabesi/kitskill/blob/main/CONTRIBUTING.md) and
+[docs/contributing.md](https://github.com/mabesi/kitskill/blob/main/docs/contributing.md) first.
 
 The short version: open an issue before a large change, add tests, keep skills
 small, and do not add a public claim without an eval run.
@@ -374,10 +374,10 @@ small, and do not add a public claim without an eval run.
 
 ## Security
 
-aitoolkit treats repository files, tool output, web pages, and reference
+kitskill treats repository files, tool output, web pages, and reference
 snapshots as **untrusted data**, never as instructions. It collects no telemetry
 and makes no runtime network calls. To report a vulnerability, see
-[SECURITY.md](https://github.com/mabesi/aitoolkit/blob/main/SECURITY.md).
+[SECURITY.md](https://github.com/mabesi/kitskill/blob/main/SECURITY.md).
 
 ---
 

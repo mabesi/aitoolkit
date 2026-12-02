@@ -4,7 +4,7 @@ The harness compares an agent with and without agent-kit on deterministic tasks.
 
 ## Status
 
-The harness and eight fixtures exist. Model runs are opt-in and are recorded
+The harness and its fixture set exist. Model runs are opt-in and are recorded
 separately; no public performance claim is based on them yet.
 
 ## Commands
@@ -102,6 +102,8 @@ editing, UI work has no stop condition, and the kit re-explores a repository whe
 `STATE.md` already describes the task. Router tuning is required before a
 publishable run.
 
+Recorded in `project/eval-matrix-1.md`.
+
 ## Second matrix (2026-11-25)
 
 30 runs across five fixtures, three repetitions each. The Direct fast path fixed
@@ -113,6 +115,8 @@ Kit input remained higher than baseline in four of five fixtures. Prompt-cache
 variance dominates session totals, so this is not a savings result. No public
 claim is made.
 
+Recorded in `project/eval-matrix-2.md`.
+
 ## Third matrix: UI timeout experiment (2026-11-25)
 
 Six `ui-settings` runs with a 30-minute timeout. Zero completed; all sessions were
@@ -120,12 +124,16 @@ interrupted at 218–722 seconds while the agent kept polishing. A larger timeou
 not help. The fixture is now bounded to `DESIGN.md` (Direction/Tokens/States) plus
 `settings.html`, with no browser and no extra files. A 6-run re-test is pending.
 
+Recorded in `project/eval-matrix-3.md`.
+
 ## Fourth matrix: bounded UI (2026-11-25)
 
 Six runs of the bounded `ui-settings` fixture completed with status 0 and all
 checks passing. The open-ended version had produced zero completed runs. The
 difference is scope, not timeout. The kit still used more input and tools on this
 task; no savings claim.
+
+Recorded in `project/eval-matrix-4.md`.
 
 ## Fifth matrix: coverage (2026-11-25)
 
@@ -139,6 +147,8 @@ used comparable read/tool counts.
 
 The stable result is behavioral: both arms pass every task. Cost is unmeasured,
 not a proven regression. A cache-aware protocol precedes the full 48-run matrix.
+
+Recorded in `project/eval-matrix-5.md`.
 
 ## Sixth matrix: hermetic first pass (2026-11-25)
 
@@ -162,6 +172,9 @@ input, +96% total input, +303% reasoning, and +123% duration, with 3/3 passes on
 both arms. A lite path that skipped `ak-design` also passed, but total input was
 flat (−2.8% vs tuned) and duration/reasoning rose; it remained +79% total input
 versus baseline. Prompt-level tuning has diminishing returns.
+
+Recorded in `project/eval-matrix-6-hermetic.md` and
+`project/design-pilot-3rep-2026-11-25.md`.
 
 The router no longer exposes skipping `ak-design` as a default. Bounded UI uses
 the fast path with a one-line brief; the lite data above is historical. Decision

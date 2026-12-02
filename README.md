@@ -286,48 +286,9 @@ scaffolded; content is written alongside the milestone that implements it.
 - [Contributing](./docs/contributing.md) — development workflow
 - [FAQ](./docs/faq.md) — common questions and limits
 
-Project-control records live in [`project/`](./project), separate from the
-product documentation:
-
-- [Source inventory](./project/source-inventory.md)
-- [Decision log](./project/decisions.md)
-- [Specification](./project/specification.md)
-- [Implementation plan](./project/implementation-plan.md)
-- [Reference packages](./project/reference-packages.md)
-- [Reference sources](./project/reference-sources.md)
-- [Specification conflicts](./project/spec-conflicts.md)
-- [v1 vs v2 analysis](./project/v1-v2-comparison.md)
-- [Runtime compatibility](./project/runtime-compatibility.md)
-- [Token economics](./project/token-economics-analysis.md)
-- [Token history](./project/token-history.md)
-- [Evaluation matrix 1](./project/eval-matrix-1.md)
-- [Evaluation matrix 2](./project/eval-matrix-2.md)
-- [Evaluation matrix 3](./project/eval-matrix-3.md)
-- [Evaluation matrix 4](./project/eval-matrix-4.md)
-- [Evaluation matrix 5](./project/eval-matrix-5.md)
-- [Cost analysis](./project/cost-analysis.md)
-- [Cost experiment plan](./project/cost-experiment-plan.md)
-- [Token savings proposals](./project/token-savings-proposals.md)
-- [Proposal synthesis](./project/proposals-synthesis-2026-11-25.md)
-- [Host cleanup probe](./project/probe-host-cleanup-2026-11-25.md)
-- [Token reduction report](./project/token-reduction-report-2026-11-25.md)
-- [Host skill portfolio audit](./project/host-skill-portfolio-audit-2026-11-25.md)
-- [Competitive evaluation plan](./project/competitive-evaluation-plan.md)
-- [Planning retrospective](./project/planning-retrospective-2026-11-25.md)
-- [Competitor pins](./project/competitor-pins.md)
-- [Competitor probe](./project/competitor-probe-2026-11-25.md)
-- [Design pilot rubric](./project/design-pilot-rubric.md)
-- [Design calibration 1](./project/design-calibration-2026-11-25.md)
-- [Design pilot 3 reps](./project/design-pilot-3rep-2026-11-25.md)
-- [Personal design review plan](./project/design-personal-review-plan.md)
-- [Personal design review prompts](./project/design-personal-review-prompts.md)
-- [Personal design review sheet](./project/design-personal-review-sheet.md)
-- [Personal design results](./project/design-personal-results-2026-11-26.md)
-- [Hermetic matrix 6](./project/eval-matrix-6-hermetic.md)
-- [Evaluation methodology](./project/eval-methodology.md)
-- [Release checklist](./project/release-checklist.md)
-- [Review summary](./project/review-2026-11-25.md)
-- [Graphify report](./project/graphify.md)
+Project-control records (decisions, plans, evidence) live in `project/` in the
+repository. They are not included in the npm package, so this README keeps no
+links to them.
 
 ---
 
@@ -367,7 +328,7 @@ Reference material and specifications — `examples/` and `specs/` — are worki
 inputs kept only on the maintainer's machine. They are intentionally **not
 versioned**, not distributed, and not part of the npm package. Their pinned
 upstream revisions and restore commands are recorded in
-[`project/reference-sources.md`](./project/reference-sources.md).
+`project/reference-sources.md`.
 
 ---
 
@@ -427,8 +388,8 @@ MIT © [Plinio Mabesi](https://github.com/mabesi)
 Third-party reference material used during planning is kept locally and is
 neither versioned nor distributed. Where any of it informs the project, it
 remains under its own license (Apache-2.0 or MIT). See
-[THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) and
-[project/reference-sources.md](./project/reference-sources.md).
+[THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md). Pinned revisions are in
+`project/reference-sources.md`.
 
 ---
 

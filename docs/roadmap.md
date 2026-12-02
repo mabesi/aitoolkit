@@ -14,7 +14,7 @@ Shipped:
   when `hookLevel` is `auto`;
 - OpenCode policy plugin and permission profile (`policy install|audit|remove`);
 - clean install and `doctor` at 0 errors / 0 warnings;
-- 104 tests.
+- the full test suite passed.
 
 Deferred:
 
@@ -28,16 +28,19 @@ Shipped:
 - evaluation harness with fixtures, repeated-run support, JSONL records, CSV
   reports, and a token chart;
 - matrices 1–5: Direct fast path, bounded UI stop condition, coverage 16/16, no
-  timeouts in the bounded runs;
+  timeouts in the bounded runs; recorded in `project/eval-matrix-1.md` through
+  `eval-matrix-5.md`;
 - single-pack re-architecture: kernel, project profile, eight micro-skills,
   enforcement, adaptive verification (D-048, D-051–D-053, D-057);
 - evidence: no outcome advantage on the strong model across engineering, hidden
   requirement, continuity, and competitor matrices; the gate helps a weaker model
-  (0/3 → 3/3 at 2.05×);
+  (0/3 → 3/3 at 2.05×); recorded in
+  `project/engineering-smaller-model-results-2026-11-30.md`;
 - policy plugin verified with `--auto`: a `.env` read is blocked at the tool
   boundary;
 - final 36-run matrix with list pricing: functional acceptance 12/12 in every arm;
-  kit-guided 2.23× and kit-installed 1.66× the baseline cost per functional task.
+  kit-guided 2.23× and kit-installed 1.66× the baseline cost per functional task;
+  recorded in `project/final-matrix-2026-12-01.md`.
 
 Pending:
 

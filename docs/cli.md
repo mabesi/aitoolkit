@@ -1,7 +1,8 @@
 # CLI reference
 
-Status: implemented for **OpenCode** and **Claude Code**. Other runtimes are
-planned and are not claimed as supported.
+Status: verified for **OpenCode**, **Codex**, **Cursor**, and **Antigravity**.
+**Gemini CLI** discovers the tree but its individual client is retired. **Claude
+Code** has a shim but is unverified.
 
 ## Commands
 
@@ -11,22 +12,30 @@ planned and are not claimed as supported.
 | `update` | Update installed files whose hash still matches the manifest |
 | `doctor` | Audit the installation, skills, token budget, and permission profile |
 | `uninstall` | Hash-aware removal of installed files and instruction blocks |
+| `verify` | Run `.agent-kit/verify.json`, write evidence, fail on a red check |
+| `hook` | Install, remove, or inspect the pre-commit gate |
+| `profile` | Show or edit the per-domain learner profile |
+| `scan` | Detect stack and commands; write project profile and starter verify config |
+| `policy` | Show, apply, audit, or remove OpenCode permission rules |
+| `ui-audit` | Render local HTML or a served URL and run UI checks |
+| `browser-qa` | Served-app alias with console, contrast, and keyboard enabled |
+| `graph` | Query the optional local Graphify index |
 
-Global flags: `--help`, `--version`.
+Common flags: `--help`, `--version`, and `--json` where a command documents it.
 
 ## `init`
 
 ```bash
-agent-kit init [--target <opencode|claude|all>] [--dry-run] [--apply-permissions]
+agent-kit init [--target <opencode|claude|codex|cursor|all>] [--dry-run] [--apply-permissions]
 ```
 
 - `--target` is repeatable and accepts a comma-separated list.
 - Default target: `opencode`.
-- `all` means `opencode` + `claude`.
+- `all` means `opencode` + `claude` + `codex` + `cursor`.
 - `--dry-run` prints the plan and writes nothing.
 - `--apply-permissions` writes the OpenCode least-privilege profile. It requires
-  the `opencode` target and refuses to overwrite an existing
-  `opencode.json`/`opencode.jsonc`.
+  the `opencode` target; an existing `opencode.json`/`opencode.jsonc` is left
+  untouched with a merge hint, and `policy install` merges it.
 
 `init` is idempotent. A second run reports that the install already exists and
 does not duplicate files or blocks.
@@ -73,14 +82,87 @@ agent-kit uninstall [--dry-run] [--force] [--purge-state]
 - `--purge-state` also removes state and memory.
 - `--force` removes modified files and copied fallbacks.
 
+## `verify`
+
+```bash
+agent-kit verify [--level <0|1|2|3|auto>] [--json]
+```
+
+Runs the checks in `.agent-kit/verify.json`, writes
+`.agent-kit/verification.json` and `.agent-kit/state/VERIFICATION.md`, and exits
+1 when a check fails. A missing or invalid verify config exits 2; it never reports
+green without checks. `auto` derives the level from the git diff.
+
+## `hook`
+
+```bash
+agent-kit hook [install|remove|status] [--force]
+```
+
+`install` writes the pre-commit gate and backs up an existing hook; `status` exits
+1 when no hook is installed.
+
+## `profile`
+
+```bash
+agent-kit profile show [--json]
+agent-kit profile set <domain> <auto|beginner|intermediate|advanced>
+agent-kit profile explain <auto|concise|brief|walkthrough>
+agent-kit profile language <code>
+```
+
+## `scan`
+
+```bash
+agent-kit scan [--json]
+```
+
+Writes `.agent-kit/project.json` and `PROJECT.md`. It writes a starter
+`.agent-kit/verify.json` only when it detects a test command, and never overwrites
+an existing one.
+
+## `policy`
+
+```bash
+agent-kit policy [show|install|apply|audit|remove]
+```
+
+`install` copies the OpenCode plugin and merges the permission rules; `apply`
+merges rules only; `remove` deletes the plugin but leaves merged rules in
+`opencode.json`; `audit` exits 3 on errors, 1 when no project profile exists.
+
+## `ui-audit` / `browser-qa`
+
+```bash
+agent-kit ui-audit <file.html|url> [--widths 320,375,1280] [--console] [--contrast]
+  [--keyboard] [--focus-style] [--flow file] [--screenshots dir] [--baseline dir]
+  [--max-diff 0.01] [--json]
+agent-kit browser-qa <url> [same flags]
+```
+
+`browser-qa` enables `--console`, `--contrast`, and `--keyboard`. Flows accept
+`fill`, `click`, `hover`, `upload` (`file` or `files`), `expectText`,
+`expectUrl`, and `wait`.
+
+## `graph`
+
+```bash
+agent-kit graph status [--json] [--strict]
+agent-kit graph query <term> [--json] [--limit N]
+agent-kit graph explain <node> [--json]
+```
+
+Reads local `graphify-out/graph.json`; falls back to `rg`/`grep` when the graph is
+missing or has no match.
+
 ## Exit codes
 
 | Code | Meaning |
 |---|---|
 | 0 | Success, including a no-op |
-| 1 | Unexpected error |
-| 2 | Usage error |
-| 3 | Validation failure (`doctor`) |
+| 1 | Failed checks (`verify`, `policy audit`) or unexpected error |
+| 2 | Usage error or missing/invalid verify config |
+| 3 | Validation failure (`doctor`, `policy audit`) |
 
 ## Manifest
 
@@ -114,7 +196,7 @@ Copied fallbacks are preserved on uninstall unless `--force` is used.
 ## Safety
 
 - Paths are resolved inside the project root; absolute paths and `..` escapes are
-  refused.
-- Uninstall never follows a symlink.
+  refused, and existing symlink components that leave the root abort the command.
+- Uninstall never follows a symlink; it unlinks the link itself.
 - Modified files are never deleted without `--force`.
 - No telemetry and no runtime network calls.

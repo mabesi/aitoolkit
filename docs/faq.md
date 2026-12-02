@@ -11,9 +11,10 @@ can coexist with other skill sources.
 
 ## Which runtimes are supported?
 
-OpenCode is verified. Claude Code gets a symlink shim but its discovery has not
-been probed. Codex, Cursor, Antigravity, and Gemini CLI are documented to read
-`.agents/skills/` but are not claimed as supported until probed.
+OpenCode, Codex, Cursor, and Antigravity are verified end to end. Claude Code gets
+a symlink shim but is unverified: no entitled account was available. Gemini CLI
+discovers `.agents/skills/`, but its individual client is retired; Antigravity is
+the supported Gemini-family runtime. See [Runtimes](./runtimes.md).
 
 ## Does Claude Code read `.agents/skills/`?
 
@@ -26,7 +27,9 @@ it uses; savings are measured, not promised. See Token economics and Evaluation.
 
 ## Does it send my code anywhere?
 
-No telemetry and no runtime network calls.
+agent-kit itself has no telemetry and makes no network calls. Your agent runtime
+still sends prompts and file context to its model provider under that provider's
+terms.
 
 ## Does it need Node?
 

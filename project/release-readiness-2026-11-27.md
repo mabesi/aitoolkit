@@ -11,7 +11,7 @@ project scan, policy plugin, adaptive verification.
 
 Command: `npm pack --dry-run`
 
-- 41 files, 239.8 kB packed.
+- 41 files, 239.2 kB packed.
 - Includes `bin/`, `lib/`, `templates/`, README, license, and the design
   references (`app-models.md`, `visual-directions.md`).
 - Excludes `project/`, `tests/`, `evals/`, `specs/`, `review-*`, `examples/`, and
@@ -51,6 +51,7 @@ Results:
 - The tarball does not contain local reference or review material.
 - The router and skills are within their token caps.
 - A deliberate regression that keeps visible tests green is caught by hidden acceptance.
+- The quickstart runs end to end from the packed tarball; docs links and claims were audited.
 
 ## What is not verified
 

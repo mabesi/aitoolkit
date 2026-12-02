@@ -33,7 +33,7 @@ agent-kit init --target all
 `opencode` is the default. `all` installs the canonical tree, the Claude Code
 shim, and AGENTS.md instructions for OpenCode, Codex, and Cursor. Codex 0.172.0
 and Cursor Agent 2026.12.01 are discovery-verified; Cursor requires a login even
-for read-only runs.
+for read-only runs. Antigravity reads the canonical tree with no extra target.
 
 ## What is created
 

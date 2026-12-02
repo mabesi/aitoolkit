@@ -58,7 +58,7 @@ function usage() {
     '  hook       Install or remove the pre-commit gate (install|remove|status)',
     '  profile    Show or edit the learner profile (show|set|explain|language)',
     '  scan       Detect the project stack, commands, and paths',
-    '  policy     Show, merge, or audit OpenCode permission rules (show|apply|audit)',
+    '  policy     Show, merge, audit, or remove OpenCode rules (show|apply|audit|remove)',
     '  ui-audit   Render a local HTML file and check overflow, names, labels, alt',
     '  browser-qa Audit a served URL with console errors and optional screenshots',
     '  graph      Query the optional local Graphify index (status|query|explain)',

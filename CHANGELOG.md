@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.1.0] - 2026-12-02
 
+- Brand images: the `agent-kit` wordmark in `logohead.png` and `banner.jpeg` now
+  reads **AI Toolkit**; `logo.png` remains the icon-only mark.
 - Renamed before first publication: npm package `aitoolkit`, display name
   **AI Toolkit**, CLI `aitoolkit`, project directory `.aitoolkit/`, and skill IDs
   `atk-*`. The repository URL remains `mabesi/agent-kit`. D-069.

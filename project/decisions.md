@@ -1140,7 +1140,7 @@ keep the old name.
 
 **Evidence:** 128/128 tests; `init` writes `.aitoolkit/` and `atk-*` skills;
 `doctor` 0 errors (1 expected permission warning); `npm publish --dry-run` reports
-`aitoolkit@0.1.0`, 41 files, 239.3 kB.
+`aitoolkit@0.1.0`, 41 files, 229.0 kB.
 
 **Risk:** `ai-toolkit` is an unpublished 2023 tombstone. npm may treat
 `aitoolkit` as similar; only the first PUT confirms. If blocked, rename again

@@ -56,7 +56,7 @@ None of these can be verified from the repository.
 
 ## Tarball
 
-`npm pack --dry-run`: **41 files, 239,284 bytes** (239.3 kB).
+`npm pack --dry-run`: **41 files, 228,957 bytes** (229.0 kB).
 
 - Includes `bin/`, `lib/`, `templates/`, `README.md`, `LICENSE`,
   `THIRD-PARTY-NOTICES.md`, and images.

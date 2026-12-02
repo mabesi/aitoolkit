@@ -19,7 +19,7 @@ node_modules/
 dist/
 coverage/
 graphify-out/
-.agent-kit/
+.aitoolkit/
 .agents/
 .claude/skills/
 *.log

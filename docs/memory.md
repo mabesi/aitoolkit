@@ -7,12 +7,12 @@ documentation project.
 
 | File | Scope | Content |
 |---|---|---|
-| `.agent-kit/state/STATE.md` | Session | Objective, mode, acceptance criteria, ledger, next step |
-| `.agent-kit/memory/PROJECT.md` | Durable | Product, architecture map, modules, conventions, commands, constraints |
-| `.agent-kit/memory/decisions/ADR-NNN.md` | Durable | One record per hard-to-reverse decision |
+| `.aitoolkit/state/STATE.md` | Session | Objective, mode, acceptance criteria, ledger, next step |
+| `.aitoolkit/memory/PROJECT.md` | Durable | Product, architecture map, modules, conventions, commands, constraints |
+| `.aitoolkit/memory/decisions/ADR-NNN.md` | Durable | One record per hard-to-reverse decision |
 
 `PROJECT.md` uses fixed sections so the agent can load only the relevant one.
-The ADR template lives at `.agent-kit/memory/decisions/ADR.template.md`.
+The ADR template lives at `.aitoolkit/memory/decisions/ADR.template.md`.
 
 ## Tags
 
@@ -53,5 +53,5 @@ code says another, the code wins until the discrepancy is explained.
 
 ## Uninstall
 
-`agent-kit uninstall` preserves `state/` and `memory/` by default. Use
+`aitoolkit uninstall` preserves `state/` and `memory/` by default. Use
 `--purge-state` to remove them.

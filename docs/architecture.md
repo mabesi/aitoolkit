@@ -1,6 +1,6 @@
 # Architecture
 
-agent-kit is a small set of instructions and deterministic scripts. It does not
+AI Toolkit is a small set of instructions and deterministic scripts. It does not
 own the model, the runtime, or the network.
 
 ## Components
@@ -8,14 +8,14 @@ own the model, the runtime, or the network.
 | Component | Role | Loaded |
 |---|---|---|
 | Router | Triage, escalation floor, dispatch, guard, style | Always |
-| `ak-plan` | Requirements, acceptance criteria, risk, alternatives | On demand |
-| `ak-build` | Behavior-first tests, smallest diff, root-cause debugging | On demand |
-| `ak-review` | Spec conformance, quality, evidence per criterion | On demand |
-| `ak-secure` | Surface-triggered security checklist | On demand |
-| `ak-design` | Product understanding, direction, contract, validation | On demand |
-| `ak-api` | API contract, errors, pagination, auth, versioning | On demand |
-| `ak-data` | Data model, migration, backfill, index, backup | On demand |
-| `ak-deliver` | Docs, release, runbook, changelog, handoff | On demand |
+| `atk-plan` | Requirements, acceptance criteria, risk, alternatives | On demand |
+| `atk-build` | Behavior-first tests, smallest diff, root-cause debugging | On demand |
+| `atk-review` | Spec conformance, quality, evidence per criterion | On demand |
+| `atk-secure` | Surface-triggered security checklist | On demand |
+| `atk-design` | Product understanding, direction, contract, validation | On demand |
+| `atk-api` | API contract, errors, pagination, auth, versioning | On demand |
+| `atk-data` | Data model, migration, backfill, index, backup | On demand |
+| `atk-deliver` | Docs, release, runbook, changelog, handoff | On demand |
 | `shrink-output.mjs` | Filters noisy tool output before it enters context | Script |
 | `review-packet.mjs` | Bounded review packet with risk surfaces | Script |
 

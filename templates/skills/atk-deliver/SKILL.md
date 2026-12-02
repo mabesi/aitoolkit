@@ -1,10 +1,10 @@
 ---
-name: ak-deliver
+name: atk-deliver
 description: "Write documentation or ship a change: README, quickstart, guides, reference, ADR, runbook, changelog, migration guide, release, rollback, and handoff. Use when docs are missing or a change is ready to deliver."
 license: MIT
 ---
 
-# ak-deliver
+# atk-deliver
 
 Write for the reader's task, not for the author's memory. Docs ship with the
 change that makes them true.

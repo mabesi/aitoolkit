@@ -1123,3 +1123,27 @@ kept. Three regression tests; 124 tests pass.
 preflight and the write is out of scope.
 
 **Status:** shipped.
+
+## D-069 — 2026-12-02 — Rename to aitoolkit / AI Toolkit
+
+**Decision:** the npm package is `aitoolkit`, the display name is **AI Toolkit**,
+the CLI is `aitoolkit`, the project directory is `.aitoolkit/`, and skill IDs use
+the `atk-` prefix. The GitHub repository remains `mabesi/agent-kit`.
+
+**Reason:** npm rejected `agent-kit` with `403 Package name too similar to
+existing package agentkit`. The scoped suggestion was declined; a distinct
+unscoped name was chosen before the first publish.
+
+**Scope:** full internal rebrand: installer paths, block markers, policy plugin,
+verification paths, hooks, docs, tests, and evals. Historical `project/` records
+keep the old name.
+
+**Evidence:** 128/128 tests; `init` writes `.aitoolkit/` and `atk-*` skills;
+`doctor` 0 errors (1 expected permission warning); `npm publish --dry-run` reports
+`aitoolkit@0.1.0`, 41 files, 239.3 kB.
+
+**Risk:** `ai-toolkit` is an unpublished 2023 tombstone. npm may treat
+`aitoolkit` as similar; only the first PUT confirms. If blocked, rename again
+before any version is published.
+
+**Status:** release 0.1.0 prepared; not published.

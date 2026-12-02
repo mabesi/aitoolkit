@@ -1,6 +1,6 @@
 # API contract reference
 
-Use this after `ak-api` has identified consumers and style. Keep the contract
+Use this after `atk-api` has identified consumers and style. Keep the contract
 smaller than the implementation, not larger.
 
 ## Style choice

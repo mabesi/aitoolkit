@@ -343,7 +343,7 @@ async function runKeyboard(cdp, checkStyle = false) {
           return rect.width > 0 && rect.height > 0 && style.display !== 'none' && style.visibility !== 'hidden';
         })
         .map((el, index) => {
-          el.setAttribute('data-ak-focus', String(index));
+          el.setAttribute('data-atk-focus', String(index));
           const name = (el.getAttribute('aria-label') || el.textContent || el.name || '').trim().slice(0, 60);
           const style = getComputedStyle(el);
           return {
@@ -391,7 +391,7 @@ async function runKeyboard(cdp, checkStyle = false) {
         if (!el) return null;
         const s = getComputedStyle(el);
         return {
-          index: el.getAttribute('data-ak-focus'),
+          index: el.getAttribute('data-atk-focus'),
           style: [
             s.outlineStyle,
             s.outlineWidth,
@@ -414,7 +414,7 @@ async function runKeyboard(cdp, checkStyle = false) {
   }
   await evaluate(
     cdp,
-    `document.querySelectorAll('[data-ak-focus]').forEach((el) => el.removeAttribute('data-ak-focus'))`,
+    `document.querySelectorAll('[data-atk-focus]').forEach((el) => el.removeAttribute('data-atk-focus'))`,
   );
   const reached = new Set(order);
   const unreached = focusables.filter((item) => !reached.has(item.index));
@@ -471,7 +471,7 @@ async function imageDiff(cdp, currentPath, baselinePath) {
 }
 
 async function auditTarget(browser, target, widths, options = {}) {
-  const profile = await mkdtemp(path.join(tmpdir(), 'agent-kit-ui-profile-'));
+  const profile = await mkdtemp(path.join(tmpdir(), 'aitoolkit-ui-profile-'));
   const chrome = spawn(
     browser,
     [

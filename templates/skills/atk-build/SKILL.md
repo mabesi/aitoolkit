@@ -1,10 +1,10 @@
 ---
-name: ak-build
+name: atk-build
 description: "Implement or debug a change with behavior-first tests and the smallest correct diff. Use for business logic, APIs, refactors, and bugs; reproduce first when the cause is unknown."
 license: MIT
 ---
 
-# ak-build
+# atk-build
 
 Implement the agreed change without widening its scope.
 
@@ -14,7 +14,7 @@ Implement the agreed change without widening its scope.
 - A bug fix; prove the root cause first when it is not already established.
 - A refactor that must preserve behavior.
 
-Skip for unclear requirements (use `ak-plan`). If the cause is unknown, reproduce
+Skip for unclear requirements (use `atk-plan`). If the cause is unknown, reproduce
 and prove it before editing; see Debugging.
 
 ## Before editing

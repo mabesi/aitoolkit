@@ -1,6 +1,6 @@
 # Design
 
-`ak-design` produces interfaces with a deliberate direction, then checks that they
+`atk-design` produces interfaces with a deliberate direction, then checks that they
 render and work.
 
 ## Process
@@ -42,7 +42,7 @@ an inbox for support. The opening model is the one that serves the first repeate
 task.
 
 The decision layers and category map are lazily loaded from
-`templates/skills/ak-design/references/app-models.md`.
+`templates/skills/atk-design/references/app-models.md`.
 
 When the brief does not specify otherwise, the default follows the model. Task
 models split in two:
@@ -93,7 +93,7 @@ Combine them independently. A corporate classic and a futuristic dashboard must
 differ in type, components, imagery, and composition, not only in hue. Name one
 identity, one palette structure, and one layout composition; a recolor or a
 default cream/paper surface is not a direction. The detailed library is lazily
-loaded from `templates/skills/ak-design/references/visual-directions.md`.
+loaded from `templates/skills/atk-design/references/visual-directions.md`.
 
 ## `DESIGN.md`
 
@@ -108,7 +108,7 @@ Required sections:
 - States
 
 The detailed template is lazy-loaded from
-`templates/skills/ak-design/references/design-contract.md` and is not part of the
+`templates/skills/atk-design/references/design-contract.md` and is not part of the
 always-on prefix.
 
 ## Direction

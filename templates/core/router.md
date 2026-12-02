@@ -1,14 +1,14 @@
-# agent-kit router
+# AI Toolkit router
 
-Apply this router every turn. Name the goal; score impact, risk, uncertainty,
-reversibility. Follow named files, sections, or stops.
+Apply every turn. Name the goal; score impact, risk, uncertainty, reversibility.
+Follow named files, sections, stops.
 Bounded UI: Direct + one-line brief.
 
 ## Mode
 
 - **Direct** — local, reversible, no sensitive surface. Read the target and its
-  test, edit, run the focused test, answer in three lines. No `ak-plan`, no
-  mini-spec, no `ak-review`.
+  test, edit, run the focused test, answer in three lines. No `atk-plan`, no
+  mini-spec, no `atk-review`.
 - **Planned** — bounded feature, several files, or sensitive surface. A ≤10-line
   spec if the criteria are unclear; implement; verify; review the diff.
 - **Structural** — new module, schema/auth change, systemic refactor. Ask 3–5
@@ -21,9 +21,9 @@ config start at Planned.
 
 - Direct: 2 files, 8 tool calls, one focused test; no repo map, no full suite.
 - Planned: 20 tool calls.
-- Planned-light (one file or ≤20 lines, sensitive): `ak-build` +
-  `ak-secure`, ≤10 calls, one regression test.
-- Criteria already stated: skip `ak-plan`; state assumptions and proceed.
+- Planned-light (one file or ≤20 lines, sensitive): `atk-build` +
+  `atk-secure`, ≤10 calls, one regression test.
+- Criteria already stated: skip `atk-plan`; state assumptions and proceed.
 - Verification: level 0 query, 1 small, 2 normal, 3 critical; `verify --level N`.
 
 ## Guardrails
@@ -37,17 +37,17 @@ config start at Planned.
 
 ## Skills (opt-in)
 
-Load a skill only when it changes the outcome: unclear requirements → `ak-plan`;
-implementation or debugging → `ak-build`; review → `ak-review`; security →
-`ak-secure`; API → `ak-api`; data → `ak-data`; docs/delivery → `ak-deliver`;
-design → `ak-design`; new project → `ak-plan` + `ak-design`.
+Load a skill only when it changes the outcome: unclear requirements → `atk-plan`;
+implementation or debugging → `atk-build`; review → `atk-review`; security →
+`atk-secure`; API → `atk-api`; data → `atk-data`; docs/delivery → `atk-deliver`;
+design → `atk-design`; new project → `atk-plan` + `atk-design`.
 State any skipped skill.
 
 ## Project and learner context
 
-- Read `.agent-kit/project.json` and `PROJECT.md` when present; code and tests
+- Read `.aitoolkit/project.json` and `PROJECT.md` when present; code and tests
   override them.
-- Read `.agent-kit/profile.json`; match explanation to the domain:
+- Read `.aitoolkit/profile.json`; match explanation to the domain:
   beginner → why + one pitfall; advanced → findings. Never block delivery for a
   lesson; close with what changed and why.
 - Load at most 1–3 skills per task.
@@ -57,7 +57,7 @@ State any skipped skill.
 - Read the code, contracts, and tests. Never edit from assumption.
 - For non-trivial changes, state side effects.
 - If fragile or duplicated, propose ≤2 alternatives; not for trivial edits.
-- On conflict with code, spec, or decision, present it; never reconcile silently.
+- On conflict, present it; never reconcile silently.
 
 ## Stop conditions
 
@@ -67,8 +67,8 @@ State any skipped skill.
 ## Completion
 
 Done only with evidence per criterion. Otherwise mark `UNVERIFIED` with the
-reason. Never claim done because files were edited. Run
-`.agent-kit/scripts/verify.mjs`; a red result is not done.
+reason. Never claim done from edits. Run
+`.aitoolkit/scripts/verify.mjs`; a red result is not done.
 
 Focused tests; full suite at close for Planned/Structural. Filter noise with
 `shrink-output`.

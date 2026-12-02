@@ -7,14 +7,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const VERIFICATION_SCHEMA = 1;
-export const CONFIG_PATH = '.agent-kit/verify.json';
-export const EVIDENCE_PATH = '.agent-kit/verification.json';
-export const REPORT_PATH = '.agent-kit/state/VERIFICATION.md';
+export const CONFIG_PATH = '.aitoolkit/verify.json';
+export const EVIDENCE_PATH = '.aitoolkit/verification.json';
+export const REPORT_PATH = '.aitoolkit/state/VERIFICATION.md';
 const DEFAULT_TIMEOUT_MS = 120_000;
 const DEFAULT_LEVEL = 2;
 const NORMAL_LEVEL = 2;
 const SENSITIVE_PATH = /(^|\/)(auth|authz|security|payment|billing|migrations?|schema|openapi|secrets?|\.env)(\/|\.|$)/i;
-const IGNORED_PATH = /(^|\/)(\.agent-kit|\.agents|\.opencode|\.claude)\//;
+const IGNORED_PATH = /(^|\/)(\.aitoolkit|\.agents|\.opencode|\.claude)\//;
 const IGNORED_FILE = /^(AGENTS\.md|CLAUDE\.md|opencode\.jsonc?)$/;
 
 function isIgnored(file) {
@@ -236,7 +236,7 @@ export async function runVerify(root = process.cwd(), { config, level } = {}) {
       skipped: skipped.length,
     },
   };
-  await mkdir(path.join(root, '.agent-kit/state'), { recursive: true });
+  await mkdir(path.join(root, '.aitoolkit/state'), { recursive: true });
   await writeFile(
     path.join(root, EVIDENCE_PATH),
     `${JSON.stringify(evidence, null, 2)}\n`,
@@ -261,7 +261,7 @@ async function main(argv) {
   try {
     evidence = await runVerify(process.cwd(), { level });
   } catch (error) {
-    process.stderr.write(`agent-kit verify: ${error.message}\n`);
+    process.stderr.write(`aitoolkit verify: ${error.message}\n`);
     return 2;
   }
   if (json) {

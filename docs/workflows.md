@@ -11,16 +11,16 @@ Skills are optional references; load one only when it changes the outcome.
 
 | Intent | Lead | Then |
 |---|---|---|
-| Review | `ak-review` | evidence per criterion; no edits unless asked |
-| Security | `ak-secure` | findings before fixes |
-| API | `ak-api` | contract, errors, versioning, tests |
-| Data | `ak-data` | model, migration, backfill, backup |
-| Docs/delivery | `ak-deliver` | type, audience, examples, release, rollback |
-| New design | `ak-design` | brief, direction, `DESIGN.md` |
-| Visual refresh | `ak-design` | preserve structure, identity, copy |
-| New project | `ak-plan` | `ak-design` if UI, build, review |
-| New feature | `ak-plan` | build, review |
-| Bug | `ak-build` | debug, regression test |
+| Review | `atk-review` | evidence per criterion; no edits unless asked |
+| Security | `atk-secure` | findings before fixes |
+| API | `atk-api` | contract, errors, versioning, tests |
+| Data | `atk-data` | model, migration, backfill, backup |
+| Docs/delivery | `atk-deliver` | type, audience, examples, release, rollback |
+| New design | `atk-design` | brief, direction, `DESIGN.md` |
+| Visual refresh | `atk-design` | preserve structure, identity, copy |
+| New project | `atk-plan` | `atk-design` if UI, build, review |
+| New feature | `atk-plan` | build, review |
+| Bug | `atk-build` | debug, regression test |
 
 A review request is not permission to redesign. A security request is not
 permission to refactor. A visual refresh preserves behavior and structure; a new

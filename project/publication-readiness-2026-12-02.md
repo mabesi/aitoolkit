@@ -4,15 +4,27 @@
 
 ## Registry name
 
-`npm view agent-kit version` at **2026-12-02T02:10Z**:
+`agent-kit` returned 404 at **2026-12-02T02:10Z**, but the first publish
+attempt at **04:10Z** was rejected:
+
+```text
+403 Package name too similar to existing package agentkit; try renaming your
+package to '@mabesi/agent-kit' and publishing with 'npm publish --access=public'
+```
+
+`agentkit` is an existing package. The package was renamed to `aitoolkit`; the
+project display name is **AI Toolkit**.
+
+`npm view aitoolkit version` at **2026-12-02T04:56Z**:
 
 ```text
 npm error code E404
-npm error 404 Not Found - GET https://registry.npmjs.org/agent-kit
+npm error 404 Not Found - GET https://registry.npmjs.org/aitoolkit
 ```
 
-The unscoped name is available at that moment. Revalidate immediately before
-publication; availability is not a reservation.
+The exact name is free. Caveat: `ai-toolkit` was unpublished in 2023 and still
+has a registry tombstone, so npm may apply the similarity rule at publish time.
+Only the PUT will confirm. Revalidate immediately before publication.
 
 ## Account access
 
@@ -22,7 +34,7 @@ publication; availability is not a reservation.
 - two-factor authentication enabled on the account;
 - trusted publishing for `mabesi/agent-kit` (preferred) or a scoped token created
   outside the repository;
-- ownership/scope of `agent-kit` confirmed at publish time.
+- ownership/scope of `aitoolkit` confirmed at publish time.
 
 None of these can be verified from the repository.
 
@@ -30,13 +42,13 @@ None of these can be verified from the repository.
 
 | Field | State |
 |---|---|
-| `name` | `agent-kit` |
+| `name` | `aitoolkit` (display: AI Toolkit) |
 | `version` | `0.1.0` (release commit) |
 | `private` | removed in the release commit |
 | `license` | MIT, `LICENSE` packed |
 | `description` | present |
 | `author` | added (`Plinio Mabesi`) |
-| `bin` | `agent-kit` → `./bin/cli.mjs` |
+| `bin` | `aitoolkit` → `bin/cli.mjs` |
 | `engines` | Node >=18 |
 | `files` | bin, lib, templates, README, LICENSE, notices, images |
 | `repository`, `bugs`, `homepage` | present, GitHub URLs |
@@ -74,7 +86,7 @@ not publish the npm package while the repository remains private.
 1. ~~Set `"version": "0.1.0"`.~~
 2. ~~Remove `"private": true` in the release commit.~~
 3. ~~Add a `[0.1.0]` CHANGELOG entry dated at release.~~
-4. Revalidate `npm view agent-kit` immediately before publish.
+4. Revalidate `npm view aitoolkit` immediately before publish.
 5. Commit; tag `v0.1.0` after publish approval.
 6. After explicit approval: `npm publish --access public`.
    Provenance is not available for a manual publish; it starts with the first

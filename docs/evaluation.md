@@ -1,6 +1,6 @@
 # Evaluation
 
-The harness compares an agent with and without agent-kit on deterministic tasks.
+The harness compares an agent with and without aitoolkit on deterministic tasks.
 
 ## Status
 
@@ -30,15 +30,15 @@ node evals/run.mjs report --format csv > project/measurements/eval-runs.csv
 ## Hermetic boundary
 
 Each executed run uses a temporary `XDG_CONFIG_HOME` with an empty `skills` array
-for the baseline and agent-kit arms. The developer's global instructions and
+for the baseline and aitoolkit arms. The developer's global instructions and
 skills are not loaded, and `OPENCODE_DISABLE_CLAUDE_CODE=1` prevents `.claude`
-skills from leaking in. Only the fixture workspace and the installed `ak-*`
+skills from leaking in. Only the fixture workspace and the installed `atk-*`
 skills are available.
 
 Competitor arms use their own `OPENCODE_CONFIG_DIR` and an explicit allowlist for
 that arm (for example `impeccable` or `ui-ux-pro-max`). Any skill outside the
-arm's allowlist is a boundary violation. Package tests and agent-kit arms remain
-`ak-*` only.
+arm's allowlist is a boundary violation. Package tests and aitoolkit arms remain
+`atk-*` only.
 
 A run that invokes or reads a skill outside its allowlist is recorded with
 `boundaryOk: false` and `unexpectedSkills`, and it cannot pass. This is a package
@@ -163,20 +163,20 @@ median uncached input +54%, total input +89%, output +66%, tools +57%, duration
 This is not a savings result. It is the first clean signal, and it shows the cost
 is behavioral rather than host contamination. The UI cost is variable: a
 224-second design-reasoning block in the first run, 24 tools in the rerun. A
-tuned `ak-design` fast path (explicit scope, 8-tool target, stop after named
+tuned `atk-design` fast path (explicit scope, 8-tool target, stop after named
 checks) reduced the rerun's total input by 51%, output by 29%, and tools by 54%;
 the tuned kit still used 84% more total input than baseline.
 
 Three UI repetitions confirmed the premium: kit medians were +107% uncached
 input, +96% total input, +303% reasoning, and +123% duration, with 3/3 passes on
-both arms. A lite path that skipped `ak-design` also passed, but total input was
+both arms. A lite path that skipped `atk-design` also passed, but total input was
 flat (−2.8% vs tuned) and duration/reasoning rose; it remained +79% total input
 versus baseline. Prompt-level tuning has diminishing returns.
 
 Recorded in `project/eval-matrix-6-hermetic.md` and
 `project/design-pilot-3rep-2026-11-25.md`.
 
-The router no longer exposes skipping `ak-design` as a default. Bounded UI uses
+The router no longer exposes skipping `atk-design` as a default. Bounded UI uses
 the fast path with a one-line brief; the lite data above is historical. Decision
 D-025 records the change.
 

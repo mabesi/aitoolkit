@@ -1,15 +1,15 @@
-# agent-kit documentation
+# AI Toolkit documentation
 
 ## Start here
 
 | Page | What it covers |
 |---|---|
-| [Introduction](./introduction.md) | The problem, the approach, and what agent-kit is not |
+| [Introduction](./introduction.md) | The problem, the approach, and what AI Toolkit is not |
 | [Installation](./installation.md) | `init`, `update`, `doctor`, `uninstall`, targets, manifest |
 | [Quick Start](./quick-start.md) | First session and the three working modes |
 | [Architecture](./architecture.md) | Router, skills, scripts, memory, and boundaries |
 
-## Working with agent-kit
+## Working with aitoolkit
 
 | Page | What it covers |
 |---|---|

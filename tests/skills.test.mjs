@@ -17,14 +17,14 @@ const entries = readdirSync(skillsDir, { withFileTypes: true })
   .sort();
 
 test('the core skill set is present', () => {
-  for (const id of ['ak-plan', 'ak-build', 'ak-review', 'ak-secure', 'ak-design', 'ak-api', 'ak-data', 'ak-deliver']) {
+  for (const id of ['atk-plan', 'atk-build', 'atk-review', 'atk-secure', 'atk-design', 'atk-api', 'atk-data', 'atk-deliver']) {
     assert.ok(entries.includes(id), `missing ${id}`);
   }
 });
 
 test('every shipped skill is portable and within the soft budget', () => {
   for (const id of entries) {
-    assert.match(id, /^ak-[a-z0-9-]+$/, `invalid id ${id}`);
+    assert.match(id, /^atk-[a-z0-9-]+$/, `invalid id ${id}`);
     const text = readFileSync(path.join(skillsDir, id, 'SKILL.md'), 'utf8');
     const result = validateSkill(id, text);
     assert.deepEqual(result.errors, [], `${id}: ${result.errors.join('; ')}`);
@@ -41,10 +41,10 @@ test('router keeps the cheap Direct path and review scope', () => {
     path.resolve(path.dirname(skillsDir), 'core/router.md'),
     'utf8',
   );
-  assert.match(router, /No `ak-plan`[\s\S]*no `ak-review`/);
+  assert.match(router, /No `atk-plan`[\s\S]*no `atk-review`/);
   assert.match(router, /2 files, 8 tool calls/);
   assert.match(router, /review the diff/);
-  assert.match(router, /skip `ak-plan`; state assumptions and proceed/);
+  assert.match(router, /skip `atk-plan`; state assumptions and proceed/);
   assert.match(router, /Planned-light[\s\S]*one regression test/);
   assert.match(router, /Skills \(opt-in\)/);
   assert.match(router, /Load a skill only when it changes the outcome/);
@@ -56,8 +56,8 @@ test('router keeps the cheap Direct path and review scope', () => {
 });
 
 test('api and delivery skills codify their boundaries', () => {
-  const api = readFileSync(path.join(skillsDir, 'ak-api', 'SKILL.md'), 'utf8');
-  const deliver = readFileSync(path.join(skillsDir, 'ak-deliver', 'SKILL.md'), 'utf8');
+  const api = readFileSync(path.join(skillsDir, 'atk-api', 'SKILL.md'), 'utf8');
+  const deliver = readFileSync(path.join(skillsDir, 'atk-deliver', 'SKILL.md'), 'utf8');
   assert.match(api, /OpenAPI 3\.1/);
   assert.match(api, /RFC 9457/);
   assert.match(api, /consumed/);
@@ -69,14 +69,14 @@ test('api and delivery skills codify their boundaries', () => {
 });
 
 test('data skill codifies its boundaries', () => {
-  const data = readFileSync(path.join(skillsDir, 'ak-data', 'SKILL.md'), 'utf8');
+  const data = readFileSync(path.join(skillsDir, 'atk-data', 'SKILL.md'), 'utf8');
   assert.match(data, /EXPLAIN/);
   assert.match(data, /expand-contract/i);
   assert.match(data, /references\/data-migrations\.md/);
 });
 
 test('build skill covers implementation and debugging', () => {
-  const build = readFileSync(path.join(skillsDir, 'ak-build', 'SKILL.md'), 'utf8');
+  const build = readFileSync(path.join(skillsDir, 'atk-build', 'SKILL.md'), 'utf8');
   assert.match(build, /## Debugging/);
   assert.match(build, /root cause/);
   assert.match(build, /regression test/);
@@ -84,14 +84,14 @@ test('build skill covers implementation and debugging', () => {
 });
 
 test('review skill requires evidence per criterion', () => {
-  const review = readFileSync(path.join(skillsDir, 'ak-review', 'SKILL.md'), 'utf8');
+  const review = readFileSync(path.join(skillsDir, 'atk-review', 'SKILL.md'), 'utf8');
   assert.match(review, /## Evidence/);
   assert.match(review, /PASS.*FAIL.*UNVERIFIED/s);
   assert.match(review, /verify\.mjs/);
 });
 
-test('ak-design requires a minimal brief on every path', () => {
-  const text = readFileSync(path.join(skillsDir, 'ak-design', 'SKILL.md'), 'utf8');
+test('atk-design requires a minimal brief on every path', () => {
+  const text = readFileSync(path.join(skillsDir, 'atk-design', 'SKILL.md'), 'utf8');
   assert.match(text, /Minimal brief \(always\)/);
   assert.match(text, /Ask before layout/);
   assert.match(text, /never skip it/);
@@ -112,7 +112,7 @@ test('ak-design requires a minimal brief on every path', () => {
 
 test('the app-model reference covers the model set and questions', () => {
   const text = readFileSync(
-    path.join(skillsDir, 'ak-design', 'references', 'app-models.md'),
+    path.join(skillsDir, 'atk-design', 'references', 'app-models.md'),
     'utf8',
   );
   for (const model of [
@@ -141,7 +141,7 @@ test('the app-model reference covers the model set and questions', () => {
 
 test('the visual-directions reference separates identity from structure', () => {
   const text = readFileSync(
-    path.join(skillsDir, 'ak-design', 'references', 'visual-directions.md'),
+    path.join(skillsDir, 'atk-design', 'references', 'visual-directions.md'),
     'utf8',
   );
   for (const identity of [

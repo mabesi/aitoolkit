@@ -23,7 +23,7 @@ function run(cwd, args) {
 }
 
 function project() {
-  const dir = mkdtempSync(path.join(tmpdir(), 'ak-perm-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'atk-perm-'));
   writeFileSync(path.join(dir, 'AGENTS.md'), '# Project\n');
   return dir;
 }
@@ -36,7 +36,7 @@ test('the recommended profile covers the core surfaces', () => {
   assert.ok(rules.some((r) => r.action === 'edit' && r.resource === '*.env' && r.effect === 'deny'));
   assert.ok(rules.some((r) => r.action === 'shell' && r.resource === 'git push *' && r.effect === 'deny'));
   assert.ok(rules.some((r) => r.action === 'shell' && r.resource === 'rm -rf /*' && r.effect === 'deny'));
-  assert.ok(rules.some((r) => r.action === 'skill' && r.resource === 'ak-*' && r.effect === 'allow'));
+  assert.ok(rules.some((r) => r.action === 'skill' && r.resource === 'atk-*' && r.effect === 'allow'));
   assert.deepEqual(auditPermissions({ permissions: rules }).warnings, []);
 });
 
@@ -54,7 +54,7 @@ test('mergeRules preserves existing rules and appends the profile', () => {
 });
 
 test('applyPermissions merges into an existing config with a backup', async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), 'ak-perm-merge-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'atk-perm-merge-'));
   try {
     const existing = { permissions: [{ action: 'shell', resource: 'npm test', effect: 'allow' }] };
     writeFileSync(path.join(dir, 'opencode.json'), `${JSON.stringify(existing)}\n`);
@@ -71,7 +71,7 @@ test('applyPermissions merges into an existing config with a backup', async () =
 });
 
 test('applyPermissions writes only when no config exists', async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), 'ak-perm-unit-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'atk-perm-unit-'));
   try {
     const first = await applyPermissions(dir);
     assert.equal(first.status, 'applied');
@@ -139,7 +139,7 @@ test('CLI policy install writes the plugin and removes it', () => {
     assert.equal(run(dir, ['init', '--target', 'opencode']).status, 0);
     const install = run(dir, ['policy', 'install']);
     assert.equal(install.status, 0, install.stderr);
-    const plugin = path.join(dir, '.opencode/plugins/agent-kit-policy.js');
+    const plugin = path.join(dir, '.opencode/plugins/aitoolkit-policy.js');
     assert.ok(existsSync(plugin));
     assert.ok(existsSync(path.join(dir, 'opencode.json')));
     const audit = run(dir, ['policy', 'audit']);

@@ -22,7 +22,7 @@
 ## Adding or changing a skill
 
 - Directory and frontmatter `name` must match.
-- ID must match `^ak-[a-z0-9-]+$`.
+- ID must match `^atk-[a-z0-9-]+$`.
 - Frontmatter is portable: `name`, `description`, and optionally `license`,
   `compatibility`, `metadata`. Host-specific fields belong in an overlay.
 - The description must front-load the trigger; some runtimes shorten it.

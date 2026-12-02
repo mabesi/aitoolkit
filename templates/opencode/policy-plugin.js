@@ -21,7 +21,7 @@ export function classifyPermission(action, resources = []) {
       if (ENV_PATH.test(resource)) {
         return {
           effect: 'deny',
-          message: `agent-kit policy: ${action} of .env is denied`,
+          message: `aitoolkit policy: ${action} of .env is denied`,
         };
       }
     }
@@ -32,12 +32,12 @@ export function classifyPermission(action, resources = []) {
       if (!ENV_EXAMPLE.test(resource) && ENV_COMMAND.test(resource)) {
         return {
           effect: 'deny',
-          message: 'agent-kit policy: shell access to .env is denied',
+          message: 'aitoolkit policy: shell access to .env is denied',
         };
       }
       for (const rule of SHELL_RULES) {
         if (rule.pattern.test(resource)) {
-          return { effect: 'deny', message: `agent-kit policy: ${rule.reason}` };
+          return { effect: 'deny', message: `aitoolkit policy: ${rule.reason}` };
         }
       }
     }
@@ -46,7 +46,7 @@ export function classifyPermission(action, resources = []) {
 }
 
 export default {
-  id: 'agent-kit.policy',
+  id: 'aitoolkit.policy',
   async setup(ctx) {
     await ctx.permission.hook('evaluate', (event) => {
       const decision = classifyPermission(event.action, event.resources ?? []);

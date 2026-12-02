@@ -1,10 +1,10 @@
 ---
-name: ak-api
+name: atk-api
 description: "Design, change, review, or document an API contract. Use when adding or changing an endpoint, defining resources, errors, pagination, auth, versioning, or API docs."
 license: MIT
 ---
 
-# ak-api
+# atk-api
 
 Design the contract before the implementation, then prove the implementation and
 the contract agree.

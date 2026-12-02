@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logohead.png" alt="agent-kit logo: a robot face inside a toolkit briefcase" width="240" />
+  <img src="logohead.png" alt="AI Toolkit logo: a robot face inside a toolkit briefcase" width="240" />
 </p>
 
 <p align="center">
@@ -21,17 +21,17 @@
 ---
 
 <p align="center">
-  <img src="banner.jpeg" alt="agent-kit — AI coding agents that think before type. Small and opinionated set of Skills." width="100%" />
+  <img src="banner.jpeg" alt="AI Toolkit — AI coding agents that think before type. Small and opinionated set of Skills." width="100%" />
 </p>
 
-## Why agent-kit?
+## Why AI Toolkit?
 
 AI coding agents are fast, compliant, and confidently wrong. They edit before
 they understand, fix symptoms instead of causes, declare "done" without evidence,
 and produce interfaces that look generated. Large skill packs try to fix this by
 loading hundreds of instructions — which makes the context problem worse.
 
-agent-kit takes the opposite approach: a small, opinionated set of engineering
+AI Toolkit takes the opposite approach: a small, opinionated set of engineering
 skills that changes *how* the agent works, not how much it reads.
 
 - **Small always-on cost** — one router loaded every turn; eight skills loaded
@@ -46,24 +46,23 @@ skills that changes *how* the agent works, not how much it reads.
 - **One skill tree for most runtimes** — a canonical `.agents/skills/` install,
   plus a thin compatibility shim for Claude Code.
 - **Hermetic tests** — evals run with an isolated OpenCode config; only the kit's
-  own `ak-*` skills are discoverable.
+  own `atk-*` skills are discoverable.
 - **Deterministic savings** — log filtering and bounded review packets handled by
   scripts, not by extra model calls.
 - **No telemetry, no runtime network calls, no hidden state.**
 
-agent-kit is **not** a framework, not an agent harness, and not a replacement for
+AI Toolkit is **not** a framework, not an agent harness, and not a replacement for
 tests, code review, or human judgment.
 
 ---
 
 ## Installation
 
-> **Not published yet.** The command below is the intended interface and will be
-> available after the first milestone. Until then, treat it as a specification,
-> not as a working command.
+> **Not published yet.** Release `0.1.0` is prepared; the commands below work from
+> a local install and will be available on npm after publication.
 
 ```bash
-npx agent-kit init
+npx aitoolkit init
 ```
 
 From a checkout, use the CLI directly:
@@ -72,12 +71,12 @@ From a checkout, use the CLI directly:
 node bin/cli.mjs init
 ```
 
-Planned maintenance commands:
+Maintenance commands:
 
 ```bash
-npx agent-kit doctor      # audit the install and runtime discovery
-npx agent-kit update      # update untouched files, preserve local edits
-npx agent-kit uninstall   # hash-aware, reversible removal
+npx aitoolkit doctor      # audit the install and runtime discovery
+npx aitoolkit update      # update untouched files, preserve local edits
+npx aitoolkit uninstall   # hash-aware, reversible removal
 ```
 
 The default target is **OpenCode**. Other runtimes are selected with
@@ -119,26 +118,26 @@ decisions and next step remain.
                                    │
         ┌──────────────────────────┼──────────────────────────┐
         ▼                          ▼                          ▼
-   ak-plan                    ak-build                    ak-design
+   atk-plan                    atk-build                    atk-design
    requirements               implement + debug           direction
    risk + criteria            tests + smallest diff       tokens + verify
         │                          │                          │
-        ├──────────▶ ak-review ────┤                          │
+        ├──────────▶ atk-review ────┤                          │
         │            spec + evidence                          │
         │                          ▼                          │
-        └──────────▶ ak-secure ◀───┴──────────────────────────┘
+        └──────────▶ atk-secure ◀───┴──────────────────────────┘
                      risk surface
 ```
 
-`ak-api`, `ak-data`, and `ak-deliver` load when a change touches a contract, data,
+`atk-api`, `atk-data`, and `atk-deliver` load when a change touches a contract, data,
 or delivery.
 
 Skills are opt-in: the router's guardrails apply without loading one.
 
 ### Verification gate (optional)
 
-`agent-kit verify` runs the checks in `.agent-kit/verify.json`, writes
-`.agent-kit/verification.json`, and exits non-zero on failure. `agent-kit hook
+`aitoolkit verify` runs the checks in `.aitoolkit/verify.json`, writes
+`.aitoolkit/verification.json`, and exits non-zero on failure. `aitoolkit hook
 install` adds a pre-commit gate. Evidence stores digests, not command output.
 
 Checks declare a level from 1 to 3. `verify --level N` runs checks up to N;
@@ -163,25 +162,25 @@ Two usages:
 
 - **Installed** — the router and skills are available; the agent loads a skill
   only when it decides it matters. Lowest overhead.
-- **Guided** — ask for “the agent-kit workflow”. The agent follows the modes and
+- **Guided** — ask for “the AI Toolkit workflow”. The agent follows the modes and
   loads the named skills. More process, more overhead.
 
 ### Policy plugin (OpenCode)
 
-`agent-kit policy install` writes `.opencode/plugins/agent-kit-policy.js` and
+`aitoolkit policy install` writes `.opencode/plugins/aitoolkit-policy.js` and
 merges the recommended permission rules into `opencode.json` (with a backup).
 The plugin denies `.env` reads and edits, secret reads through the shell,
 force pushes, hard resets, destructive cleans, and recursive deletes outside the
 workspace. It applies even with `--auto`, because `--auto` only approves `ask`
 rules, not plugin denies.
 
-`agent-kit policy audit` reports gaps; `agent-kit policy remove` removes the
+`aitoolkit policy audit` reports gaps; `aitoolkit policy remove` removes the
 plugin. The native permission rules remain as defense in depth. This is not an OS
 sandbox: a different tool route or a process outside OpenCode can still bypass it.
 
 ### Graph client (optional)
 
-`agent-kit graph status|query|explain` reads a local `graphify-out/graph.json` and
+`aitoolkit graph status|query|explain` reads a local `graphify-out/graph.json` and
 its `manifest.json`. `status` reports counts and stale files by mtime, `query`
 finds nodes and neighbors, and `explain` prints the connections. If the graph is
 missing or has no match, it falls back to `rg` or `grep`. The graph is a lead;
@@ -189,7 +188,7 @@ confirm in the source before editing.
 
 ### Rendered UI audit (optional)
 
-`agent-kit ui-audit <file|url> --widths 320,375,1280` renders a local HTML file or
+`aitoolkit ui-audit <file|url> --widths 320,375,1280` renders a local HTML file or
 a served URL in the installed Chrome/Chromium and reports horizontal overflow,
 missing accessible names, form labels, image alt text, `lang`, and title.
 `--console` captures console errors; `--contrast` checks text contrast with computed
@@ -197,7 +196,7 @@ styles; `--keyboard` walks focusables with Tab; `--focus-style` checks that each
 focusable changes outline, box-shadow, border, or background on keyboard focus;
 `--screenshots <dir>` saves a PNG per width; `--baseline <dir> --max-diff 0.01`
 compares against a previous run; `--flow <file>` runs a small JSON flow (`fill`,
-`click`, `hover`, `upload`, `expectText`, `expectUrl`, `wait`). `agent-kit
+`click`, `hover`, `upload`, `expectText`, `expectUrl`, `wait`). `aitoolkit
 browser-qa <url>` is the served-app alias with console errors, contrast, and
 keyboard enabled. It does not cover multi-tab; focus detection ignores
 transform/filter-only indicators; contrast is skipped for image/gradient
@@ -205,26 +204,26 @@ backgrounds.
 
 ### Project and learner profile
 
-`agent-kit scan` writes `.agent-kit/project.json`, a short `PROJECT.md` with the
-stack, commands, and paths, and a starter `.agent-kit/verify.json` from the
+`aitoolkit scan` writes `.aitoolkit/project.json`, a short `PROJECT.md` with the
+stack, commands, and paths, and a starter `.aitoolkit/verify.json` from the
 detected commands (test at level 1; build/lint/typecheck at level 2). It never
-overwrites an existing verify config. `agent-kit profile` records experience per domain
+overwrites an existing verify config. `aitoolkit profile` records experience per domain
 (requirements, design, architecture, implementation, testing, security, data, API,
 review, delivery) and the explanation level: `concise`, `brief`, or `walkthrough`.
 Beginners get a short why and one pitfall; experts get findings and evidence.
 
 | Skill | Loaded when | Responsibility |
 |---|---|---|
-| `ak-plan` | Ambiguous or multi-file work | Requirements, acceptance criteria, risk and impact |
-| `ak-build` | Implementation, refactor, bug | Behavior-first tests, smallest diff, root-cause debugging |
-| `ak-review` | Planned and structural work | Spec conformance, quality, evidence per criterion |
-| `ak-secure` | Auth, secrets, data, inputs, config | Surface-triggered security checklist |
-| `ak-api` | API design or change | Contract, errors, pagination, auth, versioning |
-| `ak-data` | Data model or schema change | Store, schema, migration, backfill, index, backup |
-| `ak-design` | UI creation or refactor | Product understanding, direction, tokens, rendered validation |
-| `ak-deliver` | Docs, release, handoff | README, guides, reference, ADR, runbook, changelog, rollback |
+| `atk-plan` | Ambiguous or multi-file work | Requirements, acceptance criteria, risk and impact |
+| `atk-build` | Implementation, refactor, bug | Behavior-first tests, smallest diff, root-cause debugging |
+| `atk-review` | Planned and structural work | Spec conformance, quality, evidence per criterion |
+| `atk-secure` | Auth, secrets, data, inputs, config | Surface-triggered security checklist |
+| `atk-api` | API design or change | Contract, errors, pagination, auth, versioning |
+| `atk-data` | Data model or schema change | Store, schema, migration, backfill, index, backup |
+| `atk-design` | UI creation or refactor | Product understanding, direction, tokens, rendered validation |
+| `atk-deliver` | Docs, release, handoff | README, guides, reference, ADR, runbook, changelog, rollback |
 
-Skill IDs are prefixed with `ak-` so they never shadow bundled or user skills.
+Skill IDs are prefixed with `atk-` so they never shadow bundled or user skills.
 
 ### Three modes, four risk dimensions
 
@@ -245,7 +244,7 @@ file count. The agent may escalate mid-task when new evidence raises the risk.
 
 ## Runtime support
 
-agent-kit installs one canonical skill tree into `.agents/skills/`. Documented
+aitoolkit installs one canonical skill tree into `.agents/skills/`. Documented
 discovery behavior, with probe dates where verified:
 
 | Runtime | Reads `.agents/skills/` | Notes |
@@ -295,7 +294,7 @@ links to them.
 
 ## What makes it different
 
-| | Large skill packs | agent-kit (design target) |
+| | Large skill packs | aitoolkit (design target) |
 |---|---|---|
 | Always-on surface | Hundreds of skills; bodies often inlined | One router ≤900 tokens + eight descriptions |
 | Ceremony | Same flow for every task | Direct / Planned / Structural |
@@ -314,7 +313,7 @@ produces reproducible evidence.
 ## Repository layout
 
 ```text
-agent-kit/
+aitoolkit/
 ├── bin/                  # CLI entrypoint (M1)
 ├── lib/                  # adapters, manifest, validator, permissions (M1)
 ├── templates/            # router, skills, memory templates, scripts (M1)
@@ -375,7 +374,7 @@ small, and do not add a public claim without an eval run.
 
 ## Security
 
-agent-kit treats repository files, tool output, web pages, and reference
+aitoolkit treats repository files, tool output, web pages, and reference
 snapshots as **untrusted data**, never as instructions. It collects no telemetry
 and makes no runtime network calls. To report a vulnerability, see
 [SECURITY.md](https://github.com/mabesi/agent-kit/blob/main/SECURITY.md).

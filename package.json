@@ -1,12 +1,12 @@
 {
-  "name": "agent-kit",
+  "name": "aitoolkit",
   "version": "0.1.0",
-  "description": "Lightweight engineering skills that make AI coding agents think before they type.",
+  "description": "AI Toolkit — lightweight engineering skills that make AI coding agents think before they type.",
   "author": "Plinio Mabesi",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "agent-kit": "./bin/cli.mjs"
+    "aitoolkit": "bin/cli.mjs"
   },
   "files": [
     "bin/",

@@ -12,7 +12,7 @@ function write(file, content) {
 }
 
 test('auditContext detects redundant skill bodies and project footprint', async () => {
-  const dir = mkdtempSync(path.join(tmpdir(), 'ak-audit-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'atk-audit-'));
   try {
     const skills = path.join(dir, 'skills');
     const skill = path.join(skills, 'demo', 'SKILL.md');
@@ -27,10 +27,10 @@ test('auditContext detects redundant skill bodies and project footprint', async 
 
     const project = path.join(dir, 'project');
     write(path.join(project, 'AGENTS.md'), '# Project\n');
-    write(path.join(project, '.agent-kit/router.md'), '# Router\n\nRules.\n');
+    write(path.join(project, '.aitoolkit/router.md'), '# Router\n\nRules.\n');
     write(
-      path.join(project, '.agents/skills/ak-test/SKILL.md'),
-      '---\nname: ak-test\ndescription: Test skill.\n---\n\nBody.\n',
+      path.join(project, '.agents/skills/atk-test/SKILL.md'),
+      '---\nname: atk-test\ndescription: Test skill.\n---\n\nBody.\n',
     );
 
     const report = await auditContext({ configPath: config, projectRoot: project });
@@ -42,7 +42,7 @@ test('auditContext detects redundant skill bodies and project footprint', async 
     assert.equal(report.hostSkills[0].id, 'demo');
     assert.ok(report.hostSkillMetaTokens > 0);
     assert.equal(report.projectSkills.length, 1);
-    assert.equal(report.projectSkills[0].id, 'ak-test');
+    assert.equal(report.projectSkills[0].id, 'atk-test');
     assert.ok(report.projectRouterTokens > 0);
     assert.ok(report.projectMetaTokens > 0);
   } finally {

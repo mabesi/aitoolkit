@@ -14,7 +14,7 @@ Status: draft. **No publication without explicit maintainer approval at the time
 
 ## Package identity
 
-- Revalidate the npm name `agent-kit` immediately before publication. Last check:
+- Revalidate the npm name `aitoolkit` immediately before publication. Last check:
   2026-12-02T02:10Z, E404 (unpublished); see
   `project/publication-readiness-2026-12-02.md`.
 - Confirm the scope or owner and account access.
@@ -31,9 +31,9 @@ Status: draft. **No publication without explicit maintainer approval at the time
   `examples/`, or `graphify-out/`.
 - `LICENSE` and `THIRD-PARTY-NOTICES.md` are present.
 - Install the packed tarball in a temporary directory and run:
-  - `agent-kit --version`;
-  - `agent-kit --help`;
-  - `agent-kit init --dry-run`;
+  - `aitoolkit --version`;
+  - `aitoolkit --help`;
+  - `aitoolkit init --dry-run`;
   - a real install, `doctor`, and `uninstall`.
 - Confirm the tarball has no secrets, local paths, or development-only files.
 

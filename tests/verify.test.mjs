@@ -28,10 +28,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cli = path.join(root, 'bin/cli.mjs');
 
 function workspace(config) {
-  const dir = mkdtempSync(path.join(tmpdir(), 'ak-verify-'));
-  mkdirSync(path.join(dir, '.agent-kit'), { recursive: true });
+  const dir = mkdtempSync(path.join(tmpdir(), 'atk-verify-'));
+  mkdirSync(path.join(dir, '.aitoolkit'), { recursive: true });
   if (config) {
-    writeFileSync(path.join(dir, '.agent-kit/verify.json'), JSON.stringify(config));
+    writeFileSync(path.join(dir, '.aitoolkit/verify.json'), JSON.stringify(config));
   }
   return dir;
 }
@@ -115,7 +115,7 @@ test('detectLevel uses diff size and sensitive paths', () => {
   assert.equal(detectLevel({ files: 1, lines: 50, paths: ['src/a.js'] }), 2);
   assert.equal(detectLevel({ files: 1, lines: 5, paths: ['src/auth/login.js'] }), 3);
   assert.equal(detectLevel({ files: 1, lines: 5, paths: ['openapi.json'] }), 3);
-  assert.equal(detectLevel({ files: 1, lines: 5, paths: ['.agent-kit/router.md'] }), 1);
+  assert.equal(detectLevel({ files: 1, lines: 5, paths: ['.aitoolkit/router.md'] }), 1);
 });
 
 test('changedSummary reads a git working tree and returns null outside git', () => {
@@ -172,7 +172,7 @@ test('verify rejects missing or empty configuration', async () => {
   const missing = workspace(null);
   const empty = workspace({ checks: {} });
   try {
-    await assert.rejects(() => loadConfig(missing), /missing \.agent-kit\/verify\.json/);
+    await assert.rejects(() => loadConfig(missing), /missing \.aitoolkit\/verify\.json/);
     await assert.rejects(() => loadConfig(empty), /no checks configured/);
   } finally {
     rmSync(missing, { recursive: true, force: true });
@@ -187,11 +187,11 @@ test('the CLI exits non-zero when a check fails', () => {
     assert.equal(run.status, 1);
     assert.match(run.stdout, /FAIL bad/);
     const missing = spawnSync(process.execPath, [cli, 'verify'], {
-      cwd: mkdtempSync(path.join(tmpdir(), 'ak-verify-empty-')),
+      cwd: mkdtempSync(path.join(tmpdir(), 'atk-verify-empty-')),
       encoding: 'utf8',
     });
     assert.equal(missing.status, 2);
-    assert.match(missing.stderr, /missing \.agent-kit\/verify\.json/);
+    assert.match(missing.stderr, /missing \.aitoolkit\/verify\.json/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -204,10 +204,10 @@ test('the pre-commit hook is managed, idempotent, and removable', async () => {
     const installed = await installHook(dir);
     assert.equal(installed.path, hookPath(dir));
     const text = readFileSync(installed.path, 'utf8');
-    assert.match(text, /managed by agent-kit verify/);
+    assert.match(text, /managed by aitoolkit verify/);
     assert.ok(statSync(installed.path).mode & 0o111);
     await installHook(dir);
-    assert.match(readFileSync(installed.path, 'utf8'), /node \.agent-kit\/scripts\/verify\.mjs/);
+    assert.match(readFileSync(installed.path, 'utf8'), /node \.aitoolkit\/scripts\/verify\.mjs/);
     const removed = await removeHook(dir);
     assert.equal(removed.removed, true);
     assert.equal(existsSync(installed.path), false);
@@ -223,11 +223,11 @@ test('a foreign pre-commit hook is preserved unless forced', async () => {
   mkdirSync(path.dirname(hook), { recursive: true });
   writeFileSync(hook, '#!/bin/sh\necho custom\n');
   try {
-    await assert.rejects(() => installHook(dir), /not managed by agent-kit/);
+    await assert.rejects(() => installHook(dir), /not managed by aitoolkit/);
     const forced = await installHook(dir, { force: true });
     assert.ok(forced.backup);
     assert.match(readFileSync(forced.backup, 'utf8'), /echo custom/);
-    assert.match(readFileSync(hook, 'utf8'), /managed by agent-kit verify/);
+    assert.match(readFileSync(hook, 'utf8'), /managed by aitoolkit verify/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

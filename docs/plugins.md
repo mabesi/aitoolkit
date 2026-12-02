@@ -56,8 +56,8 @@ severity.
 Planned commands:
 
 ```bash
-agent-kit plugin add <name>
-agent-kit plugin remove <name>
+aitoolkit plugin add <name>
+aitoolkit plugin remove <name>
 ```
 
 No plugin is downloaded or executed without explicit consent. Removal must leave

@@ -1,13 +1,12 @@
 ---
-name: ak-design
+name: atk-design
 description: "Design or refactor a user interface with a deliberate visual direction. Use when creating a page, screen, dashboard, form, or component set, or when a UI looks generic or broken."
 license: MIT
 ---
 
-# ak-design
+# atk-design
 
-Design the interface around the product and the task, then prove it renders and
-works.
+Design around the product and task, then prove it renders and works.
 
 ## When to use
 

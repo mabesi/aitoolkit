@@ -12,7 +12,7 @@ Code** has a shim but is unverified.
 | `update` | Update installed files whose hash still matches the manifest |
 | `doctor` | Audit the installation, skills, token budget, and permission profile |
 | `uninstall` | Hash-aware removal of installed files and instruction blocks |
-| `verify` | Run `.agent-kit/verify.json`, write evidence, fail on a red check |
+| `verify` | Run `.aitoolkit/verify.json`, write evidence, fail on a red check |
 | `hook` | Install, remove, or inspect the pre-commit gate |
 | `profile` | Show or edit the per-domain learner profile |
 | `scan` | Detect stack and commands; write project profile and starter verify config |
@@ -26,7 +26,7 @@ Common flags: `--help`, `--version`, and `--json` where a command documents it.
 ## `init`
 
 ```bash
-agent-kit init [--target <opencode|claude|codex|cursor|all>] [--dry-run] [--apply-permissions]
+aitoolkit init [--target <opencode|claude|codex|cursor|all>] [--dry-run] [--apply-permissions]
 ```
 
 - `--target` is repeatable and accepts a comma-separated list.
@@ -43,7 +43,7 @@ does not duplicate files or blocks.
 ## `update`
 
 ```bash
-agent-kit update [--dry-run]
+aitoolkit update [--dry-run]
 ```
 
 Updates a file only when its current hash matches the manifest entry. Locally
@@ -52,7 +52,7 @@ modified files and preserved state are skipped and reported.
 ## `doctor`
 
 ```bash
-agent-kit doctor [--json]
+aitoolkit doctor [--json]
 ```
 
 Checks:
@@ -65,38 +65,38 @@ Checks:
 - each skill has valid, portable frontmatter and is within budget;
 - duplicate skill IDs across `.agents/skills` and `.claude/skills`;
 - the permission profile exists and guards `.env`, external directories, broad
-  shell access, and `ak-*` skills.
+  shell access, and `atk-*` skills.
 
 Exit code 3 means at least one error. Warnings do not fail the command.
 
 ## `uninstall`
 
 ```bash
-agent-kit uninstall [--dry-run] [--force] [--purge-state]
+aitoolkit uninstall [--dry-run] [--force] [--purge-state]
 ```
 
 - Removes a file only when its hash matches the manifest.
 - Preserves modified files and reports them.
 - Removes symlinks without following them.
-- Preserves `.agent-kit/state` and `.agent-kit/memory` by default.
+- Preserves `.aitoolkit/state` and `.aitoolkit/memory` by default.
 - `--purge-state` also removes state and memory.
 - `--force` removes modified files and copied fallbacks.
 
 ## `verify`
 
 ```bash
-agent-kit verify [--level <0|1|2|3|auto>] [--json]
+aitoolkit verify [--level <0|1|2|3|auto>] [--json]
 ```
 
-Runs the checks in `.agent-kit/verify.json`, writes
-`.agent-kit/verification.json` and `.agent-kit/state/VERIFICATION.md`, and exits
+Runs the checks in `.aitoolkit/verify.json`, writes
+`.aitoolkit/verification.json` and `.aitoolkit/state/VERIFICATION.md`, and exits
 1 when a check fails. A missing or invalid verify config exits 2; it never reports
 green without checks. `auto` derives the level from the git diff.
 
 ## `hook`
 
 ```bash
-agent-kit hook [install|remove|status] [--force]
+aitoolkit hook [install|remove|status] [--force]
 ```
 
 `install` writes the pre-commit gate and backs up an existing hook; `status` exits
@@ -105,26 +105,26 @@ agent-kit hook [install|remove|status] [--force]
 ## `profile`
 
 ```bash
-agent-kit profile show [--json]
-agent-kit profile set <domain> <auto|beginner|intermediate|advanced>
-agent-kit profile explain <auto|concise|brief|walkthrough>
-agent-kit profile language <code>
+aitoolkit profile show [--json]
+aitoolkit profile set <domain> <auto|beginner|intermediate|advanced>
+aitoolkit profile explain <auto|concise|brief|walkthrough>
+aitoolkit profile language <code>
 ```
 
 ## `scan`
 
 ```bash
-agent-kit scan [--json]
+aitoolkit scan [--json]
 ```
 
-Writes `.agent-kit/project.json` and `PROJECT.md`. It writes a starter
-`.agent-kit/verify.json` only when it detects a test command, and never overwrites
+Writes `.aitoolkit/project.json` and `PROJECT.md`. It writes a starter
+`.aitoolkit/verify.json` only when it detects a test command, and never overwrites
 an existing one.
 
 ## `policy`
 
 ```bash
-agent-kit policy [show|install|apply|audit|remove]
+aitoolkit policy [show|install|apply|audit|remove]
 ```
 
 `install` copies the OpenCode plugin and merges the permission rules; `apply`
@@ -134,10 +134,10 @@ merges rules only; `remove` deletes the plugin but leaves merged rules in
 ## `ui-audit` / `browser-qa`
 
 ```bash
-agent-kit ui-audit <file.html|url> [--widths 320,375,1280] [--console] [--contrast]
+aitoolkit ui-audit <file.html|url> [--widths 320,375,1280] [--console] [--contrast]
   [--keyboard] [--focus-style] [--flow file] [--screenshots dir] [--baseline dir]
   [--max-diff 0.01] [--json]
-agent-kit browser-qa <url> [same flags]
+aitoolkit browser-qa <url> [same flags]
 ```
 
 `browser-qa` enables `--console`, `--contrast`, and `--keyboard`. Flows accept
@@ -147,9 +147,9 @@ agent-kit browser-qa <url> [same flags]
 ## `graph`
 
 ```bash
-agent-kit graph status [--json] [--strict]
-agent-kit graph query <term> [--json] [--limit N]
-agent-kit graph explain <node> [--json]
+aitoolkit graph status [--json] [--strict]
+aitoolkit graph query <term> [--json] [--limit N]
+aitoolkit graph explain <node> [--json]
 ```
 
 Reads local `graphify-out/graph.json`; falls back to `rg`/`grep` when the graph is
@@ -166,7 +166,7 @@ missing or has no match.
 
 ## Manifest
 
-`.agent-kit/manifest.json`:
+`.aitoolkit/manifest.json`:
 
 ```json
 {
@@ -177,7 +177,7 @@ missing or has no match.
   "updatedAt": "2026-11-25T00:00:00.000Z",
   "files": [
     {
-      "path": ".agent-kit/router.md",
+      "path": ".aitoolkit/router.md",
       "kind": "file",
       "source": "core/router.md",
       "hash": "sha256-hex",

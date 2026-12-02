@@ -1,10 +1,10 @@
 ---
-name: ak-review
+name: atk-review
 description: "Review a change and its evidence: does it satisfy the request, is it safe and well built, and does every criterion have proof? Use before commit or PR."
 license: MIT
 ---
 
-# ak-review
+# atk-review
 
 Review the change, not the author.
 
@@ -41,7 +41,7 @@ For Direct and Planned-light work, a self-check is enough.
 ## Evidence
 
 - Map each acceptance criterion to a command, test, or observation.
-- Run `node .agent-kit/scripts/verify.mjs` when present; record the result.
+- Run `node .aitoolkit/scripts/verify.mjs` when present; record the result.
 - Mark each criterion `PASS`, `FAIL`, or `UNVERIFIED`; never infer `PASS` from a
   green suite alone.
 - State what was not run and why.

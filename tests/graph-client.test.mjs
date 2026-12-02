@@ -15,7 +15,7 @@ import assert from 'node:assert/strict';
 const script = path.resolve('templates/scripts/graph-client.mjs');
 
 function fixture() {
-  const dir = mkdtempSync(path.join(tmpdir(), 'ak-graph-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'atk-graph-'));
   writeFileSync(path.join(dir, 'math.js'), 'export function add(a, b) { return a + b; }\n');
   writeFileSync(
     path.join(dir, 'app.js'),

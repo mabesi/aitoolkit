@@ -114,7 +114,7 @@ async function serve() {
 
 test('browser-qa passes a served page and captures a screenshot', { skip: !browser }, async () => {
   const app = await serve();
-  const dir = mkdtempSync(path.join(tmpdir(), 'ak-browser-qa-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'atk-browser-qa-'));
   try {
     const { stdout } = await execFileAsync(
       process.execPath,
@@ -170,7 +170,7 @@ test('browser-qa fails a served page with console errors', { skip: !browser }, a
 
 test('browser-qa runs a form flow', { skip: !browser }, async () => {
   const app = await serve();
-  const dir = mkdtempSync(path.join(tmpdir(), 'ak-flow-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'atk-flow-'));
   try {
     const flow = path.join(dir, 'flow.json');
     writeFileSync(
@@ -198,7 +198,7 @@ test('browser-qa runs a form flow', { skip: !browser }, async () => {
 
 test('browser-qa hovers and uploads a file', { skip: !browser }, async () => {
   const app = await serve();
-  const dir = mkdtempSync(path.join(tmpdir(), 'ak-flow-io-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'atk-flow-io-'));
   try {
     const upload = path.join(dir, 'upload.txt');
     writeFileSync(upload, 'hello');
@@ -268,7 +268,7 @@ test('browser-qa accepts a visible focus indicator', { skip: !browser }, async (
 
 test('browser-qa fails a flow with a missing expectation', { skip: !browser }, async () => {
   const app = await serve();
-  const dir = mkdtempSync(path.join(tmpdir(), 'ak-flow-bad-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'atk-flow-bad-'));
   try {
     const flow = path.join(dir, 'flow.json');
     writeFileSync(flow, JSON.stringify([{ click: '#submit' }, { expectText: 'Nope' }]));
@@ -332,7 +332,7 @@ test('browser-qa walks focusables with Tab', { skip: !browser }, async () => {
 
 test('browser-qa diffs screenshots against a baseline', { skip: !browser }, async () => {
   const app = await serve();
-  const dir = mkdtempSync(path.join(tmpdir(), 'ak-visual-diff-'));
+  const dir = mkdtempSync(path.join(tmpdir(), 'atk-visual-diff-'));
   try {
     const base = path.join(dir, 'base');
     const current = path.join(dir, 'current');

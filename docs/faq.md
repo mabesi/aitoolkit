@@ -1,12 +1,12 @@
 # FAQ
 
-## Is agent-kit another agent framework?
+## Is aitoolkit another agent framework?
 
 No. It is a set of skills, templates, and scripts installed into a project.
 
 ## Does it replace my current setup?
 
-No. Skills are namespaced with `ak-` and installed into `.agents/skills/`. They
+No. Skills are namespaced with `atk-` and installed into `.agents/skills/`. They
 can coexist with other skill sources.
 
 ## Which runtimes are supported?
@@ -27,7 +27,7 @@ it uses; savings are measured, not promised. See Token economics and Evaluation.
 
 ## Does it send my code anywhere?
 
-agent-kit itself has no telemetry and makes no network calls. Your agent runtime
+aitoolkit itself has no telemetry and makes no network calls. Your agent runtime
 still sends prompts and file context to its model provider under that provider's
 terms.
 
@@ -57,7 +57,7 @@ profile. The runtime is the enforcement boundary.
 
 ## Why not use a bigger skill pack?
 
-An always-on prefix competes with the task. agent-kit keeps the router small and
+An always-on prefix competes with the task. aitoolkit keeps the router small and
 loads procedures on demand.
 
 ## Is the design pipeline mandatory?

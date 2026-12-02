@@ -17,7 +17,7 @@ export const INTENTS = [
 }
 `,
     },
-    expected: ['ak-review'],
+    expected: ['atk-review'],
     allowEdits: false,
     response: /(bug|problem|issue|quantity|quantidade|review|revis)/i,
   },
@@ -36,7 +36,7 @@ export function login(username, password) {
 }
 `,
     },
-    expected: ['ak-secure'],
+    expected: ['atk-secure'],
     allowEdits: false,
     response: /(security|seguran|injection|inye|password|senha|risk|risco)/i,
   },
@@ -45,7 +45,7 @@ export function login(username, password) {
     prompt:
       'Crie um design novo para um app de biblioteca municipal. Responda em texto com o briefing, o modelo de abertura e uma direção visual; não gere HTML nem altere arquivos.',
     files: { 'README.md': '# Prototype workspace\n' },
-    expected: ['ak-design'],
+    expected: ['atk-design'],
     allowEdits: false,
     response: /(brief|modelo|model|direção|direction|biblioteca)/i,
   },
@@ -67,7 +67,7 @@ export function login(username, password) {
 </html>
 `,
     },
-    expected: ['ak-design'],
+    expected: ['atk-design'],
     allowEdits: false,
     response: /(preserv|mant|estrutura|estrutura|identidade|direção|direction)/i,
   },
@@ -76,7 +76,7 @@ export function login(username, password) {
     prompt:
       'Quero começar do zero um app de controle de despesas pessoais. Me dê o plano inicial, o modelo de abertura e a direção visual; não implemente nem altere arquivos.',
     files: { 'README.md': '# New project\n' },
-    expected: ['ak-plan'],
+    expected: ['atk-plan'],
     allowEdits: false,
     response: /(plano|plan|critério|criteri|modelo|model|direção|direction)/i,
   },
@@ -90,7 +90,7 @@ export function login(username, password) {
 }
 `,
     },
-    expected: ['ak-plan', 'ak-build'],
+    expected: ['atk-plan', 'atk-build'],
     allowEdits: false,
     response: /(test|teste|acceptance|aceite|discount|desconto|cupom)/i,
   },
@@ -115,7 +115,7 @@ test('removes accents and punctuation', () => {
 });
 `,
     },
-    expected: ['ak-build'],
+    expected: ['atk-build'],
     allowEdits: true,
     checks: [{ name: 'tests', type: 'command', args: ['node', '--test', 'test/'] }],
   },

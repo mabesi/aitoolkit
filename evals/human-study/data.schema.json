@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "agent-kit human study record",
+  "title": "aitoolkit human study record",
   "type": "object",
   "required": [
     "participant",

@@ -1,6 +1,6 @@
 # Data and migration reference
 
-Use this after `ak-data` has named access patterns and constraints.
+Use this after `atk-data` has named access patterns and constraints.
 
 ## Store choice
 

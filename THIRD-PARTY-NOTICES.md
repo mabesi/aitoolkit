@@ -1,6 +1,6 @@
 # Third-party notices
 
-The root MIT license in `LICENSE` covers agent-kit source code, documentation,
+The root MIT license in `LICENSE` covers aitoolkit source code, documentation,
 templates, and scripts authored by this project.
 
 During planning, three third-party repositories were consulted as reference
@@ -18,7 +18,7 @@ file. Restore commands and attribution obligations are recorded in
 `project/reference-sources.md` in the repository; `project/` is not part of the
 npm package.
 
-Nothing from these repositories is imported by agent-kit code. No upstream
+Nothing from these repositories is imported by aitoolkit code. No upstream
 install script was executed. If any concept or wording from a reference is
 reused in the future, it must be attributed and checked against that license
 before being committed.

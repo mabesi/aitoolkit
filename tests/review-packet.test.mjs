@@ -26,7 +26,7 @@ function git(cwd, args) {
 }
 
 function makeRepo() {
-  const repo = mkdtempSync(path.join(tmpdir(), 'ak-review-'));
+  const repo = mkdtempSync(path.join(tmpdir(), 'atk-review-'));
   git(repo, ['init', '-q']);
   git(repo, ['config', 'user.name', 'Test']);
   git(repo, ['config', 'user.email', 'test@example.com']);

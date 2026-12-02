@@ -22,7 +22,7 @@ redacted or synthetic values.
 
 ## Security model
 
-agent-kit is instruction and tooling, not a sandbox.
+aitoolkit is instruction and tooling, not a sandbox.
 
 - It collects **no telemetry** and makes **no runtime network calls**.
 - It installs files into the project workspace and, with explicit consent, may
@@ -42,4 +42,4 @@ Report runtime-level vulnerabilities to the runtime vendor.
 - Zero third-party dependencies removes transitive dependency risk. It does not
   eliminate vulnerabilities in this project or in the npm distribution chain.
 - Reference snapshots under `examples/` are third-party code. They are not
-  executed by agent-kit and are excluded from the published package.
+  executed by aitoolkit and are excluded from the published package.

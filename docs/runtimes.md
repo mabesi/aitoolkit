@@ -1,6 +1,6 @@
 # Runtimes
 
-agent-kit installs one canonical tree into `.agents/skills/`. OpenCode, Codex,
+aitoolkit installs one canonical tree into `.agents/skills/`. OpenCode, Codex,
 Cursor, and Antigravity are verified end to end. Gemini CLI discovers the tree,
 but its individual client is retired server-side. Claude Code uses a shim and
 cannot be probed here: no entitlement and no trial.
@@ -24,18 +24,18 @@ discovery probe.
 ## OpenCode probe
 
 On 2026-11-25, OpenCode 2.4.0 was run in a temporary project installed with
-`agent-kit init --target all`.
+`aitoolkit init --target all`.
 
 - It listed all six skills present at the time.
-- The `skill` tool loaded `ak-verify` (absorbed into `ak-review` since).
+- The `skill` tool loaded `atk-verify` (absorbed into `atk-review` since).
 - The base directory reported by the tool was
-  `.agents/skills/ak-verify` (the skill at the time), proving OpenCode chose the canonical tree over the
+  `.agents/skills/atk-verify` (the skill at the time), proving OpenCode chose the canonical tree over the
   `.claude` shim.
 
 ## Codex probe
 
 On 2026-12-01, Codex CLI 0.172.0 rendered its model-visible prompt in a temporary
-project installed with `agent-kit init --target codex`, using the local debug
+project installed with `aitoolkit init --target codex`, using the local debug
 command (no login and no model call):
 
 ```bash
@@ -44,7 +44,7 @@ codex debug prompt-input "probe"
 
 - The prompt declared two skill roots: Codex's system root and the project's
   `.agents/skills/`.
-- All eight `ak-*` skills were listed with descriptions.
+- All eight `atk-*` skills were listed with descriptions.
 - The `AGENTS.md` router block was present in the user message.
 - The skill section was 3,524 characters with no truncation warning, well under
   Codex's ~2% context cap.
@@ -57,15 +57,15 @@ codex exec --json --ephemeral --skip-git-repo-check -s read-only \
    Open its SKILL.md and reply: SKILL=<id> HEADING=<first heading>"
 ```
 
-The run read `.agent-kit/router.md`, `.agent-kit/profile.json`, and
-`.agents/skills/ak-plan/SKILL.md`, then answered `SKILL=ak-plan HEADING=# ak-plan`.
+The run read `.aitoolkit/router.md`, `.aitoolkit/profile.json`, and
+`.agents/skills/atk-plan/SKILL.md`, then answered `SKILL=atk-plan HEADING=# atk-plan`.
 Sandbox was read-only; usage was 28,936 input (24,192 cached) and 123 output
 tokens.
 
 ## Cursor probe
 
 On 2026-12-01, Cursor Agent CLI `2026.12.01-2cce722` was installed in a temporary
-project installed with `agent-kit init --target cursor`. Sign-in is required even
+project installed with `aitoolkit init --target cursor`. Sign-in is required even
 for the read-only CLI; before authentication the command failed with
 `Error: Authentication required`.
 
@@ -77,22 +77,22 @@ cursor-agent -p --trust --mode ask --output-format stream-json \
    Read its SKILL.md and reply: SKILL=<id> HEADING=<first heading>"
 ```
 
-The event stream recorded `readToolCall` for `.agent-kit/router.md` and
-`.agents/skills/ak-plan/SKILL.md` (with the file content returned), then answered
-`SKILL=ak-plan HEADING=# ak-plan` in 5.5 s with 15,675 input / 411 output tokens.
+The event stream recorded `readToolCall` for `.aitoolkit/router.md` and
+`.agents/skills/atk-plan/SKILL.md` (with the file content returned), then answered
+`SKILL=atk-plan HEADING=# atk-plan` in 5.5 s with 15,675 input / 411 output tokens.
 The run used `--mode ask`, so it could not write.
 
 ## Gemini CLI probe
 
 On 2026-12-01, Gemini CLI 0.71.1 was installed and run in a temporary project
-installed with `agent-kit init --target opencode`. The temp folder must be trusted
+installed with `aitoolkit init --target opencode`. The temp folder must be trusted
 or project skills are skipped.
 
 ```bash
 gemini skills list
 ```
 
-All eight `ak-*` skills were listed as enabled, each pointing to
+All eight `atk-*` skills were listed as enabled, each pointing to
 `.agents/skills/<id>/SKILL.md`. Discovery works.
 
 Invocation does not: after a successful personal Google sign-in,
@@ -113,9 +113,9 @@ agy -p="...which skill handles planning? Read SKILL.md..." \
   --mode plan --output-format stream-json
 ```
 
-The event stream recorded `read_file` for `.agent-kit/router.md`,
-`.agent-kit/profile.json`, and `.agents/skills/ak-plan/SKILL.md`; the answer was
-`SKILL=ak-plan HEADING=# ak-plan` in 7.7 s (14,937 input / 1,031 output). This is
+The event stream recorded `read_file` for `.aitoolkit/router.md`,
+`.aitoolkit/profile.json`, and `.agents/skills/atk-plan/SKILL.md`; the answer was
+`SKILL=atk-plan HEADING=# atk-plan` in 7.7 s (14,937 input / 1,031 output). This is
 the verified Gemini-family runtime.
 
 ## Claude Code probe
@@ -123,7 +123,7 @@ the verified Gemini-family runtime.
 Claude Code 2.1.334 was installed on 2026-12-01. Two fixtures were prepared:
 `--target claude` (canonical tree plus `.claude/skills` symlinks) and
 `--target opencode` (canonical tree only). The shim was correct:
-`.claude/skills/ak-plan -> ../../.agents/skills/ak-plan`.
+`.claude/skills/atk-plan -> ../../.agents/skills/atk-plan`.
 
 The probe could not run: `claude auth login` reached the account plan screen,
 which does not include Claude Code on the Free plan, and `claude auth status`
@@ -141,7 +141,7 @@ Claude Code does not read `.agents/skills/`. With `--target claude`, the install
 creates one relative symlink per skill:
 
 ```text
-.claude/skills/ak-review -> ../../.agents/skills/ak-review
+.claude/skills/atk-review -> ../../.agents/skills/atk-review
 ```
 
 If symlinks are unavailable, it copies the directory and records a copied
@@ -154,7 +154,7 @@ fallback, which is preserved on uninstall unless `--force` is used.
 - Claude Code has its own root only.
 
 A duplicate ID can therefore shadow a skill silently, depending on the runtime.
-The `ak-` prefix reduces collisions; `agent-kit doctor` reports duplicates.
+The `atk-` prefix reduces collisions; `aitoolkit doctor` reports duplicates.
 
 ## Instruction files
 

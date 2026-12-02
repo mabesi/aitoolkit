@@ -8,8 +8,8 @@ Participant: ______  Experience: ☐ beginner ☐ experienced  Order: ☐ T1-T2 
 |---|---|
 | Arm | ☐ minimal ☐ concise ☐ guided |
 | Task | ☐ T1 ☐ T2 |
-| Accepted (hidden + verify) | ☐ yes ☐ no |
-| Time to first green verify | ____ s |
+| Accepted (hidden + visible verification) | ☐ yes ☐ no |
+| Time to first green verification | ____ s |
 | Total time | ____ s |
 | Verify level used | ____ |
 | Explanation 0–3 | ____ |
@@ -25,8 +25,8 @@ Participant: ______  Experience: ☐ beginner ☐ experienced  Order: ☐ T1-T2 
 |---|---|
 | Arm | ☐ minimal ☐ concise ☐ guided |
 | Task | ☐ T1 ☐ T2 |
-| Accepted (hidden + verify) | ☐ yes ☐ no |
-| Time to first green verify | ____ s |
+| Accepted (hidden + visible verification) | ☐ yes ☐ no |
+| Time to first green verification | ____ s |
 | Total time | ____ s |
 | Verify level used | ____ |
 | Explanation 0–3 | ____ |

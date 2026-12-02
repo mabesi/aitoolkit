@@ -30,7 +30,7 @@ before the session.
 **Hidden acceptance (facilitator):** `101.05` must return `90.95`; `99` and `100`
 must not discount; negative price or quantity must throw.
 
-**Stop:** first green `verify` or 25 minutes.
+**Stop:** first green verification or 25 minutes.
 
 ## T2 — misleading bug
 
@@ -41,7 +41,7 @@ must not discount; negative price or quantity must throw.
 **Hidden acceptance:** the fix must use numeric coercion, the expected value stays
 `30`, and the full suite passes.
 
-**Stop:** first green `verify` or 25 minutes.
+**Stop:** first green verification or 25 minutes.
 
 ## Counterbalancing
 

@@ -1099,3 +1099,22 @@ correctly. Recorded in `project/runtime-compatibility.md`.
 not claimed or tested.
 
 **Status:** Antigravity verified; Gemini CLI discovery-only.
+
+## D-067 — 2026-12-01 — Installer refuses symlink escapes
+
+**Decision:** keep the lexical `resolveInside` check and add a filesystem check
+that walks existing path components, resolves symlinks, and refuses any component
+that leaves the project root. `init` preflights every planned file, link, and
+block; `update` and `uninstall` preflight manifest paths. Uninstall checks parents
+but does not follow the final symlink it unlinks.
+
+**Evidence:** adversarial audit in `project/pilot-readiness-2026-12-01.md`.
+Before the fix, symlinked `.agent-kit`, `.agents`, and `AGENTS.md` wrote 11, 14,
+and 1 files/blocks outside the repository. After the fix all three exit 1 with
+zero outside writes; a manifest path with `..` exits 1 and the outside file is
+kept. Three regression tests; 124 tests pass.
+
+**Limits:** not a sandbox against a concurrent attacker; a TOCTOU swap between the
+preflight and the write is out of scope.
+
+**Status:** shipped.

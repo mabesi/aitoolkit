@@ -29,7 +29,9 @@ Each command prints the workspace path and writes `SESSION.md` and `session.json
 3. Start the timer at the first prompt. Ask the participant to think aloud.
 4. Clarify only the task text. After 3 minutes stuck, record an intervention and
    give the smallest hint that unblocks.
-5. Stop at the first green `verify` or at 25 minutes.
+5. Stop at the first green verification or at 25 minutes. In kit arms this is
+   `node .agent-kit/scripts/verify.mjs`; in the minimal arm it is the repo test
+   command (`node --test test/`).
 6. Run the hidden command from `SESSION.md` yourself.
 7. Fill the score sheet; add a JSONL record (see schema).
 

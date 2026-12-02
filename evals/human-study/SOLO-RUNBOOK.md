@@ -43,7 +43,7 @@ beginner. If you want to test task-novelty, pick a task in a stack you do not us
 2. Open OpenCode in the workspace and paste the prompt from `SESSION.md`.
 3. Do not give yourself hints beyond the task text. If you get stuck for more than
    3 minutes, record a self-intervention and the reason.
-4. Stop at the first green `verify` or at 25 minutes.
+4. Stop at the first green verification or at 25 minutes.
 5. Run the hidden command from `SESSION.md`.
 6. Answer the three-question quiz, rate confidence, and write two notes: what
    helped, what was noise.

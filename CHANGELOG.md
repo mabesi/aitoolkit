@@ -390,6 +390,18 @@ brief is required. Records: `project/measurements/eval-runs-model-split.jsonl`.
   D-024. Report is local; results in
   `project/design-screen-decisions-results-2026-11-26.md`.
 
+### Fixed
+
+- The npm `bin` entry now resolves symlinks before deciding to run, so a global
+  install from the tarball works; previously the CLI exited 0 with no output.
+- The installer refuses to write or delete through symlinks that leave the project
+  root (`.agent-kit`, `.agents`, `AGENTS.md`/`CLAUDE.md`, and manifest paths).
+  A repository-supplied or accidental symlink could previously write outside the
+  repository. D-067.
+- The pilot runbook and score sheet now say "first green verification" and give
+  the command for the kit and minimal arms, instead of assuming `verify` exists.
+  124 tests.
+
 ### Decisions
 
 - Repository private until M1.

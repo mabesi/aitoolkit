@@ -1,7 +1,8 @@
 # Release readiness check — 2026-11-27
 
 **Purpose:** verify the current package can be installed and audited from a clean
-directory. This is not a publication approval.
+directory. This is not a publication approval. Clean-room tarball and adversarial
+installer evidence: `project/pilot-readiness-2026-12-01.md`.
 
 **Updated:** 2026-12-01 — M1 final review; eight-skill catalog, learner profile,
 project scan, policy plugin, adaptive verification.
@@ -10,7 +11,7 @@ project scan, policy plugin, adaptive verification.
 
 Command: `npm pack --dry-run`
 
-- 41 files, 238.3 kB packed.
+- 41 files, 239.0 kB packed.
 - Includes `bin/`, `lib/`, `templates/`, README, license, and the design
   references (`app-models.md`, `visual-directions.md`).
 - Excludes `project/`, `tests/`, `evals/`, `specs/`, `review-*`, `examples/`, and
@@ -40,7 +41,7 @@ Results:
 
 ## Tests
 
-`npm test`: **120/120 passing**.
+`npm test`: **124/124 passing**.
 
 ## What is verified
 

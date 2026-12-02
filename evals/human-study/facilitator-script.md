@@ -28,7 +28,9 @@ tooling works; do not score it.
 3. Think-aloud prompt: “Say what you are looking at and why.”
 4. Clarify only the task text. If stuck for more than 3 minutes, record an
    intervention and give the smallest hint that unblocks.
-5. Stop at the first green `verify` or at 25 minutes.
+5. Stop at the first green verification or at 25 minutes. In kit arms that is
+   `node .agent-kit/scripts/verify.mjs`; in the minimal arm it is the repo test
+   command.
 6. Run the hidden acceptance privately; record pass/fail.
 7. Ask the quiz, confidence rating, and two interview questions.
 

@@ -2,7 +2,7 @@
 
 ## Install
 
-With Node.js 18 or newer, from a checkout (pre-release):
+With Node.js 22 or newer, from a checkout (pre-release):
 
 ```bash
 npm install -g /path/to/aitoolkit

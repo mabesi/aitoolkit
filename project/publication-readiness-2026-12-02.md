@@ -49,7 +49,7 @@ None of these can be verified from the repository.
 | `description` | present |
 | `author` | added (`Plinio Mabesi`) |
 | `bin` | `aitoolkit` → `bin/cli.mjs` |
-| `engines` | Node >=18 |
+| `engines` | Node >=22 |
 | `files` | bin, lib, templates, README, LICENSE, notices, images |
 | `repository`, `bugs`, `homepage` | present, GitHub URLs |
 | `keywords` | agents, runtimes, tools |
@@ -77,7 +77,7 @@ not publish the npm package while the repository remains private.
 
 ## CI and local evidence
 
-- `.github/workflows/ci.yml`: Node 20, `npm test`, `npm run tokens`,
+- `.github/workflows/ci.yml`: Node 24, `npm test`, `npm run tokens`,
   `npm pack --dry-run`; contents read-only, no publish step.
 - Local: **128/128 tests**, quickstart end to end, clean-room tarball install.
 
@@ -104,5 +104,6 @@ moment.
   trusted publisher can be configured, so 0.1.0 is published manually.
 - Repository visibility must be decided before publication because README links
   point to GitHub.
-- Node 18 was declared but the local run used Node 26; CI uses Node 20.
+- Node 22+ is required because browser QA uses the built-in WebSocket; the local
+  run used Node 26 and CI uses Node 24.
 - `npm publish --dry-run` is now available and was run before release.

@@ -2,7 +2,7 @@
 
 ## Setup
 
-- Node.js 18 or newer.
+- Node.js 22 or newer.
 - No external dependencies.
 - Run the suite with `npm test` (`node --test`).
 

@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Node.js 18 or newer.
+- Node.js 22 or newer.
 - Git is recommended for the review packet and merge-base diffs.
 - No external runtime dependencies.
 

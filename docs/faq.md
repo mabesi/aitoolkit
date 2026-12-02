@@ -33,7 +33,7 @@ terms.
 
 ## Does it need Node?
 
-Yes, for the installer and deterministic scripts. Node 18 or newer.
+Yes, for the installer and deterministic scripts. Node 22 or newer. Browser QA uses the built-in WebSocket, which Node 18/20 do not expose globally.
 
 ## Can I use it in a monorepo?
 

@@ -18,7 +18,8 @@ review, or human judgment.
 
 - Phase: **M1 complete** (2026-12-01); M2 in progress. The CLI exists; there is no
   npm release yet.
-- Repository visibility: **private.** Publication requires explicit approval.
+- Repository visibility: **public** since 2026-12-02. Publication still requires
+  explicit approval.
 - Language: **English only** for every versioned artifact. No Portuguese version.
 - Package identity: `aitoolkit`. npm returned HTTP 404 on 2026-12-02; revalidate
   immediately before publication.
@@ -68,7 +69,7 @@ Do not re-litigate these without new evidence:
 
 - OpenCode first; cross-runtime support counts only after a discovery probe.
 - Only the package is versioned; `specs/`, `examples/`, `graphify-out/` are local.
-- Repository stays private until M1.
+- Repository is public since 2026-12-02; publication still requires approval.
 - English-only artifacts.
 - Package name `aitoolkit`.
 - No telemetry and no runtime network calls.

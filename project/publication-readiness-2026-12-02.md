@@ -102,8 +102,8 @@ moment.
 
 - 2FA and trusted publishing are user actions. The package must exist before a
   trusted publisher can be configured, so 0.1.0 is published manually.
-- Repository visibility must be decided before publication because README links
-  point to GitHub.
+- Repository is public since 2026-12-02; README links resolve and provenance is
+  possible.
 - Node 22+ is required because browser QA uses the built-in WebSocket; the local
   run used Node 26 and CI uses Node 24.
 - `npm publish --dry-run` is now available and was run before release.

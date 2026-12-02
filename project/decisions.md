@@ -20,7 +20,7 @@ package imports. They are inputs to design, not deliverables.
 
 ## D-002 — 2026-11-25 — Repository private until M1
 
-**Decision:** keep `mabesi/agent-kit` private until the M1 foundation is complete
+**Decision:** keep `mabesi/aitoolkit` private until the M1 foundation is complete
 and verified.
 
 **Rationale:** `project/` contains internal analysis and third-party critique that
@@ -1128,7 +1128,8 @@ preflight and the write is out of scope.
 
 **Decision:** the npm package is `aitoolkit`, the display name is **AI Toolkit**,
 the CLI is `aitoolkit`, the project directory is `.aitoolkit/`, and skill IDs use
-the `atk-` prefix. The GitHub repository remains `mabesi/agent-kit`.
+the `atk-` prefix. The GitHub repository is `mabesi/aitoolkit`, renamed from
+`agent-kit` on 2026-12-02.
 
 **Reason:** npm rejected `agent-kit` with `403 Package name too similar to
 existing package agentkit`. The scoped suggestion was declined; a distinct

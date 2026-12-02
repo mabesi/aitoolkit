@@ -47,10 +47,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mabesi/agent-kit.git"
+    "url": "git+https://github.com/mabesi/aitoolkit.git"
   },
   "bugs": {
-    "url": "https://github.com/mabesi/agent-kit/issues"
+    "url": "https://github.com/mabesi/aitoolkit/issues"
   },
-  "homepage": "https://github.com/mabesi/agent-kit#readme"
+  "homepage": "https://github.com/mabesi/aitoolkit#readme"
 }

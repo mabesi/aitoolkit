@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   reads **AI Toolkit**; `logo.png` remains the icon-only mark.
 - Renamed before first publication: npm package `aitoolkit`, display name
   **AI Toolkit**, CLI `aitoolkit`, project directory `.aitoolkit/`, and skill IDs
-  `atk-*`. The repository URL remains `mabesi/agent-kit`. D-069.
+  `atk-*`. The repository URL remains `mabesi/aitoolkit`. D-069.
 First public release. It installs a canonical `.agents/skills/` tree, the router,
 verification, and optional local tools for OpenCode, Codex, Cursor, and
 Antigravity.

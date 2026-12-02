@@ -9,7 +9,7 @@ attempt at **04:10Z** was rejected:
 
 ```text
 403 Package name too similar to existing package agentkit; try renaming your
-package to '@mabesi/agent-kit' and publishing with 'npm publish --access=public'
+package to '@mabesi/aitoolkit' and publishing with 'npm publish --access=public'
 ```
 
 `agentkit` is an existing package. The package was renamed to `aitoolkit`; the
@@ -32,7 +32,7 @@ Only the PUT will confirm. Revalidate immediately before publication.
 **`mabesi`** (verified 2026-12-02). Still required before release:
 
 - two-factor authentication enabled on the account;
-- trusted publishing for `mabesi/agent-kit` (preferred) or a scoped token created
+- trusted publishing for `mabesi/aitoolkit` (preferred) or a scoped token created
   outside the repository;
 - ownership/scope of `aitoolkit` confirmed at publish time.
 

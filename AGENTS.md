@@ -23,7 +23,8 @@ review, or human judgment.
 - Package identity: `aitoolkit`. npm returned HTTP 404 on 2026-12-02; revalidate
   immediately before publication.
 - Release commit `0.1.0` prepared; not published. Renamed from `agent-kit` to
-  `aitoolkit` / AI Toolkit on 2026-12-02 (D-069); the repository URL is unchanged.
+  `aitoolkit` / AI Toolkit on 2026-12-02 (D-069); the repository is
+  `mabesi/aitoolkit`.
 - License: MIT for project code. Third-party reference material stays under its
   own license and is never distributed.
 

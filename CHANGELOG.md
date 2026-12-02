@@ -174,6 +174,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Claude Code 2.1.334: install and shim verified in two fixtures; the discovery
   probe cannot run because the Free plan does not include Claude Code and no trial
   or alternate account is available. No support claim.
+- M2.6 regression guard: a planted regression that keeps the visible tests green
+  is caught by the hidden acceptance check, and the report records the failure.
+  128 tests.
 - Browser QA flows gained `hover` (CDP mouse input) and `upload` (CDP file input,
   `file` or `files`). `--focus-style` flags focusables whose computed outline,
   box-shadow, border, and background do not change on keyboard focus. 127 tests.

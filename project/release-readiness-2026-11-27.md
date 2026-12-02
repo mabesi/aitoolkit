@@ -41,7 +41,7 @@ Results:
 
 ## Tests
 
-`npm test`: **127/127 passing**.
+`npm test`: **128/128 passing**.
 
 ## What is verified
 
@@ -50,6 +50,7 @@ Results:
   warning.
 - The tarball does not contain local reference or review material.
 - The router and skills are within their token caps.
+- A deliberate regression that keeps visible tests green is caught by hidden acceptance.
 
 ## What is not verified
 

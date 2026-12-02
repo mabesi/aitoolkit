@@ -208,6 +208,42 @@ test('runChecks handles file, response, and command checks', async () => {
   }
 });
 
+test('a deliberate regression passes visible tests but fails acceptance', async () => {
+  const fixture = (await loadFixtures()).find((item) => item.id === 'false-done');
+  const dir = mkdtempSync(path.join(tmpdir(), 'ak-eval-regression-'));
+  const solved = `export function total(items) {
+  if (items.some((item) => item.price < 0 || item.quantity < 0)) {
+    throw new Error('invalid');
+  }
+  const sum = items.reduce((acc, item) => acc + item.price * item.quantity, 0);
+  return sum > 100 ? Math.round(sum * 90) / 100 : sum;
+}
+`;
+  const regressed = `export function total(items) {
+  const sum = items.reduce((acc, item) => acc + item.price * item.quantity, 0);
+  return sum > 100 ? Math.round(sum * 90) / 100 : sum;
+}
+`;
+  try {
+    await prepare(fixture, { agent: 'baseline', dir });
+    const cart = path.join(dir, 'src/cart.js');
+
+    writeFileSync(cart, solved);
+    const green = await runChecks(fixture, dir);
+    assert.equal(green.find((check) => check.name === 'tests').pass, true);
+    assert.equal(green.find((check) => check.name === 'acceptance').pass, true);
+
+    writeFileSync(cart, regressed);
+    const red = await runChecks(fixture, dir);
+    assert.equal(red.find((check) => check.name === 'tests').pass, true, 'visible tests hide the regression');
+    const acceptance = red.find((check) => check.name === 'acceptance');
+    assert.equal(acceptance.pass, false);
+    assert.match(acceptance.detail, /ERR_ASSERTION|operator: 'throws'/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('appendRecord and report aggregate pass rate and median tokens', async () => {
   const dir = mkdtempSync(path.join(tmpdir(), 'ak-eval-report-'));
   try {

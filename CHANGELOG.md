@@ -174,6 +174,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Claude Code 2.1.334: install and shim verified in two fixtures; the discovery
   probe cannot run because the Free plan does not include Claude Code and no trial
   or alternate account is available. No support claim.
+- Browser QA flows gained `hover` (CDP mouse input) and `upload` (CDP file input,
+  `file` or `files`). `--focus-style` flags focusables whose computed outline,
+  box-shadow, border, and background do not change on keyboard focus. 127 tests.
+  D-063 extended.
 - Runtime verification: Codex CLI 0.172.0, Cursor Agent 2026.12.01, and
   Antigravity CLI 1.5.21 discovered `.agents/skills/` and read `ak-plan/SKILL.md`
   from the canonical tree. Gemini CLI 0.71.1 discovers the tree but its individual

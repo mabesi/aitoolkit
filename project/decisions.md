@@ -1040,9 +1040,14 @@ No WCAG-conformance claim.
 baseline diff catches a changed page above the threshold, and the prior console,
 contrast, flow, screenshot, and overflow checks still pass. 113 tests.
 
-**Limits:** keyboard checks reachability, not focus-indicator styling; the pixel
-diff is sensitive to fonts/rendering and needs a stable environment; no hover, file
-upload, or multi-tab. No WCAG-conformance claim.
+**Limits:** keyboard checks reachability; `--focus-style` compares computed
+outline, box-shadow, border, and background, so transform/filter-only indicators
+are missed; the pixel diff is sensitive to fonts/rendering; multi-tab is not
+covered. No WCAG-conformance claim.
+
+**Update 2026-12-01:** flows gained `hover` (CDP mouse input) and `upload` (CDP
+file input). `--focus-style` adds the focus-indicator check. Tests cover hover,
+single-file upload, a missing indicator, and a visible one. 127 tests.
 
 **Status:** shipped as optional tools.
 

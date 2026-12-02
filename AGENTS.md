@@ -202,7 +202,7 @@ original file. Its absence must never block implementation.
 - **M2 — Reliability (in progress):** human pilot; pricing and the final
   three-repetition matrix are recorded in `project/final-matrix-2026-12-01.md`.
 - **M3 — Differentiation:** design pipeline, `ui-audit`/`browser-qa` (static,
-  served, contrast, keyboard, baseline diff, simple form flows), `graph` client
-  (local index with fallback), hover/upload flows, additional runtimes.
+  served, contrast, keyboard, focus-style, baseline diff, hover/upload flows),
+  `graph` client (local index with fallback), additional runtimes.
 
 Details: `project/implementation-plan.md` and `docs/roadmap.md`.

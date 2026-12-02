@@ -193,12 +193,14 @@ confirm in the source before editing.
 a served URL in the installed Chrome/Chromium and reports horizontal overflow,
 missing accessible names, form labels, image alt text, `lang`, and title.
 `--console` captures console errors; `--contrast` checks text contrast with computed
-styles; `--keyboard` walks focusables with Tab; `--screenshots <dir>` saves a PNG
-per width; `--baseline <dir> --max-diff 0.01` compares against a previous run;
-`--flow <file>` runs a small JSON flow (`fill`, `click`, `expectText`, `expectUrl`,
-`wait`). `agent-kit browser-qa <url>` is the served-app alias with console errors,
-contrast, and keyboard enabled. It does not cover hover, file upload, multi-tab, or
-visual diff beyond the configured threshold; contrast is skipped for image/gradient
+styles; `--keyboard` walks focusables with Tab; `--focus-style` checks that each
+focusable changes outline, box-shadow, border, or background on keyboard focus;
+`--screenshots <dir>` saves a PNG per width; `--baseline <dir> --max-diff 0.01`
+compares against a previous run; `--flow <file>` runs a small JSON flow (`fill`,
+`click`, `hover`, `upload`, `expectText`, `expectUrl`, `wait`). `agent-kit
+browser-qa <url>` is the served-app alias with console errors, contrast, and
+keyboard enabled. It does not cover multi-tab; focus detection ignores
+transform/filter-only indicators; contrast is skipped for image/gradient
 backgrounds.
 
 ### Project and learner profile

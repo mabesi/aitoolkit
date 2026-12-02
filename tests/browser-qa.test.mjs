@@ -41,6 +41,44 @@ const CONTRAST = `<!doctype html>
   <p style="color:#aaa;font-size:14px">low contrast text</p>
 </body></html>`;
 
+const INTERACTIVE = `<!doctype html>
+<html lang="en"><head><title>Interactive</title>
+<style>#hover{width:120px;height:40px}</style></head>
+<body style="margin:0">
+  <button id="hover">Hover</button>
+  <label for="file">File</label><input id="file" type="file">
+  <div id="out">idle</div>
+  <script>
+    document.getElementById('hover').addEventListener('mouseenter', function () {
+      document.getElementById('out').textContent = 'hovered';
+    });
+    document.getElementById('file').addEventListener('change', function () {
+      const file = document.getElementById('file').files[0];
+      document.getElementById('out').textContent = file ? file.name : 'none';
+    });
+  </script>
+</body></html>`;
+
+const FOCUS = `<!doctype html>
+<html lang="en"><head><title>Focus</title>
+<style>
+  button { margin: 8px; }
+  #bad { outline: none; }
+  #good:focus-visible { outline: 3px solid #000; }
+</style></head>
+<body style="margin:0">
+  <button id="bad">Bad</button>
+  <button id="good">Good</button>
+</body></html>`;
+
+const FOCUS_OK = `<!doctype html>
+<html lang="en"><head><title>Focus ok</title>
+<style>
+  button { margin: 8px; }
+  button:focus-visible { outline: 3px solid #000; }
+</style></head>
+<body style="margin:0"><button id="good">Good</button></body></html>`;
+
 const BAD = `<!doctype html>
 <html lang="en"><head><title>Served bad</title>
 <script>console.error('boom');</script></head>
@@ -54,7 +92,14 @@ async function serve() {
   let current = GOOD;
   const server = createServer((req, res) => {
     res.writeHead(200, { 'content-type': 'text/html' });
-    const pages = { '/bad': BAD, '/form': FORM, '/contrast': CONTRAST };
+    const pages = {
+      '/bad': BAD,
+      '/form': FORM,
+      '/contrast': CONTRAST,
+      '/interactive': INTERACTIVE,
+      '/focus': FOCUS,
+      '/focus-ok': FOCUS_OK,
+    };
     res.end(pages[req.url] ?? current);
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -148,6 +193,76 @@ test('browser-qa runs a form flow', { skip: !browser }, async () => {
   } finally {
     await app.close();
     rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('browser-qa hovers and uploads a file', { skip: !browser }, async () => {
+  const app = await serve();
+  const dir = mkdtempSync(path.join(tmpdir(), 'ak-flow-io-'));
+  try {
+    const upload = path.join(dir, 'upload.txt');
+    writeFileSync(upload, 'hello');
+    const flow = path.join(dir, 'flow.json');
+    writeFileSync(
+      flow,
+      JSON.stringify([
+        { hover: '#hover' },
+        { expectText: 'hovered' },
+        { upload: '#file', file: upload },
+        { expectText: 'upload.txt' },
+      ]),
+    );
+    const { stdout } = await execFileAsync(
+      process.execPath,
+      [script, '--url', `${app.url}/interactive`, '--flow', flow, '--widths', '320', '--json'],
+      { encoding: 'utf8', timeout: 60000 },
+    );
+    const result = JSON.parse(stdout);
+    assert.equal(result[0].flow.ok, true);
+    assert.equal(result[0].flow.steps, 4);
+  } finally {
+    await app.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('browser-qa reports a missing focus indicator', { skip: !browser }, async () => {
+  const app = await serve();
+  try {
+    let failure;
+    try {
+      await execFileAsync(
+        process.execPath,
+        [script, '--url', `${app.url}/focus`, '--focus-style', '--widths', '320', '--json'],
+        { encoding: 'utf8', timeout: 60000 },
+      );
+    } catch (error) {
+      failure = error;
+    }
+    assert.ok(failure, 'expected a non-zero exit');
+    const result = JSON.parse(failure.stdout);
+    assert.equal(result[0].keyboard.ok, false);
+    const names = result[0].keyboard.missing.map((item) => item.name);
+    assert.ok(names.includes('Bad'));
+    assert.ok(!names.includes('Good'));
+  } finally {
+    await app.close();
+  }
+});
+
+test('browser-qa accepts a visible focus indicator', { skip: !browser }, async () => {
+  const app = await serve();
+  try {
+    const { stdout } = await execFileAsync(
+      process.execPath,
+      [script, '--url', `${app.url}/focus-ok`, '--focus-style', '--widths', '320', '--json'],
+      { encoding: 'utf8', timeout: 60000 },
+    );
+    const result = JSON.parse(stdout);
+    assert.equal(result[0].keyboard.ok, true);
+    assert.deepEqual(result[0].keyboard.missing, []);
+  } finally {
+    await app.close();
   }
 });
 

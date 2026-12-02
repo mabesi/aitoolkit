@@ -55,14 +55,15 @@ Shipped:
 - `ui-audit`: local Chrome/Chromium check for 320/375/1280 overflow, accessible
   names, labels, image alt, `lang`, and title on a static HTML file or served URL;
 - `browser-qa`: served-app alias with console errors, contrast, keyboard
-  traversal, screenshots, baseline pixel diff, and a small JSON form flow (`fill`,
-  `click`, `expectText`, `expectUrl`, `wait`);
+  traversal and focus-style checks, screenshots, baseline pixel diff, and a small
+  JSON flow (`fill`, `click`, `hover`, `upload`, `expectText`, `expectUrl`,
+  `wait`);
 - `graph`: local `graphify-out/graph.json` status, query, and explain with mtime
   freshness and `rg`/`grep` fallback.
 
 Planned:
 
-- hover/file upload/multi-tab flows and focus-indicator styling;
+- multi-tab flows;
 - runtime probes and adapters for Codex, Cursor, and other harnesses;
 - deeper security integration with external scanners.
 

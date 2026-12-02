@@ -130,7 +130,7 @@ function auditInPage(contrast) {
 }
 
 function parseArgs(argv) {
-  const options = { target: null, widths: [320, 375, 1280], json: false, consoleErrors: false, contrast: false, keyboard: false, screenshots: null, baseline: null, maxDiff: 0.01, flow: null, flowTimeout: 5000, wait: 600 };
+  const options = { target: null, widths: [320, 375, 1280], json: false, consoleErrors: false, contrast: false, keyboard: false, focusStyle: false, screenshots: null, baseline: null, maxDiff: 0.01, flow: null, flowTimeout: 5000, wait: 600 };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--file' || arg === '--url') options.target = argv[++i];
@@ -143,6 +143,7 @@ function parseArgs(argv) {
     else if (arg === '--console') options.consoleErrors = true;
     else if (arg === '--contrast') options.contrast = true;
     else if (arg === '--keyboard') options.keyboard = true;
+    else if (arg === '--focus-style') options.focusStyle = true;
     else if (arg === '--baseline') options.baseline = path.resolve(argv[++i]);
     else if (arg === '--max-diff') options.maxDiff = Number.parseFloat(argv[++i]);
     else if (arg === '--flow') options.flow = path.resolve(argv[++i]);
@@ -154,7 +155,7 @@ function parseArgs(argv) {
   }
   if (!options.target) {
     throw new Error(
-      'usage: ui-audit <file.html|url> [--widths 320,375,1280] [--console] [--contrast] [--keyboard] [--flow file] [--screenshots dir] [--baseline dir] [--json]',
+      'usage: ui-audit <file.html|url> [--widths 320,375,1280] [--console] [--contrast] [--keyboard] [--focus-style] [--flow file] [--screenshots dir] [--baseline dir] [--json]',
     );
   }
   if (options.widths.length === 0) throw new Error('--widths must include at least one positive integer');
@@ -235,6 +236,45 @@ async function waitFor(cdp, expression, timeoutMs) {
   return false;
 }
 
+async function hoverElement(cdp, selector) {
+  const point = await evaluate(
+    cdp,
+    `(() => {
+      const el = document.querySelector(${JSON.stringify(selector)});
+      if (!el) return null;
+      el.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const rect = el.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return null;
+      return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    })()`,
+  );
+  if (!point) throw new Error(`hover: selector not found or not visible: ${selector}`);
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: point.x, y: point.y });
+}
+
+async function uploadFiles(cdp, selector, files) {
+  const resolved = files.map((file) => path.resolve(process.cwd(), file));
+  for (const file of resolved) {
+    if (!existsSync(file)) throw new Error(`upload: file not found: ${file}`);
+  }
+  await cdp.send('DOM.enable');
+  const { root } = await cdp.send('DOM.getDocument', { depth: -1 });
+  const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector });
+  if (!nodeId) throw new Error(`upload: selector not found: ${selector}`);
+  await cdp.send('DOM.setFileInputFiles', { nodeId, files: resolved });
+  await evaluate(
+    cdp,
+    `(() => {
+      const el = document.querySelector(${JSON.stringify(selector)});
+      if (!el) return false;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+      return true;
+    })()`,
+  );
+}
+
 async function runFlow(cdp, flow, timeoutMs) {
   try {
     for (const step of flow) {
@@ -250,6 +290,12 @@ async function runFlow(cdp, flow, timeoutMs) {
           `(() => { const el = document.querySelector(${JSON.stringify(step.click)}); if (!el) return false; el.click(); return true; })()`,
         );
         if (!ok) throw new Error(`click: selector not found: ${step.click}`);
+      } else if (step.hover !== undefined) {
+        await hoverElement(cdp, step.hover);
+      } else if (step.upload !== undefined) {
+        const files = Array.isArray(step.files) ? step.files : step.file ? [step.file] : [];
+        if (files.length === 0) throw new Error('upload: file or files is required');
+        await uploadFiles(cdp, step.upload, files);
       } else if (step.expectText !== undefined) {
         const ok = await waitFor(
           cdp,
@@ -284,10 +330,11 @@ function slugFor(target) {
     .slice(0, 60) || 'page';
 }
 
-async function runKeyboard(cdp) {
+async function runKeyboard(cdp, checkStyle = false) {
   const focusables = await evaluate(
     cdp,
     `(() => {
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
       const selector = 'a[href],button,input:not([type=hidden]),select,textarea,[tabindex]:not([tabindex="-1"])';
       return [...document.querySelectorAll(selector)]
         .filter((el) => {
@@ -298,14 +345,29 @@ async function runKeyboard(cdp) {
         .map((el, index) => {
           el.setAttribute('data-ak-focus', String(index));
           const name = (el.getAttribute('aria-label') || el.textContent || el.name || '').trim().slice(0, 60);
-          return { index, tag: el.tagName.toLowerCase(), name };
+          const style = getComputedStyle(el);
+          return {
+            index,
+            tag: el.tagName.toLowerCase(),
+            name,
+            style: [
+              style.outlineStyle,
+              style.outlineWidth,
+              style.outlineColor,
+              style.outlineOffset,
+              style.boxShadow,
+              style.borderColor,
+              style.backgroundColor,
+            ].join('|'),
+          };
         });
     })()`,
   );
   if (!Array.isArray(focusables) || focusables.length === 0) {
-    return { ok: true, focusables: 0, order: [], unreached: [] };
+    return { ok: true, focusables: 0, order: [], unreached: [], missing: [] };
   }
   const order = [];
+  const missing = [];
   for (let step = 0; step < focusables.length + 2; step += 1) {
     await cdp.send('Input.dispatchKeyEvent', {
       type: 'keyDown',
@@ -321,11 +383,34 @@ async function runKeyboard(cdp) {
       windowsVirtualKeyCode: 9,
       nativeVirtualKeyCode: 9,
     });
-    const index = await evaluate(
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    const active = await evaluate(
       cdp,
-      `document.activeElement?.getAttribute('data-ak-focus') ?? null`,
+      `(() => {
+        const el = document.activeElement;
+        if (!el) return null;
+        const s = getComputedStyle(el);
+        return {
+          index: el.getAttribute('data-ak-focus'),
+          style: [
+            s.outlineStyle,
+            s.outlineWidth,
+            s.outlineColor,
+            s.outlineOffset,
+            s.boxShadow,
+            s.borderColor,
+            s.backgroundColor,
+          ].join('|'),
+        };
+      })()`,
     );
-    if (index !== null) order.push(Number(index));
+    if (active && active.index !== null) {
+      const index = Number(active.index);
+      order.push(index);
+      if (checkStyle && focusables[index] && active.style === focusables[index].style) {
+        missing.push({ index, tag: focusables[index].tag, name: focusables[index].name });
+      }
+    }
   }
   await evaluate(
     cdp,
@@ -333,7 +418,13 @@ async function runKeyboard(cdp) {
   );
   const reached = new Set(order);
   const unreached = focusables.filter((item) => !reached.has(item.index));
-  return { ok: unreached.length === 0, focusables: focusables.length, order, unreached };
+  return {
+    ok: unreached.length === 0 && missing.length === 0,
+    focusables: focusables.length,
+    order,
+    unreached,
+    missing,
+  };
 }
 
 async function imageDiff(cdp, currentPath, baselinePath) {
@@ -456,8 +547,8 @@ async function auditTarget(browser, target, widths, options = {}) {
         const flowResult = await runFlow(cdp, flow, options.flowTimeout ?? 5000);
         if (results[0]) results[0].flow = flowResult;
       }
-      if (options.keyboard) {
-        const keyboard = await runKeyboard(cdp);
+      if (options.keyboard || options.focusStyle) {
+        const keyboard = await runKeyboard(cdp, options.focusStyle);
         if (results[0]) results[0].keyboard = keyboard;
       }
       if (options.baseline && options.screenshots) {
@@ -513,6 +604,7 @@ async function main() {
           (result.consoleErrors ? ` console=${result.consoleErrors.length}` : '') +
           (result.flow ? ` flow=${result.flow.ok ? 'PASS' : 'FAIL'}` : '') +
           (result.keyboard ? ` keyboard=${result.keyboard.ok ? 'PASS' : 'FAIL'}` : '') +
+          (result.keyboard?.missing?.length ? ` focus-missing=${result.keyboard.missing.length}` : '') +
           (result.diff
             ? ` diff=${result.diff.ok ? (result.diff.ratio * 100).toFixed(1) + '%' : 'FAIL'}`
             : '') +

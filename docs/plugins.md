@@ -35,14 +35,15 @@ truth and does not call the network.
 `ui-audit` is a local Chrome/Chromium check for a static HTML file or served URL:
 horizontal overflow at 320/375/1280, accessible names, form labels, image alt text,
 `lang`, and title. `--console` captures console errors; `--contrast` checks text
-contrast; `--keyboard` walks focusables with Tab; `--screenshots` saves a PNG per
-width; `--baseline --max-diff` compares against a previous run; `--flow` runs a
-small JSON flow (`fill`, `click`, `expectText`, `expectUrl`, `wait`).
-`browser-qa <url>` is the served-app alias with console, contrast, and keyboard
-enabled.
+contrast; `--keyboard` walks focusables with Tab; `--focus-style` flags focusables
+whose outline, box-shadow, border, and background do not change on keyboard focus;
+`--screenshots` saves a PNG per width; `--baseline --max-diff` compares against a
+previous run; `--flow` runs a small JSON flow (`fill`, `click`, `hover`, `upload`,
+`expectText`, `expectUrl`, `wait`). `browser-qa <url>` is the served-app alias with
+console, contrast, and keyboard enabled.
 
-It does not cover hover, file upload, multi-tab, or focus-indicator styling.
-Contrast is skipped for image/gradient backgrounds.
+It does not cover multi-tab. Focus detection misses transform/filter-only
+indicators; contrast is skipped for image/gradient backgrounds.
 
 ### `deep-sec`
 

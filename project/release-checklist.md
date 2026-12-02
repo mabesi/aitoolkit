@@ -14,8 +14,12 @@ Status: draft. **No publication without explicit maintainer approval at the time
 
 ## Package identity
 
-- Revalidate the npm name `agent-kit` immediately before publication.
+- Revalidate the npm name `agent-kit` immediately before publication. Last check:
+  2026-12-02T02:10Z, E404 (unpublished); see
+  `project/publication-readiness-2026-12-02.md`.
 - Confirm the scope or owner and account access.
+- Confirm the repository will be public: README doc links use absolute GitHub
+  URLs and break while the repository is private.
 - Remove `"private": true` only for the release commit.
 - Set the Semantic Versioning number; update `CHANGELOG.md`.
 - Confirm the `files` allowlist still covers `bin/`, `lib/`, `templates/`,

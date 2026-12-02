@@ -174,6 +174,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Claude Code 2.1.334: install and shim verified in two fixtures; the discovery
   probe cannot run because the Free plan does not include Claude Code and no trial
   or alternate account is available. No support claim.
+- Publication prep: npm name `agent-kit` rechecked on 2026-12-02 (E404,
+  unpublished); metadata audit; packed README links made absolute because `docs/`,
+  `CONTRIBUTING.md`, and `SECURITY.md` are not in the tarball;
+  `THIRD-PARTY-NOTICES.md` no longer links to `project/`. 128 tests.
 - Docs audit: quickstart verified from the packed tarball (`scan` before `verify`,
   missing `verify.json` behavior documented); CLI reference covers all commands and
   four targets; FAQ runtime and network answers corrected; README no longer links

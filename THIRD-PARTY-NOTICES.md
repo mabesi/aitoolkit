@@ -15,7 +15,8 @@ versioned**, not distributed, and not part of the npm package.
 
 Each local snapshot retains its upstream `LICENSE` and, where present, `NOTICE`
 file. Restore commands and attribution obligations are recorded in
-[project/reference-sources.md](./project/reference-sources.md).
+`project/reference-sources.md` in the repository; `project/` is not part of the
+npm package.
 
 Nothing from these repositories is imported by agent-kit code. No upstream
 install script was executed. If any concept or wording from a reference is

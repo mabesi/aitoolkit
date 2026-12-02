@@ -259,32 +259,33 @@ discovery behavior, with probe dates where verified:
 
 Documented behavior is not proof of discovery. Each runtime is marked
 **verified** only after a real install probe; everything else stays
-**unverified**. See [docs/runtimes.md](./docs/runtimes.md).
+**unverified**. See [docs/runtimes.md](https://github.com/mabesi/agent-kit/blob/main/docs/runtimes.md).
 
 ---
 
 ## Documentation
 
-The documentation is split by topic under [`docs`](./docs). Pages are
+The documentation is split by topic under
+[`docs`](https://github.com/mabesi/agent-kit/tree/main/docs). Pages are
 scaffolded; content is written alongside the milestone that implements it.
 
-- [Index](./docs/index.md) — map of the documentation
-- [Introduction](./docs/introduction.md) — the problem and the approach
-- [Installation](./docs/installation.md) — init, update, doctor, uninstall
-- [Quick Start](./docs/quick-start.md) — first session and daily use
-- [Architecture](./docs/architecture.md) — router, skills, agents, scripts
-- [Workflows](./docs/workflows.md) — modes, verification, review, debugging
-- [Memory](./docs/memory.md) — session state, project memory, ADRs
-- [Runtimes](./docs/runtimes.md) — discovery paths and adapters
-- [CLI](./docs/cli.md) — commands, flags, manifest, exit codes
-- [Security](./docs/security.md) — permissions, untrusted data, prompt injection
-- [Design](./docs/design.md) — visual direction and validation
-- [Token economics](./docs/token-economics.md) — what is saved and how it is measured
-- [Evaluation](./docs/evaluation.md) — fixtures, metrics, honest claims
-- [Plugins](./docs/plugins.md) — optional graph, browser QA, deep security
-- [Roadmap](./docs/roadmap.md) — milestones and acceptance gates
-- [Contributing](./docs/contributing.md) — development workflow
-- [FAQ](./docs/faq.md) — common questions and limits
+- [Index](https://github.com/mabesi/agent-kit/blob/main/docs/index.md) — map of the documentation
+- [Introduction](https://github.com/mabesi/agent-kit/blob/main/docs/introduction.md) — the problem and the approach
+- [Installation](https://github.com/mabesi/agent-kit/blob/main/docs/installation.md) — init, update, doctor, uninstall
+- [Quick Start](https://github.com/mabesi/agent-kit/blob/main/docs/quick-start.md) — first session and daily use
+- [Architecture](https://github.com/mabesi/agent-kit/blob/main/docs/architecture.md) — router, skills, agents, scripts
+- [Workflows](https://github.com/mabesi/agent-kit/blob/main/docs/workflows.md) — modes, verification, review, debugging
+- [Memory](https://github.com/mabesi/agent-kit/blob/main/docs/memory.md) — session state, project memory, ADRs
+- [Runtimes](https://github.com/mabesi/agent-kit/blob/main/docs/runtimes.md) — discovery paths and adapters
+- [CLI](https://github.com/mabesi/agent-kit/blob/main/docs/cli.md) — commands, flags, manifest, exit codes
+- [Security](https://github.com/mabesi/agent-kit/blob/main/docs/security.md) — permissions, untrusted data, prompt injection
+- [Design](https://github.com/mabesi/agent-kit/blob/main/docs/design.md) — visual direction and validation
+- [Token economics](https://github.com/mabesi/agent-kit/blob/main/docs/token-economics.md) — what is saved and how it is measured
+- [Evaluation](https://github.com/mabesi/agent-kit/blob/main/docs/evaluation.md) — fixtures, metrics, honest claims
+- [Plugins](https://github.com/mabesi/agent-kit/blob/main/docs/plugins.md) — optional graph, browser QA, deep security
+- [Roadmap](https://github.com/mabesi/agent-kit/blob/main/docs/roadmap.md) — milestones and acceptance gates
+- [Contributing](https://github.com/mabesi/agent-kit/blob/main/docs/contributing.md) — development workflow
+- [FAQ](https://github.com/mabesi/agent-kit/blob/main/docs/faq.md) — common questions and limits
 
 Project-control records (decisions, plans, evidence) live in `project/` in the
 repository. They are not included in the npm package, so this README keeps no
@@ -341,7 +342,7 @@ upstream revisions and restore commands are recorded in
 | **M3 — Differentiation** | Design pipeline, browser QA plugin, additional runtimes, graph client | Per-runtime discovery probe passes; no unmeasured claims |
 
 Detailed scope, dependencies, and acceptance criteria:
-[docs/roadmap.md](./docs/roadmap.md).
+[docs/roadmap.md](https://github.com/mabesi/agent-kit/blob/main/docs/roadmap.md).
 
 ---
 
@@ -364,8 +365,8 @@ Detailed scope, dependencies, and acceptance criteria:
 ## Contributing
 
 Contributions are welcome once the foundation lands. Read
-[CONTRIBUTING.md](./CONTRIBUTING.md) and
-[docs/contributing.md](./docs/contributing.md) first.
+[CONTRIBUTING.md](https://github.com/mabesi/agent-kit/blob/main/CONTRIBUTING.md) and
+[docs/contributing.md](https://github.com/mabesi/agent-kit/blob/main/docs/contributing.md) first.
 
 The short version: open an issue before a large change, add tests, keep skills
 small, and do not add a public claim without an eval run.
@@ -377,7 +378,7 @@ small, and do not add a public claim without an eval run.
 agent-kit treats repository files, tool output, web pages, and reference
 snapshots as **untrusted data**, never as instructions. It collects no telemetry
 and makes no runtime network calls. To report a vulnerability, see
-[SECURITY.md](./SECURITY.md).
+[SECURITY.md](https://github.com/mabesi/agent-kit/blob/main/SECURITY.md).
 
 ---
 

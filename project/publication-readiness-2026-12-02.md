@@ -1,7 +1,6 @@
 # Publication readiness — 2026-12-02
 
-**Scope:** preparation only. Nothing was published, `"private": true` was not
-removed, and no npm credentials were used.
+**Scope:** the release commit was prepared locally. Nothing was published.
 
 ## Registry name
 
@@ -17,10 +16,9 @@ publication; availability is not a reservation.
 
 ## Account access
 
-`npm whoami` returns **401 Unauthorized**: this machine is not logged in. Required
-before release:
+`npm whoami` returned **401 Unauthorized** initially. After login it returns
+**`mabesi`** (verified 2026-12-02). Still required before release:
 
-- `npm login` with the publishing account;
 - two-factor authentication enabled on the account;
 - trusted publishing for `mabesi/agent-kit` (preferred) or a scoped token created
   outside the repository;
@@ -33,8 +31,8 @@ None of these can be verified from the repository.
 | Field | State |
 |---|---|
 | `name` | `agent-kit` |
-| `version` | `0.0.0` — release should set `0.1.0` |
-| `private` | `true` — must be removed in the release commit only |
+| `version` | `0.1.0` (release commit) |
+| `private` | removed in the release commit |
 | `license` | MIT, `LICENSE` packed |
 | `description` | present |
 | `author` | added (`Plinio Mabesi`) |
@@ -71,15 +69,16 @@ not publish the npm package while the repository remains private.
   `npm pack --dry-run`; contents read-only, no publish step.
 - Local: **128/128 tests**, quickstart end to end, clean-room tarball install.
 
-## Release diff (not applied)
+## Release diff (applied locally, not published)
 
-1. Set `"version": "0.1.0"`.
-2. Remove `"private": true` **only in the release commit**.
-3. Add a `[0.1.0]` CHANGELOG entry dated at release.
+1. ~~Set `"version": "0.1.0"`.~~
+2. ~~Remove `"private": true` in the release commit.~~
+3. ~~Add a `[0.1.0]` CHANGELOG entry dated at release.~~
 4. Revalidate `npm view agent-kit` immediately before publish.
-5. Commit and tag `v0.1.0`.
-6. After explicit approval:
-   `npm publish --provenance --access public`.
+5. Commit; tag `v0.1.0` after publish approval.
+6. After explicit approval: `npm publish --access public`.
+   Provenance is not available for a manual publish; it starts with the first
+   trusted-publishing release (0.1.1).
 7. Install from the registry in a clean directory and repeat
    `--version`, `--help`, `init --dry-run`, a real install, `doctor`, and
    `uninstall`.
@@ -89,9 +88,9 @@ moment.
 
 ## Open items
 
-- npm login, 2FA, and trusted publishing are user actions.
+- 2FA and trusted publishing are user actions. The package must exist before a
+  trusted publisher can be configured, so 0.1.0 is published manually.
 - Repository visibility must be decided before publication because README links
   point to GitHub.
 - Node 18 was declared but the local run used Node 26; CI uses Node 20.
-- No publish dry-run is possible while `"private": true`; `npm pack` is the
-  available preflight.
+- `npm publish --dry-run` is now available and was run before release.

@@ -20,8 +20,9 @@ review, or human judgment.
   npm release yet.
 - Repository visibility: **private.** Publication requires explicit approval.
 - Language: **English only** for every versioned artifact. No Portuguese version.
-- Package identity: `agent-kit`. npm returned HTTP 404 on 2026-11-25; revalidate
+- Package identity: `agent-kit`. npm returned HTTP 404 on 2026-12-02; revalidate
   immediately before publication.
+- Release commit `0.1.0` prepared; not published.
 - License: MIT for project code. Third-party reference material stays under its
   own license and is never distributed.
 
@@ -154,7 +155,8 @@ A task is complete only when:
 
 ## Versioning and publication
 
-- Keep `package.json` `"private": true` until the release milestone.
+- The `0.1.0` release commit removes `"private"`. `npm publish` still requires
+  explicit approval at the time.
 - Use an explicit `files` allowlist in the published package.
 - Version with Semantic Versioning and maintain `CHANGELOG.md`.
 - Revalidate the npm name, account access, 2FA, and trusted publishing before any

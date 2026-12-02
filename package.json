@@ -1,7 +1,6 @@
 {
   "name": "agent-kit",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "Lightweight engineering skills that make AI coding agents think before they type.",
   "author": "Plinio Mabesi",
   "license": "MIT",

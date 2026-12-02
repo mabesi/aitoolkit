@@ -9,8 +9,9 @@ import assert from 'node:assert/strict';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
 
-test('package metadata stays private with an explicit allowlist', () => {
-  assert.equal(pkg.private, true, 'keep private until the release milestone');
+test('package metadata is ready for release with an explicit allowlist', () => {
+  assert.equal(pkg.private, undefined, 'the release commit removes private');
+  assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
   assert.ok(Array.isArray(pkg.files) && pkg.files.length > 0);
   assert.ok(pkg.files.includes('bin/'));
   assert.ok(pkg.files.includes('lib/'));

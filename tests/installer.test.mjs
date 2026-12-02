@@ -1,4 +1,16 @@
-import { existsSync, lstatSync, mkdtempSync, readFileSync, readlinkSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  readlinkSync,
+  rmSync,
+  symlinkSync,
+  unlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -7,7 +19,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { stripBlock, upsertBlock } from '../lib/installer.mjs';
-import { resolveInside } from '../lib/fs-safe.mjs';
+import { resolveInside, writeFileSafe } from '../lib/fs-safe.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const bin = path.join(root, 'bin/cli.mjs');
@@ -38,6 +50,89 @@ test('upsertBlock is idempotent and preserves surrounding content', () => {
 test('stripBlock removes only the managed block', () => {
   const text = '# Project\n\n<!-- agent-kit:start -->\nX\n<!-- agent-kit:end -->\n\nTail\n';
   assert.equal(stripBlock(text), '# Project\n\nTail');
+});
+
+test('init refuses symlinks that escape the project root', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'ak-symlink-'));
+  const outside = mkdtempSync(path.join(tmpdir(), 'ak-outside-'));
+  try {
+    symlinkSync(outside, path.join(dir, '.agent-kit'));
+    const result = run(dir, ['init']);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /symlink/);
+    assert.equal(readdirSync(outside).length, 0);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+    rmSync(outside, { recursive: true, force: true });
+  }
+
+  const dir2 = mkdtempSync(path.join(tmpdir(), 'ak-symlink-'));
+  const outside2 = mkdtempSync(path.join(tmpdir(), 'ak-outside-'));
+  try {
+    symlinkSync(outside2, path.join(dir2, '.agents'));
+    const result = run(dir2, ['init']);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /symlink/);
+    assert.equal(readdirSync(outside2).length, 0);
+    assert.equal(existsSync(path.join(dir2, '.agent-kit')), false);
+  } finally {
+    rmSync(dir2, { recursive: true, force: true });
+    rmSync(outside2, { recursive: true, force: true });
+  }
+
+  const dir3 = mkdtempSync(path.join(tmpdir(), 'ak-symlink-'));
+  const outsideDir = mkdtempSync(path.join(tmpdir(), 'ak-outside-'));
+  const outsideFile = path.join(outsideDir, 'AGENTS.md');
+  try {
+    writeFileSync(outsideFile, 'outside rules\n');
+    symlinkSync(outsideFile, path.join(dir3, 'AGENTS.md'));
+    const result = run(dir3, ['init']);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /symlink/);
+    assert.equal(readFileSync(outsideFile, 'utf8'), 'outside rules\n');
+  } finally {
+    rmSync(dir3, { recursive: true, force: true });
+    rmSync(outsideDir, { recursive: true, force: true });
+  }
+});
+
+test('writeFileSafe refuses a backup directory that escapes the project', async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'ak-backup-'));
+  const outside = mkdtempSync(path.join(tmpdir(), 'ak-outside-'));
+  try {
+    mkdirSync(path.join(dir, '.agent-kit'), { recursive: true });
+    writeFileSync(path.join(dir, '.agent-kit/router.md'), 'router\n');
+    symlinkSync(outside, path.join(dir, '.agent-kit/backups'));
+    await assert.rejects(
+      writeFileSafe(dir, '.agent-kit/router.md', 'next\n', {
+        backupRoot: path.join(dir, '.agent-kit/backups'),
+      }),
+      /symlink/,
+    );
+    assert.equal(readdirSync(outside).length, 0);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+    rmSync(outside, { recursive: true, force: true });
+  }
+});
+
+test('uninstall refuses manifest paths outside the project', () => {
+  const dir = makeProject();
+  const outside = path.join(path.dirname(dir), `escape-${path.basename(dir)}.txt`);
+  try {
+    assert.equal(run(dir, ['init']).status, 0);
+    writeFileSync(outside, 'keep me\n');
+    const manifestPath = path.join(dir, '.agent-kit/manifest.json');
+    const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+    manifest.files[0].path = `../${path.basename(outside)}`;
+    writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
+    const result = run(dir, ['uninstall', '--force']);
+    assert.notEqual(result.status, 0);
+    assert.equal(readFileSync(outside, 'utf8'), 'keep me\n');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+    rmSync(outside, { force: true });
+  }
 });
 
 test('resolveInside refuses paths that escape the project root', () => {

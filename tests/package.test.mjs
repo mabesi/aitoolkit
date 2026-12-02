@@ -1,5 +1,6 @@
-import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
@@ -16,6 +17,19 @@ test('package metadata stays private with an explicit allowlist', () => {
   assert.ok(pkg.files.includes('templates/'));
   assert.equal(pkg.dependencies, undefined);
   assert.equal(pkg.devDependencies, undefined);
+});
+
+test('the CLI runs when invoked through a symlink', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'ak-bin-'));
+  const link = path.join(dir, 'agent-kit');
+  try {
+    symlinkSync(path.join(root, 'bin/cli.mjs'), link);
+    const result = spawnSync(process.execPath, [link, '--version'], { encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout.trim(), pkg.version);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('the packed tarball contains only package files', () => {

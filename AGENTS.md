@@ -16,16 +16,15 @@ review, or human judgment.
 
 ## Current status
 
-- Phase: **M1 complete** (2026-12-01); M2 in progress. The CLI exists; there is no
-  npm release yet.
+- Phase: **M1 complete** (2026-12-01); M2 in progress. `kitskill@0.1.0` was
+  published on npm on 2026-12-02.
 - Repository visibility: **public** since 2026-12-02. Publication still requires
   explicit approval.
 - Language: **English only** for every versioned artifact. No Portuguese version.
-- Package identity: `kitskill`. npm returned HTTP 404 on 2026-12-02; revalidate
-  immediately before publication.
-- Release commit `0.1.0` prepared; not published. Renamed `agent-kit` →
-  `aitoolkit` → `kitskill` on 2026-12-02 (D-069, D-070); the repository is
-  `mabesi/kitskill`.
+- Package identity: `kitskill`, published `0.1.0` on 2026-12-02.
+- `0.1.0` published 2026-12-02. Trusted publishing is configured; the first OIDC
+  release (`0.1.1`) is pending. Renamed `agent-kit` → `aitoolkit` → `kitskill`
+  (D-069, D-070); repository `mabesi/kitskill`.
 - License: MIT for project code. Third-party reference material stays under its
   own license and is never distributed.
 

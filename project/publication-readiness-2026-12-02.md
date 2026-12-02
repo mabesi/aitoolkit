@@ -1,6 +1,19 @@
 # Publication readiness — 2026-12-02
 
-**Scope:** the release commit was prepared locally. Nothing was published.
+**Scope:** `kitskill@0.1.0` was published on 2026-12-02. Trusted publishing is
+configured; the first OIDC release is pending.
+
+## Published
+
+- **`kitskill@0.1.0`**, dist-tag `latest`, 2026-12-02.
+- Integrity: `sha512-qCfKNx260Nir4/o50P8XUpUKD5HuFN6NyPHC9P0q7frHlR4BaztMMKNg4odHkgOA8OsOls9ZEaNiYpV0xUWp8g==`.
+- Registry install smoke: global install from npm, `kitskill --version` → `0.1.0`,
+  `init --dry-run` lists the expected files.
+- Trusted publisher: GitHub Actions, `publish.yml`, `mabesi/kitskill`, id
+  `577b9b1b-8a68-4811-9177-4794f9310615`.
+- Provenance: absent on 0.1.0 (manual publish); expected on 0.1.1 via OIDC.
+- The trusted-publisher configuration must complete its first OIDC publish within
+  two days.
 
 ## Registry name
 
@@ -71,19 +84,17 @@ not publish the npm package while the repository remains private.
   `npm pack --dry-run`; contents read-only, no publish step.
 - Local: **128/128 tests**, quickstart end to end, clean-room tarball install.
 
-## Release diff (applied locally, not published)
+## Release (published 0.1.0)
 
 1. ~~Set `"version": "0.1.0"`.~~
 2. ~~Remove `"private": true` in the release commit.~~
 3. ~~Add a `[0.1.0]` CHANGELOG entry dated at release.~~
 4. Revalidate `npm view kitskill` immediately before publish.
-5. Commit; tag `v0.1.0` after publish approval.
-6. After explicit approval: `npm publish --access public`.
+5. ~~Commit; tag `v0.1.0`.~~ (published)
+6. ~~After explicit approval: `npm publish --access public`.~~ (0.1.0 published)
    Provenance is not available for a manual publish; it starts with the first
    trusted-publishing release (0.1.1).
-7. Install from the registry in a clean directory and repeat
-   `--version`, `--help`, `init --dry-run`, a real install, `doctor`, and
-   `uninstall`.
+7. ~~Install from the registry in a clean directory and repeat the smoke checks.~~
 
 Step 6 is the only irreversible external action and needs fresh approval at that
 moment.

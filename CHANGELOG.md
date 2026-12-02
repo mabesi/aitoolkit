@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-02
+
+First trusted-publishing release. It validates the GitHub Actions OIDC flow and
+enables automatic provenance. No runtime changes; the quickstart and status now
+record 0.1.0 as published.
+
 ## [0.1.0] - 2026-12-02
 
 - Brand images: the `agent-kit` wordmark in `logohead.png` and `banner.jpeg` now
@@ -14,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `ks-*`. Earlier `agent-kit` and `aitoolkit` were rejected by npm similarity
   checks; the final name is `kitskill` / **Kit Skill**, repository
   `mabesi/kitskill`. D-069, D-070.
+Published 2026-12-02 as `kitskill@0.1.0`.
+
 First public release. It installs a canonical `.agents/skills/` tree, the router,
 verification, and optional local tools for OpenCode, Codex, Cursor, and
 Antigravity.

@@ -2,15 +2,15 @@
 
 ## Install
 
-With Node.js 22 or newer, from a checkout (pre-release):
+With Node.js 22 or newer:
 
 ```bash
-npm install -g /path/to/kitskill
+npm install -g kitskill
 kitskill init
 ```
 
-Inside the package checkout, `node bin/cli.mjs <command>` works the same way.
-After the first npm release, the command will be `npx kitskill init`.
+`npx kitskill init` works without a global install. Inside the package checkout,
+`node bin/cli.mjs <command>` works the same way.
 
 `init` installs the router, memory templates, scripts, and eight skills into
 `.agents/skills/`, and adds a short block to `AGENTS.md`.

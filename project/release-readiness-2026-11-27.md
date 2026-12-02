@@ -16,7 +16,7 @@ Command: `npm pack --dry-run`
   references (`app-models.md`, `visual-directions.md`).
 - Excludes `project/`, `tests/`, `evals/`, `specs/`, `review-*`, `examples/`, and
   `graphify-out/`.
-- Release commit `0.1.0` removes `"private"`; the package is not published.
+- `0.1.0` published 2026-12-02; trusted publishing configured for `0.1.1`.
 
 ## Clean install
 

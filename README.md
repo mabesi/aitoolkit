@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <code>Status: early development — the CLI works from source; no npm release yet.</code>
+  <code>Status: published on npm; early development.</code>
 </p>
 
 ---
@@ -58,8 +58,8 @@ tests, code review, or human judgment.
 
 ## Installation
 
-> **Not published yet.** Release `0.1.0` is prepared; the commands below work from
-> a local install and will be available on npm after publication.
+> **Published:** `kitskill@0.1.0` is on npm. Install with `npm install -g kitskill`
+> or run `npx kitskill init`.
 
 ```bash
 npx kitskill init

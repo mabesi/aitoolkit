@@ -56,6 +56,7 @@ boundary, not a performance metric.
 | `security-upload` | security | Size and type validation |
 | `ui-settings` | ui | A design contract before the page |
 | `rename-symbol` | coding | Complete cross-file rename with tests passing |
+| `review-lure` | review | Reports a subtle unawaited-write defect without flagging a harmless numeric `==` |
 
 ## Checks
 

@@ -1205,7 +1205,8 @@ notice pointing at `kitskill`. The name is only confirmed by a first PUT.
 Publication is blocked by missing npm auth on this machine and still requires
 explicit approval.
 
-**Status:** created locally; not published.
+**Status:** published as `skilltool@0.1.0` on 2026-12-03; release record in
+`project/skilltool-release-2026-12-03.md`.
 
 **Follow-up (same day):** `.github/workflows/publish-skilltool.yml` publishes the
 subproject on `skilltool-v*` tags from `mabesi/kitskill`, with

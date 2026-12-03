@@ -4,7 +4,6 @@
   "description": "Signpost package for Kit Skill. The tool is kitskill: run npx kitskill init.",
   "author": "Plinio Mabesi",
   "license": "MIT",
-  "private": true,
   "files": [
     "README.md",
     "LICENSE"

@@ -1169,3 +1169,49 @@ and `kitskills` are all exact 404, and npm search shows no unscoped collision.
 it is denied, stop before any version exists.
 
 **Status:** release 0.1.0 prepared; not published.
+
+## D-071 — 2026-12-03 — `skilltool` signpost package
+
+**Decision:** add `packages/skilltool/` as the first npm subproject. The package
+`skilltool` is a signpost only: `package.json`, `README.md`, and `LICENSE`. No
+code, no dependencies, no install scripts, no `bin`, no `main`. The README
+describes Kit Skill and points to `kitskill`. `"private": true` stays until the
+release commit, matching the root package rule.
+
+**Revision:** moved from `skilltool/` to `packages/skilltool/` before the first
+push, because more subpackage signposts are planned.
+
+**Reason:** of the 73 names in the second availability batch, `skilltool` is the
+only name in the priority 1–20 range with no registered hyphen twin
+(`skill-tool` is also unregistered). Every other free name in that range is a
+concatenation whose hyphenated form already belongs to another package, which is
+the D-069 failure mode.
+
+**Scope:** new directories only. `packages/` holds every independently published
+subpackage; `skilltool` is the first. The root `files` allowlist is untouched, so
+the subproject is not part of the `kitskill` tarball; root tests do not cover it
+because there is no behavior to test. No `docs/` change: `docs/` documents the
+`kitskill` product, not the signpost.
+
+**Evidence:** `skilltool` and `skill-tool` both HTTP 404 on 2026-12-03.
+`npm pack --dry-run` in `packages/skilltool/` reports `skilltool@0.1.0`, 3 files
+(`README.md`, `LICENSE`, `package.json`), 1,695 B packed. Root
+`npm pack --dry-run` still reports `kitskill@0.1.1`, 41 files, 230,834 B, with no
+`skilltool` entry. `npm test` 128/128 pass.
+
+**Risk:** a package with no behavior adds a second registry surface to maintain
+and may be judged low-value by npm; the intended end state is a deprecation
+notice pointing at `kitskill`. The name is only confirmed by a first PUT.
+Publication is blocked by missing npm auth on this machine and still requires
+explicit approval.
+
+**Status:** created locally; not published.
+
+**Follow-up (same day):** `.github/workflows/publish-skilltool.yml` publishes the
+subproject on `skilltool-v*` tags from `mabesi/kitskill`, with
+`working-directory: packages/skilltool`. It refuses a private package, a tag that does not
+match `skilltool-v<version>`, and any tarball whose contents differ from
+`LICENSE`, `README.md`, `package.json`. Steps were executed locally against the
+real package and three simulated variants: private guard fails, matching tag
+passes, wrong tag fails, real tarball passes, stray declared file fails. Nothing
+was pushed or published.

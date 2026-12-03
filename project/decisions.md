@@ -1244,4 +1244,5 @@ stray declared file fails. Root pack remains 41 files.
 **Risk:** same registry surface cost as `skilltool`. The README wording avoids
 the stale "planned deprecation" phrasing used in `skilltool@0.1.0`.
 
-**Status:** created locally; not published.
+**Status:** published as `skillrunner@0.1.0` on 2026-12-03; release record in
+`project/skillrunner-release-2026-12-03.md`.

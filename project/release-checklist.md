@@ -87,7 +87,8 @@ Status:
 
 - `skilltool` — released 0.1.0 on 2026-12-03, deprecated, trusted publisher
   configured. See `project/skilltool-release-2026-12-03.md`.
-- `skillrunner` — created, `"private": true`, not published.
+- `skillrunner` — released 0.1.0 on 2026-12-03, deprecated, trusted publisher
+  configured. See `project/skillrunner-release-2026-12-03.md`.
 
 ## Post-release
 

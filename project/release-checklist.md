@@ -64,23 +64,30 @@ Status: draft. **No publication without explicit maintainer approval at the time
 - Post-publish: install from the registry in a clean directory and repeat the
   smoke checks.
 
-### `skilltool` subpackage
+### Subpackages (`packages/*`)
 
-Independent release, same repository. Separate checklist:
+Each package under `packages/` is released independently from the same
+repository. Per package:
 
-- Name revalidated: `skilltool` and `skill-tool` unregistered (2026-12-03).
-- Remove `"private": true` from `packages/skilltool/package.json` in the release
+- Name revalidated against the registry immediately before release.
+- Remove `"private": true` from `packages/<name>/package.json` in the release
   commit.
-- Tag is `skilltool-v<version>`; the root `v*` workflow does not match it.
-- `npm pack --dry-run` inside `packages/skilltool/` lists exactly `LICENSE`,
+- Tag is `<name>-v<version>`; the root `v*` workflow does not match it.
+- `npm pack --dry-run` inside `packages/<name>/` lists exactly `LICENSE`,
   `README.md`, and `package.json`; the workflow enforces this.
-- Trusted publisher for `skilltool` points at `mabesi/kitskill` and
-  `.github/workflows/publish-skilltool.yml`.
+- Trusted publisher for the package points at `mabesi/kitskill` and
+  `.github/workflows/publish-<name>.yml`.
 - Expect the first publish to be manual: trusted publishing is configured on the
   package settings page, which assumes the package exists. This mirrors the
   recorded path for `kitskill` (0.1.0 manual, 0.1.1 via OIDC).
 - After the first publish, set the deprecation notice that points at `kitskill`.
 - Record the published version, date, tarball hash, and smoke-check result.
+
+Status:
+
+- `skilltool` — released 0.1.0 on 2026-12-03, deprecated, trusted publisher
+  configured. See `project/skilltool-release-2026-12-03.md`.
+- `skillrunner` — created, `"private": true`, not published.
 
 ## Post-release
 

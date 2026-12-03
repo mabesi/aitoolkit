@@ -1216,3 +1216,32 @@ match `skilltool-v<version>`, and any tarball whose contents differ from
 real package and three simulated variants: private guard fails, matching tag
 passes, wrong tag fails, real tarball passes, stray declared file fails. Nothing
 was pushed or published.
+
+## D-072 — 2026-12-03 — `skillrunner` signpost package
+
+**Decision:** add `packages/skillrunner/` as the second subpackage, identical in
+shape to `skilltool`: `package.json`, `README.md`, `LICENSE`, no code, no
+dependencies, no install scripts, no `bin`, no `main`. `"private": true` until
+the release commit. Its README points at `kitskill` and states the deprecation
+intent without claiming registry state.
+
+**Reason:** `skillrunner` and `skill-runner` are both unregistered, so the pair
+carries no similarity conflict; it was the first clean pair in the second
+availability batch. Releasing it exercises the subpackage workflow a second time
+with a different tag prefix.
+
+**Scope:** new directory plus `.github/workflows/publish-skillrunner.yml`, copied
+from the `skilltool` workflow with the name, tag prefix, and working directory
+changed. The per-package workflow duplication is accepted at two packages;
+revisit a shared script if the count reaches four.
+
+**Evidence:** `skillrunner` and `skill-runner` HTTP 404 on 2026-12-03.
+`npm pack --dry-run` reports `skillrunner@0.1.0`, 3 files, 1,686 B. Workflow
+steps executed locally against the real package and two simulated variants:
+private guard fails, matching tag passes, wrong tag fails, real tarball passes,
+stray declared file fails. Root pack remains 41 files.
+
+**Risk:** same registry surface cost as `skilltool`. The README wording avoids
+the stale "planned deprecation" phrasing used in `skilltool@0.1.0`.
+
+**Status:** created locally; not published.

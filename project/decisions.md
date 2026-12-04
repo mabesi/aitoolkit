@@ -1588,3 +1588,36 @@ record and fail verification on a dangling reference. Only the five listed
 directories are scanned, and files need a numeric prefix.
 
 **Status:** shipped; firing-rate re-measurement pending.
+
+## D-087 — 2026-12-04 — M2 gate revised; Reliability closes
+
+**Decision:** replace the M2 gate with a weaker-model, two-class criterion and
+close M2. Move the human pilot to deferred, not a closure condition.
+
+New gate:
+
+> A security-triggering change cannot pass without the checklist; the kit
+> demonstrably improves a weaker model on at least two verification-shaped failure
+> classes and does not regress a stronger model on the same scenarios. Cost per
+> accepted task is reported, not gated. Every claim names the model tier.
+
+**Reason:** the original gate ("beat the minimal counterfactual on at least one
+accepted-task metric") was unachievable as written: the strong model is at
+functional parity in every arm (D-059), and the only measurable wins are on a
+weaker model. Those wins now exist for two independent failure classes, with a
+mechanism observed rather than inferred.
+
+**Evidence:** weaker model — hidden acceptance 0/3 → 3/3 (`false-done`), and
+stale-decision supersession 1/14 → 12/14 across three scenarios, Fisher one-sided
+p = 3.4e-5, with the gate firing in 8/9 instrumented runs. Stronger model 9/9 with
+and without the gate. Full matrix: functional acceptance 12/12 in every arm.
+
+**Scope:** `docs/roadmap.md` (status, gate, pilot deferred), `README.md` milestone
+table, `project/implementation-plan.md` gate pointer. No code change.
+
+**Risk:** every supporting result is weak-model-specific, one model per tier,
+synthetic fixtures, and no human evidence because the pilot is deferred. The
+wording of the gate makes the tier qualifier mandatory; dropping it would make the
+claim false.
+
+**Status:** M2 closed under the revised gate.

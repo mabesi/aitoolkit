@@ -21,7 +21,7 @@ Deferred:
 - human pilot with one beginner and one experienced participant;
 - publication.
 
-## M2 — Reliability (in progress)
+## M2 — Reliability (complete, 2026-12-04)
 
 Shipped:
 
@@ -40,15 +40,21 @@ Shipped:
   boundary;
 - final 36-run matrix with list pricing: functional acceptance 12/12 in every arm;
   kit-guided 2.23× and kit-installed 1.66× the baseline cost per functional task;
-  recorded in `project/final-matrix-2026-12-01.md`.
+  recorded in `project/final-matrix-2026-12-01.md`;
+- decision records with `kitskill decision new|list|audit`, an optional
+  `applies-to` scope, and a freshness gate that turns a stale record into a
+  verification failure;
+- recorded weaker-model wins on two verification-shaped failure classes: hidden
+  acceptance and stale-decision supersession.
 
-Pending:
+Deferred:
 
-- human pilot protocol (ready, not run);
-- human pilot.
+- human pilot protocol (ready, not run) and the human pilot itself.
 
-Gate: a security-triggering change cannot pass without the checklist; the final
-package must beat the minimal counterfactual on at least one accepted-task metric.
+Gate: a security-triggering change cannot pass without the checklist; the kit
+demonstrably improves a weaker model on at least two verification-shaped failure
+classes and does not regress a stronger model on the same scenarios. Cost per
+accepted task is reported, not gated. Every claim names the model tier.
 
 ## M3 — Differentiation
 

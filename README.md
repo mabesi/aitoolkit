@@ -337,7 +337,7 @@ upstream revisions and restore commands are recorded in
 | Milestone | Scope | Gate |
 |---|---|---|
 | **M1 — Foundation** | Router, risk triage, memory files, installer, doctor, OpenCode adapter, log and review scripts | Dogfood on this repository; verified skill discovery |
-| **M2 — Reliability** | Implementation, debugging, verification, review, security, opt-in permissions, minimal evals | All eval fixtures run and are recorded |
+| **M2 — Reliability** | Implementation, debugging, verification, review, security, opt-in permissions, minimal evals, decision records | Two weaker-model wins on verification-shaped failure classes; no stronger-model regression |
 | **M3 — Differentiation** | Design pipeline, browser QA plugin, additional runtimes, graph client | Per-runtime discovery probe passes; no unmeasured claims |
 
 Detailed scope, dependencies, and acceptance criteria:

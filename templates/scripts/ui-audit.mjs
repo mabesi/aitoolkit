@@ -486,7 +486,7 @@ async function auditTarget(browser, target, widths, options = {}) {
   let chrome = null;
   let port = null;
   let failure = null;
-  for (let attempt = 0; attempt < 2 && port === null; attempt += 1) {
+  for (let attempt = 0; attempt < 3 && port === null; attempt += 1) {
     const stderr = [];
     const child = spawn(browser, args, { stdio: ['ignore', 'ignore', 'pipe'], detached: true });
     child.on('error', (error) => stderr.push(String(error.message ?? error)));
@@ -494,7 +494,7 @@ async function auditTarget(browser, target, widths, options = {}) {
       if (stderr.join('').length < 4096) stderr.push(chunk.toString());
     });
     try {
-      port = await waitForPort(profile, 15000);
+      port = await waitForPort(profile, 20000);
       chrome = child;
     } catch (error) {
       failure = error;
@@ -511,7 +511,7 @@ async function auditTarget(browser, target, widths, options = {}) {
   if (port === null) {
     await rm(profile, { recursive: true, force: true });
     const detail = failure?.detail ? `: ${failure.detail}` : '';
-    throw new Error(`Chrome DevTools port did not open after 2 attempts${detail}`);
+    throw new Error(`Chrome DevTools port did not open after 3 attempts${detail}`);
   }
   try {
     const port = await waitForPort(profile);

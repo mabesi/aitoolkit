@@ -18,9 +18,17 @@ In `templates/scripts/ui-audit.mjs`:
   container is a known cause of headless Chrome dying in startup.
 - Capture Chrome stderr (bounded to 4 KB) instead of discarding it, and include
   the tail in the error message.
-- Retry the launch once with a fresh profile, with a 15 s port timeout instead of
-  8 s, and kill the failed child before retrying.
-- Error message now says "after 2 attempts" plus the captured stderr.
+- Retry the launch with a fresh profile (three attempts, 20 s each) and kill the
+  failed child before retrying.
+- Error message now says "after 3 attempts" plus the captured stderr.
+
+## Second occurrence
+
+The first mitigation did not prevent the next failure: the run for push
+`1849c5b..73694b6` failed in `Test suite`, and its rerun passed. GitHub returned
+no log for the failed attempt, so the captured stderr never surfaced. Three
+attempts at 20 s are a bounded absorber; if the failure returns and the log is
+available, the stderr tail should name the cause.
 
 ## Verification
 

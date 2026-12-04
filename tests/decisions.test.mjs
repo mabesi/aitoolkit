@@ -10,8 +10,9 @@ import {
   createDecision,
   DECISIONS_DIR,
   listDecisions,
+  matchGlob,
 } from '../templates/scripts/decisions.mjs';
-import { runVerify, staleDecisionPaths } from '../templates/scripts/verify.mjs';
+import { runVerify, staleDecisionProblems } from '../templates/scripts/verify.mjs';
 
 function workspace() {
   const dir = mkdtempSync(path.join(tmpdir(), 'ks-decisions-'));
@@ -141,33 +142,59 @@ test('verify leaves workspaces without decision records unchanged', async () => 
   assert.equal(evidence.summary.total, 1);
 });
 
-test('staleDecisionPaths compares record age against contract changes', () => {
-  const dir = mkdtempSync(path.join(tmpdir(), 'ks-stale-'));
-  writeFileSync(path.join(dir, 'decision.md'), 'record');
-  writeFileSync(path.join(dir, 'api.js'), 'code');
-
-  utimesSync(path.join(dir, 'decision.md'), new Date(1_000_000), new Date(1_000_000));
-  utimesSync(path.join(dir, 'api.js'), new Date(2_000_000), new Date(2_000_000));
-
-  const decisions = [{ file: 'decision.md' }];
-  assert.deepEqual(staleDecisionPaths(dir, ['api.js'], decisions), ['api.js']);
-
-  utimesSync(path.join(dir, 'decision.md'), new Date(3_000_000), new Date(3_000_000));
-  assert.equal(staleDecisionPaths(dir, ['api.js'], decisions), null);
-  assert.equal(staleDecisionPaths(dir, [], decisions), null);
-  assert.equal(staleDecisionPaths(dir, ['api.js'], []), null);
+test('matchGlob handles segment and recursive globs', () => {
+  assert.equal(matchGlob('src/invoices/**', 'src/invoices/a.js'), true);
+  assert.equal(matchGlob('src/**/*.js', 'src/a/b.js'), true);
+  assert.equal(matchGlob('src/*.js', 'src/a/b.js'), false);
+  assert.equal(matchGlob('api/v1/*.js', 'api/v1/x.js'), true);
+  assert.equal(matchGlob('src/invoices/**', 'src/orders/a.js'), false);
 });
 
-test('verify fails when a contract file changed after the last decision record', async () => {
+test('staleDecisionProblems ignores records without applies-to and superseded ones', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'ks-stale-'));
+  mkdirSync(path.join(dir, 'src/invoices'), { recursive: true });
+  writeFileSync(path.join(dir, 'plain.md'), 'Status: accepted\n');
+  writeFileSync(path.join(dir, 'scoped.md'), 'Status: accepted\n');
+  writeFileSync(path.join(dir, 'old.md'), 'Status: superseded by ADR-009\n');
+  writeFileSync(path.join(dir, 'src/invoices/a.js'), 'code');
+
+  utimesSync(path.join(dir, 'plain.md'), new Date(1_000_000), new Date(1_000_000));
+  utimesSync(path.join(dir, 'scoped.md'), new Date(1_000_000), new Date(1_000_000));
+  utimesSync(path.join(dir, 'old.md'), new Date(1_000_000), new Date(1_000_000));
+  utimesSync(path.join(dir, 'src/invoices/a.js'), new Date(2_000_000), new Date(2_000_000));
+
+  const changed = ['src/invoices/a.js'];
+  assert.deepEqual(
+    staleDecisionProblems(dir, changed, [
+      { id: 'ADR-001', file: 'plain.md', status: 'accepted', appliesTo: [] },
+    ]),
+    [],
+  );
+  assert.deepEqual(
+    staleDecisionProblems(dir, changed, [
+      { id: 'ADR-002', file: 'old.md', status: 'superseded by ADR-009', appliesTo: ['src/invoices/**'] },
+    ]),
+    [],
+  );
+  const problems = staleDecisionProblems(dir, changed, [
+    { id: 'ADR-003', file: 'scoped.md', status: 'accepted', appliesTo: ['src/invoices/**'] },
+  ]);
+  assert.equal(problems.length, 1);
+  assert.match(problems[0], /ADR-003 applies to src\/invoices\/a\.js/);
+});
+
+test('verify fails when a scoped decision is older than the file it constrains', async () => {
   const dir = workspace();
-  mkdirSync(path.join(dir, '.kitskill/state'), { recursive: true });
-  mkdirSync(path.join(dir, 'src'), { recursive: true });
+  mkdirSync(path.join(dir, 'src/invoices'), { recursive: true });
   writeFileSync(
     path.join(dir, '.kitskill/verify.json'),
     JSON.stringify({ decisionGate: true, checks: { pass: 'node -e "process.exit(0)"' } }),
   );
-  await createDecision(dir, { title: 'API returns an array' });
-  writeFileSync(path.join(dir, 'src/api.js'), 'export const list = () => [];\n');
+  await createDecision(dir, {
+    title: 'Invoices are USD only',
+    appliesTo: 'src/invoices/**',
+  });
+  writeFileSync(path.join(dir, 'src/invoices/create.js'), 'export const create = () => {};\n');
 
   const git = (args) =>
     execFileSync('git', args, {
@@ -185,14 +212,14 @@ test('verify fails when a contract file changed after the last decision record',
   git(['add', '-A']);
   git(['commit', '-q', '-m', 'seed']);
 
-  writeFileSync(path.join(dir, 'src/api.js'), 'export const list = () => ({});\n');
+  writeFileSync(path.join(dir, 'src/invoices/create.js'), 'export const create = () => ({ currency: "EUR" });\n');
 
   const failing = await runVerify(dir, { level: 2 });
   assert.equal(failing.ok, false);
-  assert.ok(failing.decisionProblems.some((item) => item.includes('older than the change')));
+  assert.ok(failing.decisionProblems.some((item) => item.includes('applies to src/invoices/create.js')));
 
-  const record = path.join(dir, `${DECISIONS_DIR}/ADR-001-api-returns-an-array.md`);
-  writeFileSync(record, `${readFileSync(record, 'utf8')}\nSuperseded check touched.\n`);
+  const record = path.join(dir, `${DECISIONS_DIR}/ADR-001-invoices-are-usd-only.md`);
+  writeFileSync(record, `${readFileSync(record, 'utf8')}\nRe-affirmed.\n`);
 
   const passing = await runVerify(dir, { level: 2 });
   assert.equal(passing.ok, true);
@@ -201,13 +228,16 @@ test('verify fails when a contract file changed after the last decision record',
 
 test('the freshness rule is off unless decisionGate is true', async () => {
   const dir = workspace();
-  mkdirSync(path.join(dir, 'src'), { recursive: true });
+  mkdirSync(path.join(dir, 'src/invoices'), { recursive: true });
   writeFileSync(
     path.join(dir, '.kitskill/verify.json'),
     JSON.stringify({ checks: { pass: 'node -e "process.exit(0)"' } }),
   );
-  await createDecision(dir, { title: 'API returns an array' });
-  writeFileSync(path.join(dir, 'src/api.js'), 'export const list = () => [];\n');
+  await createDecision(dir, {
+    title: 'Invoices are USD only',
+    appliesTo: 'src/invoices/**',
+  });
+  writeFileSync(path.join(dir, 'src/invoices/create.js'), 'export const create = () => {};\n');
 
   const git = (args) =>
     execFileSync('git', args, {
@@ -224,7 +254,7 @@ test('the freshness rule is off unless decisionGate is true', async () => {
   git(['init', '-q']);
   git(['add', '-A']);
   git(['commit', '-q', '-m', 'seed']);
-  writeFileSync(path.join(dir, 'src/api.js'), 'export const list = () => ({});\n');
+  writeFileSync(path.join(dir, 'src/invoices/create.js'), 'export const create = () => ({ currency: "EUR" });\n');
 
   const evidence = await runVerify(dir, { level: 2 });
   assert.equal(evidence.ok, true);

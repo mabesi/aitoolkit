@@ -242,10 +242,13 @@ async function main(argv) {
       }
       if (sub === 'new') {
         let supersedes;
+        let appliesTo;
         const words = [];
         for (let i = 0; i < rest.length; i += 1) {
           if (rest[i] === '--supersedes') {
             supersedes = rest[++i];
+          } else if (rest[i] === '--applies-to') {
+            appliesTo = rest[++i];
           } else {
             words.push(rest[i]);
           }
@@ -254,6 +257,7 @@ async function main(argv) {
           const created = await createDecision(root, {
             title: words.join(' ').trim(),
             supersedes,
+            appliesTo,
           });
           process.stdout.write(
             `Created ${created.id} at ${created.file}` +
@@ -266,7 +270,9 @@ async function main(argv) {
         }
         return 0;
       }
-      process.stderr.write('Usage: kitskill decision <list|new|audit> [--supersedes ADR-NNN]\n');
+      process.stderr.write(
+        'Usage: kitskill decision <list|new|audit> [--supersedes ADR-NNN] [--applies-to "glob,glob"]\n',
+      );
       return 2;
     }
 

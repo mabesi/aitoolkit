@@ -105,15 +105,19 @@ default because path matching cannot see semantic contracts: a change to
 
 ```bash
 kitskill decision list
-kitskill decision new "<title>" [--supersedes ADR-NNN]
+kitskill decision new "<title>" [--supersedes ADR-NNN] [--applies-to "glob,glob"]
 kitskill decision audit
 ```
 
 `new` writes `.kitskill/memory/decisions/ADR-NNN-<slug>.md` and, with
 `--supersedes`, marks the older record `Status: superseded by ADR-NNN`.
-`audit` exits 1 when a record or `STATE.md` cites a missing `ADR-NNN`, or when
-two records share an id. It proves references resolve, not that a record is still
-true.
+`--applies-to` records the path globs the decision governs. `audit` exits 1 when
+a record or `STATE.md` cites a missing `ADR-NNN`, or when two records share an
+id. It proves references resolve, not that a record is still true.
+
+With `"decisionGate": true` in `verify.json`, a change to a file matching an
+accepted record's `applies-to` fails verification when that record was not
+touched in the same change. Records without `applies-to` stay advisory.
 
 ## `hook`
 

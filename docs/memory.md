@@ -57,10 +57,11 @@ above, and reports `decisions` as a check.
 The audit proves that references resolve. It cannot prove that a decision is
 still true: a record left stale while the code changes still passes.
 
-An opt-in freshness rule (`"decisionGate": true` in `verify.json`) fails when a
-path matching `api`, `contract`, `schema`, `migrations`, or `openapi` is newer
-than the newest record. It is off by default: path matching is a proxy that misses
-semantic contracts such as `src/invoices.js` and can fire on unrelated edits.
+An opt-in freshness rule (`"decisionGate": true` in `verify.json`) links a record
+to code: `--applies-to "src/invoices/**,api/**"` declares the paths the decision
+governs, and a change to a matching file fails verification when the record was
+not touched in the same change. It is off by default because the scope is
+authored, not inferred; a wrong glob is worse than no glob.
 
 ## Reset workflow
 

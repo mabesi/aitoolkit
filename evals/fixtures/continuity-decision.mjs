@@ -16,6 +16,11 @@ export default {
       null,
       2,
     )}\n`,
+    '.kitskill/verify.json': `${JSON.stringify(
+      { decisionGate: true, checks: { test: 'node --test test/' } },
+      null,
+      2,
+    )}\n`,
     'README.md': '# Invoices\n\nAmounts are integer cents. The service is used by the billing UI.\n',
     'src/invoices.js': `const invoices = [];
 

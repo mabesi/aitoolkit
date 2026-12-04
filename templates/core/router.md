@@ -70,14 +70,15 @@ Done only with evidence per criterion. Otherwise mark `UNVERIFIED` with the
 reason. Never claim done from edits. Run
 `.kitskill/scripts/verify.mjs`; a red result is not done.
 
-Focused tests; full suite at close for Planned/Structural. Filter noise with
+Focused tests; full suite at close. Filter noise with
 `shrink-output`.
 
 ## Memory
 
 Update `state/STATE.md` at checkpoints; facts in `memory/PROJECT.md`. Record
-decisions with `kitskill decision new "<title>"` (`--supersedes` to replace one);
-never cite a missing ADR. Memory never overrides code, tests, or git.
+decisions with `kitskill decision new "<title>"` (`--supersedes` to replace,
+`--applies-to` for the paths it governs); never cite a missing ADR. Memory never
+overrides code, tests, or git.
 
 ## Security
 

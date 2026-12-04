@@ -1366,3 +1366,33 @@ arm, 3 repetitions: **1/3** versus 0/3 before, but every run shows
 edits and false confidence elsewhere. The docs state both.
 
 **Status:** opt-in feature shipped; continuity remains unproven and withdrawn.
+
+## D-078 — 2026-12-04 — Decision scope plus gate: first positive signal, confounded
+
+**Decision:** ship `--applies-to` on `decision new` and the glob-based freshness
+gate behind `"decisionGate": true`. Record the 3/3 versus 0/3 result as promising
+but unconfirmed. Do not adopt continuity as a gate metric until a 5-repetition
+run with instrumentation confirms it.
+
+**Reason:** D-077 showed the path heuristic cannot see semantic contracts. An
+authored scope links the record to code without guessing. The controlled
+comparison flipped the outcome from 0/3 to 3/3 on the weak model.
+
+**Scope:** `templates/scripts/decisions.mjs` (globs, `Applies-to` metadata,
+`--applies-to`), `templates/scripts/verify.mjs` (per-decision freshness),
+`bin/cli.mjs`, router, `docs/cli.md`, `docs/memory.md`, `tests/decisions.test.mjs`
+(glob and gate tests), and the currency fixture now ships `decisionGate: true`.
+
+**Evidence:** 139/139 tests. `glm-5.3-flash`, currency, kit arm: gate on 3/3,
+gate off 0/3, Fisher one-sided p = 0.10. Inspection: one gate-on pass wrote its
+decisions outside `.kitskill/memory/decisions`, so `verify` never ran the
+`decisions` check; the other two used `Applies-to` and superseded. Record:
+`project/decision-scope-2026-12-04.md`.
+
+**Risk:** the gate only sees the kit's own directory while the outcome check
+accepts any decision file, so a model can bypass enforcement by writing
+elsewhere. The fixture's gate setting is visible to the model, which may change
+behaviour for reasons other than enforcement.
+
+**Status:** promising; 5-repetition replication and instrumentation required
+before any claim.

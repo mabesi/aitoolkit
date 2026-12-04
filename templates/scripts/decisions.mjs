@@ -29,6 +29,37 @@ function titleOf(text) {
   return line.replace(/^#\s*/, '').replace(/^ADR-\d{3}:\s*/i, '').trim();
 }
 
+function fieldOf(text, key) {
+  const match = text.match(new RegExp(`^${key}:\\s*(.+)$`, 'im'));
+  return match ? match[1].trim() : '';
+}
+
+function globToRegExp(glob) {
+  const clean = String(glob).replace(/^\.\//, '');
+  let pattern = '^';
+  for (let index = 0; index < clean.length; index += 1) {
+    const char = clean[index];
+    if (char === '*') {
+      if (clean[index + 1] === '*') {
+        pattern += '.*';
+        index += 1;
+        if (clean[index + 1] === '/') index += 1;
+      } else {
+        pattern += '[^/]*';
+      }
+    } else if (char === '?') {
+      pattern += '[^/]';
+    } else {
+      pattern += char.replace(/[.+^${}()|[\]\\]/g, '\\$&');
+    }
+  }
+  return new RegExp(`${pattern}$`);
+}
+
+export function matchGlob(glob, file) {
+  return globToRegExp(glob).test(String(file).replace(/^\.\//, ''));
+}
+
 export function references(text) {
   const ids = new Set();
   for (const match of text.matchAll(/ADR-(\d{3})/g)) ids.add(`ADR-${match[1]}`);
@@ -55,6 +86,11 @@ export async function listDecisions(root = process.cwd()) {
       name,
       file: `${DECISIONS_DIR}/${name}`,
       title: titleOf(text),
+      status: fieldOf(text, 'Status'),
+      appliesTo: fieldOf(text, 'Applies-to')
+        .split(',')
+        .map((item) => item.trim())
+        .filter(Boolean),
       text,
     });
   }
@@ -86,10 +122,19 @@ function markSuperseded(text, byId) {
 
 export async function createDecision(
   root = process.cwd(),
-  { title, supersedes, date = new Date().toISOString().slice(0, 10) } = {},
+  { title, supersedes, appliesTo, date = new Date().toISOString().slice(0, 10) } = {},
 ) {
   const clean = String(title ?? '').trim();
   if (!clean) throw new Error('decision title is required');
+
+  const applies = (Array.isArray(appliesTo) ? appliesTo : String(appliesTo ?? '').split(','))
+    .map((item) => String(item).trim())
+    .filter(Boolean);
+  for (const glob of applies) {
+    if (glob.startsWith('/') || glob.includes('..')) {
+      throw new Error(`invalid applies-to path: ${glob}`);
+    }
+  }
 
   const decisions = await listDecisions(root);
   const id = nextId(decisions);
@@ -107,6 +152,7 @@ export async function createDecision(
     `Date: ${date}`,
     'Status: accepted',
     ...(target ? [`Supersedes: ${target.id}`] : []),
+    ...(applies.length ? [`Applies-to: ${applies.join(', ')}`] : []),
     '',
     '## Context',
     '',
@@ -130,7 +176,7 @@ export async function createDecision(
     await writeFile(path.join(root, target.file), markSuperseded(target.text, id), 'utf8');
   }
 
-  return { id, file: path.relative(root, file), supersedes: target?.id ?? null };
+  return { id, file: path.relative(root, file), supersedes: target?.id ?? null, appliesTo: applies };
 }
 
 export async function auditDecisions(root = process.cwd()) {
@@ -205,10 +251,13 @@ async function main(argv) {
   if (command === 'new') {
     const args = argv.slice(1);
     let supersedes;
+    let appliesTo;
     const words = [];
     for (let i = 0; i < args.length; i += 1) {
       if (args[i] === '--supersedes') {
         supersedes = args[++i];
+      } else if (args[i] === '--applies-to') {
+        appliesTo = args[++i];
       } else {
         words.push(args[i]);
       }
@@ -216,6 +265,7 @@ async function main(argv) {
     const created = await createDecision(root, {
       title: words.join(' ').trim(),
       supersedes,
+      appliesTo,
     });
     process.stdout.write(
       `Created ${created.id} at ${created.file}` +
@@ -225,7 +275,9 @@ async function main(argv) {
     return 0;
   }
 
-  process.stderr.write('Usage: decisions.mjs <list|new|audit> [--supersedes ADR-NNN]\n');
+  process.stderr.write(
+    'Usage: decisions.mjs <list|new|audit> [--supersedes ADR-NNN] [--applies-to "glob,glob"]\n',
+  );
   return 2;
 }
 

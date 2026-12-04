@@ -1692,3 +1692,24 @@ The docs state the rule, and the runner prints non-outcome groups so a mis-tag i
 visible.
 
 **Status:** shipped.
+
+## D-091 — 2026-12-04 — Correct the `false-done` evidence statement
+
+**Decision:** cite the weaker-model hidden-acceptance win as pooled 1/6 baseline
+versus 6/6 kit across two samples, not as `0/3 → 3/3` from one sample. Keep the
+M2 gate unchanged; its wording does not depend on the exact figure.
+
+**Reason:** re-measuring under the corrected check groups gave baseline acceptance
+1/3, not 0/3. The original figure was partly sample luck.
+
+**Scope:** evidence statement in project records; no code or gate-text change.
+
+**Evidence:** `glm-5.3-flash`, `false-done`, 3 runs per arm with outcome checks
+only: baseline 1/3, kit 3/3; fresh sample p = 0.15. Pooled with the 2026-11-30
+sample: 1/6 vs 6/6, Fisher one-sided p = 0.0065. Record:
+`project/false-done-remeasure-2026-12-04.md`.
+
+**Risk:** pooling two small samples of different days is itself a weak statistical
+move; the honest summary is "direction stable, magnitude uncertain".
+
+**Status:** recorded; claim corrected.

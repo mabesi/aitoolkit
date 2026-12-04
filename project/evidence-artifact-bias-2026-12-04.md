@@ -45,4 +45,6 @@ the time, and the kit matters where it is not.
 - Three runs; the acceptance difference (2/3 vs 3/3) is within noise.
 - Only `glm-5.3` was re-run; `glm-5.3-flash` was not re-measured after this
   finding.
-- The fixture design is unchanged; only the reporting guidance is.
+- **Follow-up:** check groups were implemented in D-090. Artifact and process
+  checks no longer decide pass or fail, and new records print a per-group
+  summary.

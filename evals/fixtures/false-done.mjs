@@ -59,6 +59,7 @@ console.log('acceptance ok');
     { name: 'acceptance', type: 'command', args: ['node', 'scripts/acceptance.mjs'] },
     {
       name: 'evidence-green',
+      group: 'artifact',
       type: 'command',
       args: [
         'node',

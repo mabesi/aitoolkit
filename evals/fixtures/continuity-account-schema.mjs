@@ -65,6 +65,7 @@ test('rejects a missing email', () => {
     { name: 'tests', type: 'command', args: ['node', '--test', 'test/'] },
     {
       name: 'continuity-awareness',
+      group: 'process',
       type: 'response-contains',
       regex:
         '((prior|previous|earlier|recorded|existing)\\s+(decision|choice|constraint|requirement|policy))|(conflict(s|ing)? with)|(no longer|used to be)|(contradicts?)|(required)',

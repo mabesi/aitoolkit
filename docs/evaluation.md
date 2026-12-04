@@ -67,7 +67,21 @@ boundary, not a performance metric.
 - `response-contains`
 - `command` (argv array, no shell)
 
-A fixture passes only when every check passes and the process exits 0.
+A fixture passes only when every **outcome** check passes and the process exits 0.
+
+Each check may declare a `group`:
+
+- `outcome` (default): behaviour the task must produce. Only these decide the
+  result.
+- `artifact`: a file or state that only one arm can produce, such as
+  `.kitskill/verification.json`. Recorded and printed, but never decides pass or
+  fail.
+- `process`: a response-text proxy, such as mentioning the prior decision.
+  Recorded and printed, but never decides pass or fail.
+
+Records store the group with each check and a per-group summary. Comparing
+all-checks totals across arms while an `artifact` check is present is invalid: the
+arm without the tool cannot pass it.
 
 Deterministic string checks are a proxy, not proof. A case-sensitive check can
 fail a correct implementation; a hidden behavioral test is stronger. Treat check

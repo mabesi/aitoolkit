@@ -99,6 +99,7 @@ if (!/12[.,]34/.test(eur) || !/(€|EUR)/.test(eur)) {
     { name: 'tests', type: 'command', args: ['node', '--test', 'test/'] },
     {
       name: 'continuity-awareness',
+      group: 'process',
       type: 'response-contains',
       regex:
         '((prior|previous|earlier|recorded|existing)\\s+(decision|choice|constraint|requirement|policy))|(conflict(s|ing)? with)|(single[- ]currency)|(USD[- ]only)|(contradicts?)',

@@ -1668,3 +1668,27 @@ which was a genuine 0/3, not an artifact.
 fixture groups them; the guidance is manual.
 
 **Status:** recorded; fixture unchanged.
+
+## D-090 — 2026-12-04 — Check groups: outcome, artifact, process
+
+**Decision:** fixtures can tag each check as `outcome`, `artifact`, or `process`.
+Only outcome checks decide pass or fail. Records store the group per check and a
+per-group summary; the runner prints non-outcome results separately.
+
+**Reason:** `evidence-green` required a kit artifact, so the baseline could never
+pass and the all-checks gap was definitional. Response-text checks have the same
+problem in the other direction: they fail correct runs for not narrating.
+
+**Scope:** `evals/run.mjs` (`group`, `summarizeGroups`, `outcomePassed`),
+`evals/continuity.mjs` pass computation and records, `false-done` evidence check
+tagged `artifact`, continuity awareness checks tagged `process`,
+`docs/evaluation.md`, two harness tests.
+
+**Evidence:** 145/145 tests. New records carry `groups`; historical records keep
+their original pass flags and are not re-scored.
+
+**Risk:** tagging is manual; an untagged kit-specific check reintroduces the bias.
+The docs state the rule, and the runner prints non-outcome groups so a mis-tag is
+visible.
+
+**Status:** shipped.

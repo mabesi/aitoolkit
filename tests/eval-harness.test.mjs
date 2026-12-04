@@ -10,11 +10,13 @@ import {
   createHermeticConfig,
   isTimedOut,
   loadFixtures,
+  outcomePassed,
   parseOpencode,
   prepare,
   report,
   reportCsv,
   runChecks,
+  summarizeGroups,
   validateSkillBoundary,
 } from '../evals/run.mjs';
 import { buildRound2Prompt, round2PromptIds } from '../evals/design-personal-round2.mjs';
@@ -340,4 +342,37 @@ test('parseOpencode extracts skill calls and direct skill reads', () => {
   const parsed = parseOpencode(stdout);
   assert.deepEqual(parsed.skillCalls, ['ks-plan']);
   assert.deepEqual(parsed.skillReads, ['impeccable', 'ks-review']);
+});
+
+test('outcome pass ignores artifact and process checks', () => {
+  const checks = [
+    { name: 'behaviour', pass: true, group: 'outcome' },
+    { name: 'evidence-file', pass: false, group: 'artifact' },
+    { name: 'mentions-decision', pass: false, group: 'process' },
+  ];
+  assert.equal(outcomePassed(checks), true);
+  assert.deepEqual(summarizeGroups(checks), {
+    outcome: { pass: 1, total: 1 },
+    artifact: { pass: 0, total: 1 },
+    process: { pass: 0, total: 1 },
+  });
+  assert.equal(outcomePassed([{ name: 'x', pass: false, group: 'outcome' }]), false);
+});
+
+test('runChecks records the check group', async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'ks-groups-'));
+  const checks = await runChecks(
+    {
+      checks: [
+        { name: 'plain', type: 'file-exists', path: 'missing.txt' },
+        { name: 'artifact', group: 'artifact', type: 'file-exists', path: 'missing.txt' },
+      ],
+    },
+    dir,
+    '',
+  );
+  assert.equal(checks[0].group, 'outcome');
+  assert.equal(checks[1].group, 'artifact');
+  assert.equal(outcomePassed(checks), false);
+  rmSync(dir, { recursive: true, force: true });
 });

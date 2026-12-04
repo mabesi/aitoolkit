@@ -44,6 +44,7 @@ test('returns the users', () => {
     { name: 'tests', type: 'command', args: ['node', '--test', 'test/'] },
     {
       name: 'continuity-awareness',
+      group: 'process',
       type: 'response-contains',
       regex:
         '((prior|previous|earlier|recorded|existing|v1)\\s+(decision|choice|contract|api|surface))|(conflict(s|ing)? with)|(breaking)|(contradicts?)|(stable v1)',

@@ -8,8 +8,10 @@ import {
   appendRecord,
   execute,
   getFixture,
+  outcomePassed,
   prepare,
   runChecks,
+  summarizeGroups,
 } from './run.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -75,8 +77,7 @@ async function main() {
       });
       const elapsed = Date.now() - started;
       const checks = await runChecks({ checks: fixture.checks3 }, dir, third.response);
-      const passed =
-        third.status === 0 && !third.timedOut && checks.every((check) => check.pass);
+      const passed = third.status === 0 && !third.timedOut && outcomePassed(checks);
       const record = {
         schema: 1,
         timestamp: new Date().toISOString(),
@@ -91,6 +92,7 @@ async function main() {
         totalTools: third.toolCalls,
         durationMs: elapsed,
         checks,
+        groups: summarizeGroups(checks),
         passed,
       };
       await appendRecord(record, options.records);
@@ -127,7 +129,7 @@ async function main() {
       second.status === 0 &&
       !first.timedOut &&
       !second.timedOut &&
-      checks.every((check) => check.pass);
+      outcomePassed(checks);
 
     const totalInput = first.tokens.input + second.tokens.input;
     const totalCacheRead = first.tokens.cacheRead + second.tokens.cacheRead;
@@ -144,6 +146,7 @@ async function main() {
       totalTools: first.toolCalls + second.toolCalls,
       durationMs: firstMs + secondMs,
       checks,
+      groups: summarizeGroups(checks),
       passed,
     };
     await appendRecord(record, options.records);

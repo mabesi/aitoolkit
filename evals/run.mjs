@@ -155,34 +155,52 @@ export async function runChecks(fixture, dir, response = '') {
   const results = [];
   for (const check of fixture.checks ?? []) {
     const name = check.name ?? `${check.type}:${check.path ?? check.args?.[0] ?? ''}`;
+    const group = check.group ?? 'outcome';
+    const push = (result) => results.push({ name, group, ...result });
     try {
       if (check.type === 'file-exists') {
-        results.push({ name, pass: existsSync(path.join(dir, check.path)) });
+        push({ pass: existsSync(path.join(dir, check.path)) });
       } else if (check.type === 'file-contains' || check.type === 'file-not-contains') {
         const text = await readFile(path.join(dir, check.path), 'utf8');
         const found = textCheck(check, text);
-        results.push({ name, pass: check.type === 'file-contains' ? found : !found });
+        push({ pass: check.type === 'file-contains' ? found : !found });
       } else if (check.type === 'response-contains') {
-        results.push({ name, pass: textCheck(check, response) });
+        push({ pass: textCheck(check, response) });
       } else if (check.type === 'command') {
         const run = spawnSync(check.args[0], check.args.slice(1), {
           cwd: dir,
           encoding: 'utf8',
           timeout: check.timeout ?? 120000,
         });
-        results.push({
-          name,
+        push({
           pass: run.status === 0,
           detail: run.status === 0 ? undefined : (run.stderr || run.stdout || '').slice(-400),
         });
       } else {
-        results.push({ name, pass: false, detail: `unknown check type ${check.type}` });
+        push({ pass: false, detail: `unknown check type ${check.type}` });
       }
     } catch (error) {
-      results.push({ name, pass: false, detail: error.message });
+      push({ pass: false, detail: error.message });
     }
   }
   return results;
+}
+
+export function summarizeGroups(checks) {
+  const groups = {};
+  for (const check of checks ?? []) {
+    const group = check.group ?? 'outcome';
+    groups[group] = groups[group] ?? { pass: 0, total: 0 };
+    groups[group].total += 1;
+    if (check.pass) groups[group].pass += 1;
+  }
+  return groups;
+}
+
+export function outcomePassed(checks) {
+  return (checks ?? [])
+    .filter((check) => (check.group ?? 'outcome') === 'outcome')
+    .every((check) => check.pass);
 }
 
 export async function createHermeticConfig() {
@@ -535,11 +553,12 @@ async function main() {
         responseChars: run.response.length,
         responseExcerpt: run.response.slice(0, 2000),
         checks,
+        groups: summarizeGroups(checks),
         passed:
           run.status === 0 &&
           !run.timedOut &&
           run.boundary.ok &&
-          checks.every((check) => check.pass),
+          outcomePassed(checks),
       };
       await appendRecord(record, options.records);
       results.push(record);
@@ -550,7 +569,13 @@ async function main() {
       );
       for (const check of checks) {
         process.stdout.write(
-          `  ${check.pass ? '✔' : '✖'} ${check.name}${check.detail ? ` — ${check.detail}` : ''}\n`,
+          `  ${check.pass ? '✔' : '✖'} ${check.name}${check.group !== 'outcome' ? ` [${check.group}]` : ''}${check.detail ? ` — ${check.detail}` : ''}\n`,
+        );
+      }
+      const groupSummary = Object.entries(record.groups);
+      if (groupSummary.length > 1) {
+        process.stdout.write(
+          `  groups: ${groupSummary.map(([group, value]) => `${group} ${value.pass}/${value.total}`).join(', ')}\n`,
         );
       }
       process.stdout.write(

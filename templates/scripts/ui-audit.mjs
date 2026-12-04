@@ -472,19 +472,47 @@ async function imageDiff(cdp, currentPath, baselinePath) {
 
 async function auditTarget(browser, target, widths, options = {}) {
   const profile = await mkdtemp(path.join(tmpdir(), 'kitskill-ui-profile-'));
-  const chrome = spawn(
-    browser,
-    [
-      '--headless=new',
-      '--disable-gpu',
-      '--no-sandbox',
-      '--hide-scrollbars',
-      '--remote-debugging-port=0',
-      `--user-data-dir=${profile}`,
-      'about:blank',
-    ],
-    { stdio: 'ignore', detached: true },
-  );
+  const args = [
+    '--headless=new',
+    '--disable-gpu',
+    '--disable-dev-shm-usage',
+    '--no-sandbox',
+    '--hide-scrollbars',
+    '--remote-debugging-port=0',
+    `--user-data-dir=${profile}`,
+    'about:blank',
+  ];
+
+  let chrome = null;
+  let port = null;
+  let failure = null;
+  for (let attempt = 0; attempt < 2 && port === null; attempt += 1) {
+    const stderr = [];
+    const child = spawn(browser, args, { stdio: ['ignore', 'ignore', 'pipe'], detached: true });
+    child.on('error', (error) => stderr.push(String(error.message ?? error)));
+    child.stderr?.on('data', (chunk) => {
+      if (stderr.join('').length < 4096) stderr.push(chunk.toString());
+    });
+    try {
+      port = await waitForPort(profile, 15000);
+      chrome = child;
+    } catch (error) {
+      failure = error;
+      failure.detail = stderr.join('').trim().slice(-600);
+      try {
+        process.kill(-child.pid, 'SIGKILL');
+      } catch {
+        child.kill('SIGKILL');
+      }
+      await rm(profile, { recursive: true, force: true });
+      await mkdir(profile, { recursive: true });
+    }
+  }
+  if (port === null) {
+    await rm(profile, { recursive: true, force: true });
+    const detail = failure?.detail ? `: ${failure.detail}` : '';
+    throw new Error(`Chrome DevTools port did not open after 2 attempts${detail}`);
+  }
   try {
     const port = await waitForPort(profile);
     const pages = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();

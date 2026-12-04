@@ -1521,3 +1521,24 @@ be deleted. Prior gate runs cannot be re-scored because the file did not exist.
 
 **Status:** shipped; mechanism observed once, quantitatively established by the
 controlled comparison.
+
+## D-084 — 2026-12-04 — Chrome launch: capture stderr and retry once
+
+**Decision:** keep two launch attempts, a 15 s port timeout, and
+`--disable-dev-shm-usage`, and surface Chrome stderr when the port never opens.
+Do not add more retries.
+
+**Reason:** two CI failures today were `Chrome DevTools port did not open`, both
+cleared by rerun, with no diagnostic because stderr was discarded. Retry absorbs a
+transient start; captured stderr tells us whether it is transient.
+
+**Scope:** `templates/scripts/ui-audit.mjs` launch path only.
+
+**Evidence:** 140/140 tests locally, including the browser and UI suites. The
+runner condition cannot be reproduced here, so the mitigation is **UNVERIFIED**
+until the next CI run. Record: `project/ci-chrome-flake-2026-12-04.md`.
+
+**Risk:** a retry masks a deterministic launch failure for one extra attempt
+(about 15 s). The captured stderr is the guard against that becoming permanent.
+
+**Status:** mitigation shipped; CI effect unverified.

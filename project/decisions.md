@@ -1473,3 +1473,27 @@ a freshness prompt, not a quality claim.
 fixtures; a marketing summary that drops the qualifier would be false.
 
 **Status:** measured; claim narrowed.
+
+## D-082 — 2026-12-04 — Output filtering does not reduce agent cost
+
+**Decision:** keep `shrink-output` as an optional filter with the existing router
+wording. Do not claim token or cost savings from it in the current runtime. Record
+the fixture as a truncation regression.
+
+**Reason:** the script compresses 20,003 lines to 3 (99.97% fewer tokens), but the
+runtime truncates tool output first, so the raw log never reaches the model.
+Piping adds a tool call and raises end-to-end cost.
+
+**Scope:** new fixture `noisy-failure`, docs fixture table entry, measurement
+record. No product code change; the router wording was tried and reverted because
+it had no measured benefit.
+
+**Evidence:** 3 runs per arm on `deepseek-v4.1-flash`: both 3/3; baseline input
+5,881 / 6,182 / 6,048 with 4–5 tools; kit 12,842 / 25,396 / 15,502 with 15–27
+tools. Unit compression 81,314 → 27 estimated tokens. Record:
+`project/noisy-output-cost-2026-12-04.md`.
+
+**Risk:** a runtime without truncation could change the result; the claim is
+scoped to this harness.
+
+**Status:** negative; no cost claim.

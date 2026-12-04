@@ -57,11 +57,12 @@ above, and reports `decisions` as a check.
 The audit proves that references resolve. It cannot prove that a decision is
 still true: a record left stale while the code changes still passes.
 
-An opt-in freshness rule (`"decisionGate": true` in `verify.json`) links a record
-to code: `--applies-to "src/invoices/**,api/**"` declares the paths the decision
-governs, and a change to a matching file fails verification when the record was
-not touched in the same change. It is off by default because the scope is
-authored, not inferred; a wrong glob is worse than no glob.
+A freshness rule links a record to code: `--applies-to "src/invoices/**,api/**"`
+declares the paths the decision governs, and a change to a matching file fails
+verification when the record was not touched in the same change. It is on by
+default but inert for records without `applies-to`. Disable it with
+`"decisionGate": false`. The scope is authored, not inferred; a wrong glob is
+worse than no glob.
 
 ## Reset workflow
 

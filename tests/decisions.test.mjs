@@ -226,12 +226,12 @@ test('verify fails when a scoped decision is older than the file it constrains',
   assert.deepEqual(passing.decisionProblems, []);
 });
 
-test('the freshness rule is off unless decisionGate is true', async () => {
+test('decisionGate false disables the freshness rule', async () => {
   const dir = workspace();
   mkdirSync(path.join(dir, 'src/invoices'), { recursive: true });
   writeFileSync(
     path.join(dir, '.kitskill/verify.json'),
-    JSON.stringify({ checks: { pass: 'node -e "process.exit(0)"' } }),
+    JSON.stringify({ decisionGate: false, checks: { pass: 'node -e "process.exit(0)"' } }),
   );
   await createDecision(dir, {
     title: 'Invoices are USD only',

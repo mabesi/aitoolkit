@@ -115,9 +115,10 @@ kitskill decision audit
 a record or `STATE.md` cites a missing `ADR-NNN`, or when two records share an
 id. It proves references resolve, not that a record is still true.
 
-With `"decisionGate": true` in `verify.json`, a change to a file matching an
-accepted record's `applies-to` fails verification when that record was not
-touched in the same change. Records without `applies-to` stay advisory.
+With the default freshness gate, a change to a file matching an accepted record's
+`applies-to` fails verification when that record was not touched in the same
+change. Records without `applies-to` stay advisory. Set `"decisionGate": false`
+in `verify.json` to disable the rule.
 
 ## `hook`
 

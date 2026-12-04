@@ -1396,3 +1396,31 @@ behaviour for reasons other than enforcement.
 
 **Status:** promising; 5-repetition replication and instrumentation required
 before any claim.
+
+## D-079 — 2026-12-04 — Decision gate: default on, effect confirmed on the weak model
+
+**Decision:** enable the decision freshness gate by default. It is inert unless a
+record declares `Applies-to`, so projects that never scope a decision see no
+change. `"decisionGate": false` disables it. Record the measured effect and its
+two caveats instead of a general continuity claim.
+
+**Reason:** with the gate the weak model superseded 6/8; without it, 0/8. The
+failure appears in the loop the model already runs, which is the enforcement path
+predicted in D-075.
+
+**Scope:** `templates/scripts/verify.mjs` default, `docs/cli.md`, `docs/memory.md`,
+tests renamed to the opt-out semantics. The currency fixture ships
+`decisionGate: true`; `continuity-decision-nogate` is the control.
+
+**Evidence:** 8 runs per arm, `glm-5.3-flash`, currency scenario, kit arm:
+supersede 6/8 vs 0/8, Fisher one-sided p = 0.0035; all-checks 5/8 vs 0/8; median
+input 50,654 vs 32,887. Record:
+`project/decision-gate-confirmation-2026-12-04.md`.
+
+**Risk:** one gate-on pass wrote decisions outside the kit directory and bypassed
+the check; the gate audits only `.kitskill/memory/decisions` while the outcome
+check accepts any decision file. The gate is visible in `verify.json`, so
+compliance may be partly prompted rather than enforced. One model, one scenario.
+
+**Status:** default changed; claim limited to "the gate changes weak-model
+behaviour on this scenario"; other scenarios still untested.

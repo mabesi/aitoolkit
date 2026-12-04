@@ -79,7 +79,7 @@ function normalizeConfig(raw) {
   if (checks.length === 0) {
     throw new Error('no checks configured');
   }
-  return { timeoutMs, hookLevel, checks, decisionGate: raw.decisionGate === true };
+  return { timeoutMs, hookLevel, checks, decisionGate: raw.decisionGate !== false };
 }
 
 function gitOutput(root, args) {

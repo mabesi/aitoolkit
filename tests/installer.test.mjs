@@ -285,6 +285,24 @@ test('doctor reports a dangling decision reference', () => {
   }
 });
 
+test('doctor warns about a decision record without scope', () => {
+  const dir = makeProject();
+  try {
+    assert.equal(run(dir, ['init']).status, 0);
+    mkdirSync(path.join(dir, '.kitskill/memory/decisions'), { recursive: true });
+    writeFileSync(
+      path.join(dir, '.kitskill/memory/decisions/ADR-001-first.md'),
+      '# ADR-001: First\n\nStatus: accepted\n',
+    );
+
+    const doctor = run(dir, ['doctor']);
+    assert.equal(doctor.status, 0, doctor.stdout);
+    assert.match(doctor.stdout, /ADR-001 has no Applies-to/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('uninstall preserves modified files and state, and removes the block', () => {
   const dir = makeProject();
   try {

@@ -66,6 +66,8 @@ Checks:
 - each skill has valid, portable frontmatter and is within budget;
 - duplicate skill IDs across `.agents/skills` and `.claude/skills`;
 - decision records resolve: no dangling `ADR-NNN` reference and no duplicate id;
+- accepted decision records without `Applies-to` are warned, because the freshness
+  gate cannot check them;
 - the permission profile exists and guards `.env`, external directories, broad
   shell access, and `ks-*` skills.
 

@@ -1779,3 +1779,24 @@ tracked; only explicit `openTab` counts. Console, contrast, keyboard, and
 screenshots still run against the main page. `closeTab` refuses the main tab.
 
 **Status:** shipped.
+
+## D-095 — 2026-12-04 — Doctor warns about decisions without scope
+
+**Decision:** `kitskill doctor` warns, without failing, when an accepted decision
+record has no `Applies-to`. Missing scope stays a warning because advisory records
+are a valid choice.
+
+**Reason:** D-092 measured three of five records without scope, and an unscoped
+record is invisible to the freshness gate. The gap should be visible before the
+gate silently does nothing.
+
+**Scope:** `lib/installer.mjs` (warning loop), `docs/cli.md`, one test.
+
+**Evidence:** 148/148 tests. A project with `ADR-001` accepted and unscoped makes
+`doctor` exit 0 and print `decision: ADR-001 has no Applies-to; the freshness gate
+will not check it`.
+
+**Risk:** projects that deliberately keep decisions advisory get one warning per
+record. Warnings do not change the exit code.
+
+**Status:** shipped.

@@ -1451,3 +1451,25 @@ one author. The gate measures that a record was touched, not that it is right.
 
 **Status:** confirmed on the weak model, three scenarios; strong-model delta
 still untested.
+
+## D-081 — 2026-12-04 — Decision gate is inert on the strong model
+
+**Decision:** position the decision gate (and the verification gate generally) as
+a weak-model compensator, not a general improvement. Keep the gate on by default
+because it is inert without `Applies-to`, but document that strong-model projects
+pay 1.2× for no outcome and may disable it.
+
+**Reason:** the strong model superseded 9/9 with and without the gate. The
+mechanism only adds value where execution is unreliable.
+
+**Evidence:** `deepseek-v4.1-flash`, 3 scenarios × 2 arms × 3 repetitions:
+supersede 9/9 on, 9/9 off; all-checks 8/9 vs 9/9; median input 51,742 vs 42,966.
+Record: `project/decision-gate-strong-model-2026-12-04.md`.
+
+**Scope:** measurement only; no product change. Docs already describe the gate as
+a freshness prompt, not a quality claim.
+
+**Risk:** the supported claims are weak-model-specific and rest on synthetic
+fixtures; a marketing summary that drops the qualifier would be false.
+
+**Status:** measured; claim narrowed.

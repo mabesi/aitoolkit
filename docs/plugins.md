@@ -1,7 +1,8 @@
 # Plugins
 
-Status: **planned**. No plugin ships in the current package. The core install works
-with every plugin absent.
+Status: one plugin contract. `graph-client` and `ui-audit` / `browser-qa` ship as
+commands rather than separately installed plugins; no third-party plugin ships. The
+core install works with every plugin absent.
 
 ## Why plugins
 
@@ -39,17 +40,47 @@ contrast; `--keyboard` walks focusables with Tab; `--focus-style` flags focusabl
 whose outline, box-shadow, border, and background do not change on keyboard focus;
 `--screenshots` saves a PNG per width; `--baseline --max-diff` compares against a
 previous run; `--flow` runs a small JSON flow (`fill`, `click`, `hover`, `upload`,
-`expectText`, `expectUrl`, `wait`). `browser-qa <url>` is the served-app alias with
-console, contrast, and keyboard enabled.
+`expectText`, `expectUrl`, `wait`, `openTab`, `switchTab`, `closeTab`).
+`browser-qa <url>` is the served-app alias with console, contrast, and keyboard
+enabled.
 
-It does not cover multi-tab. Focus detection misses transform/filter-only
-indicators; contrast is skipped for image/gradient backgrounds.
+Multi-tab covers explicit `openTab` steps; a tab opened by the page itself
+(`target=_blank`, `window.open`) is not tracked. Focus detection misses
+transform/filter-only indicators; contrast is skipped for image/gradient
+backgrounds.
 
-### `deep-sec`
+### `deep-sec` (recipe, not shipped)
 
-Integrates external scanners (for example SAST or dependency audit). It calls the
-tool; it does not reimplement it. Findings are reported with `file:line` and
-severity.
+The package ships no scanner and makes no network calls. To integrate one, add it
+as an explicit `verify` check; the tool, its version, and its network policy stay
+the project's choice.
+
+```json
+{
+  "checks": {
+    "test": "npm test",
+    "sast": {
+      "command": "semgrep --error --quiet --config p/ci",
+      "level": 3,
+      "timeoutMs": 300000
+    },
+    "deps": {
+      "command": "osv-scanner --lockfile package-lock.json",
+      "level": 3,
+      "timeoutMs": 300000
+    }
+  }
+}
+```
+
+Rules:
+
+- Keep scanner checks at level 3 so Direct work does not pay for them.
+- A missing scanner fails the check. Install it in CI; do not add it as a package
+  dependency.
+- Filter large scanner output through `shrink-output`.
+- Scanner findings are evidence, not a pass: map them to criteria and record
+  `UNVERIFIED` when the scanner could not run.
 
 ## Installation and removal
 

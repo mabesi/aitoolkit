@@ -64,6 +64,13 @@ existing config is never overwritten.
 
 JSONC configs are reported but not parsed; audit them manually.
 
+## External scanners
+
+The package ships no scanner and makes no network calls. To run one, add it as a
+level-3 `verify` check; the tool, its version, and its network policy stay the
+project's choice. `docs/plugins.md` has the recipe for `semgrep` and
+`osv-scanner`.
+
 ## Destructive actions
 
 Force push, migrations, publishing, deleting outside the project, and credential

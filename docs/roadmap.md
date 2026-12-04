@@ -56,7 +56,7 @@ demonstrably improves a weaker model on at least two verification-shaped failure
 classes and does not regress a stronger model on the same scenarios. Cost per
 accepted task is reported, not gated. Every claim names the model tier.
 
-## M3 — Differentiation
+## M3 — Differentiation (complete, 2026-12-04)
 
 Shipped:
 
@@ -72,10 +72,12 @@ Shipped:
 - `graph`: local `graphify-out/graph.json` status, query, and explain with mtime
   freshness and `rg`/`grep` fallback.
 
-Planned:
+Backlog (not required for 1.0):
 
-- runtime probes and adapters for Codex, Cursor, and other harnesses;
-- deeper security integration with external scanners.
+- probes and adapters for harnesses beyond the verified four (OpenCode, Codex,
+  Cursor, Antigravity);
+- optional scanner adapters: `verify` integration is documented as a recipe, and no
+  scanner ships in the package.
 
 ## Not planned for 1.0
 

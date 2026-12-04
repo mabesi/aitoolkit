@@ -1844,3 +1844,27 @@ stayed stale. Record: `project/gate-consolidation-2026-12-04.md`.
 so it is a lower bound. Scope presence does not prove a useful glob.
 
 **Status:** consolidated; claim unchanged in direction.
+
+## D-098 — 2026-12-04 — M3 closed; scanner integration documented as a recipe
+
+**Decision:** close M3. Its gate (per-runtime probe, core works with every plugin
+absent) is met by four verified runtimes. Move extra harnesses and optional scanner
+adapters to the backlog. Document `semgrep` / `osv-scanner` as level-3 `verify`
+checks rather than shipping a scanner.
+
+**Reason:** the remaining M3 items are additive, not gating. A bundled scanner would
+add a dependency and network policy to a package that promises neither; a recipe
+keeps the choice with the project.
+
+**Scope:** `docs/roadmap.md` (status, backlog), `docs/plugins.md` (multi-tab
+coverage, `deep-sec` recipe, honest plugin status), `docs/security.md` (pointer).
+
+**Evidence:** runtimes verified for OpenCode 2.4.0, Codex 0.172.0, Cursor
+2026.12.01, Antigravity 1.5.21 in `docs/runtimes.md`; multi-tab shipped in D-094;
+148/148 tests (docs-only change).
+
+**Risk:** declaring M3 complete while a backlog exists can read as overclaiming.
+The roadmap labels the leftovers "backlog (not required for 1.0)" and the gate is
+about discovery, which is verified.
+
+**Status:** M3 closed.

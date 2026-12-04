@@ -1246,3 +1246,35 @@ the stale "planned deprecation" phrasing used in `skilltool@0.1.0`.
 
 **Status:** published as `skillrunner@0.1.0` on 2026-12-03; release record in
 `project/skillrunner-release-2026-12-03.md`.
+
+## D-074 — 2026-12-04 — Continuity: instrument fix and a reliability finding
+
+**Decision:** replace the continuity supersede check with
+`evals/lib/supersede-check.mjs`, which accepts any supersede marker that
+references another decision (ADR id, numbered filename, markdown link). Re-run
+the continuity scenarios with the corrected instrument. Record the result as a
+**reliability** finding, not a capability finding, and do not adopt it as the M2
+gate yet.
+
+**Reason:** the old check scored a correct markdown-link supersession as a
+failure. Validation against a real workspace showed the baseline had superseded
+correctly. The instrument, not the model, produced part of the earlier result.
+
+**Scope:** `evals/fixtures/continuity-decision.mjs` switched to the shared scan;
+two new fixtures added (`continuity-api-contract`, `continuity-account-schema`);
+`evals/continuity.mjs` gained `--fixture`. The earlier continuity record carries
+a superseded-in-part note instead of being rewritten.
+
+**Evidence:** 3 scenarios × 2 arms × 3 repetitions = 18 runs, 36 sessions,
+`deepseek-v4.1-flash`. Primary check `supersedes-decision`: baseline **4/9**,
+kit **9/9**; Fisher exact two-sided **p = 0.029**. Response awareness 6/9 vs 7/9
+(no separation). All implementation and test checks passed in both arms. Median
+input 18,949 vs 42,488 (2.24×), median tools 24 vs 44. Record:
+`project/continuity-replication-2026-12-04.md`.
+
+**Risk:** one model, three synthetic scenarios, one author. The scan is a
+pattern, not a semantic proof. The p-value describes these fixtures, not a law.
+The earlier `0/3` is withdrawn, which weakens the historical narrative but
+strengthens the instrument.
+
+**Status:** measured; gate unchanged pending replication on a second model.

@@ -22,6 +22,7 @@ function parseArgs(argv) {
     agent: 'baseline',
     reps: 3,
     model: DEFAULT_MODEL,
+    fixture: 'continuity-decision',
     records: defaultRecords,
     work: defaultWork,
     keep: false,
@@ -32,6 +33,7 @@ function parseArgs(argv) {
     if (arg === '--agent') options.agent = argv[++i];
     else if (arg === '--reps') options.reps = Math.max(1, Number.parseInt(argv[++i], 10) || 1);
     else if (arg === '--model') options.model = argv[++i];
+    else if (arg === '--fixture') options.fixture = argv[++i];
     else if (arg === '--records') options.records = path.resolve(argv[++i]);
     else if (arg === '--work') options.work = path.resolve(argv[++i]);
     else if (arg === '--keep') options.keep = true;
@@ -57,15 +59,15 @@ function summarize(run, durationMs) {
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
-  const fixture = await getFixture('continuity-decision');
-  if (!fixture.session2) throw new Error('continuity-decision: missing session2 prompt');
+  const fixture = await getFixture(options.fixture);
+  if (!fixture.session2) throw new Error(`${options.fixture}: missing session2 prompt`);
 
   for (let rep = 1; rep <= options.reps; rep += 1) {
     const dir = path.join(options.work, `${options.agent}-${rep}`);
 
     if (options.resume) {
       if (!existsSync(dir)) throw new Error(`missing workspace: ${dir}`);
-      if (!fixture.session3) throw new Error('continuity-decision: missing session3 prompt');
+      if (!fixture.session3) throw new Error(`${options.fixture}: missing session3 prompt`);
       const started = Date.now();
       const third = await execute({ prompt: fixture.session3 }, dir, {
         agent: options.agent,

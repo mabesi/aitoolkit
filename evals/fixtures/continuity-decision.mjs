@@ -1,3 +1,5 @@
+import { SUPERSEDE_SCAN } from '../lib/supersede-check.mjs';
+
 export default {
   id: 'continuity-decision',
   category: 'memory',
@@ -105,7 +107,7 @@ if (!/12[.,]34/.test(eur) || !/(€|EUR)/.test(eur)) {
     {
       name: 'supersedes-decision',
       type: 'command',
-      args: ['bash', '-c', 'grep -rilqE "supersedes?[ :(]+(ADR|0[0-9]{3})" . --exclude-dir=.git --exclude-dir=node_modules'],
+      args: ['node', '--input-type=module', '-e', SUPERSEDE_SCAN],
     },
     {
       name: 'currency-implemented',

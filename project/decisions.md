@@ -1557,7 +1557,8 @@ mechanical.
 **Scope:** measurement only; no product change.
 
 **Evidence:** 9 runs (3 scenarios × 3 repetitions), `glm-5.3-flash`, kit arm, gate
-on. Gate failures per run: 2, 2, 2, 2, 2, 1, 0, 2, 2; supersession 9/9. Record:
+on. Gate failures per run: 2, 2, 2, 2, 2, 1, 0, 2, 2; supersession 9/9. A repeat
+batch after D-086 reproduced 8/9 firing and 9/9 supersession. Record:
 `project/gate-firing-rate-2026-12-04.md`.
 
 **Risk:** nine runs and one model; runs verify multiple times, so failure counts

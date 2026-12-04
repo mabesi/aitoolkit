@@ -51,3 +51,19 @@ the gate is not the only source of correct behaviour.
   firing rate, not only the outcome.
 - If the firing rate drops while outcomes hold, the model is complying on its own
   and the gate's value is lower than the controlled comparison suggests.
+
+## Repeat after discovery change (same day)
+
+A second batch of 9 runs, after decision discovery was widened to conventional
+directories:
+
+- Gate fired in **8/9** runs again; supersession **9/9**.
+- The two all-check failures were `continuity-awareness` (response text), not the
+  record.
+- All records in this batch landed in `.kitskill/memory/decisions`; the external
+  directory path did not recur, so the new discovery is covered by tests rather
+  than by an observed bypass run.
+
+The repetition reproduces the process picture: the gate fires in nearly every
+weak-model run, and the outcome holds even when the response does not mention the
+prior decision.

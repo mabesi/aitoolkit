@@ -1735,3 +1735,24 @@ test assertion.
 It does not change the record or the gate.
 
 **Status:** shipped; effect unmeasured.
+
+## D-093 — 2026-12-04 — Doctor audits decision records
+
+**Decision:** `kitskill doctor` reports dangling decision references and duplicate
+ids as errors, reusing the same audit as `verify`.
+
+**Reason:** a broken decision record should surface before the next verification
+run; doctor is the natural place for installation-level consistency. The audit was
+already implemented and tested.
+
+**Scope:** `lib/installer.mjs` (import and one loop), `docs/cli.md`, one test.
+
+**Evidence:** 146/146 tests. A project with `ADR-001` claiming `superseded by
+ADR-009` now exits 3 with `decision: ADR-001 references ADR-009, which does not
+exist`. Projects without decision records are unchanged.
+
+**Risk:** the doctor now depends on the templates script; a malformed decision file
+could add noise to installation checks. The audit only fails on unresolved
+references and duplicate ids.
+
+**Status:** shipped.

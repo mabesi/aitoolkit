@@ -267,6 +267,24 @@ test('doctor passes on a clean install and fails on a missing file', () => {
   }
 });
 
+test('doctor reports a dangling decision reference', () => {
+  const dir = makeProject();
+  try {
+    assert.equal(run(dir, ['init']).status, 0);
+    mkdirSync(path.join(dir, '.kitskill/memory/decisions'), { recursive: true });
+    writeFileSync(
+      path.join(dir, '.kitskill/memory/decisions/ADR-001-first.md'),
+      '# ADR-001: First\n\nStatus: superseded by ADR-009\n',
+    );
+
+    const doctor = run(dir, ['doctor']);
+    assert.equal(doctor.status, 3);
+    assert.match(doctor.stdout, /decision: ADR-001 references ADR-009, which does not exist/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('uninstall preserves modified files and state, and removes the block', () => {
   const dir = makeProject();
   try {

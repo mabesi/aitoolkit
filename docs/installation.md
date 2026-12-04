@@ -8,10 +8,17 @@
 
 ## Install
 
-The npm package has not been published yet. After the first release:
+`kitskill@0.1.1` is published on npm. Quick start:
 
 ```bash
 npx kitskill init
+```
+
+Or install it globally and use the CLI:
+
+```bash
+npm install -g kitskill
+kitskill init
 ```
 
 From a checkout, use the CLI directly:

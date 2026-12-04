@@ -14,9 +14,8 @@ Status: draft. **No publication without explicit maintainer approval at the time
 
 ## Package identity
 
-- Revalidate the npm name `kitskill` immediately before publication. Last check:
-  2026-12-02T02:10Z, E404 (unpublished); see
-  `project/publication-readiness-2026-12-02.md`.
+- Revalidate only for a new scope or a rename. The name belongs to this project:
+  `0.1.0` published 2026-12-02, `0.1.1` via OIDC the same day.
 - Confirm the scope or owner and account access.
 - Confirm the repository will be public: README doc links use absolute GitHub
   URLs and break while the repository is private.
@@ -47,9 +46,8 @@ Status: draft. **No publication without explicit maintainer approval at the time
 
 ## Repository
 
-- Repository stays private until the release decision.
-- Public visibility, GitHub release, and `git push` each require explicit approval
-  for that action.
+- Repository is public since 2026-12-02. Visibility changes, GitHub releases, and
+  `git push` each require explicit approval for that action.
 - Topics, description, and default branch are correct.
 - Release notes summarize behavior and link to the recorded evaluation, without
   unmeasured percentages.

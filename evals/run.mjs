@@ -54,6 +54,11 @@ const STACKS = {
     allow: ['ks-'],
     promptPrefix: 'Invoke the skill tool with id "ks-design" before writing. ',
   },
+  'kit-lite': {
+    config: 'hermetic',
+    allow: ['ks-'],
+    promptPrefix: 'Use the installed kitskill workflow for this task. ',
+  },
   impeccable: {
     config: path.join(root, 'competitors/profiles/impeccable'),
     allow: ['impeccable'],
@@ -129,11 +134,15 @@ export async function prepare(fixture, { agent = 'baseline', dir } = {}) {
   git(target, ['init', '-q']);
   git(target, ['add', '-A']);
   git(target, ['commit', '-q', '-m', 'fixture seed']);
-  if (agent === 'kit' || agent === 'kit-full') {
+  if (agent === 'kit' || agent === 'kit-full' || agent === 'kit-lite') {
     execFileSync(process.execPath, [path.join(root, 'bin/cli.mjs'), 'init', '--target', 'opencode'], {
       cwd: target,
       encoding: 'utf8',
     });
+    if (agent === 'kit-lite') {
+      await rm(path.join(target, '.agents/skills'), { recursive: true, force: true });
+      await rm(path.join(target, '.claude/skills'), { recursive: true, force: true });
+    }
     if (agent === 'kit-full') {
       const routerPath = path.join(target, '.kitskill/router.md');
       const text = await readFile(routerPath, 'utf8');

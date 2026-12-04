@@ -1800,3 +1800,26 @@ will not check it`.
 record. Warnings do not change the exit code.
 
 **Status:** shipped.
+
+## D-096 — 2026-12-04 — No lite install: skills are not the cost driver
+
+**Decision:** do not ship a `--lite` install that drops the skill files. State the
+cost premium as the price of the workflow, and aim any cost work at the number of
+mandated steps.
+
+**Reason:** removing `.agents/skills` and `.claude/skills` saved 12–18% and left
+the kit at 2.2–3.0× the baseline, because the router still mandates verification,
+state updates, and extra checks. The skills are lazy; the workflow is the cost.
+
+**Scope:** experiment only; `kit-lite` added as an eval arm (`evals/run.mjs`), no
+product flag.
+
+**Evidence:** `deepseek-v4.1-flash`, 3 runs per cell. `feature-discount` median
+input: baseline 6,469, kit 23,579, kit-lite 19,288. `false-done`: 6,612 / 17,215 /
+14,864. All arms passed. Record: `project/lite-ablation-2026-12-04.md`.
+
+**Risk:** the lite arm still carries a router that references removed skills, so it
+is not a fair test of a coherent lite product; a purpose-built router could behave
+differently.
+
+**Status:** negative; no product change.

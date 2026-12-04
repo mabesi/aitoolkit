@@ -67,12 +67,13 @@ Shipped:
   traversal and focus-style checks, screenshots, baseline pixel diff, and a small
   JSON flow (`fill`, `click`, `hover`, `upload`, `expectText`, `expectUrl`,
   `wait`);
+- multi-tab flows: `openTab`, `switchTab`, and `closeTab` for `http(s)` targets,
+  with cleanup when the flow ends or fails;
 - `graph`: local `graphify-out/graph.json` status, query, and explain with mtime
   freshness and `rg`/`grep` fallback.
 
 Planned:
 
-- multi-tab flows;
 - runtime probes and adapters for Codex, Cursor, and other harnesses;
 - deeper security integration with external scanners.
 

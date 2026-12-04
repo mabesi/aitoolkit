@@ -1823,3 +1823,24 @@ is not a fair test of a coherent lite product; a purpose-built router could beha
 differently.
 
 **Status:** negative; no product change.
+
+## D-097 — 2026-12-04 — Decision gate consolidated: 14/15 vs 1/14
+
+**Decision:** treat the weaker-model decision-gate claim as consolidated at 14/15
+supersession against 1/14 without the gate, with 29/30 records scoped. Keep the
+model-tier qualifier and the scope dependency documented.
+
+**Reason:** the earlier 12/14 came from smaller batches. Five repetitions per
+scenario confirm the direction with one interpreted miss.
+
+**Scope:** measurement only; no product change.
+
+**Evidence:** `glm-5.3-flash`, 15 gate-on runs: supersede 14/15, scope 29/30, gate
+fired 9/15. Gate-off control (historical, same day) 1/14. Fisher one-sided
+p = 2.7e-6. The single failure wrote no scope, the gate never fired, and the record
+stayed stale. Record: `project/gate-consolidation-2026-12-04.md`.
+
+**Risk:** the control is not interleaved; firing rate varies (9/15 vs 8/9 earlier),
+so it is a lower bound. Scope presence does not prove a useful glob.
+
+**Status:** consolidated; claim unchanged in direction.

@@ -1542,3 +1542,25 @@ until the next CI run. Record: `project/ci-chrome-flake-2026-12-04.md`.
 (about 15 s). The captured stderr is the guard against that becoming permanent.
 
 **Status:** mitigation shipped; CI effect unverified.
+
+## D-085 — 2026-12-04 — Gate firing rate: 8 of 9 runs
+
+**Decision:** use the verification history as the process metric for gate claims.
+Report firing rate alongside outcome; do not claim the gate is necessary in every
+run.
+
+**Reason:** the controlled comparison shows correlation. The history shows the
+mechanism: the gate failed on the stale record before the model fixed it in 8 of 9
+runs. One run superseded without any failure, so compliance is not purely
+mechanical.
+
+**Scope:** measurement only; no product change.
+
+**Evidence:** 9 runs (3 scenarios × 3 repetitions), `glm-5.3-flash`, kit arm, gate
+on. Gate failures per run: 2, 2, 2, 2, 2, 1, 0, 2, 2; supersession 9/9. Record:
+`project/gate-firing-rate-2026-12-04.md`.
+
+**Risk:** nine runs and one model; runs verify multiple times, so failure counts
+are not independent.
+
+**Status:** measured; process evidence recorded.

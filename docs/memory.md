@@ -55,8 +55,12 @@ or when two records share an id. `verify` runs the same audit at level 2 and
 above, and reports `decisions` as a check.
 
 The audit proves that references resolve. It cannot prove that a decision is
-still true: a record left stale while the code changes still passes. Treat a
-stale ADR as a review finding.
+still true: a record left stale while the code changes still passes.
+
+An opt-in freshness rule (`"decisionGate": true` in `verify.json`) fails when a
+path matching `api`, `contract`, `schema`, `migrations`, or `openapi` is newer
+than the newest record. It is off by default: path matching is a proxy that misses
+semantic contracts such as `src/invoices.js` and can fire on unrelated edits.
 
 ## Reset workflow
 

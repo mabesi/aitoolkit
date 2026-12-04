@@ -1,4 +1,5 @@
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, utimesSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -10,7 +11,7 @@ import {
   DECISIONS_DIR,
   listDecisions,
 } from '../templates/scripts/decisions.mjs';
-import { runVerify } from '../templates/scripts/verify.mjs';
+import { runVerify, staleDecisionPaths } from '../templates/scripts/verify.mjs';
 
 function workspace() {
   const dir = mkdtempSync(path.join(tmpdir(), 'ks-decisions-'));
@@ -138,4 +139,93 @@ test('verify leaves workspaces without decision records unchanged', async () => 
   assert.equal(evidence.ok, true);
   assert.equal(evidence.checks.some((check) => check.name === 'decisions'), false);
   assert.equal(evidence.summary.total, 1);
+});
+
+test('staleDecisionPaths compares record age against contract changes', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'ks-stale-'));
+  writeFileSync(path.join(dir, 'decision.md'), 'record');
+  writeFileSync(path.join(dir, 'api.js'), 'code');
+
+  utimesSync(path.join(dir, 'decision.md'), new Date(1_000_000), new Date(1_000_000));
+  utimesSync(path.join(dir, 'api.js'), new Date(2_000_000), new Date(2_000_000));
+
+  const decisions = [{ file: 'decision.md' }];
+  assert.deepEqual(staleDecisionPaths(dir, ['api.js'], decisions), ['api.js']);
+
+  utimesSync(path.join(dir, 'decision.md'), new Date(3_000_000), new Date(3_000_000));
+  assert.equal(staleDecisionPaths(dir, ['api.js'], decisions), null);
+  assert.equal(staleDecisionPaths(dir, [], decisions), null);
+  assert.equal(staleDecisionPaths(dir, ['api.js'], []), null);
+});
+
+test('verify fails when a contract file changed after the last decision record', async () => {
+  const dir = workspace();
+  mkdirSync(path.join(dir, '.kitskill/state'), { recursive: true });
+  mkdirSync(path.join(dir, 'src'), { recursive: true });
+  writeFileSync(
+    path.join(dir, '.kitskill/verify.json'),
+    JSON.stringify({ decisionGate: true, checks: { pass: 'node -e "process.exit(0)"' } }),
+  );
+  await createDecision(dir, { title: 'API returns an array' });
+  writeFileSync(path.join(dir, 'src/api.js'), 'export const list = () => [];\n');
+
+  const git = (args) =>
+    execFileSync('git', args, {
+      cwd: dir,
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        GIT_AUTHOR_NAME: 'test',
+        GIT_AUTHOR_EMAIL: 'test@example.com',
+        GIT_COMMITTER_NAME: 'test',
+        GIT_COMMITTER_EMAIL: 'test@example.com',
+      },
+    });
+  git(['init', '-q']);
+  git(['add', '-A']);
+  git(['commit', '-q', '-m', 'seed']);
+
+  writeFileSync(path.join(dir, 'src/api.js'), 'export const list = () => ({});\n');
+
+  const failing = await runVerify(dir, { level: 2 });
+  assert.equal(failing.ok, false);
+  assert.ok(failing.decisionProblems.some((item) => item.includes('older than the change')));
+
+  const record = path.join(dir, `${DECISIONS_DIR}/ADR-001-api-returns-an-array.md`);
+  writeFileSync(record, `${readFileSync(record, 'utf8')}\nSuperseded check touched.\n`);
+
+  const passing = await runVerify(dir, { level: 2 });
+  assert.equal(passing.ok, true);
+  assert.deepEqual(passing.decisionProblems, []);
+});
+
+test('the freshness rule is off unless decisionGate is true', async () => {
+  const dir = workspace();
+  mkdirSync(path.join(dir, 'src'), { recursive: true });
+  writeFileSync(
+    path.join(dir, '.kitskill/verify.json'),
+    JSON.stringify({ checks: { pass: 'node -e "process.exit(0)"' } }),
+  );
+  await createDecision(dir, { title: 'API returns an array' });
+  writeFileSync(path.join(dir, 'src/api.js'), 'export const list = () => [];\n');
+
+  const git = (args) =>
+    execFileSync('git', args, {
+      cwd: dir,
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        GIT_AUTHOR_NAME: 'test',
+        GIT_AUTHOR_EMAIL: 'test@example.com',
+        GIT_COMMITTER_NAME: 'test',
+        GIT_COMMITTER_EMAIL: 'test@example.com',
+      },
+    });
+  git(['init', '-q']);
+  git(['add', '-A']);
+  git(['commit', '-q', '-m', 'seed']);
+  writeFileSync(path.join(dir, 'src/api.js'), 'export const list = () => ({});\n');
+
+  const evidence = await runVerify(dir, { level: 2 });
+  assert.equal(evidence.ok, true);
 });

@@ -1341,3 +1341,28 @@ docs state this explicitly. A diff-based rule would add false positives on
 mechanical contract edits.
 
 **Status:** feature shipped; continuity claim still withdrawn; gate unchanged.
+
+## D-077 — 2026-12-04 — Freshness gate: opt-in only, ineffective as built
+
+**Decision:** keep the decision freshness rule behind `"decisionGate": true`
+(default off), documented as a proxy. Do not claim it enforces decision
+revision. The next viable design is an explicit `applies_to` scope on the record;
+not built.
+
+**Reason:** D-076 proposed a diff-based requirement. Implemented as a path set
+plus an mtime comparison, it never fires for the case that motivated it, and it
+can fire on unrelated `api/` edits. Default-on would add noise without evidence.
+
+**Scope:** `templates/scripts/verify.mjs` (rule plus `decisionGate` config),
+`tests/decisions.test.mjs` (3 tests), `docs/cli.md`, `docs/memory.md`.
+
+**Evidence:** 138/138 tests. Re-test on `glm-5.3-flash`, currency scenario, kit
+arm, 3 repetitions: **1/3** versus 0/3 before, but every run shows
+`decisions PASS`; the rule never triggered because the edited file is
+`src/invoices.js`. The single pass created `ADR-002` unprompted. Record:
+`project/decision-gate-2026-12-04.md`.
+
+**Risk:** a user who enables the rule may get false failures on unrelated `api/`
+edits and false confidence elsewhere. The docs state both.
+
+**Status:** opt-in feature shipped; continuity remains unproven and withdrawn.

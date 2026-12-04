@@ -94,7 +94,12 @@ Runs the checks in `.kitskill/verify.json`, writes
 1 when a check fails. A missing or invalid verify config exits 2; it never reports
 green without checks. `auto` derives the level from the git diff.
 
-At level 2 and above, `verify` also runs the decision audit described below.
+At level 2 and above, `verify` also runs the decision audit described below. An
+opt-in freshness rule (`"decisionGate": true`) additionally fails when the change
+touches a path matching `api`, `apis`, `contract`, `schema`, `migrations`, or
+`openapi` and the newest decision record is older than that file. It is off by
+default because path matching cannot see semantic contracts: a change to
+`src/invoices.js` does not match, while an unrelated edit under `api/` does.
 
 ## `decision`
 

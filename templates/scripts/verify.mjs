@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,6 +16,8 @@ const DEFAULT_TIMEOUT_MS = 120_000;
 const DEFAULT_LEVEL = 2;
 const NORMAL_LEVEL = 2;
 const DECISION_LEVEL = 2;
+const DECISION_REQUIRED_PATH =
+  /(^|\/)(api|apis|contracts?|schema|migrations?|openapi)(\/|\.|$)/i;
 const SENSITIVE_PATH = /(^|\/)(auth|authz|security|payment|billing|migrations?|schema|openapi|secrets?|\.env)(\/|\.|$)/i;
 const IGNORED_PATH = /(^|\/)(\.kitskill|\.agents|\.opencode|\.claude)\//;
 const IGNORED_FILE = /^(AGENTS\.md|CLAUDE\.md|opencode\.jsonc?)$/;
@@ -79,7 +81,7 @@ function normalizeConfig(raw) {
   if (checks.length === 0) {
     throw new Error('no checks configured');
   }
-  return { timeoutMs, hookLevel, checks };
+  return { timeoutMs, hookLevel, checks, decisionGate: raw.decisionGate === true };
 }
 
 function gitOutput(root, args) {
@@ -120,6 +122,22 @@ export function detectLevel(summary) {
   if (summary.paths.some((file) => SENSITIVE_PATH.test(file))) return 3;
   if (summary.files <= 1 && summary.lines <= 20) return 1;
   return NORMAL_LEVEL;
+}
+
+export function staleDecisionPaths(root, contractPaths, decisions) {
+  if (contractPaths.length === 0 || decisions.length === 0) return null;
+  const newest = (files) =>
+    files.reduce((value, file) => {
+      try {
+        return Math.max(value, statSync(path.join(root, file)).mtimeMs);
+      } catch {
+        return value;
+      }
+    }, 0);
+  const decisionTime = newest(decisions.map((item) => item.file));
+  const contractTime = newest(contractPaths);
+  if (decisionTime >= contractTime) return null;
+  return contractPaths;
 }
 
 export async function loadConfig(root = process.cwd()) {
@@ -230,6 +248,21 @@ export async function runVerify(root = process.cwd(), { config, level } = {}) {
     .map((check) => ({ name: check.name, level: check.level }));
 
   const audit = await auditDecisions(root);
+
+  if (resolved.decisionGate && DECISION_LEVEL <= requested) {
+    const summaryNow = changedSummary(root);
+    const contractPaths = (summaryNow?.paths ?? []).filter((file) =>
+      DECISION_REQUIRED_PATH.test(file),
+    );
+    const stale = staleDecisionPaths(root, contractPaths, audit.decisions);
+    if (stale) {
+      audit.problems.push(
+        `decision record is older than the change in ${stale.join(', ')}; ` +
+          'add or supersede one with kitskill decision new',
+      );
+    }
+  }
+
   let decisionCheck = null;
   if (audit.applicable) {
     if (DECISION_LEVEL <= requested) {

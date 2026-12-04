@@ -1,5 +1,11 @@
 # Continuity replication — 2026-12-04 (UTC)
 
+**Superseded (2026-12-04):** this record used a check that did not accept
+backticked filenames and did not verify that the referenced decision file
+existed. See `project/continuity-semantic-2026-12-04.md` for the corrected
+instrument and the two-model result, which reverses the conclusion below on the
+weaker model.
+
 Status: measured. Direction confirmed; **the instrument was defective and was
 corrected mid-run**. Earlier continuity numbers are not comparable to these.
 

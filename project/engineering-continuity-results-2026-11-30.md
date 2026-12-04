@@ -2,9 +2,10 @@
 
 **Superseded in part (2026-12-04):** the supersede check accepted only
 `supersedes ADR-001` and scored a correct markdown-link supersession as a
-failure. See `project/continuity-replication-2026-12-04.md` for the corrected
-instrument and the re-run (baseline 4/9, kit 9/9). The baseline `0/3` below must
-not be quoted.
+failure. Later checks were also defective. See
+`project/continuity-semantic-2026-12-04.md` for the final instrument and the
+two-model result. Neither the baseline `0/3` below nor the later `4/9` should be
+quoted.
 
 **Date:** 2026-11-30
 **Design:** two sequential processes in one workspace, no shared conversation.

@@ -1249,6 +1249,10 @@ the stale "planned deprecation" phrasing used in `skilltool@0.1.0`.
 
 ## D-074 — 2026-12-04 — Continuity: instrument fix and a reliability finding
 
+**Superseded by D-075.** The check used here rejected backticked filenames and
+did not verify that the referenced decision file existed. The finding below does
+not survive the semantic check.
+
 **Decision:** replace the continuity supersede check with
 `evals/lib/supersede-check.mjs`, which accepts any supersede marker that
 references another decision (ADR id, numbered filename, markdown link). Re-run
@@ -1278,3 +1282,34 @@ The earlier `0/3` is withdrawn, which weakens the historical narrative but
 strengthens the instrument.
 
 **Status:** measured; gate unchanged pending replication on a second model.
+
+## D-075 — 2026-12-04 — Continuity claim withdrawn; enforce the record instead
+
+**Decision:** withdraw the continuity advantage recorded in D-074. Adopt the
+semantic supersede check as the only valid instrument. Do not use continuity as a
+gate metric. Change direction: make the decision record mechanical (a script or
+hook scaffolds the ADR and verification fails when a claimed record is absent)
+instead of relying on the model to follow memory instructions.
+
+**Reason:** D-074 rested on a check that rejected backticked filenames and did
+not verify that the referenced decision file existed. Three instrument defects
+were found in sequence, each biasing one arm. With a semantic check and two
+models the direction breaks: the kit is not significantly better on the strong
+model and is significantly worse on the weaker one.
+
+**Evidence:** 36 matrix runs, 72 sessions, records at or after
+2026-12-04T01:47:16Z. Supersede check — deepseek baseline 6/9, kit 9/9
+(p = 0.103); glm baseline 8/9, kit 3/9 (p = 0.024, kit worse). Cost median input:
+deepseek 2.7×, glm 1.1×. Inspection of a kept glm workspace: the kit wrote no
+decision document in session 1 and then claimed to supersede it. Record:
+`project/continuity-semantic-2026-12-04.md`.
+
+**Scope:** eval instrument corrected; earlier continuity records marked
+superseded/in part. No product change yet; the enforcement design is the next
+proposal, not part of this decision.
+
+**Risk:** mechanical record creation adds writes and could produce empty ADRs if
+not tied to an actual decision. It also adds a failure path to verification that
+must not block Direct-mode work.
+
+**Status:** measured; gate unchanged.

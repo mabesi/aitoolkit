@@ -6,6 +6,8 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { auditDecisions } from './decisions.mjs';
+
 export const VERIFICATION_SCHEMA = 1;
 export const CONFIG_PATH = '.kitskill/verify.json';
 export const EVIDENCE_PATH = '.kitskill/verification.json';
@@ -13,6 +15,7 @@ export const REPORT_PATH = '.kitskill/state/VERIFICATION.md';
 const DEFAULT_TIMEOUT_MS = 120_000;
 const DEFAULT_LEVEL = 2;
 const NORMAL_LEVEL = 2;
+const DECISION_LEVEL = 2;
 const SENSITIVE_PATH = /(^|\/)(auth|authz|security|payment|billing|migrations?|schema|openapi|secrets?|\.env)(\/|\.|$)/i;
 const IGNORED_PATH = /(^|\/)(\.kitskill|\.agents|\.opencode|\.claude)\//;
 const IGNORED_FILE = /^(AGENTS\.md|CLAUDE\.md|opencode\.jsonc?)$/;
@@ -192,6 +195,12 @@ function renderReport(evidence) {
       `Skipped by level: ${evidence.skipped.map((item) => `${item.name} (${item.level})`).join(', ')}`,
     );
   }
+  if (evidence.decisionProblems?.length > 0) {
+    lines.push('');
+    for (const problem of evidence.decisionProblems) {
+      lines.push(`- decision record: ${problem}`);
+    }
+  }
   lines.push('');
   lines.push('Evidence is a digest only; command output is not stored.');
   return `${lines.join('\n')}\n`;
@@ -219,7 +228,29 @@ export async function runVerify(root = process.cwd(), { config, level } = {}) {
   const skipped = resolved.checks
     .filter((check) => check.level > requested)
     .map((check) => ({ name: check.name, level: check.level }));
+
+  const audit = await auditDecisions(root);
+  let decisionCheck = null;
+  if (audit.applicable) {
+    if (DECISION_LEVEL <= requested) {
+      decisionCheck = {
+        name: 'decisions',
+        command: 'decision audit',
+        ok: audit.problems.length === 0,
+        exitCode: audit.problems.length === 0 ? 0 : 1,
+        timedOut: false,
+        durationMs: 0,
+        digest: createHash('sha256').update(audit.problems.join('\n')).digest('hex'),
+        stdoutBytes: 0,
+        stderrBytes: 0,
+      };
+    } else {
+      skipped.push({ name: 'decisions', level: DECISION_LEVEL });
+    }
+  }
+
   const checks = selected.map((check) => runCheck(check, root));
+  if (decisionCheck) checks.push(decisionCheck);
   const passed = checks.filter((check) => check.ok).length;
   const evidence = {
     schema: VERIFICATION_SCHEMA,
@@ -229,6 +260,7 @@ export async function runVerify(root = process.cwd(), { config, level } = {}) {
     ok: passed === checks.length,
     checks,
     skipped,
+    decisionProblems: audit.problems,
     summary: {
       total: checks.length,
       passed,

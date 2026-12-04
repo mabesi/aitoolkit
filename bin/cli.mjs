@@ -21,6 +21,12 @@ import {
 } from '../lib/permissions.mjs';
 import { hookStatus, installHook, removeHook } from '../lib/hook.mjs';
 import { runVerify } from '../templates/scripts/verify.mjs';
+import {
+  auditDecisions,
+  createDecision,
+  listDecisions,
+  renderAudit,
+} from '../templates/scripts/decisions.mjs';
 import { scanProject, writeProjectProfile } from '../lib/project-scan.mjs';
 import {
   DOMAINS,
@@ -55,6 +61,7 @@ function usage() {
     '  doctor     Audit the installation and skill discovery layout',
     '  uninstall  Remove installed files and instruction blocks',
     '  verify     Run .kitskill/verify.json and write evidence',
+    '  decision   List, create, or audit decision records (list|new|audit)',
     '  hook       Install or remove the pre-commit gate (install|remove|status)',
     '  profile    Show or edit the learner profile (show|set|explain|language)',
     '  scan       Detect the project stack, commands, and paths',
@@ -81,7 +88,7 @@ function parseArgs(argv) {
   let command = null;
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
-    if (command === 'ui-audit' || command === 'browser-qa' || command === 'graph') {
+    if (command === 'ui-audit' || command === 'browser-qa' || command === 'graph' || command === 'decision') {
       options.args.push(arg);
       continue;
     }
@@ -114,7 +121,7 @@ function parseArgs(argv) {
       command = arg;
     } else if (command === 'hook' && !options.hook) {
       options.hook = arg;
-    } else if (command === 'profile' || command === 'policy' || command === 'ui-audit' || command === 'browser-qa') {
+    } else if (command === 'profile' || command === 'policy' || command === 'ui-audit' || command === 'browser-qa' || command === 'decision') {
       options.args.push(arg);
     } else {
       throw new Error(`unexpected argument: ${arg}`);
@@ -216,6 +223,51 @@ async function main(argv) {
       for (const item of result.preserved) process.stdout.write(`  = ${item.path} (${item.reason})\n`);
       for (const item of result.blocks) process.stdout.write(`  - block in ${item}\n`);
       return 0;
+    }
+
+    if (command === 'decision') {
+      const [sub = 'list', ...rest] = options.args;
+      if (sub === 'list') {
+        const decisions = await listDecisions(root);
+        for (const decision of decisions) {
+          process.stdout.write(`${decision.id}  ${decision.title}  ${decision.file}\n`);
+        }
+        if (decisions.length === 0) process.stdout.write('No decision records yet.\n');
+        return 0;
+      }
+      if (sub === 'audit') {
+        const result = await auditDecisions(root);
+        process.stdout.write(renderAudit(result));
+        return result.problems.length > 0 ? 1 : 0;
+      }
+      if (sub === 'new') {
+        let supersedes;
+        const words = [];
+        for (let i = 0; i < rest.length; i += 1) {
+          if (rest[i] === '--supersedes') {
+            supersedes = rest[++i];
+          } else {
+            words.push(rest[i]);
+          }
+        }
+        try {
+          const created = await createDecision(root, {
+            title: words.join(' ').trim(),
+            supersedes,
+          });
+          process.stdout.write(
+            `Created ${created.id} at ${created.file}` +
+              (created.supersedes ? ` (supersedes ${created.supersedes})` : '') +
+              '\n',
+          );
+        } catch (error) {
+          process.stderr.write(`kitskill decision new: ${error.message}\n`);
+          return 2;
+        }
+        return 0;
+      }
+      process.stderr.write('Usage: kitskill decision <list|new|audit> [--supersedes ADR-NNN]\n');
+      return 2;
     }
 
     if (command === 'verify') {

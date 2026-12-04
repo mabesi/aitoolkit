@@ -38,6 +38,26 @@ Updates are event-driven:
 
 Do not rewrite everything at the end of a chat.
 
+## Recording decisions
+
+Do not hand-write an ADR. Use the command, which numbers the record, writes the
+sections, and marks the superseded one:
+
+```bash
+kitskill decision new "Invoices are USD only"
+kitskill decision new "Allow EUR invoices" --supersedes ADR-001
+kitskill decision list
+kitskill decision audit
+```
+
+`audit` fails when a record or `STATE.md` cites an `ADR-NNN` that does not exist,
+or when two records share an id. `verify` runs the same audit at level 2 and
+above, and reports `decisions` as a check.
+
+The audit proves that references resolve. It cannot prove that a decision is
+still true: a record left stale while the code changes still passes. Treat a
+stale ADR as a review finding.
+
 ## Reset workflow
 
 1. Update `STATE.md` with objective, decisions, files, and next step.

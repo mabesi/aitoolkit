@@ -75,9 +75,9 @@ Focused tests; full suite at close for Planned/Structural. Filter noise with
 
 ## Memory
 
-Update `state/STATE.md` at checkpoints; durable facts in `memory/PROJECT.md`;
-decisions in `memory/decisions/`. Tag facts, hypotheses, decisions. Memory never
-overrides code, tests, or git.
+Update `state/STATE.md` at checkpoints; facts in `memory/PROJECT.md`. Record
+decisions with `kitskill decision new "<title>"` (`--supersedes` to replace one);
+never cite a missing ADR. Memory never overrides code, tests, or git.
 
 ## Security
 

@@ -1313,3 +1313,31 @@ not tied to an actual decision. It also adds a failure path to verification that
 must not block Direct-mode work.
 
 **Status:** measured; gate unchanged.
+
+## D-076 — 2026-12-04 — Decision command and audit: shipped, prediction failed
+
+**Decision:** ship `kitskill decision list|new|audit` and the level-2 `decisions`
+verify check. Do not claim that this fixes weak-model continuity. Keep the
+diff-based "decision record required" rule as an unadopted option.
+
+**Reason:** D-075 proposed enforcement over instruction. The deterministic
+command and the reference audit were built and tested; they change what the agent
+can do, not whether it revisits a stale decision.
+
+**Scope:** `templates/scripts/decisions.mjs` (new), `templates/scripts/verify.mjs`
+(audit check), `bin/cli.mjs` (`decision` command), installer file list, router
+memory section, `docs/cli.md`, `docs/memory.md`, `tests/decisions.test.mjs`.
+
+**Evidence:** 135/135 tests. Prediction re-tested on `glm-5.3-flash`, currency
+scenario, kit arm, 3 repetitions: **0/3, unchanged**. Inspection of a kept run:
+the kit created `ADR-001` with the new command, `STATE.md` cited it, and `verify`
+reported `decisions PASS`; session 2 implemented multi-currency without adding
+`ADR-002` or marking `ADR-001` superseded. Record:
+`project/decision-enforcement-2026-12-04.md`.
+
+**Risk:** the audit is easy to satisfy and may create false confidence: a green
+`decisions` check means references resolve, not that records are current. The
+docs state this explicitly. A diff-based rule would add false positives on
+mechanical contract edits.
+
+**Status:** feature shipped; continuity claim still withdrawn; gate unchanged.

@@ -13,6 +13,7 @@ Code** has a shim but is unverified.
 | `doctor` | Audit the installation, skills, token budget, and permission profile |
 | `uninstall` | Hash-aware removal of installed files and instruction blocks |
 | `verify` | Run `.kitskill/verify.json`, write evidence, fail on a red check |
+| `decision` | List, create, or audit decision records (`list`, `new`, `audit`) |
 | `hook` | Install, remove, or inspect the pre-commit gate |
 | `profile` | Show or edit the per-domain learner profile |
 | `scan` | Detect stack and commands; write project profile and starter verify config |
@@ -92,6 +93,22 @@ Runs the checks in `.kitskill/verify.json`, writes
 `.kitskill/verification.json` and `.kitskill/state/VERIFICATION.md`, and exits
 1 when a check fails. A missing or invalid verify config exits 2; it never reports
 green without checks. `auto` derives the level from the git diff.
+
+At level 2 and above, `verify` also runs the decision audit described below.
+
+## `decision`
+
+```bash
+kitskill decision list
+kitskill decision new "<title>" [--supersedes ADR-NNN]
+kitskill decision audit
+```
+
+`new` writes `.kitskill/memory/decisions/ADR-NNN-<slug>.md` and, with
+`--supersedes`, marks the older record `Status: superseded by ADR-NNN`.
+`audit` exits 1 when a record or `STATE.md` cites a missing `ADR-NNN`, or when
+two records share an id. It proves references resolve, not that a record is still
+true.
 
 ## `hook`
 

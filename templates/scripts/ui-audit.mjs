@@ -230,7 +230,11 @@ async function evaluate(cdp, expression) {
 async function waitFor(cdp, expression, timeoutMs) {
   const started = Date.now();
   while (Date.now() - started < timeoutMs) {
-    if (await evaluate(cdp, expression)) return true;
+    try {
+      if (await evaluate(cdp, expression)) return true;
+    } catch {
+      // the page may still be navigating; retry until the timeout
+    }
     await new Promise((resolve) => setTimeout(resolve, 150));
   }
   return false;
@@ -275,37 +279,85 @@ async function uploadFiles(cdp, selector, files) {
   );
 }
 
-async function runFlow(cdp, flow, timeoutMs) {
+async function openTab(port, url) {
+  if (!/^https?:\/\//i.test(url)) {
+    throw new Error('openTab: only http(s) URLs are supported');
+  }
+  const response = await fetch(`http://127.0.0.1:${port}/json/new?${encodeURIComponent(url)}`, {
+    method: 'PUT',
+  });
+  if (!response.ok) throw new Error(`openTab failed: HTTP ${response.status}`);
+  const target = await response.json();
+  const tab = connectCdp(target.webSocketDebuggerUrl);
+  await tab.ready;
+  await tab.send('Page.enable');
+  await tab.send('Runtime.enable');
+  return { id: target.id, cdp: tab };
+}
+
+async function closeTab(port, tab) {
+  try {
+    tab.cdp.socket.close();
+  } catch {
+    // ignore a socket that already closed
+  }
+  try {
+    await fetch(`http://127.0.0.1:${port}/json/close/${tab.id}`);
+  } catch {
+    // the tab may already be gone
+  }
+}
+
+async function runFlow(cdp, flow, timeoutMs, context = {}) {
+  const tabs = [{ id: null, cdp }];
+  let activeIndex = 0;
+
   try {
     for (const step of flow) {
-      if (step.fill !== undefined) {
+      const active = tabs[activeIndex].cdp;
+      if (step.openTab !== undefined) {
+        if (!context.port) throw new Error('openTab requires an http(s) target');
+        tabs.push(await openTab(context.port, String(step.openTab)));
+        activeIndex = tabs.length - 1;
+      } else if (step.switchTab !== undefined) {
+        const index = Number(step.switchTab);
+        if (!Number.isInteger(index) || index < 0 || index >= tabs.length) {
+          throw new Error(`switchTab: no tab ${step.switchTab}`);
+        }
+        activeIndex = index;
+      } else if (step.closeTab !== undefined) {
+        if (activeIndex === 0) throw new Error('closeTab: cannot close the main tab');
+        const [tab] = tabs.splice(activeIndex, 1);
+        await closeTab(context.port, tab);
+        activeIndex = 0;
+      } else if (step.fill !== undefined) {
         const ok = await evaluate(
-          cdp,
+          active,
           `(() => { const el = document.querySelector(${JSON.stringify(step.fill)}); if (!el) return false; el.focus(); el.value = ${JSON.stringify(step.value ?? '')}; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`,
         );
         if (!ok) throw new Error(`fill: selector not found: ${step.fill}`);
       } else if (step.click !== undefined) {
         const ok = await evaluate(
-          cdp,
+          active,
           `(() => { const el = document.querySelector(${JSON.stringify(step.click)}); if (!el) return false; el.click(); return true; })()`,
         );
         if (!ok) throw new Error(`click: selector not found: ${step.click}`);
       } else if (step.hover !== undefined) {
-        await hoverElement(cdp, step.hover);
+        await hoverElement(active, step.hover);
       } else if (step.upload !== undefined) {
         const files = Array.isArray(step.files) ? step.files : step.file ? [step.file] : [];
         if (files.length === 0) throw new Error('upload: file or files is required');
-        await uploadFiles(cdp, step.upload, files);
+        await uploadFiles(active, step.upload, files);
       } else if (step.expectText !== undefined) {
         const ok = await waitFor(
-          cdp,
+          active,
           `document.body.innerText.includes(${JSON.stringify(step.expectText)})`,
           timeoutMs,
         );
         if (!ok) throw new Error(`expectText not found: ${step.expectText}`);
       } else if (step.expectUrl !== undefined) {
         const ok = await waitFor(
-          cdp,
+          active,
           `location.href.includes(${JSON.stringify(step.expectUrl)})`,
           timeoutMs,
         );
@@ -319,6 +371,10 @@ async function runFlow(cdp, flow, timeoutMs) {
     return { ok: true, steps: flow.length };
   } catch (error) {
     return { ok: false, error: error.message };
+  } finally {
+    while (tabs.length > 1) {
+      await closeTab(context.port, tabs.pop());
+    }
   }
 }
 
@@ -572,7 +628,7 @@ async function auditTarget(browser, target, widths, options = {}) {
         }
       }
       if (flow) {
-        const flowResult = await runFlow(cdp, flow, options.flowTimeout ?? 5000);
+        const flowResult = await runFlow(cdp, flow, options.flowTimeout ?? 5000, { port });
         if (results[0]) results[0].flow = flowResult;
       }
       if (options.keyboard || options.focusStyle) {

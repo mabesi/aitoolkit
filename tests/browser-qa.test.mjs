@@ -41,6 +41,10 @@ const CONTRAST = `<!doctype html>
   <p style="color:#aaa;font-size:14px">low contrast text</p>
 </body></html>`;
 
+const POPUP = `<!doctype html>
+<html lang="en"><head><title>Popup</title></head>
+<body style="margin:0"><p>Second tab</p></body></html>`;
+
 const INTERACTIVE = `<!doctype html>
 <html lang="en"><head><title>Interactive</title>
 <style>#hover{width:120px;height:40px}</style></head>
@@ -99,6 +103,7 @@ async function serve() {
       '/interactive': INTERACTIVE,
       '/focus': FOCUS,
       '/focus-ok': FOCUS_OK,
+      '/popup': POPUP,
     };
     res.end(pages[req.url] ?? current);
   });
@@ -190,6 +195,35 @@ test('browser-qa runs a form flow', { skip: !browser }, async () => {
     const result = JSON.parse(stdout);
     assert.equal(result[0].flow.ok, true);
     assert.equal(result[0].flow.steps, 4);
+  } finally {
+    await app.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('browser-qa switches tabs in a flow', { skip: !browser }, async () => {
+  const app = await serve();
+  const dir = mkdtempSync(path.join(tmpdir(), 'ks-flow-tabs-'));
+  try {
+    const flow = path.join(dir, 'flow.json');
+    writeFileSync(
+      flow,
+      JSON.stringify([
+        { openTab: `${app.url}/popup` },
+        { switchTab: 1 },
+        { expectText: 'Second tab' },
+        { closeTab: true },
+        { expectText: 'Save' },
+      ]),
+    );
+    const { stdout } = await execFileAsync(
+      process.execPath,
+      [script, '--url', app.url, '--flow', flow, '--widths', '320', '--json'],
+      { encoding: 'utf8', timeout: 60000 },
+    );
+    const result = JSON.parse(stdout);
+    assert.equal(result[0].flow.ok, true, JSON.stringify(result[0].flow));
+    assert.equal(result[0].flow.steps, 5);
   } finally {
     await app.close();
     rmSync(dir, { recursive: true, force: true });

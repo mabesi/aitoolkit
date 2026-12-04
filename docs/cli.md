@@ -175,6 +175,11 @@ kitskill browser-qa <url> [same flags]
 `fill`, `click`, `hover`, `upload` (`file` or `files`), `expectText`,
 `expectUrl`, and `wait`.
 
+Multitab steps work only against an `http(s)` target: `openTab` opens a new tab and
+switches to it, `switchTab` selects by index (`0` is the original page), and
+`closeTab` closes the active tab and returns to `0`. Extra tabs are closed when the
+flow ends, including on failure.
+
 ## `graph`
 
 ```bash

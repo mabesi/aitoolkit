@@ -1756,3 +1756,26 @@ could add noise to installation checks. The audit only fails on unresolved
 references and duplicate ids.
 
 **Status:** shipped.
+
+## D-094 — 2026-12-04 — Multi-tab flow steps
+
+**Decision:** support `openTab`, `switchTab`, and `closeTab` in `browser-qa` /
+`ui-audit` flows, limited to `http(s)` targets. Tabs are closed when the flow ends,
+including on failure.
+
+**Reason:** M3 listed multi-tab flows as planned; popups and new-tab links were
+unreachable, so common sign-in and `target=_blank` paths could not be exercised.
+
+**Scope:** `templates/scripts/ui-audit.mjs` (tab manager, `waitFor` retries page
+evaluation during navigation), `docs/cli.md`, one browser test.
+
+**Evidence:** 147/147 tests. The new test opens `/popup`, switches to it, asserts
+its text, closes it, and asserts the main page again; `flow.ok` is true with 5
+steps. The retry in `waitFor` was needed because a fresh tab has no `document.body`
+until navigation completes.
+
+**Risk:** a tab opened by the page itself (`target=_blank`, `window.open`) is not
+tracked; only explicit `openTab` counts. Console, contrast, keyboard, and
+screenshots still run against the main page. `closeTab` refuses the main tab.
+
+**Status:** shipped.

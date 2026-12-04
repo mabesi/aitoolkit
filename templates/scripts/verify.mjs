@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, statSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, appendFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -12,6 +12,7 @@ export const VERIFICATION_SCHEMA = 1;
 export const CONFIG_PATH = '.kitskill/verify.json';
 export const EVIDENCE_PATH = '.kitskill/verification.json';
 export const REPORT_PATH = '.kitskill/state/VERIFICATION.md';
+export const HISTORY_PATH = '.kitskill/state/verify-history.jsonl';
 const DEFAULT_TIMEOUT_MS = 120_000;
 const DEFAULT_LEVEL = 2;
 const NORMAL_LEVEL = 2;
@@ -314,6 +315,18 @@ export async function runVerify(root = process.cwd(), { config, level } = {}) {
     'utf8',
   );
   await writeFile(path.join(root, REPORT_PATH), renderReport(evidence), 'utf8');
+  await appendFile(
+    path.join(root, HISTORY_PATH),
+    `${JSON.stringify({
+      at: evidence.generatedAt,
+      level: evidence.level,
+      levelSource: evidence.levelSource,
+      ok: evidence.ok,
+      failed: evidence.checks.filter((check) => !check.ok).map((check) => check.name),
+      decisionProblems: evidence.decisionProblems,
+    })}\n`,
+    'utf8',
+  );
   return evidence;
 }
 

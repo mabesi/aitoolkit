@@ -18,6 +18,7 @@ import {
   changedSummary,
   detectLevel,
   EVIDENCE_PATH,
+  HISTORY_PATH,
   REPORT_PATH,
   loadConfig,
   runVerify,
@@ -35,6 +36,31 @@ function workspace(config) {
   }
   return dir;
 }
+
+test('verify appends one history entry per run', async () => {
+  const dir = workspace({
+    checks: {
+      pass: 'node -e "process.exit(0)"',
+      fail: 'node -e "process.exit(1)"',
+    },
+  });
+
+  const first = await runVerify(dir, { level: 2 });
+  assert.equal(first.ok, false);
+  await runVerify(dir, { level: 1 });
+
+  const entries = readFileSync(path.join(dir, HISTORY_PATH), 'utf8')
+    .trim()
+    .split('\n')
+    .map((line) => JSON.parse(line));
+
+  assert.equal(entries.length, 2);
+  assert.equal(entries[0].ok, false);
+  assert.deepEqual(entries[0].failed, ['fail']);
+  assert.deepEqual(entries[0].decisionProblems, []);
+  assert.equal(entries[1].level, 1);
+  assert.equal(entries[1].ok, true);
+});
 
 test('verify runs checks and writes digest-only evidence', async () => {
   const dir = workspace({

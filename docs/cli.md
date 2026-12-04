@@ -90,7 +90,8 @@ kitskill verify [--level <0|1|2|3|auto>] [--json]
 ```
 
 Runs the checks in `.kitskill/verify.json`, writes
-`.kitskill/verification.json` and `.kitskill/state/VERIFICATION.md`, and exits
+`.kitskill/verification.json` and `.kitskill/state/VERIFICATION.md`, appends one
+line per run to `.kitskill/state/verify-history.jsonl`, and exits
 1 when a check fails. A missing or invalid verify config exits 2; it never reports
 green without checks. `auto` derives the level from the git diff.
 

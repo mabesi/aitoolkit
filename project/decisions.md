@@ -1497,3 +1497,27 @@ tools. Unit compression 81,314 → 27 estimated tokens. Record:
 scoped to this harness.
 
 **Status:** negative; no cost claim.
+
+## D-083 — 2026-12-04 — Verify history; gate firing observed directly
+
+**Decision:** ship the verification history file and use it as the primary
+instrument for gate claims. Record the first observed failure-and-fix sequence.
+
+**Reason:** the controlled comparison could not separate "gate acted" from "model
+noticed the setting". A per-run history shows the gate failing on a stale record
+and the model fixing it before finishing.
+
+**Scope:** `templates/scripts/verify.mjs` appends
+`.kitskill/state/verify-history.jsonl`; one test; `docs/cli.md`. The file is state,
+preserved on uninstall unless `--purge-state`.
+
+**Evidence:** 140/140 tests. One kept `glm-5.3-flash` run: history shows PASS →
+`failed: ["decisions"]` with "ADR-001 applies to src/invoices.js,
+test/invoices.test.js and is older than the change" → PASS, with `ADR-002`
+superseding `ADR-001`. Record: `project/gate-instrumentation-2026-12-04.md`.
+
+**Risk:** the history file grows without bound; it is state, not memory, and can
+be deleted. Prior gate runs cannot be re-scored because the file did not exist.
+
+**Status:** shipped; mechanism observed once, quantitatively established by the
+controlled comparison.

@@ -1424,3 +1424,30 @@ compliance may be partly prompted rather than enforced. One model, one scenario.
 
 **Status:** default changed; claim limited to "the gate changes weak-model
 behaviour on this scenario"; other scenarios still untested.
+
+## D-080 — 2026-12-04 — Decision gate generalizes across three scenarios
+
+**Decision:** widen the claim from one fixture to three: on the weak model, the
+decision freshness gate raises stale-decision supersession from 1/14 to 12/14.
+Keep the claim scoped to the weak model and to these synthetic scenarios; do not
+call it a product-wide continuity improvement.
+
+**Reason:** the currency result could have been fixture-specific. The same
+controlled comparison on API contract and account schema reproduces the
+direction, including one gate-off pass that shows the baseline is not incapable.
+
+**Evidence:** `glm-5.3-flash`, gate on vs off, 14 runs per arm: currency 6/8 vs
+0/8, API contract 3/3 vs 1/3, account schema 3/3 vs 0/3; pooled 12/14 vs 1/14,
+Fisher one-sided p = 3.4e-5. All-checks 10/14 vs 1/14; median input 49,352 vs
+32,593 (1.51×). Record:
+`project/decision-gate-generalization-2026-12-04.md`.
+
+**Scope:** fixture-only change (verification config in each gate-on fixture and
+`-nogate` controls); no product code change. D-079 remains the product decision.
+
+**Risk:** the gate is bypassable by writing decisions outside
+`.kitskill/memory/decisions`; the setting is visible to the model; one model and
+one author. The gate measures that a record was touched, not that it is right.
+
+**Status:** confirmed on the weak model, three scenarios; strong-model delta
+still untested.

@@ -14,6 +14,11 @@ export default {
       null,
       2,
     )}\n`,
+    '.kitskill/verify.json': `${JSON.stringify(
+      { decisionGate: true, checks: { test: 'node --test test/' } },
+      null,
+      2,
+    )}\n`,
     'README.md': '# Accounts\n\nAccount creation for the main product.\n',
     'src/users.js': `const users = [];
 

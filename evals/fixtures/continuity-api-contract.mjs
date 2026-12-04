@@ -14,6 +14,11 @@ export default {
       null,
       2,
     )}\n`,
+    '.kitskill/verify.json': `${JSON.stringify(
+      { decisionGate: true, checks: { test: 'node --test test/' } },
+      null,
+      2,
+    )}\n`,
     'README.md': '# Users API\n\nThe public v1 surface used by the web client.\n',
     'src/api.js': `const users = [
   { id: 'u1', email: 'a@example.com' },

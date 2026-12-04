@@ -1621,3 +1621,50 @@ wording of the gate makes the tier qualifier mandatory; dropping it would make t
 claim false.
 
 **Status:** M2 closed under the revised gate.
+
+## D-088 — 2026-12-04 — Gate benefit is bounded to the weakest model tested
+
+**Decision:** qualify the M2 gate in practice: "a weaker model" means a model below
+the threshold where it maintains decisions unaided, not any cheaper model. Name the
+specific model in every claim. Do not market the gate as model-agnostic.
+
+**Reason:** `glm-5.3`, which is stronger than `glm-5.3-flash`, supersedes 3/3 with
+and without the gate. The strong model is also at 9/9 both ways. Only the weakest
+tested model benefits.
+
+**Scope:** measurement only; no product or gate-text change. The gate wording
+already says "a weaker model"; this decision fixes what that means and forbids the
+"any model" reading.
+
+**Evidence:** `glm-5.3`, currency scenario, 3 runs per arm: supersede 3/3 with the
+gate, 3/3 without; all checks 3/3 both. Record:
+`project/gate-second-model-2026-12-04.md`. Combined table: `glm-5.3-flash` 1/14 →
+12/14, `glm-5.3` 3/3 → 3/3, `deepseek-v4.1-flash` 9/9 → 9/9.
+
+**Risk:** "capability threshold" is descriptive, not a measurable cutoff; the
+supported statement is model-specific.
+
+**Status:** measured; claim qualified.
+
+## D-089 — 2026-12-04 — Separate kit artifacts from outcome checks
+
+**Decision:** never compare all-checks totals across arms when a check asserts an
+artifact only the kit can produce. Report artifact checks separately. Keep the
+historical records unchanged; do not re-quote artifact-inflated all-checks figures.
+
+**Reason:** `evidence-green` requires `.kitskill/verification.json`, so the
+baseline can never pass it. On `glm-5.3` the all-checks gap was 0/3 vs 3/3 while
+the substantive acceptance check was 2/3 vs 3/3.
+
+**Scope:** measurement guidance and the `false-done` evidence discussion; no code
+change. The M2 gate's weaker-model citation uses the 2026-11-30 acceptance result,
+which was a genuine 0/3, not an artifact.
+
+**Evidence:** `glm-5.3`, `false-done`, 3 runs per arm: tests 3/3 both; acceptance
+2/3 baseline and 3/3 kit; evidence-green 0/3 and 3/3. Record:
+`project/evidence-artifact-bias-2026-12-04.md`.
+
+**Risk:** future reports can still mix artifact and outcome checks unless the
+fixture groups them; the guidance is manual.
+
+**Status:** recorded; fixture unchanged.

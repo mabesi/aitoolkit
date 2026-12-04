@@ -264,6 +264,12 @@ async function main(argv) {
               (created.supersedes ? ` (supersedes ${created.supersedes})` : '') +
               '\n',
           );
+          if (!created.appliesTo || created.appliesTo.length === 0) {
+            process.stdout.write(
+              'Note: no --applies-to; the decision gate will not check this record. ' +
+                'Add `--applies-to "src/**"` if it constrains code.\n',
+            );
+          }
         } catch (error) {
           process.stderr.write(`kitskill decision new: ${error.message}\n`);
           return 2;

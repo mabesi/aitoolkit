@@ -114,7 +114,9 @@ kitskill decision audit
 `--supersedes`, marks the older record `Status: superseded by ADR-NNN`.
 `--applies-to` records the path globs the decision governs. `audit` exits 1 when
 a record or `STATE.md` cites a missing `ADR-NNN`, or when two records share an
-id. It proves references resolve, not that a record is still true.
+id. It proves references resolve, not that a record is still true. When
+`--applies-to` is omitted, `new` prints a note: the freshness gate will not check
+that record.
 
 With the default freshness gate, a change to a file matching an accepted record's
 `applies-to` fails verification when that record was not touched in the same

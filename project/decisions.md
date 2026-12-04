@@ -1713,3 +1713,25 @@ sample: 1/6 vs 6/6, Fisher one-sided p = 0.0065. Record:
 move; the honest summary is "direction stable, magnitude uncertain".
 
 **Status:** recorded; claim corrected.
+
+## D-092 — 2026-12-04 — Warn when a decision has no scope
+
+**Decision:** `kitskill decision new` prints an actionable note when
+`--applies-to` is omitted, because an unscoped record is invisible to the
+freshness gate. Treat the note as a nudge, not a measured fix.
+
+**Reason:** in three observed runs only three of five records carried a scope, and
+the run with no scope also failed to supersede. The gate's dependency on authored
+scope was implicit.
+
+**Scope:** `bin/cli.mjs`, `templates/scripts/decisions.mjs`, `docs/cli.md`, one
+test assertion.
+
+**Evidence:** 145/145 tests. Before: 3/5 records scoped, 2/3 runs passed. After:
+5/5 scoped, 3/3 passed — three runs per side, not attributable. Record:
+`project/scope-compliance-2026-12-04.md`.
+
+**Risk:** the message may be ignored; it adds output to every unscoped decision.
+It does not change the record or the gate.
+
+**Status:** shipped; effect unmeasured.

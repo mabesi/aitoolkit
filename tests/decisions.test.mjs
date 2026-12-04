@@ -25,6 +25,7 @@ test('createDecision writes an accepted record and lists it', async () => {
   const created = await createDecision(dir, { title: 'Use integer cents' });
   assert.equal(created.id, 'ADR-001');
   assert.equal(created.supersedes, null);
+  assert.deepEqual(created.appliesTo, []);
 
   const text = readFileSync(path.join(dir, created.file), 'utf8');
   assert.match(text, /^# ADR-001: Use integer cents$/m);

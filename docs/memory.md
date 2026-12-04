@@ -14,6 +14,10 @@ documentation project.
 `PROJECT.md` uses fixed sections so the agent can load only the relevant one.
 The ADR template lives at `.kitskill/memory/decisions/ADR.template.md`.
 
+The audit and the freshness gate also read decision records kept in `decisions/`,
+`docs/decisions/`, `docs/adr/`, and `adr/`, so a project that already has an ADR
+directory is not forced to move it.
+
 ## Tags
 
 Every entry is tagged:

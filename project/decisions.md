@@ -1564,3 +1564,26 @@ on. Gate failures per run: 2, 2, 2, 2, 2, 1, 0, 2, 2; supersession 9/9. Record:
 are not independent.
 
 **Status:** measured; process evidence recorded.
+
+## D-086 — 2026-12-04 — Decision discovery covers conventional directories
+
+**Decision:** discover decision records in `.kitskill/memory/decisions`,
+`decisions/`, `docs/decisions/`, `docs/adr/`, and `adr/`, and apply the audit,
+numbering, and freshness gate to all of them.
+
+**Reason:** the gate could be bypassed by writing a record outside the kit
+directory; one observed run did exactly that and passed without enforcement. The
+gate should follow the records a project actually keeps.
+
+**Scope:** `templates/scripts/decisions.mjs` discovery and numbering,
+`docs/memory.md`, 3 new tests.
+
+**Evidence:** 143/143 tests. New tests cover numbering from `decisions/`, a
+dangling reference in `docs/adr/`, and the gate firing on a `docs/adr/` record.
+Record: `project/decision-discovery-2026-12-04.md`.
+
+**Risk:** a wider net can classify unrelated numbered markdown as a decision
+record and fail verification on a dangling reference. Only the five listed
+directories are scanned, and files need a numeric prefix.
+
+**Status:** shipped; firing-rate re-measurement pending.

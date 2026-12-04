@@ -6,8 +6,9 @@ import { fileURLToPath } from 'node:url';
 
 export const DECISIONS_DIR = '.kitskill/memory/decisions';
 export const STATE_PATH = '.kitskill/state/STATE.md';
-const FILE_PATTERN = /^ADR-(\d{3})-(.+)\.md$/;
+const DECISION_DIRS = [DECISIONS_DIR, 'decisions', 'docs/decisions', 'docs/adr', 'adr'];
 const TEMPLATE_NAME = 'ADR.template.md';
+const ID_PATTERN = /^(?:ADR-)?(\d{3,4})[-_.]/i;
 
 function pad(number) {
   return String(number).padStart(3, '0');
@@ -67,34 +68,43 @@ export function references(text) {
 }
 
 export async function listDecisions(root = process.cwd()) {
-  const dir = path.join(root, DECISIONS_DIR);
-  let entries;
-  try {
-    entries = await readdir(dir);
-  } catch {
-    return [];
-  }
   const decisions = [];
-  for (const name of entries.sort()) {
-    if (name === TEMPLATE_NAME) continue;
-    const match = name.match(FILE_PATTERN);
-    if (!match) continue;
-    const text = await readFile(path.join(dir, name), 'utf8');
-    decisions.push({
-      id: `ADR-${match[1]}`,
-      number: Number.parseInt(match[1], 10),
-      name,
-      file: `${DECISIONS_DIR}/${name}`,
-      title: titleOf(text),
-      status: fieldOf(text, 'Status'),
-      appliesTo: fieldOf(text, 'Applies-to')
-        .split(',')
-        .map((item) => item.trim())
-        .filter(Boolean),
-      text,
-    });
+  const seen = new Set();
+
+  for (const dirName of DECISION_DIRS) {
+    const dir = path.join(root, dirName);
+    let entries;
+    try {
+      entries = await readdir(dir);
+    } catch {
+      continue;
+    }
+    for (const name of entries.sort()) {
+      if (name === TEMPLATE_NAME || !name.endsWith('.md')) continue;
+      const match = name.match(ID_PATTERN);
+      if (!match) continue;
+      const file = path.join(dirName, name).split(path.sep).join('/');
+      if (seen.has(file)) continue;
+      seen.add(file);
+      const text = await readFile(path.join(dir, name), 'utf8');
+      const number = Number.parseInt(match[1], 10);
+      decisions.push({
+        id: `ADR-${pad(number)}`,
+        number,
+        name,
+        file,
+        title: titleOf(text),
+        status: fieldOf(text, 'Status'),
+        appliesTo: fieldOf(text, 'Applies-to')
+          .split(',')
+          .map((item) => item.trim())
+          .filter(Boolean),
+        text,
+      });
+    }
   }
-  return decisions;
+
+  return decisions.sort((left, right) => left.id.localeCompare(right.id));
 }
 
 export function nextId(decisions) {

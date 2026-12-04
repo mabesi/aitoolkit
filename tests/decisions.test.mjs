@@ -95,6 +95,77 @@ test('audit catches a STATE.md reference to a missing record', async () => {
   assert.ok(audit.problems.some((item) => item.includes('STATE.md references ADR-007')));
 });
 
+test('decision records are discovered in conventional directories', async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'ks-external-'));
+  mkdirSync(path.join(dir, 'decisions'), { recursive: true });
+  writeFileSync(
+    path.join(dir, 'decisions/0001-usd-only.md'),
+    '# ADR-001: USD only\n\nStatus: accepted\nApplies-to: src/invoices/**\n',
+  );
+
+  const decisions = await listDecisions(dir);
+  assert.equal(decisions.length, 1);
+  assert.equal(decisions[0].id, 'ADR-001');
+  assert.equal(decisions[0].file, 'decisions/0001-usd-only.md');
+  assert.deepEqual(decisions[0].appliesTo, ['src/invoices/**']);
+
+  const created = await createDecision(dir, { title: 'Allow EUR' });
+  assert.equal(created.id, 'ADR-002');
+});
+
+test('audit checks references inside external decision files', async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'ks-external-audit-'));
+  mkdirSync(path.join(dir, 'docs/adr'), { recursive: true });
+  writeFileSync(
+    path.join(dir, 'docs/adr/0001-first.md'),
+    '# ADR-001: First\n\nStatus: superseded by ADR-005\n',
+  );
+
+  const audit = await auditDecisions(dir);
+  assert.equal(audit.applicable, true);
+  assert.ok(audit.problems.some((item) => item.includes('ADR-005')));
+});
+
+test('the freshness gate enforces scope from an external decision record', async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'ks-external-gate-'));
+  mkdirSync(path.join(dir, 'docs/adr'), { recursive: true });
+  mkdirSync(path.join(dir, 'src/invoices'), { recursive: true });
+  mkdirSync(path.join(dir, '.kitskill'), { recursive: true });
+  writeFileSync(
+    path.join(dir, '.kitskill/verify.json'),
+    JSON.stringify({ checks: { pass: 'node -e "process.exit(0)"' } }),
+  );
+  writeFileSync(
+    path.join(dir, 'docs/adr/0001-usd-only.md'),
+    '# ADR-001: USD only\n\nStatus: accepted\nApplies-to: src/invoices/**\n',
+  );
+  writeFileSync(path.join(dir, 'src/invoices/create.js'), 'export const create = () => {};\n');
+
+  const git = (args) =>
+    execFileSync('git', args, {
+      cwd: dir,
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        GIT_AUTHOR_NAME: 'test',
+        GIT_AUTHOR_EMAIL: 'test@example.com',
+        GIT_COMMITTER_NAME: 'test',
+        GIT_COMMITTER_EMAIL: 'test@example.com',
+      },
+    });
+  git(['init', '-q']);
+  git(['add', '-A']);
+  git(['commit', '-q', '-m', 'seed']);
+  writeFileSync(
+    path.join(dir, 'src/invoices/create.js'),
+    'export const create = () => ({ currency: "EUR" });\n',
+  );
+
+  const evidence = await runVerify(dir, { level: 2 });
+  assert.equal(evidence.ok, false);
+  assert.ok(evidence.decisionProblems.some((item) => item.includes('ADR-001 applies to')));
+});
+
 test('verify fails on a dangling decision reference and passes when clean', async () => {
   const dir = workspace();
   mkdirSync(path.join(dir, '.kitskill/state'), { recursive: true });

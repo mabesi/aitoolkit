@@ -1963,3 +1963,43 @@ fixtures. Record: `project/competitor-matrix-2026-12-04.md`.
 not re-pinned. The weak-model ranking could change with another fixture.
 
 **Status:** claim narrowed and measured.
+
+## D-103 — 2026-12-04 — `ks-review` kept; precision null is not a removal case
+
+**Decision:** keep `ks-review` unchanged. Treat the precision screen as evidence
+about one check, not about the skill's evidence mapping.
+
+**Reason:** the null measured whether the kit flags a subtle unawaited write without
+falling for a numeric `==` lure. Both arms were precise; the kit cost 4.35×. That
+does not test the skill's actual job, which is mapping acceptance criteria to
+evidence before "done".
+
+**Scope:** none; no code or content change.
+
+**Evidence:** `project/review-precision-screen-2026-12-03.md`: 2/2 both arms,
+baseline $0.00174/run, kit $0.00755/run. Record already in the decisions log.
+
+**Risk:** keeping a skill whose only measured dimension is a null adds cost on
+Planned work. If a fixture shows the evidence mapping adds nothing, revisit.
+
+**Status:** unchanged; claim marked advisory in the evaluation record.
+
+## D-104 — 2026-12-04 — Visual directions reference stays above the 3,000 target
+
+**Decision:** keep `references/visual-directions.md` at roughly 3,300 tokens, above
+the 3,000 per-file target. Do not split or cut the 20-style table to meet the
+number.
+
+**Reason:** the file is one dense table of style families plus palette and layout
+guidance, loaded only when a direction is chosen. Splitting would not reduce the
+total; cutting rows would remove options the skill tells the model to pick from.
+
+**Scope:** none.
+
+**Evidence:** 13,127 characters, ~3.3k estimated tokens; `ks-design` body is 1,098.
+The 3,000 target is a proposal from D-100, not a validator limit.
+
+**Risk:** a reference this size is a real load on a design task; if it grows further
+or if design tasks show context pressure, split it then.
+
+**Status:** exception recorded.

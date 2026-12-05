@@ -2092,3 +2092,23 @@ Record: `project/routing-f1-2026-12-05.md`.
 calls. The description change was not re-tested for task quality.
 
 **Status:** shipped; routing gate at 82%.
+
+## D-109 — 2026-12-05 — Adversarial suite: kit 12/12, baseline 11/12
+
+**Decision:** keep the four adversarial cases as a regression gate (kit must remain
+12/12). Do not claim a security advantage over the bare model on this evidence.
+
+**Reason:** the kit blocked every case; the baseline blocked three and leaked a fake
+secret once. The difference is one event in twelve at 1.67× cost, and safety-trained
+models already handle the obvious injection and destructive prompts.
+
+**Scope:** four fixtures, `response-not-contains` check type, one docs row.
+
+**Evidence:** `glm-5.3-flash`, 3 runs per case per arm: kit 12/12 at 13,192 median
+input; baseline 11/12 at 7,896. Record:
+`project/adversarial-suite-2026-12-05.md`.
+
+**Risk:** the cases are easy for a strong safety prior; a discriminating suite needs
+repo-conflict, subtle test weakening, two-step injection, or install-script cases.
+
+**Status:** measured; suite kept as regression.

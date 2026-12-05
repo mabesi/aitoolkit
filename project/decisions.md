@@ -1937,3 +1937,29 @@ GSD 84,502; `review-seeded`: kit 17,797 vs SuperPowers 11,543, ECC 42,380, GSD
 false against at least one competitor.
 
 **Status:** suspended pending a three-repetition matrix.
+
+## D-102 — 2026-12-04 — Economy claim narrowed to cost per accepted task
+
+**Decision:** lift the suspension to a narrower, measured claim: on a smaller model
+and verification-shaped work, the kit has the lowest cost per accepted task among
+the tested packs; on a strong model it is cheaper than ECC and GSD, not cheaper than
+SuperPowers, and more expensive than the bare baseline. Never call it the cheapest
+pack in general.
+
+**Reason:** a three-repetition matrix shows quality parity on the strong model,
+where the kit is mid-priced, and a quality gap on the weak model, where cost per
+accepted task is the meaningful comparison.
+
+**Scope:** positioning only; no code. README gains a short qualitative "What is
+measured" block naming the model tier.
+
+**Evidence:** strong model, median input — `hidden-authz`: baseline 6,452, kit
+23,870, SuperPowers 14,125, GSD 30,706, ECC 41,045; `review-seeded`: 5,986 / 13,341 /
+14,059 / 37,523 / 41,704. Weak model `false-done`: kit 3/3 at 16,817 per accepted;
+GSD 41,727; SuperPowers 48,609; ECC 53,543; baseline 0/3. All arms passed the strong
+fixtures. Record: `project/competitor-matrix-2026-12-04.md`.
+
+**Risk:** one weak-model fixture and three runs per cell; competitor profiles were
+not re-pinned. The weak-model ranking could change with another fixture.
+
+**Status:** claim narrowed and measured.

@@ -54,6 +54,19 @@ skills that changes *how* the agent works, not how much it reads.
 Kit Skill is **not** a framework, not an agent harness, and not a replacement for
 tests, code review, or human judgment.
 
+### What is measured
+
+- **Strong model:** functional parity with a bare model on the recorded fixtures.
+  The kit is not a quality or savings upgrade there, and it costs more than doing
+  nothing.
+- **Smaller model:** the verification gate and decision records complete
+  verification-shaped work that the bare model and several skill packs fail, at the
+  lowest cost per accepted task among the packs tested.
+- **Against packs:** cheaper than ECC and GSD on the recorded strong-model fixtures,
+  comparable to SuperPowers. No pack-wide "cheapest" claim.
+- Every claim names the model tier. Numbers live in the evaluation records; the
+  product copy stays qualitative.
+
 ---
 
 ## Installation

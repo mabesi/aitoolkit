@@ -20,9 +20,8 @@ Skip for a purely internal function call with no external contract.
 
 ## Procedure
 
-1. **Name the consumers and the job.** Who calls it, from where, how often, and
-   what must they accomplish? A public API, a mobile app, and a server-to-server
-   call have different contracts.
+1. **Name the consumers and the job.** Who calls it, from where, how often, to do
+   what? A public API, a mobile app, and a server-to-server call differ.
 2. **Choose the style.** REST/JSON is the default. Use GraphQL, RPC, or events
    only when the access pattern or transport justifies it.
 3. **Model resources by domain.** Use plural nouns for collections, methods for
@@ -57,12 +56,10 @@ Skip for a purely internal function call with no external contract.
 
 ## Small-project defaults
 
-- REST/JSON; OpenAPI only when another consumer exists.
-- One error shape; one pagination style.
-- Idempotency for money and retryable writes, not every endpoint.
-- Framework auth before custom auth.
-- Structured logs and basic metrics before a full observability stack.
-- Versioning after the first external consumer, not before.
+- REST/JSON; a contract only when another consumer exists.
+- One error shape, one pagination style; idempotency for money and retryable writes.
+- Framework auth, structured logs, basic metrics first.
+- Version after the first external consumer.
 
 ## Output
 

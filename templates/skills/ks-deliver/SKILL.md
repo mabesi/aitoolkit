@@ -28,21 +28,21 @@ Skip for a code comment that belongs beside the code.
    guide when needed. Do not mix types.
 2. **Find the source of truth.** Code, OpenAPI, schema, config, tests, or
    decisions. Link to it; do not duplicate it in prose.
-3. **Outline before writing.** A README starts with what/why, install, executable
-   quickstart, usage, docs links, support, license. A how-to starts with
+3. **Outline before writing.** A README starts with what/why, install, quickstart,
+   usage, docs links, support, license. A how-to starts with
    prerequisites, numbered steps, and the expected result.
 4. **Write the shortest useful version.** Short sentences, active voice, second
    person, descriptive headings, concrete commands, and expected output. Define
    jargon on first use.
-5. **Test the examples.** Run every command and snippet on a clean state. If it
-   cannot be run, say so and mark it `UNVERIFIED`.
-6. **Use docs-as-code.** Keep docs in the repo, review them in the same change,
-   and update them with the code. Use relative links and versioned assets.
-7. **Make it accessible and translatable.** Alt text on images, descriptive link
-   text, heading hierarchy, no color-only meaning, and short sentences. Write in
-   the project's language; package artifacts remain English.
-8. **Keep it fresh.** Remove or archive superseded pages; update changelog and
-   deprecation notes; check links and screenshots.
+5. **Test the examples.** Run every command and snippet clean; if it cannot run,
+   mark it `UNVERIFIED`.
+6. **Use docs-as-code.** Keep docs in the repo and review them with the code; use
+   relative links and versioned assets.
+7. **Make it accessible and translatable.** Alt text, descriptive links, heading
+   hierarchy, no color-only meaning, short sentences. Write in the project's language;
+   package artifacts stay English.
+8. **Keep it fresh.** Archive superseded pages; update changelog and deprecations;
+   check links and screenshots.
 
 ## Document types
 

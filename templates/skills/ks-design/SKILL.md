@@ -24,47 +24,41 @@ When the task names the files, sections, or a stop condition, follow it exactly:
 - run a one-line brief (user, outcome, first screen); never skip it;
 - pick one direction and state why in one line;
 - write each file once; do not iterate on polish;
-- run only the checks the task names; do not open a browser or capture screenshots
-  unless asked;
-- aim for 8 tool calls; if you pass 12, stop and report what is missing.
+- run only the checks the task names; no browser or screenshots unless asked;
+- aim for 8 tool calls; past 12, stop and report what is missing.
 
-A bounded task is done when the named files and sections exist and the named checks
-pass. Keep the final answer to 3–5 lines.
+Done when the named files and sections exist and the named checks pass. Final
+answer: 3–5 lines.
 
 ## 1. Minimal brief (always)
 
-Ask before layout; 3–5 lines:
-
-- Product, role, context, opening intent.
-- Why they open it.
-- First screen, secondary actions, navigation (each tab/shortcut: label,
-  destination, what it is not), session, tone.
+Ask before layout; 3–5 lines: product, role, context, opening intent, why they open
+it, first screen, secondary actions, navigation (label, destination, what it is
+not), session, tone.
 
 If one-shot, state assumptions and proceed.
 
 ## 2. Choose the opening model
 
-Pick one or more: dashboard, direct tool/workspace, catalog, feed, inbox,
-landing, map, player. Segment is context, not the model; products can combine
-them. Use the seven layers in `references/app-models.md` when unsure.
+Pick one or more: dashboard, direct tool/workspace, catalog, feed, inbox, landing,
+map, player. Segment is context, not the model. Use the seven layers in
+`references/app-models.md` when unsure.
 
 ## 3. Read or create DESIGN.md
 
-Read `DESIGN.md` if present; load only the sections needed. If absent, create it
-from `references/design-contract.md` before editing UI.
+Read `DESIGN.md` if present; load only the sections needed. If absent, create it from
+`references/design-contract.md` before editing UI.
 
-Required: Product, Mode, Direction, Tokens, Components, Platform, States. If the
-task names another set, use it and add nothing.
+Required: Product, Mode, Direction, Tokens, Components, Platform, States. If the task
+names another set, use it and add nothing.
 
 ## 4. Choose a direction
 
-- Read `references/visual-directions.md`; name one of its 20 styles, one palette,
-  one layout. A recolor or default cream/paper is not a direction.
-- Unbounded or asked: propose two or three directions. Otherwise choose one and
-  state why in one line. Do not name a preset.
+- Read `references/visual-directions.md`; name one of its 20 styles, one palette, one
+  layout. A recolor or default cream/paper is not a direction.
+- Unbounded or asked: propose two or three directions. Otherwise choose one and state
+  why in one line. Do not name a preset.
 - **Refinement:** preserve identity, behavior, and copy; change only the scope.
-
-A direction: type, color, spacing, surfaces, motion.
 
 ## 5. Implement in order
 
@@ -74,74 +68,40 @@ A direction: type, color, spacing, surfaces, motion.
 4. Platform behavior.
 5. Accessibility floor.
 
-## First screen and layout
+Before the first screen, load `references/first-screen.md`: model-first layout,
+navigation, filters, scrollers, and platform notes.
 
-- By model: one-task tool action-first, no header/plans; multi-function tasks
-  main action first, header ok; campaigns message-first. Brief wins.
-- Home is a destination; navigation is separate. Keep 3–5 global destinations,
-  not every action.
-- First element follows the model: catalog→search, feed→content, inbox→
-  conversations, map→map, tool→tool, player→play; no gate before it. Brand leads
-  only on landing.
-- Pick the layout for the goal (rows, cards, map, grid); no default. Validate with
-  dev or justify.
-- Filters/tabs wrap or scroll per the brief; keep compact, show affordance, keep
-  labels. Check 320.
-- Derive palette/type/shape from the product; generic fails.
+## 6. Validate
 
-## 6. Platform notes
-
-- **Web:** breakpoints, keyboard order, real viewports, no unintended page
-  scroll; contained scroll is allowed.
-- **Desktop:** information density, shortcuts, stable panels, native feel.
-- **Mobile:** 44px targets, thumb reach, one-handed navigation, safe areas,
-  orientation.
-
-## 7. Validate
-
-- **Static:** contrast, hierarchy (primary before secondary/copy; overlays keep
-  context), spacing, states, consistency with `DESIGN.md`, `file:line`.
-- **Horizontal scroll:** every scroller has a visible cue at 320; wrap it or add
-  a mask/arrow.
+- **Static:** contrast, hierarchy, spacing, states, consistency with `DESIGN.md`,
+  `file:line`.
 - **Functional:** forms submit, buttons act, validation and error paths work,
   keyboard navigation works.
-- **Rendered:** only when the task asks for it and a capture tool is available.
-  If the task forbids a browser or no tool exists, mark it out of scope or
-  `UNVERIFIED` and stop.
+- **Rendered:** only when the task asks and a capture tool exists. Otherwise mark it
+  out of scope or `UNVERIFIED` and stop.
 
 Never add rendered validation the task did not ask for. When the task asks for
-visual proof and a capture tool exists, do not declare done from static review
-alone.
+visual proof and a tool exists, do not declare done from static review alone.
 
 ## Rules
 
-- Banned clichés are a floor, not a generator: no gratuitous purple/blue
-  gradients, glassmorphism without purpose, identical card grids, emoji as icons,
-  or fonts with no hierarchy.
+- Clichés are a floor, not a generator: no gratuitous gradients, purposeless
+  glassmorphism, identical card grids, emoji as icons, or flat type hierarchy.
 - Accessibility: 4.5:1 text contrast, visible focus, labels, target size, reduced
   motion.
-- Prefer real content over lorem ipsum; include long, empty, and error states.
-- Do not add a dependency for a visual effect CSS can do.
-- Do not restyle outside the requested surface.
+- Real content over lorem ipsum; cover long, empty, and error states.
+- No dependency for an effect CSS can do; no restyling outside the requested
+  surface.
+- A beautiful form that does not submit is a failure.
 
 ## Output
 
-- Mode and direction, with the rationale.
-- `DESIGN.md` changes.
-- Files changed.
-- Validation evidence, including anything `UNVERIFIED`.
-- For a bounded task, 3–5 lines: files, checks, and gaps. No design essay.
+Mode and direction with rationale, `DESIGN.md` changes, files changed, validation
+evidence including `UNVERIFIED`. Bounded task: 3–5 lines, no essay.
 
 ## Exit criteria
 
-- The direction is stated and fits the product.
-- Bounded task: the named files and sections exist and the named checks pass.
-- Tokens and components are consistent with `DESIGN.md`.
-- Critical flows work, not just render.
-- The accessibility floor is met.
-- Rendered validation was performed or explicitly marked `UNVERIFIED`.
-
-## Anti-patterns
-
-- Choosing an aesthetic before understanding the task.
-- Shipping a beautiful form that does not submit.
+- Direction stated and fits the product; tokens and components match `DESIGN.md`.
+- Bounded task: named files and sections exist and named checks pass.
+- Critical flows work; the accessibility floor is met.
+- Rendered validation performed or explicitly `UNVERIFIED`.

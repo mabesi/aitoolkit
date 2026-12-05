@@ -92,22 +92,26 @@ test('review skill requires evidence per criterion', () => {
 
 test('ks-design requires a minimal brief on every path', () => {
   const text = readFileSync(path.join(skillsDir, 'ks-design', 'SKILL.md'), 'utf8');
+  const screens = readFileSync(
+    path.join(skillsDir, 'ks-design', 'references', 'first-screen.md'),
+    'utf8',
+  );
   assert.match(text, /Minimal brief \(always\)/);
   assert.match(text, /Ask before layout/);
   assert.match(text, /never skip it/);
   assert.match(text, /opening model/i);
-  assert.match(text, /First element follows the model/i);
-  assert.match(text, /By model: one-task tool action-first/i);
-  assert.match(text, /no\s+header\/plans/i);
-  assert.match(text, /multi-function tasks\s+main action first/i);
-  assert.match(text, /campaigns message-first/i);
   assert.match(text, /20 styles/i);
   assert.match(text, /seven layers/i);
-  assert.match(text, /Horizontal scroll:/i);
-  assert.match(text, /primary before secondary\/copy/i);
   assert.match(text, /references\/app-models\.md/);
   assert.match(text, /references\/visual-directions\.md/);
-  assert.doesNotMatch(text, /skip product discovery/i);
+  assert.match(text, /references\/first-screen\.md/);
+  assert.match(screens, /First element follows the model/i);
+  assert.match(screens, /One-task tool: action first, no header, no plans/i);
+  assert.match(screens, /Multi-function: main action first/i);
+  assert.match(screens, /Campaign: message first/i);
+  assert.match(screens, /cue at 320/i);
+  assert.match(screens, /precedes secondary and copy/i);
+  assert.doesNotMatch(text + screens, /skip product discovery/i);
 });
 
 test('the app-model reference covers the model set and questions', () => {

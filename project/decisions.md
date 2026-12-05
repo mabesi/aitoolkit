@@ -1891,3 +1891,26 @@ behavioral measurement yet: detection recall is unverified.
 confidence. Coverage quality is not yet measured against fixtures.
 
 **Status:** shipped; detection quality unverified.
+
+## D-100 — 2026-12-04 — Skills trimmed to the 1,100-token target
+
+**Decision:** bring every skill body to ≤1,100 tokens by moving layout detail into a
+lazy reference and compressing wording. Targets: `ks-design` 1,098 (`was 1,495`),
+`ks-deliver` 1,099 (`1,127`), `ks-api` 1,000 (`1,033`), `ks-secure` 1,042 (`548`,
+expanded deliberately).
+
+**Reason:** the package budget says depth belongs in references, not in the skill
+body. `ks-design` carried first-screen and platform detail that only matters when
+laying out a screen.
+
+**Scope:** `ks-design` body and new `references/first-screen.md`; wording trims in
+`ks-api` and `ks-deliver`; two content tests updated to read the reference file.
+
+**Evidence:** 148/148 tests; validator budgets pass; token counts above measured with
+`estimateTokens`.
+
+**Risk:** moving text can change behavior; the guarantees are preserved in the new
+reference, and the tests now assert them there. `references/visual-directions.md`
+remains ~3.3k tokens, above the 3,000 target for a single reference — open item.
+
+**Status:** shipped.

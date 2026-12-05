@@ -1868,3 +1868,26 @@ The roadmap labels the leftovers "backlog (not required for 1.0)" and the gate i
 about discovery, which is verified.
 
 **Status:** M3 closed.
+
+## D-099 — 2026-12-04 — `ks-secure` expanded in three layers
+
+**Decision:** rewrite `ks-secure` as a 12-question change review plus a release
+pass, with two lazy references (`web-checklist.md`, `agent-supply-chain.md`). Keep
+the skill body at 1,042 tokens; depth loads only when the review needs it.
+
+**Reason:** the skill covered the diff well but was thin for pre-release and for
+agent/supply-chain surfaces, where the ECC skill is deeper. Loading depth on demand
+preserves the single-pack, low-always-on-cost design.
+
+**Scope:** `templates/skills/ks-secure/SKILL.md`, two new references, README and
+architecture tables, `docs/security.md`.
+
+**Evidence:** 148/148 tests; validator accepts the skill; budgets are 1,042 (skill)
+and 1,501 / 926 (references), under the proposed 1,100 and 3,000 targets. No
+behavioral measurement yet: detection recall is unverified.
+
+**Risk:** a longer checklist can produce checklist theater; the rules require
+`file:line` and a failure scenario per finding, and severity is separate from
+confidence. Coverage quality is not yet measured against fixtures.
+
+**Status:** shipped; detection quality unverified.

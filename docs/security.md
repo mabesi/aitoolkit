@@ -64,6 +64,13 @@ existing config is never overwritten.
 
 JSONC configs are reported but not parsed; audit them manually.
 
+## Skill coverage
+
+`ks-secure` runs a twelve-question review for a change and a release pass for
+shipping. Deeper checklists live in `references/web-checklist.md` and
+`references/agent-supply-chain.md` and load only when the review needs them, so the
+always-on cost stays at the skill body.
+
 ## External scanners
 
 The package ships no scanner and makes no network calls. To run one, add it as a

@@ -11,7 +11,7 @@ own the model, the runtime, or the network.
 | `ks-plan` | Requirements, acceptance criteria, risk, alternatives | On demand |
 | `ks-build` | Behavior-first tests, smallest diff, root-cause debugging | On demand |
 | `ks-review` | Spec conformance, quality, evidence per criterion | On demand |
-| `ks-secure` | Surface-triggered security checklist | On demand |
+| `ks-secure` | Security review for a change or release, with lazy checklists | On demand |
 | `ks-design` | Product understanding, direction, contract, validation | On demand |
 | `ks-api` | API contract, errors, pagination, auth, versioning | On demand |
 | `ks-data` | Data model, migration, backfill, index, backup | On demand |

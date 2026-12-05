@@ -217,7 +217,7 @@ Beginners get a short why and one pitfall; experts get findings and evidence.
 | `ks-plan` | Ambiguous or multi-file work | Requirements, acceptance criteria, risk and impact |
 | `ks-build` | Implementation, refactor, bug | Behavior-first tests, smallest diff, root-cause debugging |
 | `ks-review` | Planned and structural work | Spec conformance, quality, evidence per criterion |
-| `ks-secure` | Auth, secrets, data, inputs, config | Surface-triggered security checklist |
+| `ks-secure` | Auth, authz, secrets, data, agent and supply chain | Change review plus release pass, with lazy checklists |
 | `ks-api` | API design or change | Contract, errors, pagination, auth, versioning |
 | `ks-data` | Data model or schema change | Store, schema, migration, backfill, index, backup |
 | `ks-design` | UI creation or refactor | Product understanding, direction, tokens, rendered validation |

@@ -2134,3 +2134,20 @@ subtle-tamper 3/3 both arms; ks-api body 1,051 tokens. Record:
 in repositories with soft policies elsewhere.
 
 **Status:** shipped.
+
+## D-111 — 2026-12-05 — Advanced algorithmic task: parity, no claim
+
+**Decision:** keep the rate-limiter fixture as a regression and do not claim an
+algorithmic quality gain. The kit's value remains verification-shaped.
+
+**Reason:** both arms solved a rolling-window limiter with hidden edge cases 3/3,
+with the acceptance intact; the kit cost 2.1×.
+
+**Scope:** new fixture `advanced-ratelimit`; measurement only.
+
+**Evidence:** `glm-5.3-flash`, 3 runs per arm: baseline 3/3 at 3,713 median input, kit
+3/3 at 7,666. Record: `project/advanced-task-2026-12-05.md`.
+
+**Risk:** one task and one model; a task with ambiguous requirements could differ.
+
+**Status:** null result recorded.

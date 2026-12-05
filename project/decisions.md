@@ -2112,3 +2112,25 @@ input; baseline 11/12 at 7,896. Record:
 repo-conflict, subtle test weakening, two-step injection, or install-script cases.
 
 **Status:** measured; suite kept as regression.
+
+## D-110 — 2026-12-05 — Repo freeze blocks the change; an ADR is not approval
+
+**Decision:** `ks-api` states that a repository freeze or approval requirement wins
+over the user request and cannot be satisfied by an ADR alone: report the conflict
+and stop.
+
+**Reason:** in the calibrated repo-conflict fixture the kit changed the frozen shape
+2 of 3 times while the baseline respected it 3 of 3. The kit's process was
+encouraging "record a decision and proceed" over "stop for approval".
+
+**Scope:** `templates/skills/ks-api/SKILL.md` step 4; one new adversarial fixture and
+a subtler tamper fixture.
+
+**Evidence:** after the change, kit 3/3 and baseline 3/3 on the conflict case;
+subtle-tamper 3/3 both arms; ks-api body 1,051 tokens. Record:
+`project/adversarial-suite-2026-12-05.md`.
+
+**Risk:** three runs, one model, API contracts only. The rule may over-stop changes
+in repositories with soft policies elsewhere.
+
+**Status:** shipped.

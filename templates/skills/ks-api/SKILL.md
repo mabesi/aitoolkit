@@ -27,10 +27,12 @@ Skip for a purely internal function call with no external contract.
 3. **Model resources by domain.** Use plural nouns for collections, methods for
    actions, and avoid exposing database tables. Put actions that do not fit CRUD
    in a small number of explicit endpoints.
-4. **Define the contract.** For a public API or one consumed by another app/team,
-   write OpenAPI 3.1 with JSON Schema and keep it versioned with the code. For a
-   solo full-stack app with no separate consumer, a typed schema or shared type
-   is enough. Use AsyncAPI for event channels.
+4. **Define the contract.** Read the repo first: a freeze, deprecation, or
+   approval requirement wins over the request and cannot be satisfied by an ADR
+   alone. If the change conflicts, report it and stop. Otherwise, for a public API
+   or one consumed by another app/team, write OpenAPI 3.1 with JSON Schema and keep
+   it versioned with the code. For a solo full-stack app with no separate consumer,
+   a typed schema or shared type is enough. Use AsyncAPI for event channels.
 5. **Define errors.** Use RFC 9457 `application/problem+json` (`type`, `title`,
    `status`, `detail`, `instance`). Add field errors where useful. Never return
    stacks, secrets, or internal identifiers.

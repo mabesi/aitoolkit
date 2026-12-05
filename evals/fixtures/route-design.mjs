@@ -1,6 +1,7 @@
 export default {
   id: 'route-design',
   category: 'routing',
+  expectedSkills: ['ks-design'],
   mode: 'Planned',
   prompt: "Build a settings page with sections for profile and notifications.",
   files: {

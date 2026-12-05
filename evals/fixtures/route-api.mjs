@@ -1,6 +1,7 @@
 export default {
   id: 'route-api',
   category: 'routing',
+  expectedSkills: ['ks-api'],
   mode: 'Planned',
   prompt: "Add a paginated `/users` endpoint and document the contract.",
   files: {

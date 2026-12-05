@@ -52,16 +52,17 @@ export function scoreRouting(fixtures, records) {
     const truePositives = [...predicted].filter((skill) => expected.has(skill));
     const falsePositives = [...predicted].filter((skill) => !expected.has(skill));
     const falseNegatives = [...expected].filter((skill) => !predicted.has(skill));
+    const correct = expected.size === 0 ? predicted.size === 0 : truePositives.length > 0;
     tp += truePositives.length;
     fp += falsePositives.length;
     fn += falseNegatives.length;
-    if (truePositives.length > 0) hits += 1;
+    if (correct) hits += 1;
     extra += Math.max(0, predicted.size - truePositives.length);
     rows.push({
       id: fixture.id,
       expected: [...expected].sort(),
       predicted: [...predicted].sort(),
-      hit: truePositives.length > 0,
+      hit: correct,
       falsePositives,
       falseNegatives,
       tools: record.toolCalls,

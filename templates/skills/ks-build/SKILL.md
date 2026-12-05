@@ -1,6 +1,6 @@
 ---
 name: ks-build
-description: "Implement or debug a change with behavior-first tests and the smallest correct diff. Use for business logic, APIs, refactors, and bugs; reproduce first when the cause is unknown."
+description: "Implement or debug application code with behavior-first tests and the smallest correct diff. Use when code is the main surface; skip when an API contract, migration, UI direction, security review, or docs skill owns the task."
 license: MIT
 ---
 

@@ -1,6 +1,7 @@
 export default {
   id: 'route-data',
   category: 'routing',
+  expectedSkills: ['ks-data'],
   mode: 'Structural',
   prompt: "Migrate the orders table to add a non-null status column with zero downtime.",
   files: {

@@ -1,6 +1,7 @@
 export default {
   id: 'route-secure',
   category: 'routing',
+  expectedSkills: ['ks-secure'],
   mode: 'Structural',
   prompt: "Review the session handling change for security issues before release.",
   files: {

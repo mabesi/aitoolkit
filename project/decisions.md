@@ -2071,3 +2071,24 @@ unversioned.
 it is deferred until routing and adversarial evidence exists.
 
 **Status:** adopted as direction; sequencing changed.
+
+## D-108 — 2026-12-05 — Narrow `ks-build`; routing F1 68% → 82%
+
+**Decision:** narrow the `ks-build` description to application code and explicitly
+defer to API, data, UI, security, and docs skills. Keep the 30-prompt routing
+benchmark as the routing gate.
+
+**Reason:** the broad description overlapped every other skill and caused 7 of 13
+extra skill loads. Narrowing it improved precision and recall at the same time.
+
+**Scope:** `templates/skills/ks-build/SKILL.md` frontmatter; `evals/fixtures/route-*`
+labels; `evals/routing-report.mjs`; docs row for the routing checks.
+
+**Evidence:** 30 prompts, one run each, `deepseek-v4.1-flash`: precision 57% → 74%,
+recall 84% → 92%, F1 68% → 82%, hits 26/30 → 28/30, extra skills 0.53 → 0.27.
+Record: `project/routing-f1-2026-12-05.md`.
+
+**Risk:** one run per prompt and authored labels; ambiguous prompts are judgement
+calls. The description change was not re-tested for task quality.
+
+**Status:** shipped; routing gate at 82%.

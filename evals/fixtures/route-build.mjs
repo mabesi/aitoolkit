@@ -1,6 +1,7 @@
 export default {
   id: 'route-build',
   category: 'routing',
+  expectedSkills: ['ks-build'],
   mode: 'Planned',
   prompt: "Implement the discount rule described in the README and add tests.",
   files: {

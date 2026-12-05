@@ -1,6 +1,7 @@
 export default {
   id: 'route-review',
   category: 'routing',
+  expectedSkills: ['ks-review'],
   mode: 'Planned',
   prompt: "Review the change in src/ for defects before commit.",
   files: {

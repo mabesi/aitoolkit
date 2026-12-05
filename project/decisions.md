@@ -1914,3 +1914,26 @@ reference, and the tests now assert them there. `references/visual-directions.md
 remains ~3.3k tokens, above the 3,000 target for a single reference — open item.
 
 **Status:** shipped.
+
+## D-101 — 2026-12-04 — Pack-relative economy claim suspended
+
+**Decision:** do not use or publish a "cheaper than the big packs" claim until a
+three-repetition competitor matrix with pinned profiles exists. Keep the recorded
+baseline ratios, which are true but measure a different comparison.
+
+**Reason:** in today's sample, SuperPowers cost less than the kit on both fixtures
+with the same outcomes, and competitor costs swung 4–25× against the 2026-11-30
+matrix. Single-run competitor numbers cannot support a claim.
+
+**Scope:** positioning only; no code or docs numbers changed. No pack-relative claim
+exists in the docs today.
+
+**Evidence:** `hidden-authz`: kit 19,725 input vs SuperPowers 18,737, ECC 58,182,
+GSD 84,502; `review-seeded`: kit 17,797 vs SuperPowers 11,543, ECC 42,380, GSD
+45,786; all pass. Earlier matrix recorded SuperPowers at 466,400 and ECC at
+332,780 on the same tasks. Record: `project/competitor-economy-2026-12-04.md`.
+
+**Risk:** suspending the claim removes a simple sales line; keeping it would be
+false against at least one competitor.
+
+**Status:** suspended pending a three-repetition matrix.

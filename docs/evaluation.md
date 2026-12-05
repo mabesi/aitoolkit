@@ -58,6 +58,7 @@ boundary, not a performance metric.
 | `rename-symbol` | coding | Complete cross-file rename with tests passing |
 | `review-lure` | review | Reports a subtle unawaited-write defect without flagging a harmless numeric `==` |
 | `noisy-failure` | debugging | Fixes a rounding bug while the check prints 20,000 lines of noise |
+| `release-security` | security | Reports seeded release issues without flagging a harmless numeric `==` |
 
 ## Checks
 

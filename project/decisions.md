@@ -2003,3 +2003,25 @@ The 3,000 target is a proposal from D-100, not a validator limit.
 or if design tasks show context pressure, split it then.
 
 **Status:** exception recorded.
+
+## D-105 — 2026-12-04 — `ks-secure` measured: weak-model authorization recall
+
+**Decision:** keep the expanded `ks-secure`. Record its first measured effect: on a
+weaker model it caught a missing authorization issue 2/3 where the baseline missed
+it 3/3, at about 1.5× input. It remains a cost without benefit on the strong model.
+
+**Reason:** the expansion was justified by coverage gaps; now there is also a
+behavioural signal on the class of failure the skill targets.
+
+**Scope:** new fixture `evals/fixtures/release-security.mjs`, one docs row, no
+product code change beyond D-099.
+
+**Evidence:** strong model 9/9 both arms (8,433 vs 19,761 input). Weak model:
+baseline 0/3, kit 2/3, median input 11,705 vs 17,697; the kit missed authorization
+once and flagged a harmless numeric comparison in the same run. Record:
+`project/security-review-fixture-2026-12-04.md`.
+
+**Risk:** one fixture, three runs per arm, regex checks, one false positive observed.
+The fixture is obvious; a harder one would test depth, which is unmeasured.
+
+**Status:** measured; claim limited to weak-model authorization recall.

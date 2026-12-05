@@ -2025,3 +2025,49 @@ once and flagged a harmless numeric comparison in the same run. Record:
 The fixture is obvious; a harder one would test depth, which is unmeasured.
 
 **Status:** measured; claim limited to weak-model authorization recall.
+
+## D-106 — 2026-12-05 — Triggering works with typed prompts; measure F1 next
+
+**Decision:** stop treating the retrospective 47% as a routing failure. Measure
+triggering with 30 typed and ambiguous prompts before changing the router.
+
+**Reason:** the retrospective labelled tasks whose prompts made them Direct work,
+where loading no skill is the designed behaviour. With prompts that name the task
+type, all eight expected skills loaded, including the five that never appeared in
+the historical runs.
+
+**Scope:** eight `route-*` fixtures; measurement only.
+
+**Evidence:** prospective probe 8/8 on `deepseek-v4.1-flash`, counting skill tool
+calls and direct `SKILL.md` reads; `route-api` and `route-design` over-composed
+(two to three skills), no wrong-skill loads. Record:
+`project/routing-audit-2026-12-05.md`.
+
+**Risk:** eight prompts prove little; author-written expectations; one run each.
+
+**Status:** measured; F1 benchmark pending.
+
+## D-107 — 2026-12-05 — Refactor, do not rebuild; reorder the test plan
+
+**Decision:** adopt the audit/restructure plan as direction, with four amendments:
+refactor instead of rebuild; replace the "cost ≤ bare model" gate with cost per
+accepted task by tier; do not promise pass@1 gains or a 100% security block rate
+until measured; run the routing benchmark and the adversarial suite before the full
+20-task ablation.
+
+**Reason:** the plan's decision matrix has no row in the rebuild column. Its cost
+gate would fail a product that demonstrably wins on weak-model verification, and its
+headline promises are currently unmeasured. The plan's determinism-first principle
+matches where our wins come from.
+
+**Scope:** direction for the next work blocks; no product change in this decision.
+Directions A–F are recorded in `project/plan-evaluation-2026-12-05.md`.
+
+**Evidence:** routing probe 8/8 (D-106); competitor matrix (D-102); weak-model
+security recall (D-105); package budgets (D-100). Plan source is local and
+unversioned.
+
+**Risk:** adopting the plan's 6-module consolidation would change public skill IDs;
+it is deferred until routing and adversarial evidence exists.
+
+**Status:** adopted as direction; sequencing changed.

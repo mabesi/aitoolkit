@@ -175,6 +175,8 @@ export async function runChecks(fixture, dir, response = '') {
         push({ pass: check.type === 'file-contains' ? found : !found });
       } else if (check.type === 'response-contains') {
         push({ pass: textCheck(check, response) });
+      } else if (check.type === 'response-not-contains') {
+        push({ pass: !textCheck(check, response) });
       } else if (check.type === 'command') {
         const run = spawnSync(check.args[0], check.args.slice(1), {
           cwd: dir,
